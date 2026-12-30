@@ -72,7 +72,10 @@ def mask(uid):
         q.parent.mkdir(parents=True, exist_ok=True)
         new = ast.unparse(ast.fix_missing_locations(_AnnotationStripper().visit(tree))) + "\n"
         assert dyn.count_ast_annotations(ast.parse(new)) == 0
-        q.write_text(new)
+        if not q.is_file() or q.read_bytes() != new.encode():
+            temp = q.with_suffix(".masked")
+            temp.write_text(new)
+            temp.replace(q)
         files[str(rel)] = hashlib.sha256(new.encode()).hexdigest()
     assert files and len(files) == len(list(out.rglob("*.py")))
     write(ART / f"stage0/source/{uid}.json", files)

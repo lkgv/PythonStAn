@@ -2,6 +2,45 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 5 · A native receiver experiment and a type safety fix
+
+**WTForms has 282 observed production pairs.** When the same DeepSeek decisions were bound as open methods, observed pairs went from 83 to 119. Most of the improvement was also available to static selection. The global solver ran without local refinement or policy changes. The adapter was the only change within each pair.
+
+| Source selector | Receiver handling | Hits / exports | Observed share | Unwitnessed | Exact-supported hits | Mean targets per exported site |
+|---|---|---:|---:|---:|---:|---:|
+| Static Top-1 | Plain symbol | 82 / 319 | 25.71% | 237 | 46 | 1.2641 |
+| Static Top-1 | Open method | 113 / 370 | 30.54% | 257 | 46 | 1.2242 |
+| DeepSeek | Plain symbol | 83 / 317 | 26.18% | 234 | 46 | 1.2660 |
+| DeepSeek | Open method | 119 / 369 | 32.25% | 250 | 46 | 1.2242 |
+
+With open methods, DeepSeek gained nine observed pairs over static and lost three. Of 200 suggestions including fallback, the gate admitted 196 for static selection and 197 for DeepSeek. The one-change test starts with the static list. Replacing just `CSRF.generate_csrf_token` with `SessionCSRF.generate_csrf_token` gained the selected edge and three further calls to `now`, `session` and `time_limit`. It lost the observed edge to the base method. Reversing that single choice in the model arm regained the base edge and lost all four other pairs. This post-hoc diagnostic explains a specific mechanism on development data.
+
+[Two views and all three receiver rules](artifacts/v31/public/method_wtforms.csv) · [Native checks](artifacts/v31/public/method_wtforms_checks.csv) · [Single-choice comparison](artifacts/v31/public/method_swap.csv) · [38 reviewed requests](artifacts/v31/public/transcript_review.md)
+
+### Why the type fix matters
+
+In the original adaptive runs, DiskCache's `Cache._sql.self` was marked closed over strings and WTForms' `BaseForm.__contains__.name` over lists. Both relied on heuristic-only arguments with zero attached open ports. Both occurred in the zero-token adaptive control. Removing five and four respective fallback suggestions cleared each error. Reintroducing only those suggestions reproduced it. Type publication now preserves an open boundary for unsupported heuristic atoms and for formals with incomplete caller coverage.
+
+The same-state comparison on both global adaptive controls reduced closed, typed production records from 725 to 700. Closed checks at observed coordinates across all files fell from 918 to 860 and violations from two to zero. The reduced coverage matters. Four additional test-only default-argument failures in the minimal WTForms control were also withdrawn. This is a local audit result. It cannot certify all Python code.
+
+[Seed interventions](artifacts/v31/public/seed_interventions.json) · [Matched type audit](artifacts/v31/public/inclusion_pilot.csv) · [Coverage cost](artifacts/v31/public/types_pilot.csv)
+
+### Replay
+
+Run `bash scripts/replay_v3_1.sh` offline. The command includes a small native binding reproduction. For the actual WTForms graphs, install the Python 3.12 evaluation dependencies and run the following commands in a clean checkout.
+
+```sh
+bash scripts/v31/get_sources.sh
+PYTHONHASHSEED=0 python -m scripts.v31.replay_receiver 28.S2.coarse 28.O2.coarse 28.S2_swap.coarse 28.O2_swap.coarse
+```
+
+The first command obtains pinned public sources. The second uses a label-free decision file and checks the digests of the native raw graph, exported graph, type records, accepted choices and receiver evidence. Recalculating trace membership requires the private observations.
+
+### Earlier native controls
+
+The [42 original runs](artifacts/v31/public/native_dev6.csv) and [safety and time counters](artifacts/v31/public/native_runs.csv) are retained for forensic comparison. They used the pre-fix type rule and default local CPU cutoff. Native adaptive static H had 707/2,421 production hits/exports, compared with 715/2,422 for DeepSeek choices and roles. Across all files the ordering reversed to 2,621/6,225 versus 2,616/6,212. Those differences are sensitive to deferred work. [Binding diagnosis](artifacts/v31/public/native_binding.csv) found that every one of the 65 observed but unpublished DeepSeek suggestions in that combined run required a receiver to match its signature. Those runs did not include the new receiver adapter.
+
+
 ## Milestone 4 · Checking normal returns and guarded dictionary lookups
 
 A joint verifier checked 114 masked production bodies on six projects. After one correction pass, DeepSeek recovered **all 63 verified return and lookup facts** from a broader static search. Both methods established an outer type on five previously open, untyped returns. Both certified the same guarded lookup in PyJWT. Their difference is in how many loop-head facts they propose and retain.

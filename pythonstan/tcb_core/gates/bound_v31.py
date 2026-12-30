@@ -1,0 +1,184 @@
+"""Recheck open, ordinary method proposals against native IR before argument binding.
+
+Only a heuristic bound-method atom plus an open port can enter the target slot. No object
+identity is invented. The optional coarse receiver is a class representative and the
+corresponding first formal explicitly receives an uncertainty port.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass
+
+from pythonstan.tcb_core import ir_nodes as ir, telemetry as tm
+from pythonstan.tcb_core.global_base.call_bind_processor import (
+    BindingPlan,
+    BoundArgument,
+    CallArguments,
+    CallBindProcessor,
+)
+from pythonstan.tcb_core.lattice import intern_table as ids
+from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
+from pythonstan.tcb_core.protocols import VerifiedSeedReceipt
+
+
+@dataclass(frozen=True, slots=True)
+class MethodProposal(VerifiedSeedReceipt):
+    """The selector may ask for a method check. It never supplies the receiver."""
+
+    coarse: bool = False
+
+
+def request_method(receipt, *, coarse=False):
+    return MethodProposal(
+        receipt.accepted, receipt.target_slot, receipt.verified_atom, None, coarse
+    )
+
+
+def shape(call, sig):
+    if any(star for _, star in call.pos_args) or any(k is None for k, _ in call.kw_args):
+        return False
+    unknown = BoundArgument(Value.bottom())
+    args = CallArguments(
+        tuple(unknown for _ in call.pos_args), tuple((k, unknown) for k, _ in call.kw_args)
+    )
+    defaults = {key: unknown for _, key in sig.default_init_vars}
+    plan = CallBindProcessor().bind_call_arguments(sig, args, defaults, bound_self=unknown)
+    return isinstance(plan, BindingPlan)
+
+
+def _plain(owner, fn, label):
+    if owner is None or owner.kind is not ir.ScopeKind.CLASS or not fn.param_sig:
+        return False
+    if not (fn.param_sig.posonly_params or fn.param_sig.pos_or_kw_params):
+        return False
+    if label in {"__new__", "__init__", "__init_subclass__", "__class_getitem__"}:
+        return False
+    bindings = [s for s in owner.stmts if label in ir.stmt_write_vars(s)]
+    return (
+        len(bindings) == 1
+        and isinstance(bindings[0], ir.IRFuncDef)
+        and bindings[0].child_scope_id == fn.scope_id
+        and not bindings[0].decorator_vars
+    )
+
+
+def _load(scope, call, label):
+    writers = [s for s in scope.stmts if call.func_var in ir.stmt_write_vars(s)]
+    if len(writers) != 1 or not isinstance(writers[0], ir.IRLoadAttr):
+        return None
+    src = writers[0]
+    if src.attr_name != label or src.stmt_id >= call.stmt_id:
+        return None
+    return src
+
+
+def _first(fn):
+    return (fn.param_sig.posonly_params + fn.param_sig.pos_or_kw_params)[0]
+
+
+class MethodAdmission:
+    def __init__(self, session, proposals):
+        self.records = []
+        if not any(type(r) is MethodProposal for r in proposals):
+            return
+        self.intern = session.intern
+        self.solver = session.pt_solver
+        self.by_id = {
+            sid: session.sym_index.get_scope_unit(sid)
+            for sid in session.sym_index.scope_ids_in_project()
+        }
+        self.functions = defaultdict(list)
+        self.calls = {}
+        for sc in self.by_id.values():
+            self.functions[sc.qualname].append(sc)
+            for st in sc.stmts:
+                if isinstance(st, ir.IRCallStmt):
+                    self.calls[st.stmt_id] = (sc, st)
+        self.values = {}
+        for slot in map(ids.SlotId, range(self.intern.slot_count())):
+            d = self.intern.get_slot(slot)
+            if not d.version_tag and d.kind in {
+                ids.SlotKind.VAR,
+                ids.SlotKind.PARAM,
+                ids.SlotKind.CALL_TARGET_ANCHOR,
+            }:
+                self.values[d] = self.solver.get_slot_val(slot)
+
+    def _receiver(self, scope, load, owner, coarse):
+        values = [
+            self.values.get(ids.SlotDescriptor(k, scope.scope_id, load.base_var), Value.bottom())
+            for k in (ids.SlotKind.VAR, ids.SlotKind.PARAM)
+        ]
+        atoms = {ids.AtomId(i) for v in values for i in v.all_known_atoms()}
+        known = [a for a in atoms if self._matches(a, owner)]
+        if len(known) == 1:
+            return known[0], "seen"
+        if not coarse or (atoms and not known and all(v.is_closed_exact() for v in values)):
+            return None, "receiver refused"
+        rep = ids.AtomDescriptor(ids.AtomKind.CLASS_REP, owner, class_qualname=owner)
+        return self.intern.intern_atom(rep), "coarse"
+
+    def _matches(self, atom, owner):
+        d = self.intern.get_atom(atom)
+        return d.kind is ids.AtomKind.INSTANCE and d.class_qualname == owner
+
+    def _method(self, slot, atom):
+        desc = self.intern.get_atom(atom)
+        target = self.functions.get(desc.qualname, ())
+        if desc.kind is not ids.AtomKind.FUNCTION or len(target) != 1:
+            return None
+        fn = target[0]
+        label = fn.qualname.rsplit(".", 1)[1]
+        owner = self.by_id.get(fn.parent_scope_id)
+        if not _plain(owner, fn, label) or slot.owner_id not in self.calls:
+            return None
+        scope, call = self.calls[slot.owner_id]
+        load = _load(scope, call, label)
+        if not load or not shape(call, fn.param_sig) or _first(fn) in fn.cell_vars:
+            return None
+        return scope, load, owner, fn
+
+    def _reason(self, req, atom, slot):
+        if slot.kind is not ids.SlotKind.CALL_TARGET_ANCHOR or slot.version_tag:
+            return "not call anchor"
+        value = self.values.get(slot)
+        if value is None or not value.omega_open:
+            return "closed or missing anchor"
+        result = self._method(slot, atom)
+        if result is None:
+            return "IR or signature refused"
+        scope, load, owner, fn = result
+        receiver, mode = self._receiver(scope, load, owner.qualname, req.coarse is True)
+        if receiver is None:
+            return mode
+        self._inject(req.target_slot, slot.owner_id, receiver, fn)
+        return mode
+
+    def _inject(self, target, site, receiver, fn):
+        desc = ids.AtomDescriptor(ids.AtomKind.BOUND_METHOD, fn.qualname, receiver_atom=receiver)
+        bound = self.intern.intern_atom(desc)
+        port = self.intern.intern_port(
+            ids.OpenBoundaryPort(ids.OpenPortKind.UNRESOLVED_CONFIG, site)
+        )
+        opened = Value.from_open_port(port)
+        hint = Value(v_heur=opened.v_heur.add(bound), omega_open=opened.omega_open)
+        param = self.intern.intern_slot(
+            ids.SlotDescriptor(ids.SlotKind.PARAM, fn.scope_id, _first(fn))
+        )
+        self.solver.add_base_fact(param, opened)
+        self.solver.add_base_fact(target, hint)
+
+    def install(self, req, atom):
+        slot = self.intern.get_slot(req.target_slot)
+        reason = self._reason(req, atom, slot)
+        self.records.append((reason, int(slot.owner_id)))
+        return int(reason in ("coarse", "seen"))
+
+    def report(self, metrics):
+        if self.records:
+            metrics.record(
+                tm.TelemetryEvent(
+                    "Stage3_LLM", "method_binding", tm.TelemetryLevel.INFO, 0.0, tuple(self.records)
+                )
+            )

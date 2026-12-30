@@ -7,3 +7,6 @@ export PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYXIS_MAX_API_BUDGET_USD=0 PYT
 python -ISB scripts/v31/check_public.py
 python -m scripts.v31.replay_micro
 python -m scripts.v31.replay_contracts
+python -m scripts.v31.replay_native
+python -m scripts.v31.replay_binding
+python -m scripts.v31.replay_safety

@@ -41,7 +41,7 @@ class RolePolicy(PolicyAdvisor):
         return super().select_strategy(telemetry)
 
 
-def setup(uid, arm, root, limit):
+def setup(uid, arm, root, limit, *, binding="plain"):
     legacy = arm not in {"AO2", "O2", "S2"}
     if not legacy:
         arm = arm[:-1]
@@ -62,19 +62,37 @@ def setup(uid, arm, root, limit):
     if arm in ("O", "AO", "S"):
         from scripts.v31.link_lens import source_seed
 
-        injector = source_seed(uid, limit, static=arm == "S", legacy_aliases=legacy)
+        injector = source_seed(
+            uid, limit, static=arm == "S", legacy_aliases=legacy, binding=binding
+        )
     return cfg, advisor, injector, {r.scope: r.unary for r in plan if r.unary is not None}
 
 
-def run(uid, arm, limit=200, *, cpu_ms=None, experiment="native"):
+def run(
+    uid, arm, limit=200, *, cpu_ms=None, experiment="native", binding="plain", global_only=False
+):
     dest = ART / f"stage3/{experiment}/{arm}/{uid}.json"
     root = ROOT / f"runs/v31/masked/{uid}"
     if not root.is_dir():
         raise FileNotFoundError(root)
-    cfg, advisor, injector, unary = setup(uid, arm, root, limit)
+    cfg, advisor, injector, unary = setup(uid, arm, root, limit, binding=binding)
+    if global_only:
+        from dataclasses import replace
+
+        cfg = replace(
+            cfg,
+            enable_local_refine=False,
+            enable_smt=False,
+            enable_backfill=False,
+            max_refinement_queries=0,
+        )
     raw, out, edges, types = solve(
         root, arm, (injector, None, advisor), cfg, refinement_cpu_ms=cpu_ms
     )
+    from scripts.v31.receiver_trials import evidence
+
+    raw["receiver"] = evidence(out, injector, binding)
+    raw["publication_guard"] = "v31"
     # The first trace access is after solver publication.
     obs, truth = truth_for(uid)
     audit(raw, out, edges, types, truth, NAMES[uid], None, None, None)
@@ -103,6 +121,13 @@ def run(uid, arm, limit=200, *, cpu_ms=None, experiment="native"):
 
     rec["local_budget"] = counters(out)
     write(dest, rec)
+    display(rec)
+
+
+def display(rec):
+    arm = rec["arm"]
+    uid = rec["uid"]
+    scores, r10 = rec["metrics"], rec["r10"]
     print(
         arm,
         NAMES[uid],

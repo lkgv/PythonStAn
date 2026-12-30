@@ -1,0 +1,7 @@
+project,arm,receiver,requests,seen,coarse,plain,refused,site_missing_argument,direct_raw,direct_matched_pairs,solver_s,global_exhausted,seeds_applied,r10_checked,silences,negatives,exit_checks,exit_flags,closed_checked,closed_errors
+WTForms,S2,plain,62,0,0,62,0,56,6,2,130.445653,0,200,208,0,0,520,0,478,0
+WTForms,S2,seen,62,0,0,0,62,0,0,0,87.84752,0,138,208,0,0,520,0,478,0
+WTForms,S2,coarse,62,0,58,0,4,2,58,32,88.476635,0,196,208,0,0,520,0,478,0
+WTForms,O2,plain,59,0,0,59,0,54,5,3,84.134472,0,200,208,0,0,520,0,478,0
+WTForms,O2,seen,59,0,0,0,59,0,0,0,46.148001,0,141,208,0,0,520,0,478,0
+WTForms,O2,coarse,59,0,56,0,3,6,56,35,71.164488,0,197,208,0,0,520,0,478,0

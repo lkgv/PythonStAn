@@ -273,7 +273,10 @@ class _TypeLookup:
         raw = {self.atom_type(AtomId(a)) for a in _etp.select_exact_first_atoms(self.output, value, self.atom_type, self.scopes_by_name)}
         possible = tuple(sorted(t for t in raw if "[" not in t or t.partition("[")[0] not in raw))
         closed = self.solved and self.output.pt_solver.is_all_callers_closed(scope.scope_id)
-        opened = incomplete or bool(value.omega_open) or (not possible and not closed)
+        # A heuristic argument can arrive without the dispatch site's own open port.
+        # A nonempty set of known calls cannot close an escaping formal either.
+        needs_callers = not possible or name in _param_names(scope)
+        opened = incomplete or not value.is_closed_exact() or (needs_callers and not closed)
         return NormalizedTypeRecord(scope.module_qualname, local_scope, name, possible, opened)
 
 def _merge_refined(lookup: _TypeLookup, base: ProductLatticeVal, refined: ProductLatticeVal | None) -> ProductLatticeVal:
@@ -381,7 +384,11 @@ class TypeInferenceClient:
 
     @staticmethod
     def _extract(output: SessionOutput) -> tuple[NormalizedTypeRecord, ...]:
-        lookup = _TypeLookup(output)
+        return TypeInferenceClient._project(_TypeLookup(output))
+
+    @staticmethod
+    def _project(lookup: _TypeLookup) -> tuple[NormalizedTypeRecord, ...]:
+        output = lookup.output
         units = [output.sym_index.get_scope_unit(s) for s in output.sym_index.scope_ids_in_project()]
         rets = _build_return_map(units, lookup)
         records: list[NormalizedTypeRecord] = []

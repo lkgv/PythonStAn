@@ -45,3 +45,13 @@ Only call edges between proved callers and project functions are specialized. Th
 | normal_contracts_v31 | Recomputed proof on the indexed body | Answer guarded normal-type, identity and missing-key queries | Open dispatch and unknown targets retain the possibility of failure |
 
 All 23 original frozen files remain byte-identical. The new client never merges untrusted facts into native solver storage. It returns exact outer types only under the stated normal-body precondition. A graph match is used solely for evaluation. The full semantic scope and exclusions are documented in the blueprint.
+
+## M5 · Ordinary methods and guarded publication
+
+| Interface | Evidence available to the checker | Permitted effect | Failure path |
+|---|---|---|---|
+| native_links_v31 | The same ranked source slot and proposed symbol as in plain mode | Request a method check | No receiver or fact comes from the proposer |
+| orchestrator._seed and bound_v31 | Current anchor with open port, unique attribute definition, undecorated owner method, argument plan and original receiver | Add heuristic bound method and open ports only | Count a rejected proposal without backfilling it |
+| type_inference_client._TypeLookup.record | Existing value, exact provenance and caller coverage | Keep types and withdraw unsupported closure | Retain the open result even if there are no explicit ports |
+
+The last two changes touch existing, non-frozen native modules. The method adapter is opt-in. The more conservative type publication is the default. No frozen hash changed. The type fix does not remove existing heuristic edges. The status of call-graph export and the status of type closure are separate observations.

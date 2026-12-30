@@ -1,0 +1,5 @@
+arm,view,caller,line,stmt,previous,replacement,added,removed,new_hits,lost_hits,new_unwitnessed,removed_unwitnessed,immediate_downstream_hits
+S2,Production,wtforms.csrf.core.CSRFTokenField.process,41,282,wtforms.csrf.core.CSRF.generate_csrf_token,wtforms.csrf.session.SessionCSRF.generate_csrf_token,4,1,4,1,0,0,3
+S2,All,wtforms.csrf.core.CSRFTokenField.process,41,282,wtforms.csrf.core.CSRF.generate_csrf_token,wtforms.csrf.session.SessionCSRF.generate_csrf_token,4,1,4,1,0,0,3
+O2,Production,wtforms.csrf.core.CSRFTokenField.process,41,282,wtforms.csrf.session.SessionCSRF.generate_csrf_token,wtforms.csrf.core.CSRF.generate_csrf_token,1,4,1,4,0,0,0
+O2,All,wtforms.csrf.core.CSRFTokenField.process,41,282,wtforms.csrf.session.SessionCSRF.generate_csrf_token,wtforms.csrf.core.CSRF.generate_csrf_token,1,4,1,4,0,0,0

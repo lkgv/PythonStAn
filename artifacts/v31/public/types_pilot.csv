@@ -1,0 +1,9 @@
+project,arm,view,guarded_closed,old_closed,typed,heuristic_only,open_callers_only,both
+DiskCache,B,Production,301,319,849,0,18,0
+DiskCache,B,All,1327,1353,2157,0,26,0
+DiskCache,H,Production,301,320,1041,0,18,1
+DiskCache,H,All,1327,1354,2503,0,26,1
+WTForms,B,Production,399,405,720,0,6,0
+WTForms,B,All,1163,1192,1722,0,29,0
+WTForms,H,Production,399,405,745,0,5,1
+WTForms,H,All,1157,1200,2029,0,42,1
