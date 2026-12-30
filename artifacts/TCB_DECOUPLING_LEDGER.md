@@ -20,3 +20,9 @@ All 23 frozen paths in `scripts/frozen_manifest.json` still match their SHA-256 
 The additive client is a separate projection of heuristic suggestions. It never mutates the native solver. Its conservative line shield suppresses proposals on lines with an exact-tagged export even if the matched expression is nested. Its proposals are ineligible for negative-reachability certificates. Trace membership is available only to scoring and diagnostic sampling after the menu lock.
 
 The provider runs in its own process with an explicit live flag. Source acquisition runs through a separate opt-in Git bootstrap and verified blob import. Neither is imported by the trusted analyzer. The request journal and raw answers stay local. The published ledger contains provider-reported usage, request hashes and conservative spending bounds.
+
+## Milestone 2 · Bounded single-invocation transfer
+
+The new finite domain, operations and transfer in `pythonstan/tcb_core/gates/finite*_v31.py` take only source files, an entry and a fuel limit. They have no provider, score or observation input. Proof traces are diagnostic outputs. A stored trace alone is never a certificate for a later run. Calling `prove` re-parses and re-checks source, including the import closure, and returns no proof if an assumption fails. The runner uses the returned proof in the same invocation.
+
+Only call edges between proved callers and project functions are specialized. The caller must have actually been visited by the abstract transfer. Unvisited scopes and external edges retain their baseline exports. Unreached functions in loaded modules are recorded for this entry only. No global negative verdict follows. Unknown effects invalidate the entire proof. No model output can select a branch, overwrite a value or manufacture an exact fact here.

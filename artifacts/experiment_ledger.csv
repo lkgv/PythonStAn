@@ -19,3 +19,9 @@ source_menu,Replacement-30,deepseek_no_tools,sites,30,pair_matches,27,artifacts/
 additive,Dev-6,static,production_pairs,1412,hits,752,artifacts/v31/public/open_overlay.csv,client_only
 additive,Dev-6,deepseek,production_pairs,1412,hits,773,artifacts/v31/public/open_overlay.csv,client_only
 additive,Dev-6,full_menu,production_pairs,1412,hits,827,artifacts/v31/public/open_overlay.csv,client_only
+entry_specialization,DynMicro-160,H_finite_64,cases,160,F1_percent,86.72566,artifacts/v31/public/finite_64.json,single_invocation
+entry_specialization,DynMicro-160,H_finite_96,cases,160,F1_percent,88.30409,artifacts/v31/public/finite_96.json,single_invocation
+entry_specialization,DynMicro-160,H_finite_128,cases,160,F1_percent,91.27907,artifacts/v31/public/finite_128.json,single_invocation
+entry_specialization,DynMicro-160,H_finite_130,cases,160,F1_percent,91.27907,artifacts/v31/public/finite_130.json,single_invocation
+entry_specialization,DynMicro-160,H_finite_131,cases,160,F1_percent,91.5942,artifacts/v31/public/finite_131.json,single_invocation
+entry_specialization,DynMicro-160,H_finite_4096,cases,160,F1_percent,91.5942,artifacts/v31/public/finite_4096.json,single_invocation

@@ -2,6 +2,17 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 2 · Finite dispatch
+
+The source-only transfer checks an isolated no-argument invocation over a bounded subset of Python. It either specializes project function edges for the scopes it proved, or returns the full original graph on refusal. The entry-specific view is separate from whole-project reachability. It uses the same strong static control for every trial and no model calls.
+
+| DynMicro-160 | Target TP / FP / FN | Target F1 | Whole-case TP / FP / FN | Whole-case F1 |
+|---|---|---:|---|---:|
+| Reconstructed static H | 146 / 12 / 36 | 85.88% | 458 / 20 / 46 | 93.28% |
+| H with finite transfer | 158 / 5 / 24 | 91.59% | 471 / 13 / 33 | 95.34% |
+
+In the 24 loop cases the score rose from 15/4/10 to 25/0/0. All 90 whole-case edges in that group matched. The transfer proved 39 complete entries. The other 121 retained their prior graphs. All 39 proved entries matched the recorded whole-case graph with no negative verdict contradicting an observed function. This is a deterministic improvement available to all arms. [Proof traces and refusals](artifacts/v31/public/finite_4096.json) include the invoked scopes, writes and per-case scores. Run `PYTHONHASHSEED=0 python -m scripts.v31.finite_trials 64 96 128 130 131 4096` to repeat the six caps.
+
 ## Milestone 1 · Guarding unreachable verdicts and testing OpenSeed
 
 The safety change downgrades unsupported negative verdicts to unknown. It leaves positive verdicts intact. Each before/after comparison uses the same solver state. [Per-project and per-case results](artifacts/v31/public/guard.csv) include the number of trace-matched functions.
