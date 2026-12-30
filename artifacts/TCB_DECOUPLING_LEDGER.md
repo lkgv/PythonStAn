@@ -125,3 +125,7 @@ Changes confined to the live adapter, a stream helper and tests. The helper rece
 ## Milestone 21 · Fix the comparison before filling the DeepSeek cache gaps
 
 The rebuilt tree uses original masked source digests and a production-module predicate. The source query planner uses this tree, its new graph and the old ledger prefix to avoid repeat billing. Its output is local. The public schedule contains opaque identifiers, counts and hashes. No request text is published. This change introduces no network path and changes no solver rule. The original 1,410-attempt prefix and the $30 prior reservation remain fixed.
+
+## Milestone 22 · A receiver check raises the DeepSeek advantage from 4 to 18 observed pairs
+
+No additional TCB power was granted. Role overrides and local refinement were disabled for all 36 global runs. A native gate determines whether to bind an existing instance or a class representative. The model cannot supply a receiver or change exact support. Every raw emission at an admitted source statement for the chosen target under the coarse rule carried HeuristicSeed only. Exact edge rows matched across all six treatments. Open calls and the absence of retained negative decisions remain limitations. The separately authorized follow-up used the existing isolated provider, the masked sources and a finite schedule fixed before collection. Only hashes, counts, static changes and limited admission records are public.

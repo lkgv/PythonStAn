@@ -36,3 +36,7 @@ python -m scripts.v31.replay_projection
 python -m scripts.v31.furl_switches
 python -m scripts.v31.replay_transport
 python -m scripts.v31.supplement_lock
+python -m scripts.v31.replay_supplement
+python -m scripts.v31.flow_report method
+python -m scripts.v31.method_effect
+python -m scripts.v31.method_rows

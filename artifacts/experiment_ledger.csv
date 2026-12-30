@@ -325,3 +325,10 @@ adapter_failure,offline,M20,synthetic_checks,8,failed,0,tests/unit/untrusted_llm
 adapter_recovery,offline,M20,requests,3,mock_transport_attempts,2,scripts/v31/replay_transport.py,failure_success_cache
 stripped_plan,Dev-6,complete,scheduled,363,exact_original_receipts,298,artifacts/v31/public/complete_schedule.json,before_follow_up
 stripped_plan,Dev-6,complete,additional,65,max_reservation_usd,0.1590972,artifacts/v31/public/complete_design.md,before_follow_up
+global_receiver,Dev-6,static,production_pairs,1412,plain_to_coarse_gain,61,artifacts/v31/public/method_changes.csv,global_no_local
+global_receiver,Dev-6,DeepSeek,production_pairs,1412,plain_to_coarse_gain,75,artifacts/v31/public/method_changes.csv,global_no_local
+global_receiver,Dev-6,DeepSeek-static,production_pairs,1412,net_extra_hits,18,artifacts/v31/public/method_summary.csv,native_coarse
+global_receiver,Dev-6,interaction,projects,6,net_extra_hits,14,artifacts/v31/public/method_changes.csv,global_no_local
+receiver_flow,Dev-6,DeepSeek,line_hits,164,admitted_raw_exported,87,artifacts/v31/public/method_flow.csv,tickets
+stripped_supplement,Dev-6,deepseek-flash,new_requests,65,valid_json,65,artifacts/v31/public/supplement_accounting.csv,locked_request_prefix
+campaign_cache,all,DeepSeek,batches_and_smoke,1475,exact_replay,1475,artifacts/v31/public/cache_audit.json,after_stripped_supplement

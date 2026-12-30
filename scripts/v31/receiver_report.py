@@ -6,7 +6,7 @@ from collections import Counter
 
 from scripts.v31.native import DEV, NAMES, canonical, pairs, truth_for, write
 from scripts.v31.native_report import DATA, PUB, load, relative, valid
-from scripts.v31.profile import csv_rows, metrics
+from scripts.v31.profile import csv_rows, metrics, site_widths
 from scripts.v31.receiver_trials import experiment
 from scripts.v31.replay_receiver import receipts
 
@@ -75,7 +75,7 @@ def perf(rec, obs):
     )
 
 
-def collect(uid, views, checks, digests):
+def collect(uid, views, checks, digests, widths=False):
     obs, _ = truth_for(uid)
     for arm in ("S2", "O2"):
         plain = load(experiment("plain", 0), arm, uid)
@@ -88,6 +88,11 @@ def collect(uid, views, checks, digests):
             head = dict(project=NAMES[uid], arm=arm, receiver=rule)
             checks.append(dict(**head, **perf(rec, obs)))
             for row in counts(rec, obs, static, plain):
+                if widths:
+                    kind = row["view"]
+                    table = site_widths(rec, lambda pair: valid(kind, pair))
+                    row["width_sum"] = sum(map(len, table.values()))
+                    assert len(table) == row["sites"]
                 views.append(dict(**head, **row))
 
 
@@ -126,7 +131,7 @@ def export(full):
     digests = {}
     views, checks = [], []
     for uid in DEV if full else (28,):
-        collect(uid, views, checks, digests)
+        collect(uid, views, checks, digests, widths=full)
     swaps = single("S2", digests) + single("O2", digests)
     name = "global" if full else "wtforms"
     csv_rows(PUB / f"method_{name}.csv", views)

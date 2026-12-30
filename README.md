@@ -2,6 +2,41 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 22 · A receiver check raises the DeepSeek advantage from 4 to 18 observed pairs
+
+**DeepSeek found 18 additional production pairs with 13 fewer exports than static rank one.** This result covers all six development projects with local refinement off. The 36 runs pair two selectors and three receiver rules on the full masked trees. They use the original 366 tickets and line guard. Each selector keeps its own proposals fixed across all three rules.
+
+| Selector | Receiver rule | Production hits / exports | Recall | Witnessed share | Unwitnessed | Mean width | All-files hits / exports |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Static | Plain function | 695 / 2,417 | 49.22% | 28.75% | 1,722 | 1.1546 | 2,578 / 6,369 |
+| DeepSeek | Plain function | 699 / 2,410 | 49.50% | 29.00% | 1,711 | 1.1532 | 2,582 / 6,362 |
+| Static | Known instance only | 690 / 2,375 | 48.87% | 29.05% | 1,685 | 1.1554 | 2,573 / 6,327 |
+| DeepSeek | Known instance only | 690 / 2,387 | 48.87% | 28.91% | 1,697 | 1.1551 | 2,573 / 6,339 |
+| Static | Allow class representative | 756 / 2,567 | 53.54% | 29.45% | 1,811 | 1.1482 | 2,639 / 6,519 |
+| DeepSeek | Allow class representative | 774 / 2,554 | 54.82% | 30.31% | 1,780 | 1.1485 | 2,657 / 6,506 |
+
+Recall uses 1,412 production pairs or 5,009 all-files pairs. Width averages distinct targets per exported caller and line. Unwitnessed exports may include feasible calls. With the class representative, DeepSeek gained 26 witnessed production pairs and lost eight. It led in WTForms by six, Furl and DiskCache by four each, Arrow by three and Mezzanine by one. PyJWT tied. The two-sided paired signed-rank result is 0.0625, or 1.0 after Holm correction across the 40 exploratory tests.
+
+**Why the binding matters.** Treating an instance method as a function left missing-argument errors at 153 of the 193 admitted model proposals. The class representative reduced that to eight. Requiring an already known instance installed zero methods in either selector. Allowing the representative lifted the static arm by 61 hits and the model arm by 75. Their difference of 14 measures the interaction on this workload.
+
+| Ticket outcome | Static | DeepSeek |
+|---|---:|---:|
+| Selected among 366 | 366 | 285 |
+| Matched a traced target on the line | 115 | 164 |
+| Of those, blocked by the line guard | 15 | 34 |
+| Of those 115 or 164, lacking a unique open call anchor | 32 | 35 |
+| Admitted line matches | 68 | 95 |
+| With both a raw target at the statement and an export at the line | 61 | 87 |
+| Also absent from the plain-function control at that line | 55 | 75 |
+
+The 224 static and 183 model raw emissions at admitted statements carried only heuristic provenance. A trace line may contain several calls. The stage counts describe tickets and cannot be added to the unique pair totals.
+
+**Exactness stayed a constraint.** All six treatments retained the same exact edge records within each project, with 628 witnessed production pairs supported by exact edges. Both class-representative treatments had 2,923 closed typed records, one fewer than the plain controls. The return of `omdict1D._set` in Furl became open. In Arrow only the static arm widened `gather_timeframes.timeframes` from a list of tuples to a list. These two projects have no dynamic type labels. Each treatment checked 995 witnessed functions, 1,212 normal exits and 1,284 closed sites without a measured violation. It retained zero negative reachability verdicts.
+
+[Results and rates](artifacts/v31/public/method_summary.csv) · [Project comparisons](artifacts/v31/public/method_changes.csv) · [Inference](artifacts/v31/public/method_inference.csv) · [Ticket progression](artifacts/v31/public/method_flow.csv) · [Changed type records](artifacts/v31/public/method_closed_rows.json) · [Safety and solver times](artifacts/v31/public/method_global_checks.csv)
+
+Separately, all 65 [locked follow-up requests](artifacts/v31/public/supplement_accounting.csv) returned valid JSON. They consumed 58,779 tokens and an estimated $0.006718170. The SQLite audit replayed 1,475 responses, including 1,474 exact batch matches and one smoke reply. The original 1,410 ledger entries are unchanged. The combined upper allowance used is $30.392302110 including the $30 prior reserve. These new replies play no part in the table above.
+
 ## Milestone 21 · Fix the comparison before filling the DeepSeek cache gaps
 
 **Removing test files changed the selection workload.** Only 298 of the 363 requests on rebuilt production trees had an exact previous reply. DiskCache alone accounts for 35 of the 65 gaps. Comparing selectors on the shared cache omits those opportunities and changes how much space remains for fallback.
