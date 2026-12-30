@@ -2,6 +2,27 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 17 · When a better direct call has no new downstream effect
+
+**One Furl choice adds a direct hit in every comparison. Its indirect value depends on another call.** We changed a single answer at line 1402 of the masked Furl source and independently changed receiver binding on a call at line 997. Both selectors proposed `Fragment.load` at 997. Binding that method makes it available through the setter. The model's choice at 1402 reaches the same method in fewer calls.
+
+| Other source choices | Receiver at 997 | Target at 1402 | Direct hits / exports | Five-hop destinations from `furl.remove` | Five-hop pairs from all production callers |
+|---|---|---|---:|---:|---:|
+| Static | Off | `furl.remove` | 143 / 233 | 16 | 383 |
+| Static | Off | `Fragment.remove` | 144 / 234 | 17 | 384 |
+| Static | On | `furl.remove` | 144 / 234 | 17 | 416 |
+| Static | On | `Fragment.remove` | 145 / 235 | 17 | 416 |
+| DeepSeek | Off | `furl.remove` | 146 / 236 | 19 | 402 |
+| DeepSeek | Off | `Fragment.remove` | 147 / 236 | 20 | 403 |
+| DeepSeek | On | `furl.remove` | 147 / 237 | 20 | 435 |
+| DeepSeek | On | `Fragment.remove` | 148 / 237 | 20 | 435 |
+
+The shorter route is `furl.remove → Fragment.remove → Fragment.load`. The other route is `furl.remove → furl.__setattr__ → FragmentCompositionInterface.__setattr__ → Fragment.load`. With both routes available, changing the target still added a direct hit but added zero five-hop destinations. Enabling the receiver request added **32 or 33 production pairs** across callers, depending on which route was already present. No supported pairs were lost. The setter binding also added 14 unmatched pairs with a static background and 16 with a DeepSeek background. The traces cover only some executions. Each hop in the supported count has observation evidence. These counts say nothing about whether a complete path executes together.
+
+These eight global solves used 200 accepted proposals each and no local refinement. Five-hop counts exclude self and directly observed destinations. Exact-supported direct hits stayed at 126 and closed typed records at 149. There were 108 observed symbols checked and zero negative reachability verdicts per solve. Furl provides no type observations. The evidence is specific to this development example. The earlier 15-destination gain used a different receiver configuration. The [three-setter follow-up](artifacts/v31/public/furl_factorial.md) examines the rest of that difference.
+
+[Intervention](artifacts/v31/public/furl_design.md) · [Receiver control](artifacts/v31/public/bridge_plan.md) · [Both views](artifacts/v31/public/furl_global.csv) · [Publication checks](artifacts/v31/public/furl_global.json)
+
 ## Milestone 16 · Can we skip requests that admission must reject?
 
 **Yes. The same 238 eligible choices survived after we removed 72 of 366 DeepSeek requests.** Rebuilding the six masked source menus and decoding the original responses gave identical symbol tables, method request sets and fallback settings in all 18 project and receiver configurations. The surviving choices had 145 caller–callee matches and 130 line matches.

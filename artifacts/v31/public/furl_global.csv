@@ -1,0 +1,17 @@
+stage,background,view,bound997,target1402,linked,loaded,distance_to_load,short,long,indirect3,indirect5,indirect5_exact,hits,exports,exact_hits,typed,closed_typed,checked,negatives,visits
+global,S2,Production,0,furl.remove,0,0,,5,16,253,383,235,143,233,126,419,149,108,0,0
+global,S2,All,0,furl.remove,0,0,,5,16,879,1420,808,307,526,235,822,355,108,0,0
+global,S2,Production,0,Fragment.remove,1,0,2,6,17,254,384,235,144,234,126,419,149,108,0,0
+global,S2,All,0,Fragment.remove,1,0,2,6,17,882,1422,808,308,527,235,822,355,108,0,0
+global,S2,Production,1,furl.remove,0,1,3,6,17,271,416,235,144,234,126,419,149,108,0,0
+global,S2,All,1,furl.remove,0,1,3,6,17,906,1481,808,308,527,235,822,355,108,0,0
+global,S2,Production,1,Fragment.remove,1,1,2,6,17,271,416,235,145,235,126,419,149,108,0,0
+global,S2,All,1,Fragment.remove,1,1,2,6,17,907,1482,808,309,528,235,822,355,108,0,0
+global,O2,Production,0,furl.remove,0,0,,18,19,281,402,235,146,236,126,424,149,108,0,0
+global,O2,All,0,furl.remove,0,0,,18,19,925,1450,808,310,529,235,827,355,108,0,0
+global,O2,Production,0,Fragment.remove,1,0,2,19,20,282,403,235,147,236,126,424,149,108,0,0
+global,O2,All,0,Fragment.remove,1,0,2,19,20,928,1452,808,311,529,235,827,355,108,0,0
+global,O2,Production,1,furl.remove,0,1,3,19,20,299,435,235,147,237,126,424,149,108,0,0
+global,O2,All,1,furl.remove,0,1,3,19,20,952,1511,808,311,530,235,827,355,108,0,0
+global,O2,Production,1,Fragment.remove,1,1,2,19,20,299,435,235,148,237,126,424,149,108,0,0
+global,O2,All,1,Fragment.remove,1,1,2,19,20,953,1512,808,312,530,235,827,355,108,0,0
