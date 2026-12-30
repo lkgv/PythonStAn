@@ -1,0 +1,7 @@
+# Which direct changes account for new endpoints?
+
+The initial native five-hop summaries showed 15 of the production gains from the same Furl caller. This prompted a secondary descriptive attribution. Keep the planned endpoint calculation unchanged. Use five hops only. Compare the two entire observed-edge intersections, with H as the reference and AO2 as the alternative. Repeat in both views and, when ready, on the matched sample.
+
+For a gain, consider only direct observed edges present in AO2 but absent from H. A direct change is sufficient for a given new endpoint if adding that one edge to the original H graph already makes the endpoint reachable. It is necessary in the AO2 graph if removing it there loses the endpoint. Reverse H and AO2 for losses. These definitions use the actual graphs after intersecting each with the trace edges. The result is a sensitivity of reachability in fixed graphs. No upstream solver choice or model decision is thereby shown to cause a graph change.
+
+Distinguish no single sufficient edge, exactly one and multiple. Count endpoints with an edge that is both necessary and sufficient. Report concentration by origin and direct edge. Keep learned source proposals separate from heuristic fallback and propagated changes. Label proposals by matching caller and target only. Do not attribute a graph change to a prompt using this association. Do not publish test traces or raw event content.

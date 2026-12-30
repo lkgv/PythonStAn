@@ -2,6 +2,25 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 15 · Do additional call edges help a caller reach the right code?
+
+In the earlier 42 native control runs, DeepSeek added **27 production caller–destination pairs within five calls** on paths composed entirely of observed edges. Over half the gross gain depended on a single Furl edge. These were the original runs with default local CPU cutoffs, before the receiver and type-guard changes. H executed 582 local slices and AO2 executed 621. Use this study to understand graph behavior. The controlled comparison uses the separate matched runs.
+
+| Files | Depth | Reference pairs | Each hop observed H → AO2 | Exact-supported H → AO2 | Unmatched H → AO2 |
+|---|---:|---:|---:|---:|---:|
+| Production | 3 | 3,775 | 942 → 957 | 889 → 897 | 2,786 → 2,793 |
+| Production | 5 | 6,185 | 1,197 → 1,224 | 1,139 → 1,147 | 4,043 → 4,050 |
+| All | 3 | 18,166 | 4,928 → 4,955 | 4,351 → 4,359 | 11,286 → 11,297 |
+| All | 5 | 37,001 | 6,917 → 6,945 | 6,185 → 6,193 | 18,167 → 18,192 |
+
+Every arm starts from the same 683 production callers or 2,284 all-file callers with observed outgoing edges. We exclude the caller itself and every directly observed destination from the endpoint score. We keep those edges for traversal. In the strict column each hop must belong to both graphs. Exact support additionally requires the analyzer's Exact tag on each edge. Unmatched endpoints are outside the observed graph at that depth. These graphs combine observations across executions. No complete path, absence of an edge or false positive is inferred from the traces alone.
+
+**Five-hop sensitivity.** AO2 gained 28 production pairs and lost one. For 25 gains, adding a single observed edge missing from H made the destination reachable. Removing that edge from AO2 lost the destination. Adding `furl.remove → Fragment.remove` accounted for 15 of the gains, all from one caller. Two more came from `FanoutCache.reset → Cache.reset` and two from `Arrow.humanize → Locale.describe`. WTForms accounted for the other nine gains and the loss.
+
+The three gains that needed multiple changes were all in WTForms. Two reached the translation code through `Field.gettext`. The third followed `FieldList.process → FieldList._add_entry → Field.process`. Edge additions and removals in these fixed graphs measure sensitivity. They cannot establish the effect of changing the prompt or the solver.
+
+[Endpoint definition](artifacts/v31/public/client_design.md) · [Seven controls](artifacts/v31/public/indirect_native.csv) · [Single-edge study](artifacts/v31/public/edge_effect_native.csv) · [Edge evidence](artifacts/v31/public/indirect_edges_native.json)
+
 ## Milestone 14 · What a nested dictionary proof can establish
 
 **VerifyGate can answer 25 additional nested key queries in Furl under explicit call assumptions.** All 25 paths appeared in independently observed return values. The broader static search found the same proofs as DeepSeek. A checker restricted to outer types cannot decide whether a particular key exists.

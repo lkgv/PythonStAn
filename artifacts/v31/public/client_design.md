@@ -1,0 +1,11 @@
+# Does better edge selection help a caller reach the right code?
+
+We added this exploratory question after seeing the original native control table and several matched projects. Freeze the definition before computing these new quantities. This is an evaluation client. It cannot influence any proposal or solver result.
+
+For a fixed project and view, let T be the union of observed direct caller–callee pairs. All arms start at the same callers with a nonempty row in T. Remove test endpoints on both sides before traversal for the production view. For any graph X, define R_k(X) as non-reflexive ordered pairs reachable in 1 to k calls from this origin set. Remove all edges of T from this set to avoid counting recovery of a direct observed call as a new indirect result. Use k of 3 and 5. Cycles must never count a return to the starting node.
+
+For exported graph G, compare R_k(G) to R_k(T). Report all predicted indirect endpoints, overlap, endpoints without observational support and their ratio per overlapping endpoint. For a stricter check count R_k(G ∩ T), the set reachable by a path made exclusively of individually observed edges. Drop heuristic-only edges from that intersection to measure exact-supported paths. Report per-project and summed gains and losses relative to the static H configuration and how many starting callers gain or lose supported endpoints. Keep the separate observed-edge graph, project roots and query denominators clear. All cardinalities count distinct ordered pairs within a project, including the start of the query.
+
+The traces are incomplete. Edges combined across executions may belong to mutually exclusive paths. Even a path composed entirely of observed edges does not establish that the complete chain ran. The looser overlap criterion can also match a pair through a shortcut or an unsupported route. An unobserved endpoint need not be impossible. No new hypothesis test, performance gate or argument for scale uses this diagnostic.
+
+Compute the earlier seven-arm native control and the independently repeated eight-arm matched study separately. Timing-limited native measurements are historical controls. Only the matched comparison controls queue completion. Views, input hashes, project IDs, direct decisions and arm counts must agree with their existing tables.

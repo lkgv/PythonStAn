@@ -97,3 +97,7 @@ The trusted construction change is confined to global_base/constraint_builder.py
 ## Milestone 14 · What a nested dictionary proof can establish
 
 The new read-only client constructs shapes only by re-running joint verification over the indexed syntax. A projection is an implication about an identified body at normal return, subject to every dispatch listed in its conclusion. A syntactic suggestion, runtime example or stored result cannot establish that premise. The client refuses ambiguous depth, invalid locations, missing shapes, inconsistent target sets and unchecked alternatives. No result can feed back into a fixed point, remove a port, or turn a heuristic decision into an exact edge. The 23 frozen files and the matched designs are unchanged. The separate scripts run pinned test code without network access and consume only shape evidence after proof generation.
+
+## Milestone 15 · Do additional call edges help a caller reach the right code?
+
+All new code is in evaluation scripts. Direct observations determine the evaluation query set after the native runs conclude. The operator closes a graph only for this client. It removes no native target, rewrites no evidence and never classifies a caller as dead. The exact-supported column is a stricter population of graph paths. The four views of overlap, individually witnessed edges, Exact provenance and endpoints outside the trace graph must remain distinct. Single-edge edits affect only copies used for evaluation. Both source judgments and native classifications remain fixed.
