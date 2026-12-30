@@ -2,6 +2,24 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 25 · VerifyGate accepts both PyJWT paths from DeepSeek and rejects one Mezzanine result
+
+**The stronger zero-token checker covered one more function than DeepSeek.** The 16 requests locked at [M24](https://github.com/lkgv/PythonStAn/commit/045d4f63a24416934bc899d7629d5a740b84db85) included all structural refusals. We used one call per function with thinking disabled, temperature zero and the same 1,024-token output limit. Fifteen calls returned complete JSON. One response for Mezzanine’s `form_processor` reached the token limit. That function has multiple returns and the checker refuses it independently. We kept it in the denominator.
+
+| Source of proposals | Complete bodies / 16 | Verified paths / 14 | Always present | Conditional | Unknown on supported keys | Call origins |
+|---|---:|---:|---:|---:|---:|---:|
+| Exhaustive structural | 13 | 14 | 49 | 12 | 0 | 27 |
+| DeepSeek, locked | 12 | 13 | 47 | 12 | 2 | 26 |
+| DeepSeek, exploratory simplification | 13 | 14 | 49 | 12 | 0 | 27 |
+
+**Why one result was lost.** DeepSeek got both PyJWT registry paths, including all 16 expression origins. It also matched all four Furl bodies. In Mezzanine’s `search_form` it supplied the correct entries `request` and `search_model_choices` under three different guards. Those branches change a local input to the computation. They leave the sources of the two dictionary entries unchanged. The contract requires a single path for this map, so all three proposals failed. The third row shows a retrospective test. We proposed one unconditional case only if every supplied field and position agreed across distinct guards. The original trusted checker reverified that proposal from scratch. Exactly one body qualified. This did not change the locked score.
+
+**Decision.** The new proof language offers a client benefit. Structural enumeration covers this entire fragment more cheaply. We found no additional proof attributable to the provider, no change to native edges or exact types in either view and no basis for a promotion. The next cost-effective use of a model would need a proposal space that defeats the stronger enumeration control.
+
+The 16 calls consumed 8,723 input tokens, including 3,328 cache hits, and 2,354 completion tokens. Estimated incremental cost was $0.002231634 with a $0.004463268 peak-rate bound. The private journal reproduced all 1,491 calls byte for byte, including eight truncated replies. The recovered ledger now estimates $0.198382689 total, bounded by $0.396765378 before a separate $30 allowance for missing prior records. The resulting accounting bound is **$30.396765378 of $50**. No follow-up model call was used to simplify the proposals.
+
+[Per-request accounting](artifacts/v31/public/registry_requests.csv) · [Primary outcomes](artifacts/v31/public/registry_model_bodies.csv) · [Separate recheck](artifacts/v31/public/registry_recheck_bodies.csv) · [Cost ledger](artifacts/api_cost_ledger.csv) · [Cache audit](artifacts/v31/public/cache_audit.json)
+
 ## Milestone 24 · VerifyGate identifies which expression supplied a dictionary value
 
 **A separate normal-return client proves 49 fixed keys and 12 conditional keys across 13 of 16 eligible functions.** The earlier structural checker found 33 fixed keys in six of these bodies. The new checker also identifies the value expression behind each key. These results apply at the instant a known body returns its fresh dictionary.

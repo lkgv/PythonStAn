@@ -1,0 +1,8 @@
+project,static_median_ns,functions,legacy_keys,legacy_bodies,supported,paths,proved_paths,complete,queries,present,varies,open,absent_controls,positions_before,positions_after,call_origins,case_queries,case_present,case_absent,case_open
+PyJWT,6157975,5,10,2,5,6,6,5,31,19,12,0,5,331,31,16,47,35,12,0
+DiskCache,391,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Arrow,400,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+WTForms,411,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Furl,2449260,4,23,4,4,4,4,4,23,23,0,0,4,189,23,10,23,23,0,0
+Mezzanine,2953931,7,0,0,4,4,3,3,7,5,0,2,3,11,5,0,7,5,0,2
+Dev-6,11562368,16,33,6,13,14,13,12,61,47,12,2,12,531,59,26,77,63,12,2

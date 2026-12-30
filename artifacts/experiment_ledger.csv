@@ -340,3 +340,8 @@ registry_control,Dev-6,structural,eligible_functions,16,complete_certificates,13
 registry_control,Dev-6,structural,supported_key_queries,61,fixed_membership,49,artifacts/v31/public/registry_static.csv,remaining_12_conditional
 registry_monitor,PyJWT,original_and_masked,return_entry_observations,40,matched_initializer,36,artifacts/v31/public/registry_observations.csv,four_unobserved
 registry_lock,Dev-6,DeepSeek,locked_requests,16,upper_reservation_nano_usd,50485200,artifacts/v31/public/registry_schedule.json,pending_execution
+registry_proposals,Dev-6,deepseek-flash,eligible_functions,16,complete_certificates,12,artifacts/v31/public/registry_model.csv,locked
+registry_paths,Dev-6,deepseek-flash,conditional_cases,14,verified,13,artifacts/v31/public/registry_model.csv,locked
+registry_recheck,Dev-6,DeepSeek plus simplification,conditional_cases,14,verified,14,artifacts/v31/public/registry_recheck.csv,retrospective
+registry_cost,Dev-6,deepseek-flash,attempts,16,estimated_nano_usd,2231634,artifacts/v31/public/api_accounting.csv,one_truncated
+campaign_cache,all,DeepSeek,requests,1491,replayed,1491,artifacts/v31/public/cache_audit.json,after_registry_panel

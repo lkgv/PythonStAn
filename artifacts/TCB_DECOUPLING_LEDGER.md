@@ -137,3 +137,7 @@ The experimental admission filter sees the settled native inventory outside the 
 ## Milestone 24 · VerifyGate identifies which expression supplied a dictionary value
 
 The new trusted module `pythonstan/tcb_core/gates/registry_v31.py` derives path-indexed dictionary cases from masked ASTs. It cannot import a provider or evaluate project code. The new `registry_lookup_v31.py` client rechecks whole cases, coverage and premises. It preserves unknown on incomplete proposals, possible mutation, unknown dispatch and missing branch evidence for a path-specific claim. The proposal module has no ability to set an origin, type, target or reachability verdict. Added annotations on the shared lexical walk, private-name test and body identity functions leave their behavior unchanged. The 23 protected files, native worklist and default solver outputs are unchanged.
+
+## Milestone 25 · VerifyGate accepts both PyJWT paths from DeepSeek and rejects one Mezzanine result
+
+No trusted module changed. The post-hoc simplifier can only submit a fresh field map. It cannot discharge coverage or discard a required branch from the structural proof. Both experiments call the same fresh normal-return verifier and read the same sealed source snapshot. The offline public checks independently reconstruct admission from path labels and field digests. Private cache verification happens only on the local research tree.

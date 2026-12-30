@@ -1,0 +1,17 @@
+project,scope,requests,ok,truncated,cases,matching_fields,proved,all_fields_repeat,after_recheck,input_tokens,cached_tokens,output_tokens
+Furl,furl.furl.Fragment.asdict,1,1,0,1,1,1,0,1,411,256,58
+Furl,furl.furl.Path.asdict,1,1,0,1,1,1,0,1,427,256,72
+Furl,furl.furl.Query.asdict,1,1,0,1,1,1,0,1,367,128,35
+Furl,furl.furl.furl.asdict,1,1,0,1,1,1,0,1,598,256,174
+Mezzanine,mezzanine.conf.context_processors.settings,1,1,0,1,1,1,0,1,441,256,24
+Mezzanine,mezzanine.core.templatetags.mezzanine_tags.editable_loader,1,1,0,2,0,0,0,0,661,256,159
+Mezzanine,mezzanine.core.templatetags.mezzanine_tags.errors_for,1,1,0,1,1,1,0,1,342,128,24
+Mezzanine,mezzanine.core.templatetags.mezzanine_tags.pagination_for,1,1,0,1,1,1,0,1,478,256,50
+Mezzanine,mezzanine.core.templatetags.mezzanine_tags.search_form,1,1,0,3,3,0,1,1,576,256,148
+Mezzanine,mezzanine.forms.page_processors.form_processor,1,0,1,0,0,0,0,0,837,256,1024
+Mezzanine,mezzanine.pages.context_processors.page,1,1,0,2,0,0,0,0,425,256,73
+PyJWT,jwt.algorithms.get_default_algorithms,1,1,0,2,2,2,0,2,866,0,278
+PyJWT,jwt.api_jws.PyJWS._get_default_options,1,1,0,1,1,1,0,1,344,0,26
+PyJWT,jwt.api_jws.PyJWS.decode_complete,1,1,0,1,1,1,0,1,746,256,47
+PyJWT,jwt.api_jwt.PyJWT._get_default_options,1,1,0,1,1,1,0,1,443,256,101
+PyJWT,jwt.help.info,1,1,0,1,1,1,0,1,761,256,61
