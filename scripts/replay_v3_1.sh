@@ -15,3 +15,5 @@ python -m scripts.v31.replay_entry
 python -m scripts.v31.cost_audit
 python -m scripts.v31.order_report
 python -m scripts.v31.site_alignment
+python -m scripts.v31.pilot_sites
+python -m scripts.v31.line_contrasts

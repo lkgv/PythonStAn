@@ -23,7 +23,7 @@ EVIDENCE = PUB / "line_alignment.json"
 STATS = PUB / "line_alignment.csv"
 
 
-def source_map(uid):
+def span_map(uid):
     base = ROOT / f"inputs/projects/{uid}"
     lens = Lens(ROOT / f"runs/v31/masked/{uid}", legacy_locations=True)
     coordinates = {}
@@ -47,13 +47,18 @@ def source_map(uid):
         for old, new in zip(ast.walk(stripped), ast.walk(masked), strict=True):
             if isinstance(old, ast.Call):
                 starts[mod, old.lineno] += 1
-                coordinates[new] = old.lineno
+                coordinates[new] = (old.lineno, old.end_lineno, old.col_offset, old.end_col_offset)
     mapping = {}
     for c in lens.calls.values():
         mod = c.host.module
-        if (line := coordinates.get(c.node)) is not None:
-            mapping[c.site] = (line, starts[mod, line] == 1)
+        if (loc := coordinates.get(c.node)) is not None:
+            mapping[c.site] = (loc, starts[mod, loc[0]] == 1)
     return mapping, dict(modules=len(lens.modules), unmapped_modules=len(problems))
+
+
+def source_map(uid):
+    spans, stats = span_map(uid)
+    return {key: (coords[0], unique) for key, (coords, unique) in spans.items()}, stats
 
 
 def trace(uid):

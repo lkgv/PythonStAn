@@ -2,6 +2,29 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 8 · Checking the actual line and call expression
+
+A caller can invoke several targets on different lines. The six-project selector comparison credits a target only when the **same caller and source line** have a witness in this check. All 366 scheduled calls mapped to the original source. Of these, 243 lines had a project-local witness and 187 had a witnessed candidate from the ranked menu. Calls without witnesses stay in the denominator.
+
+| Project | Scheduled | Lines witnessed | Static matches | DeepSeek matches | Net |
+|---|---:|---:|---:|---:|---:|
+| PyJWT | 4 | 3 | 0 | 2 | +2 |
+| DiskCache | 69 | 50 | 13 | 18 | +5 |
+| Arrow | 80 | 43 | 24 | 32 | +8 |
+| WTForms | 80 | 78 | 48 | 53 | +5 |
+| Furl | 53 | 49 | 18 | 46 | +28 |
+| Mezzanine | 80 | 20 | 12 | 13 | +1 |
+| **Total** | **366** | **243** | **115** | **164** | **+49** |
+
+DeepSeek gained 50 line matches and lost one. Furl supplies 28 of the 49 net gains. The model still leads by 21 without Furl. Both static-order and reversed menus scored 95 on the 236 calls with multiple targets, exchanging one win each. Lookup scored 94 versus 89 without it. The two-sided exact Wilcoxon signed-rank test for the main contrast gives 0.03125 before correction and 0.09375 after Holm correction across all three comparisons. These are exploratory results on six development projects.
+
+**The three pilot projects support a stricter check.** In independent, network-isolated test runs, CPython reported start and end lines and columns for dispatch. Among 153 scheduled tickets, 128 had direct witnesses at the expression and 77 had a candidate matching that expression. Requiring that exact span gave 72 DeepSeek hits against 60 static. The model recovered 13 of 17 available rank-one misses and lost one. These selected targets still require native admission and propagation.
+
+[Per-project evidence](artifacts/v31/public/line_contrasts.csv) · [Paired tests](artifacts/v31/public/line_sensitivity.csv) · [Pilot expression matches](artifacts/v31/public/pilot_sites.csv)
+
+Run `bash scripts/replay_v3_1.sh` for the offline checks. For optional independent validation on Linux with CPython 3.12, Git and Bubblewrap, run `bash scripts/v31/check_pilot_lines.sh`. It fetches pinned public source and test dependencies and runs the upstream tests in temporary disconnected namespaces. The dependency bootstrap needs network access. Test events are used only after selection. The script compares site-level outcomes with the recorded evidence and never contacts a model.
+
+
 ## Milestone 7 · What changes when candidates move?
 
 DeepSeek selected an observed caller–callee pair on **107 of 236** scheduled production calls with multiple candidates. Static rank one scored **49**. In the 70 menus where rank one missed and another candidate matched, the model found 59. It lost one of the 49 static hits. Of all 236 decisions, 84 agreed with rank one (35.59%). Among the 195 nonempty choices, agreement was 43.08%.

@@ -1,0 +1,4 @@
+cohort,left,right,net,projects,positive,negative,ties,w_plus,w_minus,p_signed_rank,p_signed_sum,p_holm
+all,model,static,49,6,6,0,0,21.0,0.0,0.03125,0.03125,0.09375
+multi,forward,reverse,0,6,0,0,6,0.0,0.0,1.0,1.0,1.0
+multi,model,no_tools,5,6,2,0,4,3.0,0.0,0.5,0.5,1.0

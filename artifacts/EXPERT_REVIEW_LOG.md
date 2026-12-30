@@ -37,3 +37,7 @@ The following is an engineering review from five perspectives. No independent hu
 | Evaluation | A low false-silence count could mean the auditor checked no targets. | Name-normalize before scoring, include executed coverage and withdrawn certificates, and record unaligned names. |
 
 **Decision.** No 57-project expansion on incomplete locks or proxy metrics. A successful microbenchmark does not override the remaining gates.
+
+## Evaluation follow-up · Counterexamples to caller-only scoring
+
+An observed call in a function can incorrectly credit a different call in the same function. Require the same line, and when the direct caller instruction is available, the whole expression. A selector could appear useful merely because it follows the first slot. Reverse the display for every scheduled multi-candidate ticket and count switches even when the score stays fixed. A single large project could dominate a small panel. Report project deltas, signed ranks, multiplicity and the result without Furl. These checks preserve a development signal and limit the case for generalization. They grant no solver authority.
