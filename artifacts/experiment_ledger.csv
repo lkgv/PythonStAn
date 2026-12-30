@@ -323,3 +323,5 @@ furl_records,Furl,S2+O2,single_switches,64,type_differences,8,artifacts/v31/publ
 adapter_failure,offline,M19,synthetic_checks,8,failed,8,tests/unit/untrusted_llm/test_adapter_response_v31.py,preceding_GitHub_revision
 adapter_failure,offline,M20,synthetic_checks,8,failed,0,tests/unit/untrusted_llm/test_adapter_response_v31.py,injected_streams
 adapter_recovery,offline,M20,requests,3,mock_transport_attempts,2,scripts/v31/replay_transport.py,failure_success_cache
+stripped_plan,Dev-6,complete,scheduled,363,exact_original_receipts,298,artifacts/v31/public/complete_schedule.json,before_follow_up
+stripped_plan,Dev-6,complete,additional,65,max_reservation_usd,0.1590972,artifacts/v31/public/complete_design.md,before_follow_up

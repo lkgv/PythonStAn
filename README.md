@@ -2,6 +2,22 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 21 · Fix the comparison before filling the DeepSeek cache gaps
+
+**Removing test files changed the selection workload.** Only 298 of the 363 requests on rebuilt production trees had an exact previous reply. DiskCache alone accounts for 35 of the 65 gaps. Comparing selectors on the shared cache omits those opportunities and changes how much space remains for fallback.
+
+| Project | Complete schedule | Reusable replies | Additional requests |
+|---|---:|---:|---:|
+| PyJWT | 4 | 4 | 0 |
+| DiskCache | 80 | 45 | 35 |
+| Arrow | 80 | 73 | 7 |
+| WTForms | 62 | 55 | 7 |
+| Furl | 57 | 44 | 13 |
+| Mezzanine | 80 | 77 | 3 |
+| **Total** | **363** | **298** | **65** |
+
+This milestone fixes the [comparison and outcomes](artifacts/v31/public/complete_design.md) and [all request identities](artifacts/v31/public/complete_schedule.json) before the additional calls. It preserves the earlier 1,410 attempts and the offline comparison. The additional reservations sum to $0.1590972 at peak rates including the full input allowance. The full static control will be repeated, with the same fallback order and 200-admission limit as the model. All six projects have already informed development.
+
 ## Milestone 20 · Recover safely when an HTTP error body times out
 
 A local HTTP 500 test exposed a second timeout while reading the error message. It escaped the live adapter and interrupted the caller. All eight new failure tests reproduced a problem on the preceding GitHub revision. All eight now pass. The wider adapter suite passed 25 tests in total and skipped two that require the independently staged DyPyBench PASS inputs.

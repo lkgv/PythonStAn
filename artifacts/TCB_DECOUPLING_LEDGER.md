@@ -121,3 +121,7 @@ The experimental adapter only omits optional binding requests for verified propo
 ## Milestone 20 · Recover safely when an HTTP error body times out
 
 Changes confined to the live adapter, a stream helper and tests. The helper receives streams from the existing HTTP boundary. It opens no connection and imports no transport. The adapter reports a bounded status on failed diagnostic reads. Failure cannot populate the prompt cache. Protocol exceptions on the success stream fail the request without an additional retry. No verification rule, native semantics, campaign monetary reservation, original cache entry or frozen-file allowance changed. The transport regression probe uses in-memory streams and a private SQLite database.
+
+## Milestone 21 · Fix the comparison before filling the DeepSeek cache gaps
+
+The rebuilt tree uses original masked source digests and a production-module predicate. The source query planner uses this tree, its new graph and the old ledger prefix to avoid repeat billing. Its output is local. The public schedule contains opaque identifiers, counts and hashes. No request text is published. This change introduces no network path and changes no solver rule. The original 1,410-attempt prefix and the $30 prior reservation remain fixed.
