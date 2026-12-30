@@ -2,6 +2,34 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 11 · Checking every input file and masked call location
+
+The production index deliberately skips tests. An audit of the two solver checkouts separately verified every Python file against its upstream pin, then compared the masked file digests across the checkouts. **All 366 files matched.** The source file count happens to equal the number of scheduled calls. They are separate populations.
+
+| Project | Python files | Scheduled calls | One instruction at the same scope and span |
+|---|---:|---:|---:|
+| PyJWT | 27 | 4 | 4 |
+| DiskCache | 36 | 69 | 65 |
+| Arrow | 22 | 80 | 80 |
+| WTForms | 76 | 80 | 80 |
+| Furl | 9 | 53 | 53 |
+| Mezzanine | 196 | 80 | 80 |
+| **Total** | **366** | **366** | **362** |
+
+The four [exceptions](artifacts/v31/public/outside_scopes.csv) are calls inside DiskCache comprehensions. Three generator expressions lower to a single opaque operation per expression. The other call, `shard.stats`, has two instructions with the same offsets in a nested list-comprehension scope. No nearby instruction is credited. All four were either protected by the closed-site rule or had no model choice. The remaining 362 coordinates still need a valid open target for admission.
+
+With Python 3.12 and the replay dependencies installed, the following commands fetch pinned public sources, strip annotations and repeat the file and instruction checks without a model call.
+
+```sh
+bash scripts/v31/get_sources.sh --all
+export PYTHONHASHSEED=0
+python -m scripts.v31.input_audit --sources
+python -m scripts.v31.proposal_spans
+python -m scripts.v31.replay_coordinates
+```
+
+[File digests](artifacts/v31/public/masked_inputs.json) · [Instruction coordinates](artifacts/v31/public/proposal_spans.json) · [Coverage](artifacts/v31/public/source_coverage.csv)
+
 ## Milestone 10 · A soundness fix for chained assignment
 
 Python evaluates the right-hand side once, then writes assignment targets from left to right. The following function returns a self-referential list. The previous joint verifier incorrectly certified that it returned `x`.

@@ -191,3 +191,7 @@ hook_resolution,Dev-6,H,projects,6,ports_identical,22851,artifacts/v31/public/co
 chained_assignment,adversarial,prior,tests,13,failures,7,tests/unit/tcb_core/test_chained_transfer_v31.py,before_guard
 chained_assignment,adversarial,guarded,tests,13,failures,0,tests/unit/tcb_core/test_chained_transfer_v31.py,after_guard
 chained_assignment,Dev-6,all,requests,121,changed_survivor_sets,0,scripts/v31/replay_contracts.py,joint_replay_after_guard
+masked_sources,Dev-6,two_checkouts,python_files,366,identical_masked_files,366,artifacts/v31/public/masked_inputs.json,bytewise_manifest
+proposal_coordinates,Dev-6,ordered_menus,source_sites,366,one_ir_call_same_scope,362,artifacts/v31/public/source_coverage.csv,before_open_anchor_gate
+proposal_coordinates,DiskCache,ordered_menus,source_sites,69,opaque_generator,3,artifacts/v31/public/outside_scopes.csv,full_span
+proposal_coordinates,DiskCache,ordered_menus,source_sites,69,nested_scope,1,artifacts/v31/public/outside_scopes.csv,full_span

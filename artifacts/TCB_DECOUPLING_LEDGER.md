@@ -81,3 +81,7 @@ The blinded study began from the earlier implementation. Its processes retain th
 ## Milestone 10 · A soundness fix for chained assignment
 
 The only trusted implementation change is in `tcb_core/gates/houdini_v31.py`. The old structural transfer could treat a mutable display as unchanged after an earlier store in the same assignment. A later unpack now kills every syntactically bound name. A simple name still receives the original value's object identity or builtin outer kind. Storing a name never retains a key-set certificate. The first target may use the original literal rule. This narrows admitted facts without adding authority to the provider. The independent client continues to recheck proposed facts against the current syntax. Native dataflow, untrusted decisions and all 23 manifest entries are unchanged.
+
+## Milestone 11 · Checking every input file and masked call location
+
+The production source digest continues to bind the source choices to the files the selector can see. A separate file manifest covers test modules used by the native solver. The two digests have different roles. The additional scripts compare file inventories, parse already-masked sources and map source coordinates to instruction identifiers. An exact instruction match is evidence of location alone. The independent open-anchor and signature checks still decide admission. An enclosing generator or nested comprehension never provides an inferred target. All trusted analyzer code and all 23 frozen paths are unchanged.

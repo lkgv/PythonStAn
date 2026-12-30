@@ -1,0 +1,8 @@
+project,python_files,calls,unique,multiple,nested_scope,opaque_generator,no_instruction
+PyJWT,27,4,4,0,0,0,0
+DiskCache,36,69,65,0,1,3,0
+Arrow,22,80,80,0,0,0,0
+WTForms,76,80,80,0,0,0,0
+Furl,9,53,53,0,0,0,0
+Mezzanine,196,80,80,0,0,0,0
+Dev-6,366,366,362,0,1,3,0

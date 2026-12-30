@@ -1,0 +1,5 @@
+project,ticket,caller,line,column,end_line,end_column,reason,protected,has_model_choice,child_scopes,child_statements,generators
+DiskCache,0445b06bf53c61,diskcache.fanout.FanoutCache.stats,475,19,475,45,nested_scope,1,1,diskcache.fanout.FanoutCache.stats.<locals>.<listcomp>,7658|7661,
+DiskCache,1c7206ca81a0f1,diskcache.fanout.FanoutCache.check,381,20,381,43,opaque_generator,1,1,,,7496
+DiskCache,b11139ebd10eac,diskcache.persistent.Index.__eq__,1028,37,1028,59,opaque_generator,0,0,,,9099
+DiskCache,b774129461bf71,diskcache.fanout.FanoutCache.volume,486,20,486,34,opaque_generator,1,1,,,7685
