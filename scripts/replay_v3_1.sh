@@ -40,3 +40,6 @@ python -m scripts.v31.replay_supplement
 python -m scripts.v31.flow_report method
 python -m scripts.v31.method_effect
 python -m scripts.v31.method_rows
+python -m scripts.v31.replay_anchor global
+python -m scripts.v31.anchor_cross
+python -m scripts.v31.replay_nested

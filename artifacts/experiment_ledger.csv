@@ -332,3 +332,7 @@ global_receiver,Dev-6,interaction,projects,6,net_extra_hits,14,artifacts/v31/pub
 receiver_flow,Dev-6,DeepSeek,line_hits,164,admitted_raw_exported,87,artifacts/v31/public/method_flow.csv,tickets
 stripped_supplement,Dev-6,deepseek-flash,new_requests,65,valid_json,65,artifacts/v31/public/supplement_accounting.csv,locked_request_prefix
 campaign_cache,all,DeepSeek,batches_and_smoke,1475,exact_replay,1475,artifacts/v31/public/cache_audit.json,after_stripped_supplement
+expression_guard,Dev-6,DeepSeek,production_trace_pairs,1412,witnessed_exports,794,artifacts/v31/public/anchor_global.csv,global_call_guard
+expression_guard,Dev-6,rank1,production_trace_pairs,1412,witnessed_exports,773,artifacts/v31/public/anchor_global.csv,global_call_guard
+expression_guard,Dev-6,DeepSeek,previously_blocked_tickets,72,admitted_raw_exported_line,33,artifacts/v31/public/anchor_admissions.csv,conditional_line_credit
+nested_clock,WTForms,both,paired_solver_conditions,8,inner_raw_clock_edges,0,artifacts/v31/public/nested_calls_statements.csv,fixed_fallback_after_verification

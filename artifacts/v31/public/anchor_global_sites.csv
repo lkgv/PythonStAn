@@ -1,0 +1,15 @@
+admitted_export,admitted_line,admitted_line_export,admitted_pair,arm,eligible,installed,line_match,method,offered,pair_match,project,protected,raw_seed
+0,0,0,0,O2,0,0,0,0,0,0,PyJWT,0,0
+0,0,0,0,S2,0,0,0,0,0,0,PyJWT,0,0
+0,0,0,0,O2,2,0,1,0,5,1,DiskCache,8,0
+2,0,0,0,S2,2,2,0,2,8,0,DiskCache,8,2
+1,1,1,2,O2,19,2,1,1,2,2,Arrow,19,1
+18,1,1,2,S2,19,19,1,18,19,2,Arrow,19,18
+9,8,8,8,O2,10,9,8,9,10,8,WTForms,11,9
+10,7,7,7,S2,10,10,7,10,11,7,WTForms,11,10
+24,23,23,23,O2,25,24,23,24,25,23,Furl,27,24
+25,6,6,8,S2,25,25,6,25,27,8,Furl,27,25
+5,1,1,1,O2,7,5,1,5,5,1,Mezzanine,7,5
+7,1,1,1,S2,7,7,1,7,7,1,Mezzanine,7,7
+39,33,33,34,O2,63,40,34,39,47,35,Dev-6,72,39
+62,15,15,18,S2,63,63,15,62,72,18,Dev-6,72,62

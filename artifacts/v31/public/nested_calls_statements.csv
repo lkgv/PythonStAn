@@ -1,0 +1,17 @@
+arm,mask,statement,attribute,retained,forwarded,arguments,heuristic_target,exact_target,ports,errors,same_statement_heuristic,same_statement_exact,raw_pair_heuristic,exported_line_heuristic,exported_line_exact
+S2,keep_11,545,now,1,200,0,1,0,1,missing_argument,0,0,1,1,0
+S2,keep_11,548,strftime,1,200,1,1,0,1,,1,0,1,1,0
+S2,keep_10,545,now,1,199,0,1,0,1,missing_argument,0,0,0,0,0
+S2,keep_10,548,strftime,0,199,1,0,0,1,,0,0,0,0,0
+S2,keep_01,545,now,0,199,0,0,0,1,,0,0,1,1,0
+S2,keep_01,548,strftime,1,199,1,1,0,1,,1,0,1,1,0
+S2,keep_00,545,now,0,198,0,0,0,1,,0,0,0,0,0
+S2,keep_00,548,strftime,0,198,1,0,0,1,,0,0,0,0,0
+O2,keep_11,545,now,1,200,0,1,0,1,missing_argument,0,0,1,1,0
+O2,keep_11,548,strftime,1,200,1,1,0,1,,1,0,1,1,0
+O2,keep_10,545,now,1,199,0,1,0,1,missing_argument,0,0,0,0,0
+O2,keep_10,548,strftime,0,199,1,0,0,1,,0,0,0,0,0
+O2,keep_01,545,now,0,199,0,0,0,1,,0,0,1,1,0
+O2,keep_01,548,strftime,1,199,1,1,0,1,,1,0,1,1,0
+O2,keep_00,545,now,0,198,0,0,0,1,,0,0,0,0,0
+O2,keep_00,548,strftime,0,198,1,0,0,1,,0,0,0,0,0

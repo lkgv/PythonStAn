@@ -2,6 +2,25 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 23 · Checking individual calls recovers 20 witnessed pairs and exposes a scoring error
+
+**The call guard improved direct recall but lost some downstream coverage.** The line guard blocked a proposal whenever another expression on the same line already had exact support. We tested a narrower rule that permits a proposal only at a unique open call with no exact target or exact edge. Twelve new global runs use the original 366 tickets, the same class representative and 200 admissions per project. All six projects are development data.
+
+| Selector and guard | Production hits / exports | Recall | Witnessed share | Unwitnessed | All-files hits / exports |
+|---|---:|---:|---:|---:|---:|
+| Static, line | 756 / 2,567 | 53.54% | 29.45% | 1,811 | 2,639 / 6,519 |
+| DeepSeek, line | 774 / 2,554 | 54.82% | 30.31% | 1,780 | 2,657 / 6,506 |
+| Static, call | 773 / 2,617 | 54.75% | 29.54% | 1,844 | 2,641 / 6,552 |
+| DeepSeek, call | 794 / 2,578 | 56.23% | 30.80% | 1,784 | 2,663 / 6,514 |
+
+Against static selection under the new guard, DeepSeek gained 41 witnessed production pairs, lost 20 and emitted 60 fewer unwitnessed pairs. Against its own line control it gained 25, lost five and emitted four more unwitnessed pairs. Furl accounted for 14 of the net 20. At five hops the same intervention added 36 supported production destinations but lost 23 supported destinations across all files and added 250 unsupported ones. We keep the existing default.
+
+**What the guard did.** Of the 72 previously blocked tickets, 63 had an eligible open call. Five already held an exact atom, three had ambiguous spans and one was closed or empty. Static selection admitted 63 and bound 62. DeepSeek admitted 40 and bound 39. The model had 33 raw and exported matches at the line, versus 15 for static selection. Only 19 of the 72 tickets had expression-level pilot coverage. On that subset the raw and exported span counts were seven and six. No exact edge rows or closed typed records changed between guards. Production exact-supported hits remained at 628.
+
+**A pair can score at the wrong call.** In WTForms, `SessionCSRF.validate_csrf_token` calls `self.now().strftime(...)`. Two fallback proposals targeted `now`. On both selector backgrounds, keeping just the inner proposal gave a missing-argument error and no clock edge. Keeping just the outer proposal restored the line match at `strftime`. Keeping both or neither confirmed that the outer proposal alone controlled this score. The eight runs varied only these two receipts after verification. We retain the pair score and report its provenance separately. Distinguishing the two calls requires expression-level evidence.
+
+See the [guard design](artifacts/v31/public/anchor_design.md), [admissions](artifacts/v31/public/anchor_admissions.csv), [paired outcomes](artifacts/v31/public/anchor_global.csv), [checks](artifacts/v31/public/anchor_global_checks.csv), [nested-call design](artifacts/v31/public/nested_design.md) and [statement evidence](artifacts/v31/public/nested_calls_statements.csv).
+
 ## Milestone 22 · A receiver check raises the DeepSeek advantage from 4 to 18 observed pairs
 
 **DeepSeek found 18 additional production pairs with 13 fewer exports than static rank one.** This result covers all six development projects with local refinement off. The 36 runs pair two selectors and three receiver rules on the full masked trees. They use the original 366 tickets and line guard. Each selector keeps its own proposals fixed across all three rules.
