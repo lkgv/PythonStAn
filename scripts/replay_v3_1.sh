@@ -28,3 +28,4 @@ python -m scripts.v31.path_validation
 python -m scripts.v31.path_compat
 python -m scripts.v31.replay_indirect native
 python -m scripts.v31.replay_indirect_edges native
+python -m scripts.v31.replay_dispatch

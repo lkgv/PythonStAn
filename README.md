@@ -2,6 +2,26 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 16 · Can we skip requests that admission must reject?
+
+**Yes. The same 238 eligible choices survived after we removed 72 of 366 DeepSeek requests.** Rebuilding the six masked source menus and decoding the original responses gave identical symbol tables, method request sets and fallback settings in all 18 project and receiver configurations. The surviving choices had 145 caller–callee matches and 130 line matches.
+
+| Scheduled selector | Requests | Input + output tokens | Choices after shield | Pair matches | Line matches | Line share |
+|---|---:|---:|---:|---:|---:|---:|
+| Static first choice | 0 | 0 | 294 | 104 | 100 | 34.0% |
+| Original DeepSeek | 366 | 329,946 | 238 | 145 | 130 | 54.6% |
+| Check the shield first | 294 | 270,230 | 238 | 145 | 130 | 54.6% |
+| Also take singleton candidates automatically | 191 | 201,533 | 258 | 145 | 130 | 50.4% |
+| Instead abstain on singleton candidates | 191 | 201,533 | 155 | 78 | 65 | 41.9% |
+
+The new [dispatch path](scripts/v31/selective_dispatch.py) defaults to checking the existing line shield before creating prompts. It preserves each project's original schedule and leaves skipped positions empty. A baseline Exact-tagged export on the same caller and line blocks ordinary source admission. Several expressions can share a line. The rule already screened out **34 line matches** from the original selector. Moving the check earlier maintains this limitation.
+
+On the scheduled selector alone, the omitted receipts account for **59,716 tokens (18.1%)** and an estimated **$0.007321 (17.6%)** of the original $0.041505. Replaying the retained receipts attributed $0.034185 to them. With fixed output lengths and all input charged at uncached peak prices, the estimates are $0.102918 and $0.084287. A new batch may have different cache behavior. These are retrospective estimates. The historical ledger and the locked treatments are unchanged.
+
+The singleton shortcut produced 20 additional choices with no observed witness. The default preserves the model's ability to abstain. Counts here measure eligible source choices, before solver admission, fallback or client export.
+
+[Protocol](artifacts/v31/public/dispatch_plan.md) · [Project results](artifacts/v31/public/dispatch_scores.csv) · [Adapter equivalence](artifacts/v31/public/dispatch_replay.json)
+
 ## Milestone 15 · Do additional call edges help a caller reach the right code?
 
 In the earlier 42 native control runs, DeepSeek added **27 production caller–destination pairs within five calls** on paths composed entirely of observed edges. Over half the gross gain depended on a single Furl edge. These were the original runs with default local CPU cutoffs, before the receiver and type-guard changes. H executed 582 local slices and AO2 executed 621. Use this study to understand graph behavior. The controlled comparison uses the separate matched runs.

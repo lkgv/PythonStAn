@@ -297,3 +297,8 @@ indirect_native,Dev-6,AO2,reference_endpoints,37001,exact_supported,6193,artifac
 indirect_native,Dev-6,AO2,reference_endpoints,37001,unsupported,18192,artifacts/v31/public/indirect_native.csv,All_5_hops
 edge_sensitivity,Dev-6,AO2-H,new_endpoints,28,one_sufficient,25,artifacts/v31/public/edge_effect_native.csv,production_5_hops
 edge_sensitivity,Furl,AO2-H,new_endpoints,15,largest_single,15,artifacts/v31/public/edge_effect_native.csv,production_5_hops
+native_dispatch,Dev-6,early shield,scheduled_jobs,366,omitted_requests,72,artifacts/v31/public/dispatch_scores.csv,cached canonical selector
+native_dispatch,Dev-6,early shield,tokens,329946,omitted_tokens,59716,artifacts/v31/public/dispatch_scores.csv,same receipts conditional on observed completions
+native_dispatch,Dev-6,early shield,adapter_comparisons,18,equal_bindings,18,artifacts/v31/public/dispatch_replay.json,six projects three receiver settings
+native_dispatch,Dev-6,early shield,eligible_choices,238,line_matches,130,artifacts/v31/public/dispatch_scores.csv,before native insertion
+native_dispatch,Dev-6,automatic singleton,eligible_choices,258,additional_unmatched,20,artifacts/v31/public/dispatch_scores.csv,exploratory
