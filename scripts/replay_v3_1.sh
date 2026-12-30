@@ -10,3 +10,5 @@ python -m scripts.v31.replay_contracts
 python -m scripts.v31.replay_native
 python -m scripts.v31.replay_binding
 python -m scripts.v31.replay_safety
+python -m scripts.v31.extended_trials
+python -m scripts.v31.replay_entry

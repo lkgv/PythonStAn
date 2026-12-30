@@ -55,3 +55,15 @@ All 23 original frozen files remain byte-identical. The new client never merges 
 | type_inference_client._TypeLookup.record | Existing value, exact provenance and caller coverage | Keep types and withdraw unsupported closure | Retain the open result even if there are no explicit ports |
 
 The last two changes touch existing, non-frozen native modules. The method adapter is opt-in. The more conservative type publication is the default. No frozen hash changed. The type fix does not remove existing heuristic edges. The status of call-graph export and the status of type closure are separate observations.
+
+## M6 · Snapshot input, explicit exceptions and one-bit entry views
+
+| Check | Accepted evidence | Effect | Refusal |
+|---|---|---|---|
+| finite_inputs_v31 | A literal sibling read through the standard Path binding with fixed UTF-8, bounded regular data and matching bytes | Extend the source digest with each input digest | Abort on aliases, traversal, unsupported data, shadowing or mutation |
+| finite_control_v31 | Restricted plain exception hierarchies, explicit raises, one definition-checked async context manager path | Explore the first matching handler | Checker failures cannot be handled by the project |
+| finite_extended_v31 | Closed single invocation, bounded arguments, source-only imports, recognized class construction | Emit function calls and allocations as separate event kinds | Discard the complete specialization if a step is unsupported |
+| entry_events_v31 | Fresh proof from the given source snapshot | Project proven invocations and class constructions separately | Return the input graph unchanged |
+| entry_context_v31 | Settled revision, exact call anchor, unambiguous target, complete plan and supported operands | Join only proved inputs in a conditional view | Preserve the unsplit state, including its ports, for every other call |
+
+The event consumer and the entry consumer are independent. Neither changes raw graph storage. The original 23 frozen digests are unchanged.

@@ -2,6 +2,25 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 6 · Where static analysis catches up
+
+**Static and DeepSeek tie on the 160 DynMicro cases.** The extended checker proves 57 complete invocations, up from 39. All 165 function pairs and 57 scalar return values under those proofs matched. The other 103 cases retain their prior predictions.
+
+| Entry treatment | Target hits / extras / misses | Target F1 | Whole-case hits / extras / misses | Whole-case F1 |
+|---|---:|---:|---:|---:|
+| Earlier strongest static and DeepSeek | 182 / 6 / 0 | 98.38% | 496 / 14 / 8 | 97.83% |
+| Extended transfer alone over native routing | 167 / 1 / 15 | 95.43% | 481 / 9 / 23 | 96.78% |
+| Extended static or DeepSeek with combined events | 182 / 1 / 0 | 99.73% | 497 / 9 / 7 | 98.42% |
+| Extended static or DeepSeek with separate allocation events | 182 / 0 / 0 | 100.00% | 497 / 8 / 7 | 98.51% |
+
+The last row uses a post-hoc, function-only projection. A dynamic class created by the three-argument form of Python’s type constructor is absent from the benchmark’s static class table. The native graph reports a real allocation. The new client reports it separately and retains calls to explicit initializers. That changes one target score. The model has no lead over the strongest static competitor, so the 57-project evaluation remains on hold.
+
+The companion entry client can answer an argument query with one bit of context. It separates calls with fully proved arguments and leaves the unsplit native result intact for all others. Its results concern entry bindings only. We have locked a new eight-arm Dev-6 comparison with at most 200 queued refinement queries and a 3,600 second process CPU guard per local run.
+
+[Per-case receipts](artifacts/v31/public/extended_entry.json) · [Matched design](artifacts/v31/public/matched_design.json) · [Entry proof obligations](artifacts/stage1_v3_1_blueprint.md) · [Research notebook](artifacts/RESEARCH_NOTEBOOK.md)
+
+Run `bash scripts/replay_v3_1.sh` for the offline replay. No credential or external project checkout is needed.
+
 ## Milestone 5 · A native receiver experiment and a type safety fix
 
 **WTForms has 282 observed production pairs.** When the same DeepSeek decisions were bound as open methods, observed pairs went from 83 to 119. Most of the improvement was also available to static selection. The global solver ran without local refinement or policy changes. The adapter was the only change within each pair.
