@@ -50,6 +50,7 @@ class _SourceEvidence:
     inert_iterators: bool = False
     passive_namespaces: Mapping[ScopeId, bool] = field(default_factory=dict)
     class_calls: Mapping[ScopeId, tuple[StmtId, ...]] = field(default_factory=dict)
+    functools: cd.FunctoolsSnapshot | None = None
 
 
 class _ScopeConstraints:
@@ -70,7 +71,7 @@ class _ScopeConstraints:
         self.cells = dict((*scope.cell_bindings, *scope.free_bindings))
         self.unemitted_free_vars = scope.free_vars.difference(self.cells)
         self.module = ci._module_unit(scope, index)
-        self.dec_plan = cd.plan_scope_decorators(scope, self.module, index, intern)
+        self.dec_plan = cd.plan_scope_decorators(scope, self.module, index, intern, snapshot=evidence.functools)
         self.starred_elements = {
             s.target for s in scope.stmts if isinstance(s, ir.IRCallStmt) and s.func_var == "$opaque_Starred"
         }
@@ -304,6 +305,7 @@ class ConservativeConstraintBuilder:
             ce._iterator_declarations_inert(scopes, module_trees, avail),
             cz._passive_source_namespaces(scopes, module_trees, inits),
             cz._declared_source_class_calls(scopes, module_trees) if avail else {},
+            functools=cd.FunctoolsSnapshot(sym_index) if scopes else None,
         )
         raw_source = tuple(
             constraint
@@ -318,7 +320,7 @@ class ConservativeConstraintBuilder:
             if avail and entry_roots
             else frozenset()
         )
-        extra = _emit_subtracted_open_ports(scopes, sym_index, intern)
+        extra = _emit_subtracted_open_ports(scopes, sym_index, intern, evidence.functools)
         roots = emit_entry_root_constraints(entry_roots, sym_index, intern, object_based=object_based)
         return source + roots + extra
 
@@ -383,12 +385,13 @@ def _emit_subtracted_open_ports(
     scopes: Sequence[ir.IRScopeUnit],
     sym_index: SymbolIndexView,
     intern: ids.SessionInternTable,
+    snapshot: cd.FunctoolsSnapshot | None = None,
 ) -> tuple[InclusionConstraint, ...]:
     """Emit typed OPEN_DECORATOR_CLOSURE and OPEN_LOOP_ACCUM ports without Stage-1 heuristics."""
     extra: list[InclusionConstraint] = []
     known_names = {u.qualname.rsplit(".", 1)[-1] for u in scopes}
     by_id = {u.scope_id: u for u in scopes}
     for unit in scopes:
-        extra.extend(cd.decorator_open_ports(unit, by_id, known_names, intern, sym_index))
+        extra.extend(cd.decorator_open_ports(unit, by_id, known_names, intern, sym_index, snapshot=snapshot))
         extra.extend(_loop_accum_open_ports(unit, sym_index, intern))
     return tuple(extra)

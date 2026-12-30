@@ -22,3 +22,4 @@ python -m scripts.v31.archive_probes
 python -m scripts.v31.replay_assignment
 python -m scripts.v31.replay_coordinates
 python -m scripts.v31.type_withdrawals
+python -m scripts.v31.construction_report

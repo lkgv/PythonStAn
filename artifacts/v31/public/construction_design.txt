@@ -1,0 +1,6 @@
+Two local trusted revisions, restricted difference to the project-wide functools check in constraint_builder.py and constraints_decorators.py.
+H configuration, same masked six sources as matched study, CPython 3.12.14 PYTHONHASHSEED=0.
+Three alternating paired trials per project, in two disjoint lanes, one new process per condition. Exclude validation and import costs.
+Primary measure is the per-project median process CPU time of build_project_constraints. Secondary measure includes front end and root discovery.
+Require identical global constraint, slot, atom, boundary and source digests. Report wall time as load dependent.
+No extrapolation to fixpoint or end-to-end runtime. All trials are diagnostics and never enter the locked accuracy comparisons.

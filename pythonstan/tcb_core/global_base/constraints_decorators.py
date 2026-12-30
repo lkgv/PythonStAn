@@ -85,6 +85,21 @@ def _functools_untampered(index: SymbolIndexView) -> bool:
     )
 
 
+class FunctoolsSnapshot:
+    """One full-index check for one constraint build, never retained on the index."""
+
+    __slots__ = ("_index", "_allowed")
+
+    def __init__(self, index: SymbolIndexView) -> None:
+        self._index = index
+        self._allowed = _functools_untampered(index)
+
+    def allows(self, index: SymbolIndexView) -> bool:
+        if self._index is index:
+            return self._allowed
+        return _functools_untampered(index)
+
+
 def _collect_functools_imports(
     unit: ir.IRScopeUnit, wcounts: Mapping[str, int], shadowed: frozenset[str], scan: _FunctoolsScanState,
 ) -> None:
@@ -133,9 +148,10 @@ def _step_ft_call(st: ir.IRCallStmt, sc_wc: Mapping[str, int], scan: _FunctoolsS
 
 def _scan_functools_sites(
     scope: ir.IRScopeUnit, module: ir.IRScopeUnit, index: SymbolIndexView, sc_wc: Mapping[str, int],
+    snapshot: FunctoolsSnapshot | None = None,
 ) -> _FunctoolsScanState:
     scan = _FunctoolsScanState()
-    if not _functools_untampered(index):
+    if not (snapshot or FunctoolsSnapshot(index)).allows(index):
         return scan
     mod_wc = Counter(w for s in module.stmts for w in ir.stmt_write_vars(s))
     _collect_functools_imports(module, mod_wc, _shadowed_in_scope(scope, module), scan)
@@ -285,10 +301,11 @@ def _record_one_chain(
 
 def plan_scope_decorators(
     scope: ir.IRScopeUnit, module: ir.IRScopeUnit, index: SymbolIndexView, intern: ids.SessionInternTable,
+    *, snapshot: FunctoolsSnapshot | None = None,
 ) -> ScopeDecoratorPlan:
     """Detect untampered functools.wraps/partial and plan virtual SSA slots for closed project decorator chains."""
     sc_wc = Counter(w for s in scope.stmts for w in ir.stmt_write_vars(s))
-    scan = _scan_functools_sites(scope, module, index, sc_wc)
+    scan = _scan_functools_sites(scope, module, index, sc_wc, snapshot)
     wraps_frozen = frozenset(scan.dec_vars)
     fdefs = [i for i, s in enumerate(scope.stmts) if isinstance(s, ir.IRFuncDef) and s.decorator_vars]
     if scope.kind not in (ir.ScopeKind.MODULE, ir.ScopeKind.FUNCTION) or not fdefs:
@@ -325,13 +342,15 @@ def _make_decorator_port_constraint(
 def decorator_open_ports(
     unit: ir.IRScopeUnit, by_id: Mapping[ScopeId, ir.IRScopeUnit], known_names: set[str],
     intern: ids.SessionInternTable, sym_index: SymbolIndexView,
+    *, snapshot: FunctoolsSnapshot | None = None,
 ) -> Iterator[InclusionConstraint]:
     """Emit OPEN_DECORATOR_CLOSURE only when at least one decorator is neither stdlib, wraps, nor project-known."""
     fdefs = [s for s in unit.stmts if isinstance(s, ir.IRFuncDef) and s.decorator_vars]
     if not fdefs:
         return
     sc_wc = Counter(w for s in unit.stmts for w in ir.stmt_write_vars(s))
-    wraps_decs = frozenset(_scan_functools_sites(unit, ci._module_unit(unit, sym_index), sym_index, sc_wc).dec_vars)
+    scan = _scan_functools_sites(unit, ci._module_unit(unit, sym_index), sym_index, sc_wc, snapshot)
+    wraps_decs = frozenset(scan.dec_vars)
     sw = _single_writers(unit)
     for stmt in fdefs:
         if not all(_is_known_decorator_var(d, sw, wraps_decs, known_names) for d in stmt.decorator_vars):

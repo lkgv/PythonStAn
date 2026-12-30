@@ -2,6 +2,28 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 13 · One project-wide decorator check per build
+
+The analyzer now checks for changes to Python’s `functools` once within each construction of the global constraints. It used to rescan the project as it visited each scope. The new check is private to a single build. Rebuilding after a source change or switching indexes requires a fresh check.
+
+**Constraint construction used 61.5% less CPU** across the six projects, summing each project’s median of three fresh processes per version. In all 36 runs, the ordered constraints, atoms, slots and open ports matched the earlier publication. The table gives process CPU seconds.
+
+| Project | Original | One scan | Change |
+|---|---:|---:|---:|
+| PyJWT | 9.603 | 2.713 | -71.7% |
+| DiskCache | 11.344 | 8.566 | -24.5% |
+| Arrow | 81.795 | 17.988 | -78.0% |
+| WTForms | 6.093 | 5.569 | -8.6% |
+| Furl | 4.011 | 4.598 | +14.6% |
+| Mezzanine | 15.923 | 10.116 | -36.5% |
+| Dev-6 | 128.769 | 49.549 | -61.5% |
+
+Arrow accounts for 80.5% of the saved time. Excluding Arrow, the reduction was 32.8%. Furl ran slower in all three pairs. Five of six project medians improved, with an exact two-sided signed-rank p of 0.09375. These findings describe the development projects. The 18 pairs are repeated measurements of six projects.
+
+The sum of medians for the front end, root discovery and construction measured together fell from 211.76 to 129.14 seconds. That timing ends before fixpoint solving. It excludes provider inference, interpreter startup and evidence checks. The full solver comparison has separate measurements.
+
+[Design](artifacts/v31/public/construction_design.txt) · [Every trial](artifacts/v31/public/construction_times.json) · [CPU and wall times](artifacts/v31/public/construction_cost.csv) · [Ordered outputs](artifacts/v31/public/constraint_receipts.json)
+
 ## Milestone 12 · What the type safety guard costs
 
 We compared the original and guarded type views on **the same solver state** in 24 runs. The guard removed all eight observed contradictions at six distinct locations. It changed the open or closed classification while preserving inferred types and observed coverage. Earlier scores remain available.
