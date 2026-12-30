@@ -2,6 +2,28 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 9 · Native analysis survives cyclic attribute aliases
+
+The resolver for standard-library hooks used to recurse indefinitely on assignments such as `callback = callback.run` followed by `callback(value)`. MoviePy's `mask_and` and `mask_or` both triggered this path at line 34 of their public revision. In each function a local could be rebound through one of its own attributes. This happened while constructing the global constraints, before any model participation.
+
+The resolver now walks the aliases iteratively and returns unknown on a cycle. Tests cover a self-reference, a longer cycle, local shadowing, marker propagation and a finite 2,000-link chain. The small native case keeps the call target and result open. The public MoviePy revision now completes global analysis. All 527 tests in the global-analysis directory passed.
+
+On the six masked development projects the ordered fingerprints before and after the change agreed for **327,003 constraints, 23,056 atoms, 285,671 slots and 22,851 open ports**. The trusted change and its termination argument are in the [boundary ledger](artifacts/TCB_DECOUPLING_LEDGER.md). A source-only check is available after fetching the six pinned projects.
+
+```sh
+bash scripts/v31/get_sources.sh --all
+PYTHONHASHSEED=0 python -m scripts.v31.constraint_receipts
+```
+
+### Historical replay still has a gap
+
+The staged DyPyBench manifest and its working-tree overlays are missing. An independent comparison of eight public revisions recovered the 28 PureLLM source chunks byte for byte and all six OpenSeed open slots. Three OpenSeed references use files whose bytes differ from the archived fixture. None of the 34 current requests has its archived fingerprint. This affects the old `recorded-v2` comparison. The separate DeepSeek journal continues to replay.
+
+[Source comparison](artifacts/v31/public/upstream_probe.json) · [Construction fingerprints](artifacts/v31/public/constraint_receipts.json)
+
+With the Python test dependencies installed, `bash scripts/v31/check_archived_sources.sh` repeats the upstream comparison using Git. It analyzes the public project sources without running their tests. It cannot replace the original staged provenance or remove its two test skips.
+
+
 ## Milestone 8 · Checking the actual line and call expression
 
 A caller can invoke several targets on different lines. The six-project selector comparison credits a target only when the **same caller and source line** have a witness in this check. All 366 scheduled calls mapped to the original source. Of these, 243 lines had a project-local witness and 187 had a witnessed candidate from the ranked menu. Calls without witnesses stay in the denominator.

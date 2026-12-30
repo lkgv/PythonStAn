@@ -64,27 +64,39 @@ def hook_copy_aliases(unit: ir.IRScopeUnit) -> dict[str, str]:
     return aliases
 
 
-def resolve_hook_tag(
-    unit: ir.IRScopeUnit, var: str, aliases: Mapping[str, str],
-    loads: Mapping[str, tuple[str, str]], idx: HookIndex,
+def _direct_hook_tag(
+    unit: ir.IRScopeUnit, mod: ir.IRScopeUnit, cur: str, idx: HookIndex,
 ) -> str | None:
-    """Resolve `var` to an imported stdlib symbol or `project:<qualname>` tag."""
-    cur = aliases.get(var, var)
-    mod = idx.modules.get(unit.module_qualname, unit)
     imp = idx.imports.get((unit.scope_id, cur)) or idx.imports.get((mod.scope_id, cur))
     if imp is not None:
         return imp
     child = idx.defs.get((unit.scope_id, cur)) or idx.defs.get((mod.scope_id, cur))
-    if child is not None:
-        return f"project:{child.qualname}"
-    ld = loads.get(cur)
-    if ld is None:
-        return None
-    base_tag = resolve_hook_tag(unit, ld[0], aliases, loads, idx)
-    if base_tag is None:
-        return None
-    clean = base_tag.removeprefix("project:")
-    return f"project:{clean}.{ld[1]}" if clean in idx.modules else f"{clean}.{ld[1]}"
+    return f"project:{child.qualname}" if child is not None else None
+
+
+def resolve_hook_tag(
+    unit: ir.IRScopeUnit, var: str, aliases: Mapping[str, str],
+    loads: Mapping[str, tuple[str, str]], idx: HookIndex,
+) -> str | None:
+    """Follow finite attribute chains, leaving cyclic or unknown bases unresolved."""
+    mod = idx.modules.get(unit.module_qualname, unit)
+    seen: set[str] = set()
+    attrs: list[str] = []
+    cur = aliases.get(var, var)
+    while cur not in seen:
+        seen.add(cur)
+        tag = _direct_hook_tag(unit, mod, cur, idx)
+        if tag is not None:
+            for attr in reversed(attrs):
+                clean = tag.removeprefix("project:")
+                tag = f"project:{clean}.{attr}" if clean in idx.modules else f"{clean}.{attr}"
+            return tag
+        if (ld := loads.get(cur)) is None:
+            return None
+        attrs.append(ld[1])
+        cur = aliases.get(ld[0], ld[0])
+    # A flow-insensitive copy/load map can point back to itself on x = x.attr.
+    return None
 
 
 def emit_synthetic_func_call(

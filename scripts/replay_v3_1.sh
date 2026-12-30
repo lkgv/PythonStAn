@@ -17,3 +17,5 @@ python -m scripts.v31.order_report
 python -m scripts.v31.site_alignment
 python -m scripts.v31.pilot_sites
 python -m scripts.v31.line_contrasts
+python -m scripts.v31.replay_hooks
+python -m scripts.v31.archive_probes

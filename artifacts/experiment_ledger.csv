@@ -180,3 +180,11 @@ line_contrast,Dev-6,forward_vs_reverse,projects,6,p_signed_rank,1.0,artifacts/v3
 line_contrast,Dev-6,forward_vs_reverse,projects,6,p_holm,1.0,artifacts/v31/public/line_sensitivity.csv,descriptive_family_three
 line_contrast,Dev-6,model_vs_no_tools,projects,6,p_signed_rank,0.5,artifacts/v31/public/line_sensitivity.csv,descriptive_family_three
 line_contrast,Dev-6,model_vs_no_tools,projects,6,p_holm,1.0,artifacts/v31/public/line_sensitivity.csv,descriptive_family_three
+legacy_probe,Upstream-8,PureLLM,references,28,source_equal,28,artifacts/v31/public/upstream_probe.json,source_only
+legacy_probe,Upstream-8,PureLLM,references,28,request_equal,0,artifacts/v31/public/upstream_probe.json,source_only
+legacy_probe,Upstream-8,OpenSeed,references,6,source_equal,3,artifacts/v31/public/upstream_probe.json,source_only
+legacy_probe,Upstream-8,OpenSeed,references,6,request_equal,0,artifacts/v31/public/upstream_probe.json,source_only
+hook_resolution,Dev-6,H,projects,6,constraints_identical,327003,artifacts/v31/public/constraint_receipts.json,ordered_before_after
+hook_resolution,Dev-6,H,projects,6,slots_identical,285671,artifacts/v31/public/constraint_receipts.json,ordered_before_after
+hook_resolution,Dev-6,H,projects,6,atoms_identical,23056,artifacts/v31/public/constraint_receipts.json,ordered_before_after
+hook_resolution,Dev-6,H,projects,6,ports_identical,22851,artifacts/v31/public/constraint_receipts.json,ordered_before_after

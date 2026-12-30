@@ -67,3 +67,13 @@ The last two changes touch existing, non-frozen native modules. The method adapt
 | entry_context_v31 | Settled revision, exact call anchor, unambiguous target, complete plan and supported operands | Join only proved inputs in a conditional view | Preserve the unsplit state, including its ports, for every other call |
 
 The event consumer and the entry consumer are independent. Neither changes raw graph storage. The original 23 frozen digests are unchanged.
+
+## M9 · Total resolution of standard-library hook names
+
+A flow-insensitive attribute map can include a back edge when Python rebinds a local through one of its own attributes. The earlier recursive resolver could fail before the global points-to solver received its first constraints. Both MoviePy mask operations reproduced this failure on public source revision `858bb81f`. A three-line program suffices to reproduce it without any project dependency.
+
+The only native change is in `tcb_core/global_base/async_stdlib_hooks.py`. The resolver still gives the local import priority, followed by the module import, the local definition and the module definition. After one alias substitution, a step either recognizes that root, stops on an unknown base, or follows a single attribute load. Now a local set tracks the visited names and the field names accumulate in a stack. Popping a field uses the original project-marker rule. The binding, load map, module and alias table are fixed during this read-only query. Revisiting a name therefore repeats its entire remaining search and cannot reach a new root. The resolver returns unknown in that case. The number of distinct names bounds the walk. Induction on the remaining field count proves the same output for every previously terminating chain.
+
+There is no new admission path. Unknown hooks contribute no invented target, type, protocol, or negative conclusion. Ordinary dispatch continues through the existing constraints. The native regression requires both the call-target anchor and the return site to retain open ports, with both exact and heuristic supports empty. The change bypasses no gate and grants no authority to untrusted code.
+
+The blinded study began from the earlier implementation. Its processes retain that implementation. Independent construction on both revisions compares the source digest and the ordered global constraints, atoms, slots and ports for the six masked project trees under the H configuration. This checks the inputs to global solving, separately from final publication equality and runtime. The two optional legacy fixture tests still require their original, independently staged provenance.
