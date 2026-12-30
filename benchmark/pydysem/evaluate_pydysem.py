@@ -42,6 +42,7 @@ GROUND_TRUTH_FILENAME: Final = "ground_truth.json"
 
 _PROFILE_RUNNER: Final = r"""
 import importlib, json, opcode, os, sys, threading
+from functools import lru_cache
 
 root = os.path.realpath(os.environ["PYDYSEM_CASE_ROOT"])
 entry_mod = os.environ["PYDYSEM_ENTRY_MODULE"]
@@ -56,12 +57,18 @@ CO_NEWLOCALS = 0x02
 COMPS = {"<listcomp>", "<dictcomp>", "<setcomp>", "<genexpr>"}
 RET_OPS = (opcode.opmap.get("RETURN_VALUE", -1), opcode.opmap.get("RETURN_CONST", -2))
 
-def frame_site(frame):
-    fn = frame.f_code.co_filename
+# Case files and the package root remain immutable for this one trigger. Avoid
+# resolving every component of the same filename for every Python call event.
+@lru_cache(maxsize=2048)
+def project_path(fn):
     if not fn or fn.startswith("<"):
         return None
     real = os.path.realpath(fn)
-    return (real, frame.f_code.co_qualname) if os.path.commonpath((root, real)) == root else None
+    return real if os.path.commonpath((root, real)) == root else None
+
+def frame_site(frame):
+    real = project_path(frame.f_code.co_filename)
+    return (real, frame.f_code.co_qualname) if real is not None else None
 
 def nearest_project_caller(frame):
     cur = frame.f_back
