@@ -1,0 +1,6 @@
+body,returns,child_links,shape_mismatch,positive,nested,absent,uncovered,alternative,conflict,distinct_positive,distinct_nested
+furl.furl.Fragment.asdict,3,6,0,33,21,9,0,0,0,11,7
+furl.furl.Path.asdict,7,0,0,35,0,7,0,0,0,5,0
+furl.furl.Query.asdict,7,0,0,14,0,7,0,0,0,2,0
+furl.furl.furl.asdict,1,3,0,30,18,6,0,0,0,30,18
+Furl,18,9,0,112,39,29,0,0,0,48,25

@@ -2,6 +2,27 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 14 · What a nested dictionary proof can establish
+
+**VerifyGate can answer 25 additional nested key queries in Furl under explicit call assumptions.** All 25 paths appeared in independently observed return values. The broader static search found the same proofs as DeepSeek. A checker restricted to outer types cannot decide whether a particular key exists.
+
+For example, on the branch where `furl.asdict` calls the indexed `Fragment.asdict` and that method calls the indexed `Path.asdict`, the fresh result includes `["fragment"]["path"]["segments"]`. If either dispatch may differ, the answer stays open. The theorem expires on mutation. No call target is inferred from a coincident name.
+
+| Rechecked proposal source | Fresh dictionary bodies | Direct keys | Two components | Three components |
+|---|---:|---:|---:|---:|
+| Outer types only | 0 | 0 | 0 | 0 |
+| Structural enumeration | 6 | 33 | 18 | 7 |
+| DeepSeek first pass | 5 | 26 | 18 | 7 |
+| DeepSeek after the earlier repair | 6 | 33 | 18 | 7 |
+
+The counts use the original 114 masked production bodies. The first row counts bodies with a **verified key set**, so a proof of the type `dict` alone earns no credit. All nested paths are from two Furl roots. The extra seven direct keys recovered during repair were in PyJWT. Removing a required premise or allowing an unknown override left all the corresponding questions open.
+
+**Independent witness check.** The same nine top-level and nine child returns appeared on the original and annotation-stripped Furl trees. Looking up keys on these results agreed on 112 present cases, including 39 nested ones, and 29 deliberately missing ones per tree. There were zero conflicts. These counts include repeated queries on the same returns. They measure the observed shapes. The tests themselves need not execute every subscript.
+
+All four upstream dictionary tests passed on both trees. Python 3.9.16 passed all 77 tests. Python 3.12.14 passed 74 with and without observation. In both 3.12 runs, `test_hosts` and `test_netloc` raised URL-parsing errors and `test_odd_urls` failed an assertion. The repository replay checks these outcomes explicitly. The optional upstream run, `bash scripts/v31/check_path_tests.sh`, fetches public inputs, uses isolated Linux namespaces and exits with status 17 if the recorded upstream failures recur.
+
+The study is exploratory and follows inspection of the source and tests. It leaves native types, edges and the promotion decision unchanged. [Proof](artifacts/stage1_v3_1_blueprint.md) · [Design](artifacts/v31/public/path_design.md) · [Premises](artifacts/v31/public/path_premises.json) · [Paths](artifacts/v31/public/path_totals.csv) · [Witnesses](artifacts/v31/public/path_witnesses.csv) · [Compatibility](artifacts/v31/public/path_compatibility.csv)
+
 ## Milestone 13 · One project-wide decorator check per build
 
 The analyzer now checks for changes to Python’s `functools` once within each construction of the global constraints. It used to rescan the project as it visited each scope. The new check is private to a single build. Rebuilding after a source change or switching indexes requires a fresh check.

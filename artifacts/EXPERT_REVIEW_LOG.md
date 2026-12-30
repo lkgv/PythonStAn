@@ -41,3 +41,11 @@ The following is an engineering review from five perspectives. No independent hu
 ## Evaluation follow-up · Counterexamples to caller-only scoring
 
 An observed call in a function can incorrectly credit a different call in the same function. Require the same line, and when the direct caller instruction is available, the whole expression. A selector could appear useful merely because it follows the first slot. Reverse the display for every scheduled multi-candidate ticket and count switches even when the score stays fixed. A single large project could dominate a small panel. Report project deltas, signed ranks, multiplicity and the result without Furl. These checks preserve a development signal and limit the case for generalization. They grant no solver authority.
+
+## M14 · Can composition of keys rescue a novelty claim?
+
+- **Language semantics.** Key equality must be independent of user code. Keep exact string keys and reject aliases, unpacking, dynamic keys and returned locals.
+- **Adversarial dispatch.** An apparent Path or Query receiver can call another method or a wrapper. Require a named premise for the exact direct invocation and show it in every conclusion. Removing any needed guard must reopen the question.
+- **Evaluation.** The test examples motivated the experiment. Count all original 114 scheduled bodies and disclose the selected case. Check every possible prefix and distinct path separately from repeated invocations.
+- **Reproducibility.** Check both the original and stripped checkout, compare independent observers and run an uninstrumented baseline. Preserve and identify upstream failures under Python 3.12.
+- **Novelty.** The unary sieve lacks key-set information. The stronger structural baseline proves the same nested paths. This is evidence for a more expressive downstream client. It supplies no model-only advantage or basis for scale.
