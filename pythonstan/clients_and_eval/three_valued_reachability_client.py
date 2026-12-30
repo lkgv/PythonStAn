@@ -4,6 +4,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from enum import Enum; from pathlib import PurePosixPath; from typing import Final
 from pythonstan.clients_and_eval import call_graph_client as cgc, call_reachability_proj as crp
+from pythonstan.clients_and_eval.withdraw_v31 import uncertain_targets
 from pythonstan.clients_and_eval.call_graph_client import NormalizedCallEdge, canonical_call_pair
 from pythonstan.frontend import entry_discovery as ed, pytest_protocol_discovery as ppd, symbol_index as sym_idx
 from pythonstan.tcb_core import ir_nodes as ir, ir_ops as ops; from pythonstan.tcb_core.options import EntryPointDiscoveryMode
@@ -255,12 +256,17 @@ def _compute_verdicts(universe: frozenset[str], reached: frozenset[str], epairs:
         for fn in cand_set:
             if fn not in may and _fn_in_open_step(fn, st, frozenset(may), facts): may.add(fn); may.update(facts.cls_companions.get(fn, ())); changed = True
     return {fn: _verdict_of(fn, reached, may) for fn in sorted(universe)}
-def classify_three_valued_reachability(output: SessionOutput, edges: Iterable[NormalizedCallEdge], entry_roots: frozenset[str], executed_funcs: frozenset[str], *, eval_universe: frozenset[str] | None = None, tool_label: str = "PythonStAn-3Val") -> tuple[ReachabilityEvalReport, Mapping[str, ReachabilityVerdict]]:
+def classify_three_valued_reachability(output: SessionOutput, edges: Iterable[NormalizedCallEdge], entry_roots: frozenset[str], executed_funcs: frozenset[str], *, eval_universe: frozenset[str] | None = None, tool_label: str = "PythonStAn-3Val", verify_negatives: bool = True, withdrawn: dict[str, str] | None = None) -> tuple[ReachabilityEvalReport, Mapping[str, ReachabilityVerdict]]:
     """Classify every target function into REACHABLE, CERTIFIED_UNREACHABLE, or OPEN_GUARDED_UNKNOWN."""
     facts, epairs = _extract_project_facts(output, eval_only_lib=(eval_universe is None)), [canonical_call_pair(e.caller_scope, e.callee_qualname) for e in edges]
     universe = eval_universe if eval_universe is not None else facts.eval_funcs
     reached = compute_transitive_reachable(entry_roots, epairs, facts.cls_companions, facts.structural_edges)
     verdicts = _compute_verdicts(universe, reached, epairs, facts)
+    if verify_negatives:
+        negatives = frozenset(k for k,v in verdicts.items() if v is ReachabilityVerdict.CERTIFIED_UNREACHABLE)
+        reasons = uncertain_targets(output,facts,epairs,negatives)
+        if withdrawn is not None: withdrawn.update(reasons)
+        for fn in reasons: verdicts[fn] = ReachabilityVerdict.OPEN_GUARDED_UNKNOWN
     return _summarize_verdicts(tool_label, universe, executed_funcs & universe, verdicts), verdicts
 def evaluate_binary_or_5signal_baseline(output: SessionOutput, edge_pairs: Iterable[tuple[str, str]], entry_roots: frozenset[str], executed_funcs: frozenset[str], *, tool_label: str, use_5signal: bool = False, eval_universe: frozenset[str] | None = None) -> ReachabilityEvalReport:
     """Evaluate a binary call-graph baseline or the TargetLocal-5Signal heuristic downgrader."""

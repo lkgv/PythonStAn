@@ -1,34 +1,51 @@
-# Pyxis 3 · independent reconstruction
+# Pyxis 3.1 · research milestones
 
-This branch builds on the recovered [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2) implementation. The original local build e39fe192 and the locked 3,580-treatment run were unavailable. The controls here are new experiments. The reported arm names identify the design being tested in this reconstruction.
+This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
-## What changed
+## Milestone 1 · Guarding unreachable verdicts and testing OpenSeed
 
-* The base arm B uses the existing insensitive global solver without local refinement. U uses uniform partitioning. H keeps deterministic role scheduling, a literal-return sieve and the verified top-ranked dispatch route. H and U have the same 200-query ceiling.
-* ScopeStrategySpec admits a bounded set of semantic roles. The native adapter applies the partition field. The extra axes are recorded for subsequent experiments. The unary sieve certifies only the result type of a direct literal return in an indexed body. It cannot resolve the callee or close an open heap.
-* The experimental AVO path accepts recorded role and seed choices. Each missing choice falls back to the static selector. There is no synthetic model response. This runner has no paid inference mode.
-* Dynamic validation caches filename normalization inside each immutable trigger subprocess. It retains the original profile events, expected answers and 15-second deadline.
+The safety change downgrades unsupported negative verdicts to unknown. It leaves positive verdicts intact. Each before/after comparison uses the same solver state. [Per-project and per-case results](artifacts/v31/public/guard.csv) include the number of trace-matched functions.
 
-## Recorded results
+| Workload | Matched executed functions | False silences before → after | All negative verdicts before → after |
+|---|---:|---:|---:|
+| DynMicro-160 | 488 | 7 → 0 | 122 → 64 |
+| Dev-6 | 995 | 30 → 0 | 31 → 0 |
 
-| DynMicro-160 control | TP | FP | FN | Target-hop F1 |
+The six-project guard withdrew every negative. This is a safety improvement with a substantial cost in utility. The measured zero refers only to trace-matched functions. It cannot certify global soundness. [The original 37 locations](artifacts/v31/public/native_failures.csv) include implicit protocol calls and loop-driven dispatch.
+
+### Source-guided selection
+
+We locked 366 non-test call expressions across six projects using static information. The model chose at most one target per expression. We counted an observed match when its caller–callee pair was present in the trace and absent from Target-1B. Multiple expressions can share a pair. The trace does not establish which expression executed.
+
+| Selector | Matches | Choices | Matches per choice | First-ranked misses recovered |
 |---|---:|---:|---:|---:|
-| B | 52 | 47 | 130 | 37.01% |
-| U | 146 | 12 | 36 | 85.88% |
-| H | 146 | 12 | 36 | 85.88% |
+| Static Top-1 | 122 | 366 | 33.33% | 0/70 |
+| DeepSeek Flash | 180 | 285 | 63.16% | 59/70 |
 
-H and U tied. H admitted 103 routed seeds. These scores do not establish a gain from model-selected policies. [Case details](artifacts/v3/static_controls.json) include solver counters, elapsed time, proof candidates and exports. B here is a proxy for a minimal base and differs from the original v3 Tier-0 implementation.
+DeepSeek agreed with static Top-1 on 174/366 requests, including 84/236 with multiple candidates. One static hit was lost. The separate diagnostic panel was enriched for prior misses after freezing the candidate universe. It yielded 19/30 static, 26/30 canonical, 27/30 forward, 26/30 reversed and 27/30 without source lookups. The lookup did not show a benefit here. These numbers cannot certify the historical 30-ticket gate.
 
-A separate, paired DeepSeek isolation run over the original Offline Wave prompts yielded 11 versus 13 post-gate hits and no accepted loop certificates or local policy closures. The [pilot comparison](artifacts/v3/paired_control.json) retains the five truncated responses. Do not combine its selections with graph hits.
+### Additive call-graph client
 
-## Reproduce
+This client preserves all original exports. It skips suggestions at a line with any exact-tagged export from that caller. Such a line shield can suppress legitimate nested calls. The client adds only heuristic targets with unresolved dispatch. It does not rerun the fixed point. Production excludes test endpoints at either end. Trace coverage is incomplete, so observed share is a precision proxy.
 
-Use Python 3.12 in a clean virtual environment.
+| Client | Production hits / 1,412 | Production exports | Observed share | Unwitnessed | All-files hits / 5,009 | All-files exports |
+|---|---:|---:|---:|---:|---:|---:|
+| Target-1B | 656 | 2,230 | 29.42% | 1,574 | 2,455 | 5,878 |
+| Static Top-1 | 752 | 2,477 | 30.36% | 1,725 | 2,551 | 6,125 |
+| DeepSeek Flash | 773 | 2,436 | 31.73% | 1,663 | 2,572 | 6,084 |
+| Full source menu | 827 | 3,244 | 25.49% | 2,417 | 2,626 | 6,892 |
+
+[Selector results](artifacts/v31/public/selector.csv) · [Client results](artifacts/v31/public/open_overlay.csv) · [Research notebook](artifacts/RESEARCH_NOTEBOOK.md) · [Trust boundary](artifacts/TCB_DECOUPLING_LEDGER.md)
+
+## Local verification
+
+Run the receipt and frozen-file checks with Python 3.12. The first command uses the standard library and requires no credentials.
 
 ```sh
+python -ISB scripts/v31/check_public.py
 python -m pip install PyYAML==6.0.3 pytest==8.4.2 hypothesis z3-solver==5.4.1.0
-python -m pytest -q tests/unit/untrusted_llm/test_policy_v3.py tests/unit/untrusted_llm/test_routed_seed_v2.py
-PYTHONHASHSEED=0 python -m scripts.v3.tournament
+python -m pytest -q tests/unit/untrusted_llm/test_investigate_v31.py tests/unit/untrusted_llm/test_policy_v3.py tests/unit/untrusted_llm/test_routed_seed_v2.py
+PYTHONHASHSEED=0 python -m scripts.v31.reach micro
 ```
 
-For a project, run `python -m scripts.v3.arms PATH --arm H --out runs/graph.json`. The tournament uses isolated workspaces with all ground truth excluded from the solver. Provider caches, private prompts and third-party projects are excluded from this branch.
+The standalone checker verifies the published counts against normalized local receipts. It does not authenticate a provider or regenerate private observations. The full macro and historical relay runners additionally require pinned source trees, the original trace bundle and the isolated research harness. Their placement is described in [the notebook](artifacts/RESEARCH_NOTEBOOK.md). This branch deliberately omits paid inference credentials, opaque caches, raw completions, trace bundles and third-party project trees. The original implementation notes are available in [README_S10.md](README_S10.md).

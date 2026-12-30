@@ -32,15 +32,20 @@ def configuration(arm, limit):
     )
 
 
+def _selected(roles, decisions):
+    if not isinstance(decisions, dict):
+        raise ValueError("AVO requires recorded decisions")
+    roles.update({q: v for q, v in decisions["roles"].items() if q in roles})
+    selected = {(r["scope"], r["line"], r["stmt"]): r["choice"] for r in decisions["seeds"]}
+    return selected
+
+
 def solve(root, arm, limit=200, decisions=None):
     plan = tickets(root)
     roles = {r.scope: r.role for r in plan}
     selected = None
     if arm == "AVO":
-        if not isinstance(decisions, dict):
-            raise ValueError("AVO requires recorded decisions")
-        roles.update({q: v for q, v in decisions["roles"].items() if q in roles})
-        selected = {(r["scope"], r["line"], r["stmt"]): r["choice"] for r in decisions["seeds"]}
+        selected = _selected(roles, decisions)
     advisor = PolicyAdvisor(roles) if arm in {"H", "AVO"} else None
     injector = RoutedSeed(selected, limit=limit, fallback=True) if advisor else None
     cfg = configuration(arm, limit)

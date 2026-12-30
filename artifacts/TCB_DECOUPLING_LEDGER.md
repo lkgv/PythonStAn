@@ -1,0 +1,22 @@
+# Trust boundary and changes to admission
+
+## Recovery and first v3.1 milestone
+
+All 23 frozen paths in `scripts/frozen_manifest.json` still match their SHA-256 digests. The independent checks live in `scripts/v31/check_public.py` and `scripts/lint_tcb_boundary.py`.
+
+| Code | Input | Permitted effect | Rejection and limitations |
+|---|---|---|---|
+| `untrusted_llm/routed_seed.py` | Open ports and a static menu | One heuristic target on its own unversioned call anchor | Ambiguous owner, invalid name, duplicate stamp or missing slot prevents routing |
+| `tcb_core/gates/policy_v3.py` | Semantic role | Select an admitted finite partition strategy | Invalid role falls back. An independent literal-return check is limited to its indexed body |
+| `frontend/semantic_index_v31.py` | Masked tree | Read-only symbol, override and writer queries | Reject annotations and duplicate modules. The original menu lock keeps start-coordinate collisions for comparability. New lookups use full source spans |
+| `untrusted_llm/investigate_v31.py` | Scope, imports, call expression and up to 20 candidate names plus source lookups | Offer one symbol ID or abstain | A foreign ID is rejected. The model cannot edit the symbol table |
+| `tcb_core/gates/calls_v31.py` | AST call, candidate and same-snapshot symbol table | After origin, spelling, binding, receiver and shape checks, add only V_H with an unresolved dispatch port | Unsupported star expansion, opaque decorator, ambiguous or foreign symbols and a closed shield fail admission. Unknown receiver type leaves feasibility unresolved |
+| `untrusted_llm/native_links_v31.py` | Pre-scoring receipts, open IR calls and current symbols | Match the complete source span and require a unique open target anchor before the existing symbol gate. Share a fixed cap with the static fallback | A passing record may be ignored downstream if already present. No model can force solver publication |
+| `clients_and_eval/three_valued_reachability_client.py` and `withdraw_v31.py` | IR uses, implicit language protocols and conservative successor closure | Change only CERTIFIED_UNREACHABLE to OPEN_GUARDED_UNKNOWN | No added positive verdict. The baseline switch exists for paired diagnostic runs. This is an empirical reduction of missed entry points, without a complete model of Python |
+| `benchmark/pydysem/evaluate_pydysem.py` | Immutable trigger-local filename | Memoize normalized filenames inside one validation subprocess | No score definition or timeout change |
+
+### Scope of authority
+
+The additive client is a separate projection of heuristic suggestions. It never mutates the native solver. Its conservative line shield suppresses proposals on lines with an exact-tagged export even if the matched expression is nested. Its proposals are ineligible for negative-reachability certificates. Trace membership is available only to scoring and diagnostic sampling after the menu lock.
+
+The provider runs in its own process with an explicit live flag. Source acquisition runs through a separate opt-in Git bootstrap and verified blob import. Neither is imported by the trusted analyzer. The request journal and raw answers stay local. The published ledger contains provider-reported usage, request hashes and conservative spending bounds.

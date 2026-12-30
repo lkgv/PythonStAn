@@ -1,0 +1,39 @@
+# Design review record
+
+The following is an engineering review from five perspectives. No independent human reviews are implied. The observed data are from the recovered S10 analyzer, kept separate from the missing v3 lock.
+
+## Round 1 · Choose which claims can be trusted
+
+| Perspective | Failure mode | Design decision and check |
+|---|---|---|
+| Abstract interpretation | A policy chosen on a closed argument can still read an open heap cell or an unknown external. | Include solver dependencies, heap uncertainty and side effects in the input footprint. Never derive closure from the policy label. |
+| Verification | An arbitrary finite menu can prove a vacuous claim by assuming the answer. | Check initiation independently, reject unsupported writes and recheck every surviving conjunct after any deletion. |
+| Model integration | Five of fourteen legacy proof responses exhausted the output limit. | Separate unary proofs and role selection. Use a short schema with no free-form proof field. Preserve failed responses. |
+| Systems | DiskCache changed by two hits between runs under different load. | Pair comparisons from one immutable native output, record time and exhaustion separately, and publish the initial repeats. |
+| Evaluation | The accessible corpus has 1,412 production pairs, different from the old 1,478. | Require new denominators and separate historical claims. Forbid relabeling a replacement ticket panel as the locked panel. |
+
+**Decision.** Prioritize native negative reachability and reproducible controls before adding recall. Attack the 336 explicit-method and 186 implicit-protocol residuals with indexed lookup. The 88 construction misses justify testing class and signature evidence.
+
+## Round 2 · Try to invalidate the portfolio
+
+| Perspective | Counterexample | Response |
+|---|---|---|
+| Abstract interpretation | A supposedly exact literal registry escapes to an unknown callback. | Abandon closed-world substitution at the first unsupported transfer. Preserve the original solver output on failure. |
+| Verification | One Python normal return does not prove the other paths fit the proposal. | Require every reachable normal return in the checked fragment. Raise-only and empty claims cannot certify values. |
+| Model integration | Sorting a menu normalizes input but can hide position bias. | Report canonicalization separately from a genuine forward/reverse exposure test. Use opaque candidate identifiers and independent requests. |
+| Systems | Expensive semantic indexing can disguise itself as a free token optimization. | Measure indexing separately, cap per-site lookups, and cache only source-keyed results. |
+| Evaluation | The v2 route applied 103 seeds without changing aggregate F1. | Keep stronger retrieval available to static controls. Count actual downstream graph deltas and width. |
+
+**Decision.** Evaluate bounded relational dispatch, a source-grounded open selector, normal-return verification and a two-way provenance split. Leave unverified negative evidence out of pruning. Do not add a general-purpose refutation model until these tests justify it.
+
+## Round 3 · Decide what permits scale
+
+| Perspective | Risk | Required evidence |
+|---|---|---|
+| Abstract interpretation | A registry update can invalidate an earlier specialization. | Require the write trace and input digest to match, or recompute. |
+| Verification | A non-unary claim may still be mechanically discoverable. | Compare with the full matched static arm and distinguish language separation from intrinsic impossibility of static discovery. |
+| Model integration | Off-menu strings can resolve to valid functions in unrelated classes. | Require symbol, call shape, binding and a receiver or source witness. Open facts retain uncertainty. |
+| Systems | An interrupted request may be billable. | Reserve before dispatch and retain unresolved reservations, with SQLite as the authority for replay. |
+| Evaluation | A low false-silence count could mean the auditor checked no targets. | Name-normalize before scoring, include executed coverage and withdrawn certificates, and record unaligned names. |
+
+**Decision.** No 57-project expansion on incomplete locks or proxy metrics. A successful microbenchmark does not override the remaining gates.
