@@ -1,0 +1,94 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_22_loop_enabled_flag_class_filter",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "pytest",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 95,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.trigger_plugin",
+      "plugins_reg.CoverageCollector.report"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.trigger_plugin"
+    ],
+    [
+      "main.entry",
+      "plugins_reg.load_registry"
+    ],
+    [
+      "main.entry",
+      "plugins_reg.pick_plugin"
+    ],
+    [
+      "main.trigger_plugin",
+      "plugins_reg.pick_plugin"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.trigger_plugin",
+      "plugins_reg.DisabledProfDecoy.report"
+    ],
+    [
+      "main.trigger_plugin",
+      "plugins_reg.NoopAuditDecoy.report"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "trigger_plugin",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "plugins_reg",
+      "scope": "CoverageCollector.report",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "plugins_reg",
+      "scope": "load_registry",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "plugins_reg",
+      "scope": "pick_plugin",
+      "var": "<return>",
+      "types": [
+        "plugins_reg.CoverageCollector",
+        "plugins_reg.NoopAuditDecoy"
+      ]
+    }
+  ]
+}

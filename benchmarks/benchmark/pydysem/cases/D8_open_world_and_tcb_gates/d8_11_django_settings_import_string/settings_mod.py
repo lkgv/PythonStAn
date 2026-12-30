@@ -1,0 +1,5 @@
+AUTH_SETTINGS = {"default": "auth_ext:OidcBackend"}
+
+DISPATCH_EPOCH = 2026
+SLOT_WEIGHT_0 = 20
+SLOT_WEIGHT_1 = 21

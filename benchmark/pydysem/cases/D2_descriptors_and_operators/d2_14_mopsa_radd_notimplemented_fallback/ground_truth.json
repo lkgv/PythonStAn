@@ -1,0 +1,89 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_14_mopsa_radd_notimplemented_fallback",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "MOPSA",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.compute_total",
+      "tensors.ScaledTensor.__radd__"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.compute_total",
+      "tensors.ScalarHeader.__add__"
+    ],
+    [
+      "main.entry",
+      "main.compute_total"
+    ],
+    [
+      "main.entry",
+      "tensors.ScalarHeader.__init__"
+    ],
+    [
+      "main.entry",
+      "tensors.ScaledTensor.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.compute_total",
+      "tensors.WrongLhsDecoy.merge"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "compute_total",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "tensors",
+      "scope": "ScalarHeader.__add__",
+      "var": "<return>",
+      "types": [
+        "builtins.NotImplementedType"
+      ]
+    },
+    {
+      "module": "tensors",
+      "scope": "ScaledTensor.__radd__",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "compute_total",
+      "var": "lhs",
+      "types": [
+        "tensors.ScalarHeader"
+      ]
+    }
+  ]
+}

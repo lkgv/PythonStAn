@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_18_wraps_dunder_wrapped_unwrap",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "functools",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 72,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run_unwrapped",
+      "kernels.raw_fast_kernel"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "kernels",
+      "kernels.guard_lock"
+    ],
+    [
+      "main.entry",
+      "main.run_unwrapped"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "kernels.guard_lock.<locals>.locked",
+      "kernels.locked_wrapper_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "kernels",
+      "scope": "guard_lock",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "kernels",
+      "scope": "raw_fast_kernel",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_unwrapped",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "kernels",
+      "scope": "guard_lock",
+      "var": "fn",
+      "types": [
+        "typing.Callable"
+      ]
+    }
+  ]
+}

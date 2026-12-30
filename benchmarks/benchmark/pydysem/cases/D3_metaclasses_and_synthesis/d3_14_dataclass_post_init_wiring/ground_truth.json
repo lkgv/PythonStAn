@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_14_dataclass_post_init_wiring",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "dataclasses",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 443,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "drivers.QuicDriver.connect"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "drivers.TransportConfig.__post_init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "drivers.TcpFallbackDecoy.connect"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "drivers",
+      "scope": "QuicDriver.connect",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "drivers",
+      "scope": "QuicDriver.connect",
+      "var": "self",
+      "types": [
+        "drivers.QuicDriver"
+      ]
+    },
+    {
+      "module": "drivers",
+      "scope": "TransportConfig.__post_init__",
+      "var": "self",
+      "types": [
+        "drivers.TransportConfig"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "cfg",
+      "types": [
+        "drivers.TransportConfig"
+      ]
+    }
+  ]
+}

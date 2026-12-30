@@ -1,0 +1,72 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_03_getattr_default_const_anchor",
+  "category": "D4",
+  "tier": "anchor",
+  "provenance_project": "django",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 410,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "fallbacks.fallback_fn"
+    ]
+  ],
+  "auxiliary_edges": [],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "fallbacks.unreachable_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "fallbacks",
+      "scope": "fallback_fn",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "fallbacks",
+      "scope": "fallback_fn",
+      "var": "code",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "cb",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "obj",
+      "types": [
+        "fallbacks.EmptyPlugin"
+      ]
+    }
+  ]
+}

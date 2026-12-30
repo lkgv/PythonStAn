@@ -1,0 +1,86 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_20_parallel_lists_index_alignment",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "marshmallow",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 432,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run_tagged",
+      "writers.ParquetWriter.write_batch"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_tagged"
+    ],
+    [
+      "main.entry",
+      "writers.select_writer"
+    ],
+    [
+      "main.run_tagged",
+      "writers.select_writer"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run_tagged",
+      "writers.OrcDecoyWriter.write_batch"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_tagged",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "writers",
+      "scope": "ParquetWriter.write_batch",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "writers",
+      "scope": "select_writer",
+      "var": "<return>",
+      "types": [
+        "writers.OrcDecoyWriter",
+        "writers.ParquetWriter"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_tagged",
+      "var": "w",
+      "types": [
+        "writers.ParquetWriter"
+      ]
+    }
+  ]
+}

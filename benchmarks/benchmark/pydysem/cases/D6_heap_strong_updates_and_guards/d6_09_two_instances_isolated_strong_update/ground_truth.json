@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_09_two_instances_isolated_strong_update",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "urllib3",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 55,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.send_b",
+      "conns.PlainDriver.write"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "conns.EndpointConn.__init__"
+    ],
+    [
+      "main.entry",
+      "conns.EndpointConn.arm_tls"
+    ],
+    [
+      "main.entry",
+      "main.send_b"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.send_b",
+      "conns.TlsArmedDecoy.write"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "conns",
+      "scope": "PlainDriver.write",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "send_b",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "conns",
+      "scope": "EndpointConn.__init__",
+      "var": "self",
+      "types": [
+        "conns.EndpointConn"
+      ]
+    },
+    {
+      "module": "conns",
+      "scope": "EndpointConn.arm_tls",
+      "var": "self",
+      "types": [
+        "conns.EndpointConn"
+      ]
+    }
+  ]
+}

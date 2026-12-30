@@ -1,0 +1,88 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_09_getenv_dual_feasible_drivers",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "django",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 6379,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    },
+    {
+      "args": [],
+      "env": {
+        "CACHE_DRV": "drivers:MemcacheDrv"
+      }
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "drivers.RedisDrv.get_key"
+    ],
+    [
+      "main.entry",
+      "drivers.MemcacheDrv.get_key"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.open_cache"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "drivers.BrokenFileDecoy.get_key"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "drivers",
+      "scope": "MemcacheDrv.get_key",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "drivers",
+      "scope": "RedisDrv.get_key",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "open_cache",
+      "var": "<return>",
+      "types": [
+        "drivers.MemcacheDrv",
+        "drivers.RedisDrv"
+      ]
+    },
+    {
+      "module": "drivers",
+      "scope": "MemcacheDrv.get_key",
+      "var": "self",
+      "types": [
+        "drivers.MemcacheDrv"
+      ]
+    }
+  ]
+}

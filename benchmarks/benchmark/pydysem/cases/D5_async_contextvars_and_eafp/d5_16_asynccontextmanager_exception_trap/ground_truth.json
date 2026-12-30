@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_16_asynccontextmanager_exception_trap",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "fastapi",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 505,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "pool_guard.lifespan_guard",
+      "pool_guard.BrokenPoolRecycler.recover"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_session"
+    ],
+    [
+      "main.run_session",
+      "pool_guard.lifespan_guard"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "pool_guard.lifespan_guard",
+      "pool_guard.FatalCrashDecoy.recover"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_session",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_session",
+      "var": "out",
+      "types": [
+        "builtins.list"
+      ]
+    },
+    {
+      "module": "pool_guard",
+      "scope": "BrokenPoolRecycler.recover",
+      "var": "out",
+      "types": [
+        "builtins.list"
+      ]
+    },
+    {
+      "module": "pool_guard",
+      "scope": "BrokenPoolRecycler.recover",
+      "var": "self",
+      "types": [
+        "pool_guard.BrokenPoolRecycler"
+      ]
+    }
+  ]
+}

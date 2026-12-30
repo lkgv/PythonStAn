@@ -1,0 +1,16 @@
+{
+  "upstream_commit": "c9dab43c90cb6c8a3a5e1afa76e3be2bf9919b91",
+  "source_sha256": "207f20f1500cd74c253bb4aa746c50c74ada6fb27941b25d1cd44bd7e9ec1aec",
+  "pilot_entry_point": "pickledb.load",
+  "library_truth_edges": 0,
+  "pilot_matching_library_edges": [],
+  "pilot_normalized_edges": 5,
+  "native_edges": 11,
+  "native_base_poto_slots": 13,
+  "native_poto_plus_slots": 76,
+  "native_nonempty_poto_plus_slots": 72,
+  "ambiguous_nonempty_poto_plus_slots": 5,
+  "adapted_poto_plus_slots": 64,
+  "runtime_type_truth": 0,
+  "scope": "Only library source and one abstract entry point were provided. The archive covers a wider execution workload; the intersection is descriptive and not a fair recall comparison with the complete-source runs."
+}

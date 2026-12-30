@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_01_local_attr_overwrite_anchor",
+  "category": "D6",
+  "tier": "anchor",
+  "provenance_project": "urllib3",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 123,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "drivers.LiveDriver.send"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "drivers.Conn.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "drivers.StubDecoyDriver.send"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "drivers",
+      "scope": "LiveDriver.send",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "drivers",
+      "scope": "Conn.__init__",
+      "var": "self",
+      "types": [
+        "drivers.Conn"
+      ]
+    },
+    {
+      "module": "drivers",
+      "scope": "LiveDriver.send",
+      "var": "self",
+      "types": [
+        "drivers.LiveDriver"
+      ]
+    },
+    {
+      "module": "drivers",
+      "scope": "LiveDriver.send",
+      "var": "x",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

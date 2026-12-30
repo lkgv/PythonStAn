@@ -1,0 +1,1 @@
+{"sink": "otlp", "cls": "OtlpBatchSink", "target": "telemetry.sinks:OtlpBatchSink"}

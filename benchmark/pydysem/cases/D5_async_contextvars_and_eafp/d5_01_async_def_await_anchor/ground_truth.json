@@ -1,0 +1,69 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_01_async_def_await_anchor",
+  "category": "D5",
+  "tier": "anchor",
+  "provenance_project": "asyncio",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.main_coro",
+      "coros.async_fetch_token"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.main_coro"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.main_coro",
+      "coros.dead_sync_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "coros",
+      "scope": "async_fetch_token",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "main_coro",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "coros",
+      "scope": "async_fetch_token",
+      "var": "seed",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

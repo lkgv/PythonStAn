@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_12_relative_subpackage_importlib",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "pytest",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 4317,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.init_sink",
+      "telemetry.sinks.OtlpBatchSink.export"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.init_sink"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.init_sink",
+      "telemetry.sinks.ConsoleNoopDecoy.export"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "init_sink",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "telemetry.sinks",
+      "scope": "OtlpBatchSink.export",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "init_sink",
+      "var": "cfg",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "telemetry.sinks",
+      "scope": "OtlpBatchSink.export",
+      "var": "self",
+      "types": [
+        "telemetry.sinks.OtlpBatchSink"
+      ]
+    }
+  ]
+}

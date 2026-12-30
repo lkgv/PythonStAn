@@ -1,0 +1,36 @@
+{
+  "tool": "PyCG",
+  "version": "0.0.8",
+  "upstream_package": "https://pypi.org/project/PyCG/0.0.8/",
+  "wheel_sha256": "90109b8b787d4496c2198576b0bb08ee5872e1a9a1d1ca557cb856c6798ec0da",
+  "interpreter": "CPython 3.12.16 (Conda)",
+  "compatibility": [
+    "setuptools==69.5.1",
+    "pycg -> PyCG package-name symlink",
+    "importlib.metadata preload before legacy import hooks"
+  ],
+  "fresh_processes": 44,
+  "parallel_workers": 6,
+  "wall_limit_seconds": 60,
+  "kill_grace_seconds": 3,
+  "address_space_limit_bytes": 2147483648,
+  "scope": "Unbounded analysis iterations until convergence or cap. All normal PythonStAn-discovered files are historical PyCG entry points.",
+  "entry_point_count": 4180,
+  "initial_status_counts": {
+    "TIMEOUT": 13,
+    "OK": 26,
+    "INCOMPATIBLE": 4,
+    "OOM": 1
+  },
+  "retry": {
+    "project_id": 10,
+    "compatibility_preload": "unicodedata",
+    "status": "TIMEOUT"
+  },
+  "pythonstan_cohort_profile": {
+    "wall_limit_seconds": 240,
+    "workers": 8,
+    "address_space_limit_bytes": 2147483648,
+    "max_refinement_queries": 12
+  }
+}

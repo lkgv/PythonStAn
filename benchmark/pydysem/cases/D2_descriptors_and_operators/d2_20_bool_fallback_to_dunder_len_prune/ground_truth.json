@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_20_bool_fallback_to_dunder_len_prune",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "MOPSA",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 404,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.process_batch",
+      "batches.BatchBox.__len__"
+    ],
+    [
+      "main.process_batch",
+      "batches.handle_empty_fast"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.process_batch"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.process_batch",
+      "batches.drain_nonempty_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "batches",
+      "scope": "BatchBox.__len__",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "batches",
+      "scope": "handle_empty_fast",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "process_batch",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "batches",
+      "scope": "BatchBox.__len__",
+      "var": "self",
+      "types": [
+        "batches.BatchBox"
+      ]
+    }
+  ]
+}

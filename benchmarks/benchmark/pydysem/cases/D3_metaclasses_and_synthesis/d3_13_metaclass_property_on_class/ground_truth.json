@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_13_metaclass_property_on_class",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "sqlalchemy",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 901,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "dialects.PostgresDialect.compile"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "dialects.TableMeta.dialect"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "dialects.OracleDecoyDialect.compile"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "dialects",
+      "scope": "PostgresDialect.compile",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "dialects",
+      "scope": "TableMeta.dialect",
+      "var": "<return>",
+      "types": [
+        "dialects.PostgresDialect"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "dialects",
+      "scope": "PostgresDialect.compile",
+      "var": "self",
+      "types": [
+        "dialects.PostgresDialect"
+      ]
+    },
+    {
+      "module": "dialects",
+      "scope": "TableMeta.dialect",
+      "var": "cls",
+      "types": [
+        "dialects.TableMeta"
+      ]
+    }
+  ]
+}

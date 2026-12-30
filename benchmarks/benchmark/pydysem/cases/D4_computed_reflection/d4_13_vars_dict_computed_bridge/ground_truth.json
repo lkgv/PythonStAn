@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_13_vars_dict_computed_bridge",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "cpython",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 527,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "shards.commit_shard_tx"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "shards.install_op"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "shards.abort_shard_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "shards",
+      "scope": "commit_shard_tx",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "host",
+      "types": [
+        "shards.TargetHost"
+      ]
+    },
+    {
+      "module": "shards",
+      "scope": "commit_shard_tx",
+      "var": "tx_id",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "shards",
+      "scope": "install_op",
+      "var": "code",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

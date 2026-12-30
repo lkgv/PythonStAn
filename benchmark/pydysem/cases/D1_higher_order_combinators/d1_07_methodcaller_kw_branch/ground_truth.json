@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_07_methodcaller_kw_branch",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "operator",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 235,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "rules.StrictRule.validate",
+      "rules.ChecksumVerifier.check"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_rule"
+    ],
+    [
+      "main.run_rule",
+      "rules.StrictRule.validate"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "rules.StrictRule.validate",
+      "rules.SkipChecksumDecoy.check"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_rule",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "rules",
+      "scope": "ChecksumVerifier.check",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "rules",
+      "scope": "StrictRule.validate",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "rule",
+      "types": [
+        "rules.StrictRule"
+      ]
+    }
+  ]
+}

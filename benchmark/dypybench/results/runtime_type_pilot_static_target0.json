@@ -1,0 +1,3238 @@
+{
+  "schema_version": 1,
+  "analysis_commit": "7e58723",
+  "preset": "Target-0",
+  "max_refinement_queries": 12,
+  "projects": [
+    {
+      "project_id": 4,
+      "project_name": "schedule",
+      "records": [
+        {
+          "module": "setup",
+          "lexical_scope": "read_file",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "setup",
+          "lexical_scope": "read_file",
+          "var_location": "f",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "setup",
+          "lexical_scope": "read_file",
+          "var_location": "filename",
+          "inferred_types": [
+            "builtins.str"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.setUp",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.setUp",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time_hour",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time_hour",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time_hour",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time_hour",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time_minute",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time_minute",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time_minute",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_time_minute",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_timezone",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_timezone",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_timezone",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_timezone",
+          "var_location": "next",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_timezone",
+          "var_location": "pytz",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_timezone",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_at_timezone",
+          "var_location": "tz",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_job",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_job",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_job",
+          "var_location": "mj",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_job",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_job",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_job",
+          "var_location": "stop_job",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_job.<locals>.stop_job",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_jobs",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_jobs",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_jobs",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_jobs",
+          "var_location": "stop_job",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_cancel_jobs.<locals>.stop_job",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_clear_by_tag",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_clear_by_tag",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_clear_by_tag",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_daylight_saving_time",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_daylight_saving_time",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_daylight_saving_time",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_daylight_saving_time",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_get_by_tag",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_get_by_tag",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_get_by_tag",
+          "var_location": "jobs",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_get_by_tag",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_idle_seconds",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_idle_seconds",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_idle_seconds",
+          "var_location": "job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_idle_seconds",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_idle_seconds",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_job_func_args_are_passed_on",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_job_func_args_are_passed_on",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_job_func_args_are_passed_on",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_misconfigured_job_wont_break_scheduler",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_misconfigured_job_wont_break_scheduler",
+          "var_location": "scheduler",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_misconfigured_job_wont_break_scheduler",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_property",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_property",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_property",
+          "var_location": "daily_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_property",
+          "var_location": "hourly_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_property",
+          "var_location": "original_datetime",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_property",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_day_end",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_day_end",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_day_end",
+          "var_location": "job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_day_end",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_day_end",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_hour_end",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_hour_end",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_hour_end",
+          "var_location": "job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_hour_end",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_hour_end",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_minute_end",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_minute_end",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_minute_end",
+          "var_location": "job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_minute_end",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_time_minute_end",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_with_tag",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_with_tag",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_with_tag",
+          "var_location": "job1",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_with_tag",
+          "var_location": "job2",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_with_tag",
+          "var_location": "job3",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_next_run_with_tag",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_repr_functools_partial_job_func",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_repr_functools_partial_job_func",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_repr_functools_partial_job_func",
+          "var_location": "job_fun",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_repr_functools_partial_job_func",
+          "var_location": "job_repr",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_repr_functools_partial_job_func",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_repr_functools_partial_job_func.<locals>.job_fun",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_repr_functools_partial_job_func.<locals>.job_fun",
+          "var_location": "arg",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator",
+          "var_location": "job1",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator",
+          "var_location": "job2",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator",
+          "var_location": "job3",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator.<locals>.job1",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator.<locals>.job2",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator.<locals>.job3",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_args",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_args",
+          "var_location": "job",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_args",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_args",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_args.<locals>.job",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_args.<locals>.job",
+          "var_location": "args",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_args.<locals>.job",
+          "var_location": "kwargs",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_defaultargs",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_defaultargs",
+          "var_location": "job",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_defaultargs",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_defaultargs",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_defaultargs.<locals>.job",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_all_with_decorator_defaultargs.<locals>.job",
+          "var_location": "nothing",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_n_days_at_specific_time",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_n_days_at_specific_time",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_n_days_at_specific_time",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_n_days_at_specific_time",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_weekday_at_specific_time_past_today",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_weekday_at_specific_time_past_today",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_weekday_at_specific_time_past_today",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_weekday_at_specific_time_past_today",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_weekday_at_specific_time_today",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_weekday_at_specific_time_today",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_weekday_at_specific_time_today",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_every_weekday_at_specific_time_today",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_pending",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_pending",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_pending",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_run_pending",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_singular_time_units_match_plural_units",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_singular_time_units_match_plural_units",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_singular_time_units_match_plural_units",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_tag_type_enforcement",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_tag_type_enforcement",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_tag_type_enforcement",
+          "var_location": "job1",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_tag_type_enforcement",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_range",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_range",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_range",
+          "var_location": "i",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_range",
+          "var_location": "minutes",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_range",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_range",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_range_repr",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_range_repr",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_range_repr",
+          "var_location": "job_repr",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_range_repr",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_range_repr",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_units",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_units",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_units",
+          "var_location": "job_instance",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_time_units",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_repr",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_repr",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_repr",
+          "var_location": "job_fun",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_repr",
+          "var_location": "s",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_repr",
+          "var_location": "s2",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_repr",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_repr.<locals>.job_fun",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string",
+          "var_location": "job_fun",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string",
+          "var_location": "s",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string.<locals>.job_fun",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string_functools_partial_job_func",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string_functools_partial_job_func",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string_functools_partial_job_func",
+          "var_location": "job_fun",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string_functools_partial_job_func",
+          "var_location": "job_str",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string_functools_partial_job_func",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string_functools_partial_job_func.<locals>.job_fun",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string_functools_partial_job_func.<locals>.job_fun",
+          "var_location": "arg",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string_lambda_job_func",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string_lambda_job_func",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_to_string_lambda_job_func",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_until_time",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_until_time",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_until_time",
+          "var_location": "m",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_until_time",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_until_time",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_weekday_at_todady",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_weekday_at_todady",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_weekday_at_todady",
+          "var_location": "job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_weekday_at_todady",
+          "var_location": "mock_job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "SchedulerTests.test_weekday_at_todady",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "make_mock_job",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "make_mock_job",
+          "var_location": "job",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "make_mock_job",
+          "var_location": "name",
+          "inferred_types": [
+            "builtins.str"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__enter__",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__enter__",
+          "var_location": "MockDate",
+          "inferred_types": [
+            "builtins.type[test_schedule.mock_datetime.__enter__.MockDate]"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__enter__",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__enter__.<locals>.MockDate.now",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__enter__.<locals>.MockDate.now",
+          "var_location": "cls",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__enter__.<locals>.MockDate.today",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__enter__.<locals>.MockDate.today",
+          "var_location": "cls",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__exit__",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__exit__",
+          "var_location": "args",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__exit__",
+          "var_location": "kwargs",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__exit__",
+          "var_location": "self",
+          "inferred_types": [
+            "test_schedule.mock_datetime"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__exit__",
+          "var_location": "self.original_datetime",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__init__",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__init__",
+          "var_location": "day",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__init__",
+          "var_location": "hour",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__init__",
+          "var_location": "minute",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__init__",
+          "var_location": "month",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__init__",
+          "var_location": "second",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__init__",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "test_schedule",
+          "lexical_scope": "mock_datetime.__init__",
+          "var_location": "year",
+          "inferred_types": [],
+          "has_open_boundary": true
+        }
+      ]
+    },
+    {
+      "project_id": 48,
+      "project_name": "pickledb",
+      "records": [
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__delitem__",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__delitem__",
+          "var_location": "key",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__delitem__",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__getitem__",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__getitem__",
+          "var_location": "item",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__getitem__",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__init__",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__init__",
+          "var_location": "auto_dump",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__init__",
+          "var_location": "location",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__init__",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__init__",
+          "var_location": "sig",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__setitem__",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__setitem__",
+          "var_location": "key",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__setitem__",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.__setitem__",
+          "var_location": "value",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB._autodumpdb",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB._autodumpdb",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB._loaddb",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB._loaddb",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.append",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.append",
+          "var_location": "key",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.append",
+          "var_location": "more",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.append",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.append",
+          "var_location": "tmp",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dadd",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dadd",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dadd",
+          "var_location": "pair",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dadd",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dcreate",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType",
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dcreate",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dcreate",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.deldb",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.deldb",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dexists",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dexists",
+          "var_location": "key",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dexists",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dexists",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dget",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dget",
+          "var_location": "key",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dget",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dget",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dgetall",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dgetall",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dgetall",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dkeys",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dkeys",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dkeys",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dmerge",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dmerge",
+          "var_location": "first",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dmerge",
+          "var_location": "name1",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dmerge",
+          "var_location": "name2",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dmerge",
+          "var_location": "second",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dmerge",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dpop",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dpop",
+          "var_location": "key",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dpop",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dpop",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dpop",
+          "var_location": "value",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.drem",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.drem",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.drem",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dump",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dump",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dvals",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dvals",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.dvals",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.exists",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.exists",
+          "var_location": "key",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.exists",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.get",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType",
+            "builtins.bool"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.get",
+          "var_location": "key",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.get",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.getall",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.getall",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.ladd",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.ladd",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.ladd",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.ladd",
+          "var_location": "value",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lappend",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lappend",
+          "var_location": "more",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lappend",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lappend",
+          "var_location": "pos",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lappend",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lappend",
+          "var_location": "tmp",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lcreate",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType",
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lcreate",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lcreate",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lexists",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lexists",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lexists",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lexists",
+          "var_location": "value",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lextend",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lextend",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lextend",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lextend",
+          "var_location": "seq",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lget",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lget",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lget",
+          "var_location": "pos",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lget",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lgetall",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lgetall",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lgetall",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.llen",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.llen",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.llen",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.load",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.load",
+          "var_location": "auto_dump",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.load",
+          "var_location": "location",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.load",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lpop",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lpop",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lpop",
+          "var_location": "pos",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lpop",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lpop",
+          "var_location": "value",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lrange",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lrange",
+          "var_location": "end",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lrange",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lrange",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lrange",
+          "var_location": "start",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lremlist",
+          "var_location": "<return>",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lremlist",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lremlist",
+          "var_location": "number",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lremlist",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lremvalue",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lremvalue",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lremvalue",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.lremvalue",
+          "var_location": "value",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.rem",
+          "var_location": "<return>",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.rem",
+          "var_location": "key",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.rem",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.set",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType",
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.set",
+          "var_location": "key",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.set",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.set",
+          "var_location": "value",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.set_sigterm_handler",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.set_sigterm_handler",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.set_sigterm_handler",
+          "var_location": "sigterm_handler",
+          "inferred_types": [
+            "typing.Callable"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.set_sigterm_handler.<locals>.sigterm_handler",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.set_sigterm_handler.<locals>.sigterm_handler",
+          "var_location": "args",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.set_sigterm_handler.<locals>.sigterm_handler",
+          "var_location": "kwargs",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.totalkeys",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.totalkeys",
+          "var_location": "name",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.totalkeys",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "PickleDB.totalkeys",
+          "var_location": "total",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "load",
+          "var_location": "<return>",
+          "inferred_types": [
+            "pickledb.PickleDB"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "load",
+          "var_location": "auto_dump",
+          "inferred_types": [
+            "builtins.bool"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "load",
+          "var_location": "location",
+          "inferred_types": [
+            "builtins.str"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "pickledb",
+          "lexical_scope": "load",
+          "var_location": "sig",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_append",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_append",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_append",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_append",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_dexists",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_dexists",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_dexists",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_dexists",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_exists",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_exists",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_exists",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_exists",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_get",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_get",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_get",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_get",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_getall",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_getall",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_getall",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_getall",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_getall",
+          "var_location": "y",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_lexists",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_lexists",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_lexists",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_lexists",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_load",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_load",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_load",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_load",
+          "var_location": "x",
+          "inferred_types": [
+            "pickledb.PickleDB"
+          ],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_lrange",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_lrange",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_lrange",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_lrange",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_dexists",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_dexists",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_dexists",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_dexists",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_exists",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_exists",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_exists",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_exists",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_lexists",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_lexists",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_lexists",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_not_lexists",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_rem",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_rem",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_rem",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_rem",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_set",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_set",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_set",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_set",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_sugar_get",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_sugar_get",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_sugar_get",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_sugar_get",
+          "var_location": "x",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_sugar_rem",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_sugar_rem",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_sugar_rem",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_sugar_set",
+          "var_location": "<return>",
+          "inferred_types": [
+            "NoneType"
+          ],
+          "has_open_boundary": false
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_sugar_set",
+          "var_location": "AssertionError",
+          "inferred_types": [],
+          "has_open_boundary": true
+        },
+        {
+          "module": "tests",
+          "lexical_scope": "TestClass.test_sugar_set",
+          "var_location": "self",
+          "inferred_types": [],
+          "has_open_boundary": true
+        }
+      ]
+    }
+  ]
+}

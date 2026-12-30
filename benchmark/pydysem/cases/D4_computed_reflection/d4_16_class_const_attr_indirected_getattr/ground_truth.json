@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_16_class_const_attr_indirected_getattr",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "django",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 88,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.clean_entity",
+      "cleaners.CleanerHub.clean_iban_account"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.clean_entity"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.clean_entity",
+      "cleaners.CleanerHub.clean_card_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "cleaners",
+      "scope": "CleanerHub.clean_iban_account",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "clean_entity",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "cleaners",
+      "scope": "CleanerHub.clean_iban_account",
+      "var": "raw",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "cleaners",
+      "scope": "CleanerHub.clean_iban_account",
+      "var": "self",
+      "types": [
+        "cleaners.CleanerHub"
+      ]
+    }
+  ]
+}

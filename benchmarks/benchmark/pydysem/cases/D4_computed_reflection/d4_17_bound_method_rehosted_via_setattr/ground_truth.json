@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_17_bound_method_rehosted_via_setattr",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "pytest",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "plugins.MetricsPlugin.on_finish"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.mount_event"
+    ],
+    [
+      "main.entry",
+      "plugins.MetricsPlugin.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "plugins.DisabledDecoyPlugin.on_finish"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "plugins",
+      "scope": "MetricsPlugin.on_finish",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "host",
+      "types": [
+        "plugins.EventHost"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "mount_event",
+      "var": "bm",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "mount_event",
+      "var": "ev",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

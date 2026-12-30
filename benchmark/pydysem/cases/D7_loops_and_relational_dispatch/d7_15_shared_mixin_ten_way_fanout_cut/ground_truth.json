@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_15_shared_mixin_ten_way_fanout_cut",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "graphene",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 715,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "nodes.WireMixin.dump",
+      "nodes.OrderNode.encode_body"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "nodes.inspect_node"
+    ],
+    [
+      "nodes.inspect_node",
+      "nodes.WireMixin.dump"
+    ],
+    [
+      "nodes.inspect_node",
+      "nodes.WireMixin.tag_only"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "nodes.WireMixin.dump",
+      "nodes.UserDecoyNode.encode_body"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "nodes",
+      "scope": "OrderNode.encode_body",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "nodes",
+      "scope": "WireMixin.dump",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "nodes",
+      "scope": "WireMixin.tag_only",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "nodes",
+      "scope": "inspect_node",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

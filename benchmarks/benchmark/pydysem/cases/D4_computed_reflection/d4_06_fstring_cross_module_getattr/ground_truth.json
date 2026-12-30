@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_06_fstring_cross_module_getattr",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "thefuck",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 63,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.dispatch_rule",
+      "rules_mod.match_git_rebase"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.dispatch_rule"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.dispatch_rule",
+      "rules_mod.match_npm_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "dispatch_rule",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "rules_mod",
+      "scope": "match_git_rebase",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "dispatch_rule",
+      "var": "cmd",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "dispatch_rule",
+      "var": "fn",
+      "types": [
+        "typing.Callable"
+      ]
+    }
+  ]
+}

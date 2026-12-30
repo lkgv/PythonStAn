@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_14_str_join_lifecycle_hook_call",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "fastapi",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 1007,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.emit_lifecycle",
+      "lifecycle.LifecycleBus.on_worker_ready"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.emit_lifecycle"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.emit_lifecycle",
+      "lifecycle.LifecycleBus.on_worker_crash_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "lifecycle",
+      "scope": "LifecycleBus.on_worker_ready",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "emit_lifecycle",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "lifecycle",
+      "scope": "LifecycleBus.on_worker_ready",
+      "var": "pid",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "lifecycle",
+      "scope": "LifecycleBus.on_worker_ready",
+      "var": "self",
+      "types": [
+        "lifecycle.LifecycleBus"
+      ]
+    }
+  ]
+}

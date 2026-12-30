@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_12_try_except_rollback_strong_restore",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "sqlalchemy",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 999,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.commit_out",
+      "writers.JournalSafeWriter.flush"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.commit_out"
+    ],
+    [
+      "main.entry",
+      "writers.TxSession.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.commit_out",
+      "writers.UnsafeFastWriter.flush"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "commit_out",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "writers",
+      "scope": "JournalSafeWriter.flush",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "commit_out",
+      "var": "sess",
+      "types": [
+        "writers.TxSession"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "sess",
+      "types": [
+        "writers.TxSession"
+      ]
+    }
+  ]
+}

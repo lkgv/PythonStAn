@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_17_is_none_lazy_init_idempotent",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "django",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 606,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "pool.Pool.borrow",
+      "pool.LiveConn.checkout"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "pool.Pool.__init__"
+    ],
+    [
+      "main.entry",
+      "pool.Pool.borrow"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "pool.Pool.borrow",
+      "pool.panic_uninitialized_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "pool",
+      "scope": "LiveConn.checkout",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "pool",
+      "scope": "Pool.borrow",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "p",
+      "types": [
+        "pool.Pool"
+      ]
+    },
+    {
+      "module": "pool",
+      "scope": "LiveConn.checkout",
+      "var": "self",
+      "types": [
+        "pool.LiveConn"
+      ]
+    }
+  ]
+}

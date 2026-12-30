@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_11_django_settings_import_string",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "django",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 206,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.authenticate_req",
+      "auth_ext.OidcBackend.check_cred"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.authenticate_req",
+      "main.import_string"
+    ],
+    [
+      "main.entry",
+      "main.authenticate_req"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.authenticate_req",
+      "auth_ext.LdapDecoyBackend.check_cred"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "auth_ext",
+      "scope": "OidcBackend.check_cred",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "authenticate_req",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "auth_ext",
+      "scope": "OidcBackend.check_cred",
+      "var": "self",
+      "types": [
+        "auth_ext.OidcBackend"
+      ]
+    },
+    {
+      "module": "auth_ext",
+      "scope": "OidcBackend.check_cred",
+      "var": "tok",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

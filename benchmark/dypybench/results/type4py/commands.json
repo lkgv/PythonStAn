@@ -1,0 +1,40 @@
+{
+  "server_argv": [
+    "docker",
+    "run",
+    "--pull=never",
+    "--rm",
+    "--network",
+    "none",
+    "--cpus",
+    "2",
+    "--memory",
+    "4g",
+    "--pids-limit",
+    "128",
+    "--name",
+    "pythonstan_type4py_baseline",
+    "-d",
+    "ghcr.io/saltudelft/type4py@sha256:eedf93249cb7a621c664ec984fd1a327d406fd0d47088e65f2fdaacfa7e5edf4"
+  ],
+  "per_file_argv": [
+    "timeout",
+    "-k",
+    "2",
+    "25",
+    "docker",
+    "exec",
+    "-i",
+    "pythonstan_type4py_baseline",
+    "python",
+    "-c",
+    "import json,sys,urllib.error,urllib.request\nreq = urllib.request.Request('http://127.0.0.1:5010/api/predict?tc=0',\n                             data=sys.stdin.buffer.read(),\n                             headers={'Content-Type':'text/plain'})\ntry:\n    with urllib.request.urlopen(req,timeout=20) as reply:\n        sys.stdout.buffer.write(reply.read())\nexcept urllib.error.HTTPError as error:\n    sys.stdout.buffer.write(error.read())\n    print(error, file=sys.stderr)\n    raise SystemExit(1)\n"
+  ],
+  "input": "Read-only staged source piped as UTF-8 REST data",
+  "project_ids": [
+    4,
+    22,
+    48
+  ],
+  "parallel_requests": 2
+}

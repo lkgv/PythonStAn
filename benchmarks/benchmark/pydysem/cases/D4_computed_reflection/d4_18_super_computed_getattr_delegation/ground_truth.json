@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_18_super_computed_getattr_delegation",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "django",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 77,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "forms.SubForm.check",
+      "forms.BaseForm.validate_tax_id"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "forms.SubForm.check"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "forms.SubForm.check",
+      "forms.BaseForm.validate_zip_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "forms",
+      "scope": "BaseForm.validate_tax_id",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "forms",
+      "scope": "SubForm.check",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "forms",
+      "scope": "BaseForm.validate_tax_id",
+      "var": "s",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "forms",
+      "scope": "BaseForm.validate_tax_id",
+      "var": "self",
+      "types": [
+        "forms.SubForm"
+      ]
+    }
+  ]
+}

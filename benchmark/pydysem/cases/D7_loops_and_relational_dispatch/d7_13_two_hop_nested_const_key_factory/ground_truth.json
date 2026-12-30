@@ -1,0 +1,94 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_13_two_hop_nested_const_key_factory",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "arrow",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 4430,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.dial",
+      "endpoints.EuQuicEndpoint.open"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "endpoints.resolve_ep",
+      "endpoints.select_region"
+    ],
+    [
+      "main.dial",
+      "endpoints.resolve_ep"
+    ],
+    [
+      "main.entry",
+      "endpoints.resolve_ep"
+    ],
+    [
+      "main.entry",
+      "main.dial"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.dial",
+      "endpoints.UsQuicDecoy.open"
+    ],
+    [
+      "main.dial",
+      "endpoints.EuTcpDecoy.open"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "endpoints",
+      "scope": "EuQuicEndpoint.open",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "endpoints",
+      "scope": "resolve_ep",
+      "var": "<return>",
+      "types": [
+        "endpoints.EuQuicEndpoint",
+        "endpoints.EuTcpDecoy"
+      ]
+    },
+    {
+      "module": "endpoints",
+      "scope": "select_region",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "dial",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

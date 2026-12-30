@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_16_dict_subclass_dunder_missing_lazy",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "collections",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 62,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.dispatch_key",
+      "routes.RouteTable.__missing__"
+    ],
+    [
+      "main.dispatch_key",
+      "routes.LazyQuotaHandler.run"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.dispatch_key"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.dispatch_key",
+      "routes.StaticDecoyHandler.run"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "dispatch_key",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "routes",
+      "scope": "LazyQuotaHandler.run",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "routes",
+      "scope": "RouteTable.__missing__",
+      "var": "<return>",
+      "types": [
+        "routes.LazyQuotaHandler"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "dispatch_key",
+      "var": "cost",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

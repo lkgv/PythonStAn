@@ -1,0 +1,93 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_05_context_window_policy_swap",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "pytest",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 1,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "policy_win.SecurityHolder.verify",
+      "policy_win.ElevatedSudoPolicy.check_access"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "policy_win.SandboxContext.__enter__"
+    ],
+    [
+      "main.entry",
+      "policy_win.SandboxContext.__exit__"
+    ],
+    [
+      "main.entry",
+      "policy_win.SandboxContext.__init__"
+    ],
+    [
+      "main.entry",
+      "policy_win.SecurityHolder.__init__"
+    ],
+    [
+      "main.entry",
+      "policy_win.SecurityHolder.verify"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "policy_win.SecurityHolder.verify",
+      "policy_win.DefaultDenyPolicy.check_access"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "policy_win",
+      "scope": "ElevatedSudoPolicy.check_access",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "policy_win",
+      "scope": "SandboxContext.__enter__",
+      "var": "<return>",
+      "types": [
+        "policy_win.SecurityHolder"
+      ]
+    },
+    {
+      "module": "policy_win",
+      "scope": "SandboxContext.__exit__",
+      "var": "<return>",
+      "types": [
+        "builtins.bool"
+      ]
+    },
+    {
+      "module": "policy_win",
+      "scope": "SecurityHolder.verify",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_07_data_desc_overrides_inst_dict",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "cpython",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "descs.EnforcedDataDesc.__get__"
+    ],
+    [
+      "main.entry",
+      "descs.verified_op"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "descs.Host",
+      "descs.EnforcedDataDesc.__init__"
+    ],
+    [
+      "main.entry",
+      "descs.Host.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "descs.inst_dict_decoy_fn"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "descs",
+      "scope": "EnforcedDataDesc.__get__",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "descs",
+      "scope": "verified_op",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "descs",
+      "scope": "EnforcedDataDesc.__get__",
+      "var": "inst",
+      "types": [
+        "descs.Host"
+      ]
+    },
+    {
+      "module": "descs",
+      "scope": "EnforcedDataDesc.__get__",
+      "var": "self",
+      "types": [
+        "descs.EnforcedDataDesc"
+      ]
+    }
+  ]
+}

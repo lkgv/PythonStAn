@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_15_exact_type_is_rejects_subclass",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "sqlalchemy",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 810,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run_query",
+      "queries.CachedSubQuery.fetch_fast"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_query"
+    ],
+    [
+      "main.entry",
+      "queries.QuerySlot.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run_query",
+      "queries.BaseQuery.fetch_slow_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_query",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "queries",
+      "scope": "CachedSubQuery.fetch_fast",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_query",
+      "var": "q",
+      "types": [
+        "queries.CachedSubQuery"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_query",
+      "var": "slot",
+      "types": [
+        "queries.QuerySlot"
+      ]
+    }
+  ]
+}

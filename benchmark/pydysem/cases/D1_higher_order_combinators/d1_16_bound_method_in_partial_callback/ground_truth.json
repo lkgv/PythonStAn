@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_16_bound_method_in_partial_callback",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "django",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.fire_cb",
+      "tx.OrderSvc._commit"
+    ],
+    [
+      "tx.OrderSvc._commit",
+      "tx.TxEngine.flush"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.fire_cb"
+    ],
+    [
+      "main.entry",
+      "tx.OrderSvc.make_hook"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "tx.OrderSvc._commit",
+      "tx.RollbackDecoy.flush"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "fire_cb",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "tx",
+      "scope": "OrderSvc._commit",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "tx",
+      "scope": "TxEngine.flush",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "svc",
+      "types": [
+        "tx.OrderSvc"
+      ]
+    }
+  ]
+}

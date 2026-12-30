@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_12_runtime_class_attr_method_bind",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "geopy",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 42,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "client.signed_send"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "client.ApiClient.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "client.unsigned_send_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "client",
+      "scope": "signed_send",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "client",
+      "scope": "ApiClient.__init__",
+      "var": "prefix",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "client",
+      "scope": "ApiClient.__init__",
+      "var": "self",
+      "types": [
+        "client.ApiClient"
+      ]
+    },
+    {
+      "module": "client",
+      "scope": "signed_send",
+      "var": "payload",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_08_loop_setdefault_bucket_partials",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "werkzeug",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "buckets_mod.emit",
+      "buckets_mod.AuditHook.record"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "buckets_mod.build_buckets"
+    ],
+    [
+      "main.entry",
+      "main.fire_auth"
+    ],
+    [
+      "main.fire_auth",
+      "buckets_mod.emit"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "buckets_mod.emit",
+      "buckets_mod.BillingDecoyHook.record"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "buckets_mod",
+      "scope": "AuditHook.record",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "buckets_mod",
+      "scope": "build_buckets",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "buckets_mod",
+      "scope": "emit",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "fire_auth",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

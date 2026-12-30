@@ -1,0 +1,86 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_16_multi_caller_service_locator_iso",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "supervisor",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 250,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.billing_flow",
+      "locator.LedgerDaemon.charge"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.billing_flow",
+      "locator.resolve"
+    ],
+    [
+      "main.entry",
+      "locator.resolve"
+    ],
+    [
+      "main.entry",
+      "main.billing_flow"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.billing_flow",
+      "locator.SmtpDecoyDaemon.charge"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "locator",
+      "scope": "LedgerDaemon.charge",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "locator",
+      "scope": "resolve",
+      "var": "<return>",
+      "types": [
+        "locator.LedgerDaemon",
+        "locator.SmtpDecoyDaemon"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "billing_flow",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "locator",
+      "scope": "LedgerDaemon.charge",
+      "var": "amount",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_09_kwargs_merge_override_splat",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "fastapi",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 911,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "hooks.run_endpoint",
+      "hooks.OAuthHook.verify"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "hooks.run_endpoint"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "hooks.run_endpoint",
+      "hooks.BasicDecoyHook.verify"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "hooks",
+      "scope": "OAuthHook.verify",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "hooks",
+      "scope": "run_endpoint",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "hooks",
+      "scope": "OAuthHook.verify",
+      "var": "self",
+      "types": [
+        "hooks.OAuthHook"
+      ]
+    },
+    {
+      "module": "hooks",
+      "scope": "OAuthHook.verify",
+      "var": "uid",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

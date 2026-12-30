@@ -1,0 +1,78 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_15_mopsa_subclass_radd_priority",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "MOPSA",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 130,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "units.SubUnit.__radd__"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "units.BaseUnit.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "units.BaseUnit.__add__"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "units",
+      "scope": "SubUnit.__radd__",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "a",
+      "types": [
+        "units.BaseUnit"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "b",
+      "types": [
+        "units.SubUnit"
+      ]
+    },
+    {
+      "module": "units",
+      "scope": "BaseUnit.__init__",
+      "var": "self",
+      "types": [
+        "units.BaseUnit",
+        "units.SubUnit"
+      ]
+    }
+  ]
+}

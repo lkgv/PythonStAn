@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_12_comprehension_isinstance_sieve",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "pydantic",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 88,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.save_valid",
+      "records_sieve.ValidRecord.persist"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.save_valid"
+    ],
+    [
+      "main.save_valid",
+      "records_sieve.filter_batch"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.save_valid",
+      "records_sieve.CorruptDecoyRecord.persist"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "save_valid",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "records_sieve",
+      "scope": "ValidRecord.persist",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "records_sieve",
+      "scope": "filter_batch",
+      "var": "<return>",
+      "types": [
+        "builtins.list"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "batch",
+      "types": [
+        "builtins.tuple"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_01_higher_order_cb_anchor",
+  "category": "D1",
+  "tier": "anchor",
+  "provenance_project": "builtins",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 379,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "kernels.run_once",
+      "kernels.fast_hash"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "kernels.run_once"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "kernels.run_once",
+      "kernels.slow_hash_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "kernels",
+      "scope": "fast_hash",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "kernels",
+      "scope": "run_once",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "kernels",
+      "scope": "fast_hash",
+      "var": "base",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "kernels",
+      "scope": "fast_hash",
+      "var": "val",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

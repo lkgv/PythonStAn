@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_04_toml_dotted_pep562_factory",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "pytest",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 8080,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "gw.HttpGw.serve"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.load"
+    ],
+    [
+      "main.load",
+      "gw.Factory.build"
+    ],
+    [
+      "main.load",
+      "lazy_gw.__getattr__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "gw.GrpcDecoyGw.serve"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "gw",
+      "scope": "Factory.build",
+      "var": "<return>",
+      "types": [
+        "gw.HttpGw"
+      ]
+    },
+    {
+      "module": "gw",
+      "scope": "HttpGw.serve",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "load",
+      "var": "<return>",
+      "types": [
+        "gw.HttpGw"
+      ]
+    },
+    {
+      "module": "gw",
+      "scope": "HttpGw.serve",
+      "var": "self",
+      "types": [
+        "gw.HttpGw"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_23_while_tagged_queue_relational_pop",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "celery",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 723,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.consume_pay",
+      "queues.PayJob.settle_funds"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.consume_pay",
+      "queues.fetch_job"
+    ],
+    [
+      "main.entry",
+      "main.consume_pay"
+    ],
+    [
+      "main.entry",
+      "queues.build_index"
+    ],
+    [
+      "main.entry",
+      "queues.fetch_job"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.consume_pay",
+      "queues.NotifyDecoyJob.settle_funds"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "consume_pay",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "queues",
+      "scope": "PayJob.settle_funds",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "queues",
+      "scope": "build_index",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "queues",
+      "scope": "fetch_job",
+      "var": "<return>",
+      "types": [
+        "queues.NotifyDecoyJob",
+        "queues.PayJob"
+      ]
+    }
+  ]
+}

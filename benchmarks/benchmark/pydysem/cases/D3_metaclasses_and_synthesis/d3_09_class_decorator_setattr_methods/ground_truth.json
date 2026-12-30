@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_09_class_decorator_setattr_methods",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "dataclasses",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "packers.msgpack_pack_impl"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "packers",
+      "packers.attach_ops"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "packers.xml_pack_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "packers",
+      "scope": "msgpack_pack_impl",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "c",
+      "types": [
+        "packers.WireCodec"
+      ]
+    },
+    {
+      "module": "packers",
+      "scope": "attach_ops",
+      "var": "op_name",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "packers",
+      "scope": "msgpack_pack_impl",
+      "var": "self",
+      "types": [
+        "packers.WireCodec"
+      ]
+    }
+  ]
+}

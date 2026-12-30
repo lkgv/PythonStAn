@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "timeout",
+    "-k",
+    "3",
+    "60",
+    "prlimit",
+    "--as=2147483648",
+    "--",
+    "/home/yanggw2022/anaconda3/envs/pythonstan-reconstruction/bin/python",
+    "/tmp/pythonstan-stage1.TdRIRIGw/baselines/pycg_guard.py",
+    "/mnt/data_big/DyPyBench-main/pythonstan_v2_inputs/projects/project48",
+    "--package",
+    "/mnt/data_big/DyPyBench-main/pythonstan_v2_inputs/projects/project48",
+    "--output",
+    "/tmp/pythonstan-stage1.TdRIRIGw/baselines/pycg_cohort/project48/adjacency.json",
+    "/mnt/data_big/DyPyBench-main/pythonstan_v2_inputs/projects/project48/pickledb.py",
+    "/mnt/data_big/DyPyBench-main/pythonstan_v2_inputs/projects/project48/setup.py",
+    "/mnt/data_big/DyPyBench-main/pythonstan_v2_inputs/projects/project48/tests.py"
+  ],
+  "cwd": "/tmp/pythonstan-stage1.TdRIRIGw/baselines/pycg_cohort/project48",
+  "env_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "PYTHONPATH": "/tmp/pythonstan-stage1.TdRIRIGw/baselines/pycg"
+  }
+}

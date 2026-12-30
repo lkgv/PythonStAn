@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_05_nested_double_partial",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "toolz",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 68,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "signers.exec_job",
+      "signers.BatchSigner.sign"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.fire_stage"
+    ],
+    [
+      "main.fire_stage",
+      "signers.exec_job"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "signers.exec_job",
+      "signers.NullDecoySigner.sign"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "fire_stage",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "signers",
+      "scope": "BatchSigner.sign",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "signers",
+      "scope": "exec_job",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "fire_stage",
+      "var": "item",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

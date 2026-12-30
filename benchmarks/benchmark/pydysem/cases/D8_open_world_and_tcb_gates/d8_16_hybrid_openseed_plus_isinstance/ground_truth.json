@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_16_hybrid_openseed_plus_isinstance",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "fastapi",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 816,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run_async_io",
+      "io_drivers.AsyncUvicornTransport.send"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_async_io"
+    ],
+    [
+      "main.run_async_io",
+      "main.load_driver"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run_async_io",
+      "io_drivers.SyncWsgiDecoy.send"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "io_drivers",
+      "scope": "AsyncUvicornTransport.send",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "load_driver",
+      "var": "<return>",
+      "types": [
+        "io_drivers.AsyncUvicornTransport"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_async_io",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "io_drivers",
+      "scope": "AsyncUvicornTransport.send",
+      "var": "self",
+      "types": [
+        "io_drivers.AsyncUvicornTransport"
+      ]
+    }
+  ]
+}

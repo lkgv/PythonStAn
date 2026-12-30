@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_10_declarative_field_extraction_meta",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "wtforms",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 56,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "forms.SignupForm.clean",
+      "forms.EmailField.run_clean"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "forms",
+      "forms.FormMeta.__new__"
+    ],
+    [
+      "main.entry",
+      "forms.SignupForm.clean"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "forms.SignupForm.clean",
+      "forms.UnusedFaxDecoy.run_clean"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "forms",
+      "scope": "EmailField.run_clean",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "forms",
+      "scope": "FormMeta.__new__",
+      "var": "<return>",
+      "types": [
+        "forms.FormMeta"
+      ]
+    },
+    {
+      "module": "forms",
+      "scope": "SignupForm.clean",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "forms",
+      "scope": "EmailField.run_clean",
+      "var": "s",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

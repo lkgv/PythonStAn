@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_09_while_quorum_step_convergence",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "celery",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 900,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.commit_round",
+      "quorum.LeaderState.replicate"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.commit_round"
+    ],
+    [
+      "main.entry",
+      "quorum.run_election"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.commit_round",
+      "quorum.CandidateDecoyState.replicate"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "commit_round",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "quorum",
+      "scope": "LeaderState.replicate",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "quorum",
+      "scope": "run_election",
+      "var": "<return>",
+      "types": [
+        "quorum.RaftHolder"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "commit_round",
+      "var": "holder",
+      "types": [
+        "quorum.RaftHolder"
+      ]
+    }
+  ]
+}

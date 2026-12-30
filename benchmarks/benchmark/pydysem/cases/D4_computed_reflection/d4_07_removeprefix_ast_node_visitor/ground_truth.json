@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_07_removeprefix_ast_node_visitor",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "ast",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 150,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.eval_node",
+      "visitors.ExprEvaluator.visit_call_expr"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.eval_node"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.eval_node",
+      "visitors.ExprEvaluator.visit_assign_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "eval_node",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "visitors",
+      "scope": "ExprEvaluator.visit_call_expr",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "ev",
+      "types": [
+        "visitors.ExprEvaluator"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "eval_node",
+      "var": "ev",
+      "types": [
+        "visitors.ExprEvaluator"
+      ]
+    }
+  ]
+}

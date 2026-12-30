@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_04_asynccontextmanager_lifespan",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "fastapi",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 77,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.serve_once",
+      "lifespan.LiveAsyncEngine.query_rows"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.serve_once"
+    ],
+    [
+      "main.serve_once",
+      "lifespan.open_lifespan"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.serve_once",
+      "lifespan.MockDecoyEngine.query_rows"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "lifespan",
+      "scope": "LiveAsyncEngine.query_rows",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "serve_once",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "lifespan",
+      "scope": "LiveAsyncEngine.query_rows",
+      "var": "self",
+      "types": [
+        "lifespan.LiveAsyncEngine"
+      ]
+    },
+    {
+      "module": "lifespan",
+      "scope": "open_lifespan",
+      "var": "eng",
+      "types": [
+        "lifespan.LiveAsyncEngine"
+      ]
+    }
+  ]
+}

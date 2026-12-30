@@ -1,0 +1,89 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_17_contains_iter_eq_protocol_fallback",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "MOPSA",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 111,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.verify_in",
+      "tokens.StreamBox.__iter__"
+    ],
+    [
+      "main.verify_in",
+      "tokens.SignedTok.__eq__"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.verify_in"
+    ],
+    [
+      "main.entry",
+      "tokens.SignedTok.__init__"
+    ],
+    [
+      "main.entry",
+      "tokens.StreamBox.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.verify_in",
+      "tokens.DeadContainsDecoy.check"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "verify_in",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "tokens",
+      "scope": "SignedTok.__eq__",
+      "var": "<return>",
+      "types": [
+        "builtins.bool"
+      ]
+    },
+    {
+      "module": "tokens",
+      "scope": "StreamBox.__iter__",
+      "var": "<return>",
+      "types": [
+        "builtins.tuple_iterator"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "box",
+      "types": [
+        "tokens.StreamBox"
+      ]
+    }
+  ]
+}

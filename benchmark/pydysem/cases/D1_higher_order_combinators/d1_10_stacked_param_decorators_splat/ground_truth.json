@@ -1,0 +1,101 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_10_stacked_param_decorators_splat",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "fastapi",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 50,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.wrapped_api",
+      "sinks.TraceSink.record"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main",
+      "sinks.add_offset"
+    ],
+    [
+      "main",
+      "sinks.add_offset.<locals>.dec"
+    ],
+    [
+      "main",
+      "sinks.with_sink"
+    ],
+    [
+      "main",
+      "sinks.with_sink.<locals>.dec"
+    ],
+    [
+      "main.entry",
+      "sinks.add_offset.<locals>.dec.<locals>.outer"
+    ],
+    [
+      "sinks.add_offset.<locals>.dec.<locals>.outer",
+      "sinks.with_sink.<locals>.dec.<locals>.inner"
+    ],
+    [
+      "sinks.with_sink.<locals>.dec.<locals>.inner",
+      "main.wrapped_api"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.wrapped_api",
+      "sinks.DropDecoySink.record"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "wrapped_api",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "sinks",
+      "scope": "TraceSink.record",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "sinks",
+      "scope": "add_offset",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "sinks",
+      "scope": "add_offset.<locals>.dec",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    }
+  ]
+}

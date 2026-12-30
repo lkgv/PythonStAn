@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "keyword_routes": [
+    {
+      "task_kind": "CertSynth",
+      "match_substring": "REPAIR_ROUND_1",
+      "raw_response": "{\"header_inv\": \"DictEntrySub(d, 'font', getattr(src, 'font')); DictEntrySub(d, 'fill', getattr(src, 'fill')); DictEntrySub(d, 'size', getattr(src, 'size'))\", \"post_summary\": \"DictClosedKeys(d, {'font', 'fill', 'size'})\"}"
+    },
+    {
+      "task_kind": "CertSynth",
+      "match_substring": "font",
+      "raw_response": "{\"header_inv\": \"DictEntrySub(d, 'font', getattr(src, 'font')); DictEntrySub(d, 'fill', getattr(src, 'fill'))\", \"post_summary\": \"DictClosedKeys(d, {'font', 'fill'})\"}"
+    },
+    {
+      "task_kind": "GaloisStrat",
+      "match_substring": "registry_get",
+      "raw_response": "{\"strategy\": \"ConstKey\"}"
+    },
+    {
+      "task_kind": "OpenSeed",
+      "match_substring": "BACKEND_CLS",
+      "raw_response": "{\"candidates\": [\"pkg.plugins:RedisBackend\", \"pkg.nonexistent:GhostBackend\"]}"
+    }
+  ]
+}

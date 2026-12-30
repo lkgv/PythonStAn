@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_17_class_getitem_generic_codec",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "pydantic",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 75,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "generics.BoundPacketCodec.decode",
+      "generics.JsonPayload.from_bytes"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "generics.Packet.__class_getitem__",
+      "generics.BoundPacketCodec.__init__"
+    ],
+    [
+      "main.entry",
+      "generics.BoundPacketCodec.decode"
+    ],
+    [
+      "main.entry",
+      "generics.Packet.__class_getitem__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "generics.BoundPacketCodec.decode",
+      "generics.XmlDecoyPayload.from_bytes"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "generics",
+      "scope": "BoundPacketCodec.decode",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "generics",
+      "scope": "JsonPayload.from_bytes",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "generics",
+      "scope": "Packet.__class_getitem__",
+      "var": "<return>",
+      "types": [
+        "generics.BoundPacketCodec"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "generics",
+      "scope": "BoundPacketCodec.__init__",
+      "var": "self",
+      "types": [
+        "generics.BoundPacketCodec"
+      ]
+    }
+  ]
+}

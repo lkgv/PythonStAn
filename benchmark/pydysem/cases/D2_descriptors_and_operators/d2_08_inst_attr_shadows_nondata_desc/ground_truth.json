@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_08_inst_attr_shadows_nondata_desc",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "cpython",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 70,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "nondata.LiveInstanceHook.fire"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "nondata.Controller.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "nondata.ShadowedNonDataDesc.__get__"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "nondata",
+      "scope": "LiveInstanceHook.fire",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "ctrl",
+      "types": [
+        "nondata.Controller"
+      ]
+    },
+    {
+      "module": "nondata",
+      "scope": "Controller.__init__",
+      "var": "self",
+      "types": [
+        "nondata.Controller"
+      ]
+    },
+    {
+      "module": "nondata",
+      "scope": "LiveInstanceHook.fire",
+      "var": "n",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

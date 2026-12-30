@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_22_tcb_closed_world_zero_pollution",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "TCB-Audit",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 822,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.closed_calc",
+      "mixed_ext.ExactTaxMath.compute"
+    ],
+    [
+      "main.open_hook",
+      "mixed_ext.ConfiguredPlugin.notify"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.closed_calc"
+    ],
+    [
+      "main.entry",
+      "main.open_hook"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.closed_calc",
+      "mixed_ext.ConfiguredPlugin.compute_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "closed_calc",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "open_hook",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "mixed_ext",
+      "scope": "ConfiguredPlugin.notify",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "mixed_ext",
+      "scope": "ExactTaxMath.compute",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

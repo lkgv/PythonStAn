@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_05_contextvar_scoped_set_get_reset",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "starlette",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 412,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.verify_in_task",
+      "auth_ctx.MtlsVerifier.verify"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.handle_req"
+    ],
+    [
+      "main.entry",
+      "main.verify_in_task"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.verify_in_task",
+      "auth_ctx.DefaultAnonDecoy.verify"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "auth_ctx",
+      "scope": "MtlsVerifier.verify",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "handle_req",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "verify_in_task",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "auth_ctx",
+      "scope": "MtlsVerifier.verify",
+      "var": "code",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

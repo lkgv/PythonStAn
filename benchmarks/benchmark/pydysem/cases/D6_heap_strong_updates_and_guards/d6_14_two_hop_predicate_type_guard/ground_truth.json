@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_14_two_hop_predicate_type_guard",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "fastapi",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 740,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.handle_frame",
+      "frames.MtlsFrame.open_payload"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.Holder.__init__"
+    ],
+    [
+      "main.entry",
+      "main.handle_frame"
+    ],
+    [
+      "main.handle_frame",
+      "frames.is_valid_mtls_frame"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.handle_frame",
+      "frames.PlainFrameDecoy.open_payload"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "frames",
+      "scope": "MtlsFrame.open_payload",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "frames",
+      "scope": "is_valid_mtls_frame",
+      "var": "<return>",
+      "types": [
+        "builtins.bool"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "handle_frame",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "frames",
+      "scope": "MtlsFrame.open_payload",
+      "var": "self",
+      "types": [
+        "frames.MtlsFrame"
+      ]
+    }
+  ]
+}

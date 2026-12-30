@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_10_classmethod_polymorphic_cls_new",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "arrow",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 91,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "records.BaseRec.from_wire",
+      "records.MetricRec.parse"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "records.BaseRec.from_wire"
+    ],
+    [
+      "records.BaseRec.from_wire",
+      "records.MetricRec.finish"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "records.BaseRec.from_wire",
+      "records.BaseRec.parse"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "records",
+      "scope": "BaseRec.from_wire",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "records",
+      "scope": "MetricRec.finish",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "records",
+      "scope": "MetricRec.parse",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "records",
+      "scope": "BaseRec.from_wire",
+      "var": "inst",
+      "types": [
+        "records.MetricRec"
+      ]
+    }
+  ]
+}

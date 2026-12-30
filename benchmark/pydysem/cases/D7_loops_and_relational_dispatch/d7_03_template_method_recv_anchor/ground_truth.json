@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_03_template_method_recv_anchor",
+  "category": "D7",
+  "tier": "anchor",
+  "provenance_project": "geopy",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "encoders.BaseEncoder.run",
+      "encoders.JsonEncoder.encode"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "encoders.BaseEncoder.run"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "encoders.BaseEncoder.run",
+      "encoders.XmlDecoyEncoder.encode"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "encoders",
+      "scope": "BaseEncoder.run",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "encoders",
+      "scope": "JsonEncoder.encode",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "encoders",
+      "scope": "BaseEncoder.run",
+      "var": "self",
+      "types": [
+        "encoders.JsonEncoder"
+      ]
+    },
+    {
+      "module": "encoders",
+      "scope": "BaseEncoder.run",
+      "var": "x",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

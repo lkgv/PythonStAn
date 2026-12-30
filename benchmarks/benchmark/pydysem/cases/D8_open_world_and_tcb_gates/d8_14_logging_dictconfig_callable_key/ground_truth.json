@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_14_logging_dictconfig_callable_key",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "cpython",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 821,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.emit_log",
+      "formatters.JsonLineFormatter.format_rec"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.emit_log"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.emit_log",
+      "formatters.PlainDecoyFormatter.format_rec"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "formatters",
+      "scope": "JsonLineFormatter.format_rec",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "emit_log",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "formatters",
+      "scope": "JsonLineFormatter.format_rec",
+      "var": "msg",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "formatters",
+      "scope": "JsonLineFormatter.format_rec",
+      "var": "self",
+      "types": [
+        "formatters.JsonLineFormatter"
+      ]
+    }
+  ]
+}

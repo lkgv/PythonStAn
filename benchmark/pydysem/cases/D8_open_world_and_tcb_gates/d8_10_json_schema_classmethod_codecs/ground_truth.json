@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_10_json_schema_classmethod_codecs",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "marshmallow",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 818,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.decode_row",
+      "codecs_ext.UuidCodec.deserialize"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.decode_row"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.decode_row",
+      "codecs_ext.RawBytesDecoy.deserialize"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "codecs_ext",
+      "scope": "UuidCodec.deserialize",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "decode_row",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "codecs_ext",
+      "scope": "UuidCodec.deserialize",
+      "var": "raw",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "decode_row",
+      "var": "cfg",
+      "types": [
+        "builtins.dict"
+      ]
+    }
+  ]
+}

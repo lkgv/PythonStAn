@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_07_nested_slot_dict_view_strong_kill",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "requests",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "hook_client.Client.dispatch",
+      "hook_client.SignedPreHook.run"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "hook_client.Client.__init__"
+    ],
+    [
+      "main.entry",
+      "hook_client.Client.arm_signed"
+    ],
+    [
+      "main.entry",
+      "hook_client.Client.dispatch"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "hook_client.Client.dispatch",
+      "hook_client.AnonInitDecoy.run"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "hook_client",
+      "scope": "Client.dispatch",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "hook_client",
+      "scope": "SignedPreHook.run",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "hook_client",
+      "scope": "Client.__init__",
+      "var": "self",
+      "types": [
+        "hook_client.Client"
+      ]
+    },
+    {
+      "module": "hook_client",
+      "scope": "Client.arm_signed",
+      "var": "self",
+      "types": [
+        "hook_client.Client"
+      ]
+    }
+  ]
+}

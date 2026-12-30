@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_05_metaclass_new_method_rewiring",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "wtforms",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 42,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "schema_meta.wrap_rule.<locals>.checked"
+    ],
+    [
+      "schema_meta.wrap_rule.<locals>.checked",
+      "schema_meta.InvoiceRules.rule_total"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "schema_meta",
+      "schema_meta.RuleMeta.__new__"
+    ],
+    [
+      "schema_meta.RuleMeta.__new__",
+      "schema_meta.wrap_rule"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "schema_meta.wrap_rule.<locals>.checked",
+      "schema_meta.InvoiceRules.rule_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "schema_meta",
+      "scope": "InvoiceRules.rule_total",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "schema_meta",
+      "scope": "RuleMeta.__new__",
+      "var": "<return>",
+      "types": [
+        "schema_meta.RuleMeta"
+      ]
+    },
+    {
+      "module": "schema_meta",
+      "scope": "wrap_rule",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "schema_meta",
+      "scope": "wrap_rule.<locals>.checked",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

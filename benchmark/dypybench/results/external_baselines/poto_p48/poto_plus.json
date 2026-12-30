@@ -1,0 +1,540 @@
+{
+  "types": [
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB",
+      "var_location": "key_string_error",
+      "inferred_types": [
+        "Key/name must be a string!"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.__init__",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.__init__",
+      "var_location": "sig",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB._loaddb",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.set_sigterm_handler",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.set_sigterm_handler",
+      "var_location": "sigterm_handler",
+      "inferred_types": [
+        "meta_func"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.__delitem__",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.__getitem__",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.__init__",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.__setitem__",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB._autodumpdb",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB._loaddb",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.append",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.append",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dadd",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dadd",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dcreate",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dcreate",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.deldb",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.deldb",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dexists",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dexists",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dget",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dgetall",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dkeys",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dmerge",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dmerge",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dpop",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.drem",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.drem",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dump",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dump",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.dvals",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.exists",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.exists",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.get",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.get",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.getall",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.ladd",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.ladd",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lappend",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lappend",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lcreate",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lcreate",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lexists",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lexists",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lextend",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lextend",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lget",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lgetall",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.llen",
+      "var_location": "<return>",
+      "inferred_types": [
+        "int"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.llen",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lpop",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lrange",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lremlist",
+      "var_location": "<return>",
+      "inferred_types": [
+        "int"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lremlist",
+      "var_location": "number",
+      "inferred_types": [
+        "int"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lremlist",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lremvalue",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.lremvalue",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.rem",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.rem",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.set",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.set",
+      "var_location": "<return>",
+      "inferred_types": [
+        "bool"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.set_sigterm_handler",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.totalkeys",
+      "var_location": "self",
+      "inferred_types": [
+        "PickleDB"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.totalkeys",
+      "var_location": "total",
+      "inferred_types": [
+        "int"
+      ]
+    },
+    {
+      "module": "pickledb",
+      "lexical_scope": "PickleDB.totalkeys",
+      "var_location": "<return>",
+      "inferred_types": [
+        "int"
+      ]
+    }
+  ]
+}

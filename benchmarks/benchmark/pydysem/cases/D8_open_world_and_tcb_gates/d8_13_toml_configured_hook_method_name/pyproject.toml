@@ -1,0 +1,3 @@
+[tool.runner]
+lifecycle_hook = "on_warm_start"
+hook_symbol = "service:RunnerService.on_warm_start"

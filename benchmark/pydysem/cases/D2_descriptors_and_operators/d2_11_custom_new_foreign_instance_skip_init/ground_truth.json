@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_11_custom_new_foreign_instance_skip_init",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "pathlib",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 192,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "handles.PosixHandle.read_block"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "handles.HandleFactory.__new__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "handles.HandleFactory.__init__"
+    ],
+    [
+      "main.entry",
+      "handles.WinDecoyHandle.read_block"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "handles",
+      "scope": "HandleFactory.__new__",
+      "var": "<return>",
+      "types": [
+        "handles.PosixHandle"
+      ]
+    },
+    {
+      "module": "handles",
+      "scope": "PosixHandle.read_block",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "handles",
+      "scope": "PosixHandle.read_block",
+      "var": "self",
+      "types": [
+        "handles.PosixHandle"
+      ]
+    },
+    {
+      "module": "handles",
+      "scope": "PosixHandle.read_block",
+      "var": "sz",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

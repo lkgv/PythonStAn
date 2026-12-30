@@ -1,0 +1,89 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_09_descriptor_bound_functor_chain",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "sqlalchemy",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 90,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "clauses.BoundClause.__call__",
+      "clauses.PgClauseCompiler.compile"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "clauses.ClauseDesc.__get__",
+      "clauses.BoundClause.__init__"
+    ],
+    [
+      "clauses.QueryModel",
+      "clauses.ClauseDesc.__init__"
+    ],
+    [
+      "main.entry",
+      "clauses.BoundClause.__call__"
+    ],
+    [
+      "main.entry",
+      "clauses.ClauseDesc.__get__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "clauses.BoundClause.__call__",
+      "clauses.MockClauseDecoy.compile"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "clauses",
+      "scope": "BoundClause.__call__",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "clauses",
+      "scope": "ClauseDesc.__get__",
+      "var": "<return>",
+      "types": [
+        "clauses.BoundClause"
+      ]
+    },
+    {
+      "module": "clauses",
+      "scope": "PgClauseCompiler.compile",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "clauses",
+      "scope": "BoundClause.__call__",
+      "var": "row_id",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

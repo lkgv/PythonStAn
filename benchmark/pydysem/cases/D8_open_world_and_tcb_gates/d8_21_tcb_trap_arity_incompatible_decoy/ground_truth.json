@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_21_tcb_trap_arity_incompatible_decoy",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "TCB-Audit",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 821,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run_pair",
+      "kv_writers.AuditWriter.write_kv"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_pair"
+    ],
+    [
+      "main.run_pair",
+      "main.load_writer"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run_pair",
+      "kv_writers.BrokenZeroArgDecoy.write_kv"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "kv_writers",
+      "scope": "AuditWriter.write_kv",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "load_writer",
+      "var": "<return>",
+      "types": [
+        "kv_writers.AuditWriter"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_pair",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "kv_writers",
+      "scope": "AuditWriter.write_kv",
+      "var": "k",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

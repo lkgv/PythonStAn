@@ -1,0 +1,64 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_01_importlib_const_str_anchor",
+  "category": "D8",
+  "tier": "anchor",
+  "provenance_project": "importlib",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 801,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "plugins.JsonPlugin.run"
+    ]
+  ],
+  "auxiliary_edges": [],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "plugins.XmlDecoyPlugin.run"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "plugins",
+      "scope": "JsonPlugin.run",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "inst",
+      "types": [
+        "plugins.JsonPlugin"
+      ]
+    },
+    {
+      "module": "plugins",
+      "scope": "JsonPlugin.run",
+      "var": "self",
+      "types": [
+        "plugins.JsonPlugin"
+      ]
+    }
+  ]
+}

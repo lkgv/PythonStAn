@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_18_interproc_exception_payload_callback",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "requests",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 4010,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run_client",
+      "oauth_err.refresh_oauth_grant"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_client"
+    ],
+    [
+      "main.run_client",
+      "oauth_err.check_token"
+    ],
+    [
+      "oauth_err.check_token",
+      "oauth_err.AuthError.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run_client",
+      "oauth_err.revoke_account_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_client",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "oauth_err",
+      "scope": "refresh_oauth_grant",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "oauth_err",
+      "scope": "AuthError.__init__",
+      "var": "repair_fn",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "oauth_err",
+      "scope": "AuthError.__init__",
+      "var": "self",
+      "types": [
+        "oauth_err.TokenExpiredError"
+      ]
+    }
+  ]
+}

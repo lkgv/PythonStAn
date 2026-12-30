@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_03_isinstance_positive_anchor",
+  "category": "D6",
+  "tier": "anchor",
+  "provenance_project": "builtins",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 201,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.route",
+      "events.LoginEvent.handle"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.route"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.route",
+      "events.GuestDecoyEvent.handle"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "events",
+      "scope": "LoginEvent.handle",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "route",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "events",
+      "scope": "LoginEvent.handle",
+      "var": "self",
+      "types": [
+        "events.LoginEvent"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "ev",
+      "types": [
+        "events.LoginEvent"
+      ]
+    }
+  ]
+}

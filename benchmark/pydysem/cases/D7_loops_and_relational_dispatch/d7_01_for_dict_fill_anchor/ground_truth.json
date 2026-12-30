@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_01_for_dict_fill_anchor",
+  "category": "D7",
+  "tier": "anchor",
+  "provenance_project": "builtins",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 110,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run_all",
+      "sinks.MetricSink.flush"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_all"
+    ],
+    [
+      "main.entry",
+      "sinks.build_sinks"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run_all",
+      "sinks.DeadSinkDecoy.flush"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_all",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "sinks",
+      "scope": "MetricSink.flush",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "sinks",
+      "scope": "build_sinks",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_all",
+      "var": "reg",
+      "types": [
+        "builtins.dict"
+      ]
+    }
+  ]
+}

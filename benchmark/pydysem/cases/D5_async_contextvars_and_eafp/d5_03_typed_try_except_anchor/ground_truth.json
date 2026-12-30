@@ -1,0 +1,48 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_03_typed_try_except_anchor",
+  "category": "D5",
+  "tier": "anchor",
+  "provenance_project": "urllib3",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 503,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "faults.handle_timeout_retry"
+    ]
+  ],
+  "auxiliary_edges": [],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "faults.handle_key_err_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "faults",
+      "scope": "handle_timeout_retry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

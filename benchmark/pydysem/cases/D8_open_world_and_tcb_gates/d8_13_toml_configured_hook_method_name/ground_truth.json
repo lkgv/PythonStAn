@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_13_toml_configured_hook_method_name",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "pytest",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 813,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.invoke_hook",
+      "service.RunnerService.on_warm_start"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.invoke_hook"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.invoke_hook",
+      "service.RunnerService.on_factory_reset_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "invoke_hook",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "service",
+      "scope": "RunnerService.on_warm_start",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "invoke_hook",
+      "var": "fn",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "invoke_hook",
+      "var": "mname",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

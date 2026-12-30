@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_04_set_name_slot_command",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "wtforms",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "slots.charge_stripe"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "slots.CommandSlot.__get__"
+    ],
+    [
+      "slots",
+      "slots.CommandSlot.__set_name__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "slots.dead_charge_wire"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "slots",
+      "scope": "CommandSlot.__get__",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "slots",
+      "scope": "charge_stripe",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "form",
+      "types": [
+        "slots.CheckoutForm"
+      ]
+    },
+    {
+      "module": "slots",
+      "scope": "CommandSlot.__get__",
+      "var": "inst",
+      "types": [
+        "slots.CheckoutForm"
+      ]
+    }
+  ]
+}

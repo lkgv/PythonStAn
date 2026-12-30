@@ -1,0 +1,89 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_08_post_branch_unconditional_kill",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "werkzeug",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 520,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "runners.Runner.exec_final",
+      "runners.ProdQuicDriver.transmit"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "runners.Runner.__init__"
+    ],
+    [
+      "main.entry",
+      "runners.Runner.exec_final"
+    ],
+    [
+      "main.entry",
+      "runners.Runner.upgrade_final"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "runners.Runner.exec_final",
+      "runners.DevTcpDecoy.transmit"
+    ],
+    [
+      "runners.Runner.exec_final",
+      "runners.TestUdpDecoy.transmit"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "runners",
+      "scope": "ProdQuicDriver.transmit",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "runners",
+      "scope": "Runner.exec_final",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "r",
+      "types": [
+        "runners.Runner"
+      ]
+    },
+    {
+      "module": "runners",
+      "scope": "ProdQuicDriver.transmit",
+      "var": "n",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

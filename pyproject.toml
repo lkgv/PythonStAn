@@ -1,29 +1,102 @@
-[tool.poetry]
-name = "pythonstan"
-version = "0.1.0"
-description = "Python Static Analysis"
-authors = ["Your Name <your.email@example.com>"]
-readme = "README.md"
-packages = [{include = "pythonstan"}]
-
-[tool.poetry.dependencies]
-python = "^3.10"
-pyyaml = "^6.0"
-
-[tool.poetry.group.dev.dependencies]
-pytest = "^7.3.1"
-flake8 = "^6.0.0"
-
-
-[[tool.poetry.source]]
-name = "mirrors"
-url = "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple/"
-priority = "primary"
-
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
 
-[virtualenvs]
-create = true
-in-project = true 
+[project]
+name = "pythonstan"
+version = "2.0.0"
+description = "Demand-Driven Neural-Symbolic Static Analysis Framework for Python"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+accel = ["immutables>=0.20"]
+smt = ["z3-solver>=4.12.0"]
+dev = [
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+    "types-PyYAML>=6.0.12",
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "hypothesis>=6.100.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["pythonstan*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["pythonstan", "tests", "scripts"]
+extend-exclude = ["legacy", "legacy_archive"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort import sorting
+    "B",    # flake8-bugbear (catches mutable defaults, loop var capture)
+    "C901", # McCabe cyclomatic complexity
+    "UP",   # pyupgrade modern Python 3.11+ syntax
+    "SIM",  # flake8-simplify
+    "TID",  # flake8-tidy-imports (ban relative imports)
+    "RUF",  # Ruff-specific determinism & safety rules
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.isort]
+known-first-party = ["pythonstan"]
+combine-as-imports = true
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+disallow_any_generics = true
+disallow_subclassing_any = true
+disallow_untyped_calls = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+no_implicit_reexport = true
+strict_equality = true
+files = ["pythonstan", "scripts"]
+
+[[tool.mypy.overrides]]
+module = ["immutables", "immutables.*", "z3", "z3.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "tier0: sub-2s single-module unit and boundary tests",
+    "tier1: sub-10s cross-track property and golden-probe soundness tests",
+    "tier2: sprint-end mini-ablation and real-package smoke tests",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["pythonstan"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    '\.\.\.',
+    "raise NotImplementedError",
+]

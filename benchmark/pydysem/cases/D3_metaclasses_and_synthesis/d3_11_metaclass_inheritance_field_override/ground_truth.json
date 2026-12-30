@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_11_metaclass_inheritance_field_override",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "elasticsearch-dsl",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 24,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "docs.SubDoc.tokenize",
+      "docs.NgramAnalyzer.run"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "docs",
+      "docs.DocMeta.__new__"
+    ],
+    [
+      "main.entry",
+      "docs.SubDoc.tokenize"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "docs.SubDoc.tokenize",
+      "docs.BaseSimpleDecoy.run"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "docs",
+      "scope": "DocMeta.__new__",
+      "var": "<return>",
+      "types": [
+        "docs.DocMeta"
+      ]
+    },
+    {
+      "module": "docs",
+      "scope": "NgramAnalyzer.run",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "docs",
+      "scope": "SubDoc.tokenize",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "docs",
+      "scope": "DocMeta.__new__",
+      "var": "b",
+      "types": [
+        "docs.DocMeta"
+      ]
+    }
+  ]
+}

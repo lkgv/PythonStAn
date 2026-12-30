@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_02_simple_decorator_anchor",
+  "category": "D1",
+  "tier": "anchor",
+  "provenance_project": "click",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 48,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "wrapping.audit_wrap.<locals>.wrapped"
+    ],
+    [
+      "wrapping.audit_wrap.<locals>.wrapped",
+      "main.process_order"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main",
+      "wrapping.audit_wrap"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "main.process_order"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "process_order",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "wrapping",
+      "scope": "audit_wrap",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "wrapping",
+      "scope": "audit_wrap.<locals>.wrapped",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "unit",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

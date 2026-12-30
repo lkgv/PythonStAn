@@ -1,0 +1,61 @@
+{
+  "truth_sha256": "fa65734f991e90bba8175f808655895ea89fe7cf59be66bd9c560d7c1344d786",
+  "target0_sha256": "4526da2c0aa4ef30c7fca5b1032aae12230b34e1334bdeb2c5f88ed6ed3cd9a2",
+  "type4py_sha256": "8bf5fde03a19c50a84b41f20681f1acbf667dbf11279587184bac857e96bc524",
+  "projects": [
+    {
+      "project_id": 4,
+      "project_name": "schedule",
+      "tests_executed": 38,
+      "observed_locations": 340,
+      "observed_type_pairs": 380,
+      "type4py": {
+        "covered_locations": 130,
+        "covered_type_pairs": 166,
+        "matches": 44,
+        "matches_at_covered_locations": 44
+      },
+      "target0": {
+        "covered_locations": 59,
+        "covered_type_pairs": 60,
+        "matches": 57,
+        "matches_at_covered_locations": 57
+      },
+      "common_covered": {
+        "locations": 3,
+        "type_pairs": 4,
+        "matches": {
+          "type4py": 2,
+          "target0": 1
+        }
+      }
+    },
+    {
+      "project_id": 48,
+      "project_name": "pickledb",
+      "tests_executed": 16,
+      "observed_locations": 131,
+      "observed_type_pairs": 132,
+      "type4py": {
+        "covered_locations": 71,
+        "covered_type_pairs": 72,
+        "matches": 53,
+        "matches_at_covered_locations": 53
+      },
+      "target0": {
+        "covered_locations": 35,
+        "covered_type_pairs": 36,
+        "matches": 35,
+        "matches_at_covered_locations": 35
+      },
+      "common_covered": {
+        "locations": 15,
+        "type_pairs": 16,
+        "matches": {
+          "type4py": 13,
+          "target0": 15
+        }
+      }
+    }
+  ]
+}

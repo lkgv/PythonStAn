@@ -1,0 +1,76 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_02_pep562_const_lazy_anchor",
+  "category": "D8",
+  "tier": "anchor",
+  "provenance_project": "scipy",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "lazy_api.__getattr__"
+    ],
+    [
+      "main.entry",
+      "calcs.TariffCalc.compute"
+    ]
+  ],
+  "auxiliary_edges": [],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "calcs.LegacyDecoyCalc.compute"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "calcs",
+      "scope": "TariffCalc.compute",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "calcs",
+      "scope": "TariffCalc.compute",
+      "var": "self",
+      "types": [
+        "calcs.TariffCalc"
+      ]
+    },
+    {
+      "module": "calcs",
+      "scope": "TariffCalc.compute",
+      "var": "v",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "lazy_api",
+      "scope": "__getattr__",
+      "var": "name",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

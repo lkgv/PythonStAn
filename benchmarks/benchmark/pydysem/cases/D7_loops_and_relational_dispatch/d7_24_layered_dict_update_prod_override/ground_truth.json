@@ -1,0 +1,90 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_24_layered_dict_update_prod_override",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "supervisor",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 1024,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.handle_admin",
+      "layers.HardenedProdAuth.check"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "layers.merge_layers"
+    ],
+    [
+      "main.entry",
+      "layers.select_auth"
+    ],
+    [
+      "main.entry",
+      "main.handle_admin"
+    ],
+    [
+      "main.handle_admin",
+      "layers.select_auth"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.handle_admin",
+      "layers.DebugOpenDecoy.check"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "layers",
+      "scope": "HardenedProdAuth.check",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "layers",
+      "scope": "merge_layers",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "layers",
+      "scope": "select_auth",
+      "var": "<return>",
+      "types": [
+        "layers.DebugOpenDecoy",
+        "layers.HardenedProdAuth"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "handle_admin",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

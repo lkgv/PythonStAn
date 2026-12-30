@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_02_const_key_factory_anchor",
+  "category": "D7",
+  "tier": "anchor",
+  "provenance_project": "arrow",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 5432,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run_pg",
+      "factory.PgDriver.exec_sql"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_pg"
+    ],
+    [
+      "main.run_pg",
+      "factory.make_driver"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run_pg",
+      "factory.RedisDecoyDriver.exec_sql"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "factory",
+      "scope": "PgDriver.exec_sql",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "factory",
+      "scope": "make_driver",
+      "var": "<return>",
+      "types": [
+        "factory.PgDriver"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_pg",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "factory",
+      "scope": "PgDriver.exec_sql",
+      "var": "self",
+      "types": [
+        "factory.PgDriver"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_08_star_tuple_slice_splat",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "celery",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 65,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "workers.dispatch",
+      "workers.PrimaryWorker.exec_unit"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.apply_slice",
+      "workers.dispatch"
+    ],
+    [
+      "main.entry",
+      "main.apply_slice"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "workers.dispatch",
+      "workers.BackupDecoyWorker.exec_unit"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "apply_slice",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "workers",
+      "scope": "PrimaryWorker.exec_unit",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "workers",
+      "scope": "dispatch",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "apply_slice",
+      "var": "idx",
+      "types": [
+        "builtins.slice"
+      ]
+    }
+  ]
+}

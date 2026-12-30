@@ -1,0 +1,22 @@
+{
+  "Target-1B": {
+    "cases": 160,
+    "f1_percent": 82.38636363636364,
+    "false_silences": 7,
+    "fn": 37,
+    "fp": 25,
+    "tp": 145
+  },
+  "case_score_differences": [
+    "d5_11_asyncio_gather_comprehension_fanout",
+    "d8_04_toml_dotted_pep562_factory"
+  ],
+  "routed": {
+    "cases": 160,
+    "f1_percent": 82.38636363636364,
+    "false_silences": 7,
+    "fn": 37,
+    "fp": 25,
+    "tp": 145
+  }
+}

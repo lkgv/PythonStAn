@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_02_diamond_super_mro_anchor",
+  "category": "D2",
+  "tier": "anchor",
+  "provenance_project": "django",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 80,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "mixins.LeftMixin.save",
+      "mixins.RightMixin.save"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "mixins.LeftMixin.save"
+    ],
+    [
+      "mixins.RightMixin.save",
+      "mixins.BaseDoc.save"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "mixins.LeftMixin.save",
+      "mixins.UnusedSiblingDecoy.save"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "mixins",
+      "scope": "BaseDoc.save",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "mixins",
+      "scope": "LeftMixin.save",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "mixins",
+      "scope": "RightMixin.save",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "doc",
+      "types": [
+        "mixins.OrderDoc"
+      ]
+    }
+  ]
+}

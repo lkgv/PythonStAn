@@ -1,0 +1,42 @@
+{
+  "frozen_readonly_sha256": {
+    "pythonstan/frontend/cfg_exceptions_finally.py": "c89d7ab1b21a7cbbf27485d69f9c3adea99b236be39a2163605dfe5ab4e0533a",
+    "pythonstan/frontend/cfg_loops_jumps.py": "f45607ee4e944411224ec2a47b33f3b4c414932ee74a324e406c33ecfedcda12",
+    "pythonstan/frontend/cfg_protocols_async.py": "55d282e3ad31204e891427484f5669c719cb38918be08648a00be4b6fa0ed1f1",
+    "pythonstan/frontend/cfg_stmt_lowerer.py": "78cd3ddade626eeebd6c9c2d296906a825d6a01ca17373f4f00a67f704d03cd9",
+    "pythonstan/frontend/ir_cfg_builder.py": "05a8363d6a439bc053a17f60e2ecac1630bd97539fa55a8f8f0c97e077d90b4d",
+    "pythonstan/tcb_core/global_base/incremental_solver.py": "a5be2b22ff8e22c7dad1ecfccba7b417681b921274f1a4197ad870f24fd37452",
+    "pythonstan/tcb_core/ir_nodes.py": "650afc0736aad517c6f9cfbdd7a040ba23c6164f5623e739cd8dbd23622ff076",
+    "pythonstan/tcb_core/ir_ops.py": "58d51fe14d1ce0a871a703cb741ea1de599f03d97a27d034c3e4512c6d002926",
+    "pythonstan/tcb_core/lattice/adaptive_bitset.py": "76544c6cbe40adf68023b3813f4577623d52fa47b161a418b33b0beb0dbf0ecf",
+    "pythonstan/tcb_core/lattice/intern_table.py": "3c15335e20a90035b8d714abe45c30bd9855a2f0652d22602ab3d3a902d4a875",
+    "pythonstan/tcb_core/lattice/product_lattice.py": "3975fd0dea6c7f0123adfc2478c24aa7c9103a231c238ab40d8be83668a76f63",
+    "pythonstan/tcb_core/local_refine/transfer_engine.py": "6e770016a9e3ffe5b51bcb0f1fb4745629404e3c5d3c0d1f7bd852638d294f5d",
+    "tests/golden_probes/test_probe_contextmanager_and_generators.py": "582f525d0b1961fe04798a4a3567129d9c4d0d2ae78cec335cfcca45756b1438",
+    "tests/golden_probes/test_probe_dict_identity_keys_and_live_views.py": "be63d01dbd9a30b660909a5133d2b3461060f6bacc5cf68849d4fd6f9dd847a3",
+    "tests/golden_probes/test_probe_end_to_end_global_andersen.py": "19b827d9a87cbd00ba7c5d8ccbc84ed2890065b53f4c83828e20a32d9d870aa8",
+    "tests/golden_probes/test_probe_four_stage_closed_loop.py": "4a701fd12e96ffedb2c1a4895be95bf3f2394677c05ea642b0db3fcd4db2e900",
+    "tests/golden_probes/test_probe_frontend_zero_file_drop.py": "d5256b52b682a295c171940db0a624b5b683a8d5db3e53324006da590a56853f",
+    "tests/golden_probes/test_probe_guarded_dispatch_refinement.py": "62a04a31a92b032f9dd8989c683d2cffb9dd3856004216fbcf2475434d4aebf3",
+    "tests/golden_probes/test_probe_library_entry_roots.py": "2eb582fcd0c612fb6e540848997787f7236010738727db18220e7843dc461441",
+    "tests/golden_probes/test_probe_local_ai_full_precision.py": "97dcd19ba4c43098445f47ab60774cb3fe8383220376acfdf104ba77fe9b5d86",
+    "tests/golden_probes/test_probe_oop_init_mro_super_descriptors.py": "430f9442a2fc6da9f29f4088eddb578b10d6b80908eecbb7eaf9a99b867ba114",
+    "tests/golden_probes/test_probe_pep570_wraps_partial_closure.py": "07cf21d14bc0c173363c82aa06cb07904a9ce3f82ea990f015ac038542bb7f4d",
+    "tests/golden_probes/test_probe_pkg_reexport_and_delayed_import.py": "c4d8fb8a0e1b4c4867633ef8865c69b0b8c1a4dabaf963ae66aaaece50ba3ce0"
+  },
+  "frozen_monolith_loc_allowlist": {
+    "pythonstan/tcb_core/local_refine/transfer_engine.py": {
+      "readonly_frozen": true,
+      "exempt_codes": ["LOC001", "LOC002", "TCB_CC_EXCEEDED"]
+    },
+    "pythonstan/tcb_core/global_base/incremental_solver.py": {
+      "readonly_frozen": true,
+      "exempt_codes": ["LOC001", "LOC002", "TCB_CC_EXCEEDED"]
+    },
+    "pythonstan/tcb_core/orchestrator.py": {
+      "readonly_frozen": false,
+      "max_file_loc": 1640,
+      "exempt_codes": ["LOC001"]
+    }
+  }
+}

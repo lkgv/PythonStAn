@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_03_metaclass_init_hook_anchor",
+  "category": "D3",
+  "tier": "anchor",
+  "provenance_project": "cpython",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 321,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "meta_reg.SchemaMeta.__init__",
+      "meta_reg.SchemaMeta.verify_fields"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "meta_reg",
+      "meta_reg.SchemaMeta.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "meta_reg.SchemaMeta.__init__",
+      "meta_reg.SchemaMeta.skip_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "meta_reg",
+      "scope": "SchemaMeta.__init__",
+      "var": "bases",
+      "types": [
+        "builtins.tuple"
+      ]
+    },
+    {
+      "module": "meta_reg",
+      "scope": "SchemaMeta.__init__",
+      "var": "cls",
+      "types": [
+        "meta_reg.SchemaMeta"
+      ]
+    },
+    {
+      "module": "meta_reg",
+      "scope": "SchemaMeta.__init__",
+      "var": "name",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "meta_reg",
+      "scope": "SchemaMeta.__init__",
+      "var": "ns",
+      "types": [
+        "builtins.dict"
+      ]
+    }
+  ]
+}

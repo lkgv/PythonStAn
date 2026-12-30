@@ -1,1 +1,3 @@
-from .temp_var_generator import *
+"""Shared deterministic utilities."""
+
+from __future__ import annotations

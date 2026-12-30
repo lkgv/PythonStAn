@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_16_issubclass_tuple_class_filter",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "django",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 312,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.open_replica",
+      "replicas.PgReadReplica.select_all"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.open_replica"
+    ],
+    [
+      "main.entry",
+      "replicas.ClassHolder.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.open_replica",
+      "replicas.MasterWriteDecoy.select_all"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "open_replica",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "replicas",
+      "scope": "PgReadReplica.select_all",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "open_replica",
+      "var": "holder",
+      "types": [
+        "replicas.ClassHolder"
+      ]
+    },
+    {
+      "module": "replicas",
+      "scope": "ClassHolder.__init__",
+      "var": "self",
+      "types": [
+        "replicas.ClassHolder"
+      ]
+    }
+  ]
+}

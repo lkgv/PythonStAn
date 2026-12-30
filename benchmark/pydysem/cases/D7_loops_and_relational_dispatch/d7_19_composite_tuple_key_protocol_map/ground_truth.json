@@ -1,0 +1,86 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_19_composite_tuple_key_protocol_map",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "geopy",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 2002,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.open_chan",
+      "transports.HttpsV2Transport.handshake"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.open_chan"
+    ],
+    [
+      "main.entry",
+      "transports.lookup_proto"
+    ],
+    [
+      "main.open_chan",
+      "transports.lookup_proto"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.open_chan",
+      "transports.HttpV1Decoy.handshake"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "open_chan",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "transports",
+      "scope": "HttpsV2Transport.handshake",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "transports",
+      "scope": "lookup_proto",
+      "var": "<return>",
+      "types": [
+        "transports.HttpV1Decoy",
+        "transports.HttpsV2Transport"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "open_chan",
+      "var": "t",
+      "types": [
+        "transports.HttpsV2Transport"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_19_hybrid_openseed_plus_contextvar",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "starlette",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 819,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.task_check",
+      "validators_ext.ConfiguredJwtValidator.verify"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.load_validator"
+    ],
+    [
+      "main.entry",
+      "main.task_check"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.task_check",
+      "validators_ext.FallbackAnonDecoy.verify"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "load_validator",
+      "var": "<return>",
+      "types": [
+        "validators_ext.ConfiguredJwtValidator"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "task_check",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "validators_ext",
+      "scope": "ConfiguredJwtValidator.verify",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "cur",
+      "types": [
+        "validators_ext.ConfiguredJwtValidator"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_14_async_gen_pipeline_anext_transform",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "sqlalchemy",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 612,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.consume_one",
+      "rows.ParquetRow.to_dict"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.consume_one",
+      "rows.row_stream"
+    ],
+    [
+      "main.entry",
+      "main.consume_one"
+    ],
+    [
+      "main.entry",
+      "rows.row_stream"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.consume_one",
+      "rows.CsvDecoyRow.to_dict"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "consume_one",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "rows",
+      "scope": "ParquetRow.to_dict",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "consume_one",
+      "var": "first",
+      "types": [
+        "rows.ParquetRow"
+      ]
+    },
+    {
+      "module": "rows",
+      "scope": "ParquetRow.to_dict",
+      "var": "self",
+      "types": [
+        "rows.ParquetRow"
+      ]
+    }
+  ]
+}

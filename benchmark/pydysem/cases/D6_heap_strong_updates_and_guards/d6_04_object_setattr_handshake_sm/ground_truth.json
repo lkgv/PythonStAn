@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_04_object_setattr_handshake_sm",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "grab",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 312,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "sm.Chan.send",
+      "sm.Live.tx"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "sm.Chan.__init__"
+    ],
+    [
+      "main.entry",
+      "sm.Chan.send"
+    ],
+    [
+      "main.entry",
+      "sm.Chan.up"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "sm.Chan.send",
+      "sm.Closed.tx"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "sm",
+      "scope": "Chan.send",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "sm",
+      "scope": "Live.tx",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "c",
+      "types": [
+        "sm.Chan"
+      ]
+    },
+    {
+      "module": "sm",
+      "scope": "Chan.__init__",
+      "var": "self",
+      "types": [
+        "sm.Chan"
+      ]
+    }
+  ]
+}

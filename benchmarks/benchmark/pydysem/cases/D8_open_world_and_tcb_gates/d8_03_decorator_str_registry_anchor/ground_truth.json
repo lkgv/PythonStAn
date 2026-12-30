@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_03_decorator_str_registry_anchor",
+  "category": "D8",
+  "tier": "anchor",
+  "provenance_project": "pytest",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 303,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "readers.ParquetReader.read_rows"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "readers",
+      "readers.register"
+    ],
+    [
+      "readers",
+      "readers.register.<locals>.dec"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "readers.AvroDecoyReader.read_rows"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "readers",
+      "scope": "ParquetReader.read_rows",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "readers",
+      "scope": "register",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "readers",
+      "scope": "ParquetReader.read_rows",
+      "var": "self",
+      "types": [
+        "readers.ParquetReader"
+      ]
+    },
+    {
+      "module": "readers",
+      "scope": "register",
+      "var": "dec",
+      "types": [
+        "typing.Callable"
+      ]
+    }
+  ]
+}

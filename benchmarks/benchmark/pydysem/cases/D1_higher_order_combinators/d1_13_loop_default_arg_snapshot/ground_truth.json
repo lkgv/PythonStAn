@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_13_loop_default_arg_snapshot",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "click",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 42,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "formatters.make_chain.<locals>.step",
+      "formatters.StripFormatter.apply"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "formatters.make_chain"
+    ],
+    [
+      "main.entry",
+      "main.run_first"
+    ],
+    [
+      "main.run_first",
+      "formatters.make_chain.<locals>.step"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "formatters.make_chain.<locals>.step",
+      "formatters.FinalOverwriteDecoy.apply"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "formatters",
+      "scope": "StripFormatter.apply",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "formatters",
+      "scope": "make_chain",
+      "var": "<return>",
+      "types": [
+        "builtins.list"
+      ]
+    },
+    {
+      "module": "formatters",
+      "scope": "make_chain.<locals>.step",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_first",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

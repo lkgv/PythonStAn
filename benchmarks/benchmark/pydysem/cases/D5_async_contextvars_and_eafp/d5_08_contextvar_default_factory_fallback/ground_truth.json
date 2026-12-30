@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_08_contextvar_default_factory_fallback",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "structlog",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.audit_cold",
+      "log_ctx.JsonLogger.write"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.audit_cold"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.audit_cold",
+      "log_ctx.UnsetOverrideDecoy.write"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "log_ctx",
+      "scope": "JsonLogger.write",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "audit_cold",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "log_ctx",
+      "scope": "JsonLogger.write",
+      "var": "code",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "log_ctx",
+      "scope": "JsonLogger.write",
+      "var": "self",
+      "types": [
+        "log_ctx.JsonLogger"
+      ]
+    }
+  ]
+}

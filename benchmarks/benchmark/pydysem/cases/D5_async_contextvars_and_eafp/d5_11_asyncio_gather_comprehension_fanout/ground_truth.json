@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_11_asyncio_gather_comprehension_fanout",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "httpx",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 35,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "probes.run_probe",
+      "probes.DnsProbe.check"
+    ],
+    [
+      "probes.run_probe",
+      "probes.TlsProbe.check"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.fanout"
+    ],
+    [
+      "main.entry",
+      "probes.run_probe"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "probes.run_probe",
+      "probes.SmtpDecoyProbe.check"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "fanout",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "probes",
+      "scope": "DnsProbe.check",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "probes",
+      "scope": "TlsProbe.check",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "probes",
+      "scope": "run_probe",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

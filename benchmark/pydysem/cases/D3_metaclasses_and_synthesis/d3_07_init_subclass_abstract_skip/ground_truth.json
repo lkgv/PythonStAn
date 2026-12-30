@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_07_init_subclass_abstract_skip",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "pydantic",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.dispatch_schema",
+      "models.ConcretePayment.validate"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.dispatch_schema"
+    ],
+    [
+      "models",
+      "models.BaseSchema.__init_subclass__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.dispatch_schema",
+      "models.AbstractBaseDecoy.validate"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "dispatch_schema",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "models",
+      "scope": "ConcretePayment.validate",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "dispatch_schema",
+      "var": "amount",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "models",
+      "scope": "BaseSchema.__init_subclass__",
+      "var": "abstract",
+      "types": [
+        "builtins.bool"
+      ]
+    }
+  ]
+}

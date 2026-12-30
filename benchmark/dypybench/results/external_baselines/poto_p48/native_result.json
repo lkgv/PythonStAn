@@ -1,0 +1,261 @@
+{
+  "audit_counts": {
+    "dynamic_exec": 347,
+    "guarded_file_exec": 0
+  },
+  "entrypoint": "pickledb.load",
+  "native_call_graph": {
+    "pickledb.py:PickleDB.__init__": [
+      "pickledb.py:PickleDB.load",
+      "pickledb.py:PickleDB.set_sigterm_handler"
+    ],
+    "pickledb.py:PickleDB._loaddb": [
+      "proto,<built-in function open>",
+      "proto,<function load at 0x7fc749ece9d0>",
+      "proto,<built-in function stat>"
+    ],
+    "pickledb.py:PickleDB.load": [
+      "pickledb.py:PickleDB._loaddb",
+      "proto,<function expanduser at 0x7fc749f9ce50>",
+      "proto,<function exists at 0x7fc749f9c0d0>"
+    ],
+    "pickledb.py:PickleDB.set_sigterm_handler": [
+      "proto,<function signal at 0x7fc749927670>"
+    ],
+    "pickledb.py:load": [
+      "pickledb.py:PickleDB.__init__",
+      "meta_cls,pickledb.py,PickleDB"
+    ]
+  },
+  "native_cg_pickle_b64": "gAWVSwIAAAAAAAB9lCiMEHBpY2tsZWRiLnB5OmxvYWSUXZQojB1waWNrbGVkYi5weTpQaWNrbGVEQi5fX2luaXRfX5SMHW1ldGFfY2xzLHBpY2tsZWRiLnB5LFBpY2tsZURClGWMHXBpY2tsZWRiLnB5OlBpY2tsZURCLl9faW5pdF9flF2UKIwZcGlja2xlZGIucHk6UGlja2xlREIubG9hZJSMKHBpY2tsZWRiLnB5OlBpY2tsZURCLnNldF9zaWd0ZXJtX2hhbmRsZXKUZYwZcGlja2xlZGIucHk6UGlja2xlREIubG9hZJRdlCiMHHBpY2tsZWRiLnB5OlBpY2tsZURCLl9sb2FkZGKUjC1wcm90byw8ZnVuY3Rpb24gZXhwYW5kdXNlciBhdCAweDdmYzc0OWY5Y2U1MD6UjClwcm90byw8ZnVuY3Rpb24gZXhpc3RzIGF0IDB4N2ZjNzQ5ZjljMGQwPpRljChwaWNrbGVkYi5weTpQaWNrbGVEQi5zZXRfc2lndGVybV9oYW5kbGVylF2UjClwcm90byw8ZnVuY3Rpb24gc2lnbmFsIGF0IDB4N2ZjNzQ5OTI3NjcwPpRhjBxwaWNrbGVkYi5weTpQaWNrbGVEQi5fbG9hZGRilF2UKIwecHJvdG8sPGJ1aWx0LWluIGZ1bmN0aW9uIG9wZW4+lIwncHJvdG8sPGZ1bmN0aW9uIGxvYWQgYXQgMHg3ZmM3NDllY2U5ZDA+lIwecHJvdG8sPGJ1aWx0LWluIGZ1bmN0aW9uIHN0YXQ+lGV1Lg==",
+  "native_pt_pickle_b64": "gAWVCAMAAAAAAAB9lCiMDC9waWNrbGVkYi5weZSMBGxvYWSUjANzaWeUh5RdlIwTc3RyaW5nKGNfYm9vbF9UcnVlKZRhjAwvcGlja2xlZGIucHmUaAKMCGxvYWRfcmV0lIeUXZSME3N0cmluZyhjX2Jvb2xfVHJ1ZSmUYYwML3BpY2tsZWRiLnB5lIwaUGlja2xlREJfY2xhc3NfaW5pdGlhbGl6ZXKUjBBrZXlfc3RyaW5nX2Vycm9ylIeUXZSMIHByb3RvfEtleS9uYW1lIG11c3QgYmUgYSBzdHJpbmchlGGMDC9waWNrbGVkYi5weZSMCF9faW5pdF9flIwEc2VsZpSHlF2UjCkoUGlja2xlREIpdXNlcnxOb25lfG1ldGFfY2xzfC9waWNrbGVkYi5weZRhjAwvcGlja2xlZGIucHmUaBOMCGxvY2F0aW9ulIeUXZSMDC9waWNrbGVkYi5weZRoE4wJYXV0b19kdW1wlIeUXZSMDC9waWNrbGVkYi5weZRoE2gDh5RdlIwTc3RyaW5nKGNfYm9vbF9UcnVlKZRhjAwvcGlja2xlZGIucHmUaAJoFIeUXZSMKShQaWNrbGVEQil1c2VyfE5vbmV8bWV0YV9jbHN8L3BpY2tsZWRiLnB5lGGMDC9waWNrbGVkYi5weZRoAmgZh5RdlIwML3BpY2tsZWRiLnB5lGgCaB2HlF2UjAwvcGlja2xlZGIucHmUjBNzZXRfc2lndGVybV9oYW5kbGVylGgUh5RdlIwpKFBpY2tsZURCKXVzZXJ8Tm9uZXxtZXRhX2Nsc3wvcGlja2xlZGIucHmUYYwML3BpY2tsZWRiLnB5lGgvjA9zaWd0ZXJtX2hhbmRsZXKUh5RdlIwsKHNpZ3Rlcm1faGFuZGxlciltZXRhX2Z1bmN8L3BpY2tsZWRiLnB5fE5vbmWUYYwML3BpY2tsZWRiLnB5lIwHX2xvYWRkYpRoFIeUXZSMKShQaWNrbGVEQil1c2VyfE5vbmV8bWV0YV9jbHN8L3BpY2tsZWRiLnB5lGF1Lg==",
+  "native_ptonly_txt": "('/pickledb.py', 'load', 'sig') [bool]\n('/pickledb.py', 'load', 'load_ret') [bool]\n('/pickledb.py', 'PickleDB_class_initializer', 'key_string_error') [Key/name must be a string!]\n('/pickledb.py', '__init__', 'self') [PickleDB]\n('/pickledb.py', '__init__', 'location') []\n('/pickledb.py', '__init__', 'auto_dump') []\n('/pickledb.py', '__init__', 'sig') [bool]\n('/pickledb.py', 'load', 'self') [PickleDB]\n('/pickledb.py', 'load', 'location') []\n('/pickledb.py', 'load', 'auto_dump') []\n('/pickledb.py', 'set_sigterm_handler', 'self') [PickleDB]\n('/pickledb.py', 'set_sigterm_handler', 'sigterm_handler') [meta_func]\n('/pickledb.py', '_loaddb', 'self') [PickleDB]\n",
+  "peak_rss_kib": 16464,
+  "poto_plus_type_map": {
+    "('/pickledb.py', 'PickleDB_class_initializer', 'key_string_error')": [
+      "Key/name must be a string!"
+    ],
+    "('/pickledb.py', '__init__', 'auto_dump')": [],
+    "('/pickledb.py', '__init__', 'location')": [],
+    "('/pickledb.py', '__init__', 'self')": [
+      "PickleDB"
+    ],
+    "('/pickledb.py', '__init__', 'sig')": [
+      "bool"
+    ],
+    "('/pickledb.py', '_loaddb', 'self')": [
+      "PickleDB"
+    ],
+    "('/pickledb.py', 'load', 'auto_dump')": [],
+    "('/pickledb.py', 'load', 'load_ret')": [
+      "bool"
+    ],
+    "('/pickledb.py', 'load', 'location')": [],
+    "('/pickledb.py', 'load', 'self')": [
+      "PickleDB"
+    ],
+    "('/pickledb.py', 'load', 'sig')": [
+      "bool"
+    ],
+    "('/pickledb.py', 'set_sigterm_handler', 'self')": [
+      "PickleDB"
+    ],
+    "('/pickledb.py', 'set_sigterm_handler', 'sigterm_handler')": [
+      "meta_func"
+    ],
+    "('pickledb.py', '__delitem__', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', '__getitem__', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', '__init__', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', '__setitem__', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', '_autodumpdb', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', '_loaddb', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'append', 'append_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'append', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'dadd', 'dadd_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'dadd', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'dcreate', 'dcreate_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'dcreate', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'deldb', 'deldb_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'deldb', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'dexists', 'dexists_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'dexists', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'dget', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'dgetall', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'dkeys', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'dmerge', 'dmerge_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'dmerge', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'dpop', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'drem', 'drem_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'drem', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'dump', 'dump_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'dump', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'dvals', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'exists', 'exists_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'exists', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'get', 'get_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'get', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'getall', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'ladd', 'ladd_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'ladd', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'lappend', 'lappend_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'lappend', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'lcreate', 'lcreate_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'lcreate', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'lexists', 'lexists_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'lexists', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'lextend', 'lextend_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'lextend', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'lget', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'lgetall', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'llen', 'llen_ret')": [
+      "int"
+    ],
+    "('pickledb.py', 'llen', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'load', 'load_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'load', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'lpop', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'lrange', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'lremlist', 'lremlist_ret')": [
+      "int"
+    ],
+    "('pickledb.py', 'lremlist', 'number')": [
+      "int"
+    ],
+    "('pickledb.py', 'lremlist', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'lremvalue', 'lremvalue_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'lremvalue', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'rem', 'rem_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'rem', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'set', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'set', 'set_ret')": [
+      "bool"
+    ],
+    "('pickledb.py', 'set_sigterm_handler', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'totalkeys', 'self')": [
+      "PickleDB"
+    ],
+    "('pickledb.py', 'totalkeys', 'total')": [
+      "int"
+    ],
+    "('pickledb.py', 'totalkeys', 'totalkeys_ret')": [
+      "int"
+    ]
+  },
+  "ptonly_slot_count": 13,
+  "python_version": "3.9.12 (main, Apr  7 2022, 04:19:52) \n[GCC 10.2.1 20210110]",
+  "source_sha256": "207f20f1500cd74c253bb4aa746c50c74ada6fb27941b25d1cd44bd7e9ec1aec",
+  "wall_sec": 0.020016278140246868,
+  "worklist_sec": 0.015987816732376814
+}

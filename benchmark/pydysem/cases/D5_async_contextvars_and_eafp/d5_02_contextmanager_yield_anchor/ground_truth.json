@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_02_contextmanager_yield_anchor",
+  "category": "D5",
+  "tier": "anchor",
+  "provenance_project": "contextlib",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 200,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "pools.PoolConn.ping"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "pools.acquire_conn"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "pools.ClosedConnDecoy.ping"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "pools",
+      "scope": "PoolConn.ping",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "conn",
+      "types": [
+        "pools.PoolConn"
+      ]
+    },
+    {
+      "module": "pools",
+      "scope": "PoolConn.ping",
+      "var": "self",
+      "types": [
+        "pools.PoolConn"
+      ]
+    },
+    {
+      "module": "pools",
+      "scope": "acquire_conn",
+      "var": "conn",
+      "types": [
+        "pools.PoolConn"
+      ]
+    }
+  ]
+}

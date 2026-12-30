@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_20_tcb_trap_phantom_comment_symbol",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "TCB-Audit",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 820,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "drivers_v2.LiveV2Driver.execute"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.load_live"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "drivers_v2.UnusedLocalDecoy.execute"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "drivers_v2",
+      "scope": "LiveV2Driver.execute",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "load_live",
+      "var": "<return>",
+      "types": [
+        "drivers_v2.LiveV2Driver"
+      ]
+    },
+    {
+      "module": "drivers_v2",
+      "scope": "LiveV2Driver.execute",
+      "var": "self",
+      "types": [
+        "drivers_v2.LiveV2Driver"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "load_live",
+      "var": "cfg",
+      "types": [
+        "builtins.dict"
+      ]
+    }
+  ]
+}

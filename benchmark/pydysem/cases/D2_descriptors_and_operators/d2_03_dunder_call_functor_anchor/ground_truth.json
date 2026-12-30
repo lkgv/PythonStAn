@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_03_dunder_call_functor_anchor",
+  "category": "D2",
+  "tier": "anchor",
+  "provenance_project": "builtins",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 66,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "filters.GainFilter.__call__"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "filters.GainFilter.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "filters.NoopFilterDecoy.__call__"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "filters",
+      "scope": "GainFilter.__call__",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "filters",
+      "scope": "GainFilter.__call__",
+      "var": "sample",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "filters",
+      "scope": "GainFilter.__call__",
+      "var": "self",
+      "types": [
+        "filters.GainFilter"
+      ]
+    },
+    {
+      "module": "filters",
+      "scope": "GainFilter.__init__",
+      "var": "factor",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

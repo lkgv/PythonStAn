@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_17_sync_exitstack_eafp_keyerror_shield",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "contextlib",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 707,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "shield.FaultShield.__exit__",
+      "shield.FaultRecorder.record"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "shield.FaultShield.__enter__"
+    ],
+    [
+      "main.entry",
+      "shield.FaultShield.__exit__"
+    ],
+    [
+      "main.entry",
+      "shield.FaultShield.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "shield.FaultShield.__exit__",
+      "shield.FatalUnhandledDecoy.record"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "shield",
+      "scope": "FaultShield.__enter__",
+      "var": "<return>",
+      "types": [
+        "shield.FaultShield"
+      ]
+    },
+    {
+      "module": "shield",
+      "scope": "FaultShield.__exit__",
+      "var": "<return>",
+      "types": [
+        "builtins.bool"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "buf",
+      "types": [
+        "builtins.list"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "data",
+      "types": [
+        "builtins.dict"
+      ]
+    }
+  ]
+}

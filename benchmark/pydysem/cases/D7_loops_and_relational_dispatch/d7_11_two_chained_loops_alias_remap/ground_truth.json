@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_11_two_chained_loops_alias_remap",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "arrow",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 1700,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.invoke_alias",
+      "clocks.UtcClockDriver.now"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "clocks.build_alias_map"
+    ],
+    [
+      "main.entry",
+      "main.invoke_alias"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.invoke_alias",
+      "clocks.TaiDecoyDriver.now"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "clocks",
+      "scope": "UtcClockDriver.now",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "clocks",
+      "scope": "build_alias_map",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "invoke_alias",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "clocks",
+      "scope": "UtcClockDriver.now",
+      "var": "self",
+      "types": [
+        "clocks.UtcClockDriver"
+      ]
+    }
+  ]
+}

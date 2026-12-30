@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_12_percent_mod_http_verb_handler",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "http.server",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 220,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.serve_req",
+      "http_ext.HttpHandler.handle_PATCH"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.serve_req"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.serve_req",
+      "http_ext.HttpHandler.handle_TRACE_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "http_ext",
+      "scope": "HttpHandler.handle_PATCH",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "serve_req",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "http_ext",
+      "scope": "HttpHandler.handle_PATCH",
+      "var": "body_len",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "http_ext",
+      "scope": "HttpHandler.handle_PATCH",
+      "var": "self",
+      "types": [
+        "http_ext.HttpHandler"
+      ]
+    }
+  ]
+}

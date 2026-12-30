@@ -1,0 +1,72 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_01_getattr_const_str_anchor",
+  "category": "D4",
+  "tier": "anchor",
+  "provenance_project": "builtins",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 215,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "client.RpcClient.ping"
+    ]
+  ],
+  "auxiliary_edges": [],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "client.RpcClient.close_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "client",
+      "scope": "RpcClient.ping",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "client",
+      "scope": "RpcClient.ping",
+      "var": "self",
+      "types": [
+        "client.RpcClient"
+      ]
+    },
+    {
+      "module": "client",
+      "scope": "RpcClient.ping",
+      "var": "seq",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "c",
+      "types": [
+        "client.RpcClient"
+      ]
+    }
+  ]
+}

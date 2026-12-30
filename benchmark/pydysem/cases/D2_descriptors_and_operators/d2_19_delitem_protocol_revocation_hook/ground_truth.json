@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_19_delitem_protocol_revocation_hook",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "werkzeug",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 35,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.revoke_user",
+      "sessions.SessionStore.__delitem__"
+    ],
+    [
+      "sessions.SessionStore.__delitem__",
+      "sessions.RevokeHook.notify"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.revoke_user"
+    ],
+    [
+      "main.entry",
+      "sessions.SessionStore.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "sessions.SessionStore.__delitem__",
+      "sessions.NoopKeepDecoy.notify"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "revoke_user",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "st",
+      "types": [
+        "sessions.SessionStore"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "revoke_user",
+      "var": "store",
+      "types": [
+        "sessions.SessionStore"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "revoke_user",
+      "var": "uid",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

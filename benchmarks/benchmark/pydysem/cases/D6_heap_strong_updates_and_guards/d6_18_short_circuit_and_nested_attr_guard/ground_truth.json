@@ -1,0 +1,89 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_18_short_circuit_and_nested_attr_guard",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "requests",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 512,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.verify_req",
+      "creds.HmacCred.check_mac"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "creds.ReqEnvelope.__init__",
+      "creds.HmacCred.__init__"
+    ],
+    [
+      "main.Box.__init__",
+      "creds.ReqEnvelope.__init__"
+    ],
+    [
+      "main.entry",
+      "main.Box.__init__"
+    ],
+    [
+      "main.entry",
+      "main.verify_req"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.verify_req",
+      "creds.BasicCredDecoy.check_mac"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "creds",
+      "scope": "HmacCred.check_mac",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "verify_req",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "creds",
+      "scope": "HmacCred.__init__",
+      "var": "self",
+      "types": [
+        "creds.HmacCred"
+      ]
+    },
+    {
+      "module": "creds",
+      "scope": "HmacCred.check_mac",
+      "var": "self",
+      "types": [
+        "creds.HmacCred"
+      ]
+    }
+  ]
+}

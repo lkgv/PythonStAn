@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_05_env_json_decorator_hook_chain",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "celery",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 60,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "plugins_hub.jwt_guard"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.resolve_hook"
+    ],
+    [
+      "plugins_hub",
+      "plugins_hub.export_hook"
+    ],
+    [
+      "plugins_hub",
+      "plugins_hub.export_hook.<locals>.register"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "plugins_hub.basic_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "resolve_hook",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "plugins_hub",
+      "scope": "export_hook",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "plugins_hub",
+      "scope": "export_hook.<locals>.register",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "plugins_hub",
+      "scope": "jwt_guard",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

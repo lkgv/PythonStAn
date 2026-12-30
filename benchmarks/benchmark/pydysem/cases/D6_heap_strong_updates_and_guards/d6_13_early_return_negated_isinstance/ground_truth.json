@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_13_early_return_negated_isinstance",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "arrow",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 70,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.parse_entry",
+      "parsers.IsoParser.decode"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.parse_entry"
+    ],
+    [
+      "main.entry",
+      "parsers.ParserBox.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.parse_entry",
+      "parsers.EpochDecoyParser.decode"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "parse_entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "parsers",
+      "scope": "IsoParser.decode",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "box",
+      "types": [
+        "parsers.ParserBox"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "parse_entry",
+      "var": "box",
+      "types": [
+        "parsers.ParserBox"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_17_pep570_posonly_kw_isolation",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "werkzeug",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 62,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "invokers.call_isolated",
+      "invokers.RealTarget.invoke"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "invokers.call_isolated"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "invokers.call_isolated",
+      "invokers.KwCollisionDecoy.invoke"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "invokers",
+      "scope": "RealTarget.invoke",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "invokers",
+      "scope": "call_isolated",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "invokers",
+      "scope": "RealTarget.invoke",
+      "var": "meta",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "invokers",
+      "scope": "RealTarget.invoke",
+      "var": "self",
+      "types": [
+        "invokers.RealTarget"
+      ]
+    }
+  ]
+}

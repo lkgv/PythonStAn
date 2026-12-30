@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_15_const_slice_header_opcode_dispatch",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "cpython",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 75,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.parse_frame",
+      "frames.FrameDecoder.op_ping_handler"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.parse_frame"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.parse_frame",
+      "frames.FrameDecoder.op_kill_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "frames",
+      "scope": "FrameDecoder.op_ping_handler",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "parse_frame",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "frames",
+      "scope": "FrameDecoder.op_ping_handler",
+      "var": "self",
+      "types": [
+        "frames.FrameDecoder"
+      ]
+    },
+    {
+      "module": "frames",
+      "scope": "FrameDecoder.op_ping_handler",
+      "var": "seq",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

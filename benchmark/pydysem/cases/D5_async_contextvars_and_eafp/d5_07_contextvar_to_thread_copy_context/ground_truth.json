@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_07_contextvar_to_thread_copy_context",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "anyio",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.go",
+      "workers.work"
+    ],
+    [
+      "workers.work",
+      "workers.EdSigner.sign"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.go"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "workers.work",
+      "workers.NullDecoySigner.sign"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "go",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "workers",
+      "scope": "EdSigner.sign",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "workers",
+      "scope": "work",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "go",
+      "var": "tok",
+      "types": [
+        "_contextvars.Token"
+      ]
+    }
+  ]
+}

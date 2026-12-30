@@ -1,0 +1,89 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_11_dual_mode_callable_cls_decorator",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "pytest",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 37,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "guards.GuardDec.__call__.<locals>.runner",
+      "guards.ProdHandler.execute"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "guards.GuardDec.__call__.<locals>.runner",
+      "main.compute"
+    ],
+    [
+      "main",
+      "guards.GuardDec.__call__"
+    ],
+    [
+      "main",
+      "guards.GuardDec.__init__"
+    ],
+    [
+      "main.entry",
+      "guards.GuardDec.__call__.<locals>.runner"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "guards.GuardDec.__call__.<locals>.runner",
+      "guards.MockDecoyHandler.execute"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "guards",
+      "scope": "GuardDec.__call__",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "guards",
+      "scope": "GuardDec.__call__.<locals>.runner",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "guards",
+      "scope": "ProdHandler.execute",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "compute",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

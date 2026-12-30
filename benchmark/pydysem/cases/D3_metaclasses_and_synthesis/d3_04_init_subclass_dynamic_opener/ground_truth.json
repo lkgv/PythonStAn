@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_04_init_subclass_dynamic_opener",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "sqlalchemy",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 5432,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "dialects.PgEngine.query"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "dialects",
+      "dialects.BaseEngine.__init_subclass__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "dialects.MySqlDecoyEngine.query"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "dialects",
+      "scope": "PgEngine.query",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "dialects",
+      "scope": "BaseEngine.__init_subclass__",
+      "var": "kwargs",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "dialects",
+      "scope": "BaseEngine.__init_subclass__",
+      "var": "tag",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "dialects",
+      "scope": "PgEngine.query",
+      "var": "self",
+      "types": [
+        "dialects.PgEngine"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_06_methodcaller_two_stage",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "operator",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 34,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "stages.TrimStage.run_step"
+    ],
+    [
+      "main.entry",
+      "stages.HashStage.run_step"
+    ]
+  ],
+  "auxiliary_edges": [],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "stages.DeadStage.run_step"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "stages",
+      "scope": "HashStage.run_step",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "stages",
+      "scope": "TrimStage.run_step",
+      "var": "<return>",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "mid",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "s1",
+      "types": [
+        "stages.TrimStage"
+      ]
+    }
+  ]
+}

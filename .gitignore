@@ -1,16 +1,15 @@
 __pycache__/
-.idea/
-__pypackages__/
-.python-version
-.venv/
-.python-version
+*.py[cod]
 .pytest_cache/
 .ruff_cache/
-.vscode/
+.mypy_cache/
+runs/
+*.egg-info/
+build/
+dist/
+.hypothesis/
+.venv/
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-*.bak
-*.pyc
+*.sqlite*
+# The pinned public PyJWT test contains embedded private-key fixtures.
+inputs/projects/15/tests/test_advisory.py

@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_04_attrgetter_computed_dotted",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "thefuck",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run",
+      "handlers.BillingGroup.run_cap"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "handlers.Hub.__init__"
+    ],
+    [
+      "main.entry",
+      "main.run"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run",
+      "handlers.BillingGroup.run_void_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "handlers",
+      "scope": "BillingGroup.run_cap",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "handlers",
+      "scope": "BillingGroup.run_cap",
+      "var": "cents",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "handlers",
+      "scope": "BillingGroup.run_cap",
+      "var": "self",
+      "types": [
+        "handlers.BillingGroup"
+      ]
+    }
+  ]
+}

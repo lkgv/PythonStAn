@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_05_two_hop_lazy_getattr_proxy",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "werkzeug",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 405,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "rpc.LazyChannelProxy.__getattr__",
+      "main.make_billing"
+    ],
+    [
+      "main.entry",
+      "rpc.BillingBackend.settle"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "rpc.LazyChannelProxy.__getattr__"
+    ],
+    [
+      "main.entry",
+      "rpc.LazyChannelProxy.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "rpc.AuditDecoyBackend.settle"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "make_billing",
+      "var": "<return>",
+      "types": [
+        "rpc.BillingBackend"
+      ]
+    },
+    {
+      "module": "rpc",
+      "scope": "BillingBackend.settle",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "rpc",
+      "scope": "LazyChannelProxy.__getattr__",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "chan",
+      "types": [
+        "rpc.LazyChannelProxy"
+      ]
+    }
+  ]
+}

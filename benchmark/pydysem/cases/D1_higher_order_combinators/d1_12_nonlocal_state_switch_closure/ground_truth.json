@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_12_nonlocal_state_switch_closure",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "werkzeug",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 525,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "states.build_switcher.<locals>.runner",
+      "states.SteadyProcessor.handle"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "states.build_switcher"
+    ],
+    [
+      "main.entry",
+      "states.build_switcher.<locals>.arm_steady"
+    ],
+    [
+      "main.entry",
+      "states.build_switcher.<locals>.runner"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "states.build_switcher.<locals>.runner",
+      "states.WarmupDecoyProcessor.handle"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "states",
+      "scope": "SteadyProcessor.handle",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "states",
+      "scope": "build_switcher",
+      "var": "<return>",
+      "types": [
+        "builtins.tuple"
+      ]
+    },
+    {
+      "module": "states",
+      "scope": "build_switcher.<locals>.runner",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "arm",
+      "types": [
+        "typing.Callable"
+      ]
+    }
+  ]
+}

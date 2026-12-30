@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_18_hybrid_openseed_plus_galois_2c",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "arrow",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 818,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.export_eu",
+      "reg_plugins.EuGdprPlugin.export"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.build_table"
+    ],
+    [
+      "main.entry",
+      "main.export_eu"
+    ],
+    [
+      "main.export_eu",
+      "main.pick_region"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.export_eu",
+      "reg_plugins.UsCcpaDecoyPlugin.export"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "build_table",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "export_eu",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "pick_region",
+      "var": "<return>",
+      "types": [
+        "reg_plugins.EuGdprPlugin"
+      ]
+    },
+    {
+      "module": "reg_plugins",
+      "scope": "EuGdprPlugin.export",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

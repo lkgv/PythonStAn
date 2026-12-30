@@ -1,0 +1,89 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_10_closure_holder_slot_transition",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "celery",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 66,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "holder.bind_fire.<locals>.fire_closure",
+      "holder.ArmedWorker.process"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "holder.StateHolder.__init__"
+    ],
+    [
+      "main.entry",
+      "holder.StateHolder.arm"
+    ],
+    [
+      "main.entry",
+      "holder.bind_fire"
+    ],
+    [
+      "main.entry",
+      "holder.bind_fire.<locals>.fire_closure"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "holder.bind_fire.<locals>.fire_closure",
+      "holder.IdleBootDecoy.process"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "holder",
+      "scope": "ArmedWorker.process",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "holder",
+      "scope": "bind_fire",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "holder",
+      "scope": "bind_fire.<locals>.fire_closure",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "holder",
+      "scope": "ArmedWorker.process",
+      "var": "self",
+      "types": [
+        "holder.ArmedWorker"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_04_partial_kwargs_splat",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "click",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 31,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.apply_opts",
+      "ops.bind_encoder"
+    ],
+    [
+      "ops.bind_encoder",
+      "ops.FastEncoder.commit"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.apply_opts"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "ops.bind_encoder",
+      "ops.SlowDecoyEncoder.commit"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "apply_opts",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "ops",
+      "scope": "FastEncoder.commit",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "ops",
+      "scope": "bind_encoder",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "apply_opts",
+      "var": "opts",
+      "types": [
+        "builtins.dict"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+module: text_stages
+stages:
+  - text_stages:StripHtmlStage
+  - text_stages:TokenizeStage

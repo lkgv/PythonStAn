@@ -1,0 +1,9 @@
+{
+  "analyzer_commit": "ae80f7a6b2767003eea1d6b83a33df10f3c5965d",
+  "source_tree": "b4155347c3dcd90fda6efa661f2a70ba8f272ac8",
+  "original_archive_sha256": "c8d4daf80f35d2b00b0288baf58384be5c7dc7b45eaa720d04e8df218dffaf84",
+  "omitted_distribution_paths": [
+    ".github",
+    ".gitignore"
+  ]
+}

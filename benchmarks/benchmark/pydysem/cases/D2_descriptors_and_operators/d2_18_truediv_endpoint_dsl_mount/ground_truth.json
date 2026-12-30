@@ -1,0 +1,98 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_18_truediv_endpoint_dsl_mount",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "pathlib",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 206,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "dsl.Endpoint.invoke",
+      "dsl.serve_orders_v2"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "dsl.RouterRoot.__truediv__",
+      "dsl.Endpoint.__init__"
+    ],
+    [
+      "dsl.RouterRoot.__truediv__",
+      "dsl.RouterRoot.__init__"
+    ],
+    [
+      "main.entry",
+      "dsl.Endpoint.__init__"
+    ],
+    [
+      "main.entry",
+      "dsl.Endpoint.invoke"
+    ],
+    [
+      "main.entry",
+      "dsl.RouterRoot.__init__"
+    ],
+    [
+      "main.entry",
+      "dsl.RouterRoot.__truediv__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "dsl.Endpoint.invoke",
+      "dsl.serve_legacy_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "dsl",
+      "scope": "Endpoint.invoke",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "dsl",
+      "scope": "RouterRoot.__truediv__",
+      "var": "<return>",
+      "types": [
+        "dsl.Endpoint",
+        "dsl.RouterRoot"
+      ]
+    },
+    {
+      "module": "dsl",
+      "scope": "serve_orders_v2",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "dsl",
+      "scope": "Endpoint.__init__",
+      "var": "fn",
+      "types": [
+        "typing.Callable"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_16_method_tag_decorator_meta_scan",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "celery",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "rpc_scan.RpcRouter.call",
+      "rpc_scan.BillingService.handle_pay"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "rpc_scan.RpcRouter.call"
+    ],
+    [
+      "rpc_scan",
+      "rpc_scan.ServiceMeta.__new__"
+    ],
+    [
+      "rpc_scan.BillingService",
+      "rpc_scan.route"
+    ],
+    [
+      "rpc_scan.BillingService",
+      "rpc_scan.route.<locals>.dec"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "rpc_scan.RpcRouter.call",
+      "rpc_scan.BillingService.internal_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "rpc_scan",
+      "scope": "BillingService.handle_pay",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "rpc_scan",
+      "scope": "RpcRouter.call",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "rpc_scan",
+      "scope": "ServiceMeta.__new__",
+      "var": "<return>",
+      "types": [
+        "rpc_scan.ServiceMeta"
+      ]
+    },
+    {
+      "module": "rpc_scan",
+      "scope": "route",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    }
+  ]
+}

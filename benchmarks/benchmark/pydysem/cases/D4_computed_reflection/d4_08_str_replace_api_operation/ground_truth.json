@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_08_str_replace_api_operation",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "boto3",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 300,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.invoke_action",
+      "s3_ops.s3_put_object"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.invoke_action"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.invoke_action",
+      "s3_ops.s3_delete_bucket_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "invoke_action",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "s3_ops",
+      "scope": "s3_put_object",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "invoke_action",
+      "var": "fn",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "invoke_action",
+      "var": "fn_name",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

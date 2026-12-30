@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "selection": "Projects marked PASS in the final deployment report whose Git origins match the 50-project workspace registry.",
+  "deployment_archive": {
+    "name": "dypybench-deploy-records-20261130.tar.gz",
+    "sha256": "7c282540db31ba6e839dd78524241b763b05b3ff25ae850dfd74d62694dc4ac1",
+    "pass_report_member": "dypybench-deploy-records/01-memory/FINAL_REPORT.md"
+  },
+  "registry": {
+    "path": "/mnt/data_big/DyPyBench-main/text/github-url.txt",
+    "sha256": "ededa498aa1789e020b7ebb42f1fe5b2a79973c25b4ef30eabd292c3d824a1f2",
+    "project_count": 50
+  },
+  "container": {
+    "name": "dypybench",
+    "id": "ee90a4575b59d6c438bb3cf92d40aa78dfc693b5a6668cf76467e6ec169c8612",
+    "image": "islemdockerdev/dypybench:v2.0"
+  },
+  "project_count": 44,
+  "archived_graph_count": 41,
+  "projects": [
+    {
+      "project_id": 1,
+      "project_name": "grab",
+      "registry_row": 1,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/lorien/grab.git",
+      "commit": "2d170c31a3335c2e29578b42a5d62ef3efc5d7ee",
+      "container_checkout": "/Project/project1",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p1_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project1/dynapyt.json",
+        "sha256": "b398b3f313304035a7ab4d2e950edc94869c7fb0470e864099e9c97c0f03a71e",
+        "caller_count": 296,
+        "recorded_callee_count": 945
+      }
+    },
+    {
+      "project_id": 2,
+      "project_name": "PythonRobotics",
+      "registry_row": 2,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/AtsushiSakai/PythonRobotics.git",
+      "commit": "15ab19688b2f6c03ee91a853f1f8cc9def84d162",
+      "container_checkout": "/Project/project2",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p2_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project2/dynapyt.json",
+        "sha256": "5b841d4040c465fb01c1c00891c016f59efdf7465f68a5082ff5836622021afe",
+        "caller_count": 443,
+        "recorded_callee_count": 1764
+      }
+    },
+    {
+      "project_id": 3,
+      "project_name": "flask-api",
+      "registry_row": 3,
+      "registry_test_target": "flask_api/tests",
+      "origin": "https://github.com/flask-api/flask-api.git",
+      "commit": "fdba680df667662e683bf69e0516e3ffef3f51bc",
+      "container_checkout": "/Project/project3",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p3_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project3/dynapyt.json",
+        "sha256": "0de0f213808d7642762e5a80cc0ba966299d815448b45043c83a30a588f05870",
+        "caller_count": 131,
+        "recorded_callee_count": 568
+      }
+    },
+    {
+      "project_id": 4,
+      "project_name": "schedule",
+      "registry_row": 4,
+      "registry_test_target": "test_schedule.py",
+      "origin": "https://github.com/dbader/schedule.git",
+      "commit": "3eac646a8d2658929587d7454bd2c85696df254e",
+      "container_checkout": "/Project/project4",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p4_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project4/dynapyt.json",
+        "sha256": "7c6a8284b4b05c4ef0b0495b815b91e230e640fea76be2f9788cc849a7da1b08",
+        "caller_count": 58,
+        "recorded_callee_count": 176
+      }
+    },
+    {
+      "project_id": 5,
+      "project_name": "Pillow",
+      "registry_row": 5,
+      "registry_test_target": "Tests",
+      "origin": "https://github.com/python-pillow/Pillow.git",
+      "commit": "bf0abdca27cd84dafd185bd44206c82b5c14330d",
+      "container_checkout": "/Project/project5",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p5_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project5/dynapyt.json",
+        "sha256": "1a890cb279d1aba31b91f9a1d7e570c0dda8bf135698ffe84ec2d33549af4e90",
+        "caller_count": 66,
+        "recorded_callee_count": 158
+      }
+    },
+    {
+      "project_id": 6,
+      "project_name": "supervisor",
+      "registry_row": 6,
+      "registry_test_target": "supervisor/tests",
+      "origin": "https://github.com/Supervisor/supervisor.git",
+      "commit": "a7cb60d58b5eb610feb76c675208f87501d4bc4b",
+      "container_checkout": "/Project/project6",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p6_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project6/dynapyt.json",
+        "sha256": "23cbce7ba91f557f1a4ee02a492b2d4f6e2dd8e303ea606a671434c88d7adf77",
+        "caller_count": 1218,
+        "recorded_callee_count": 2956
+      }
+    },
+    {
+      "project_id": 7,
+      "project_name": "streamparse",
+      "registry_row": 7,
+      "registry_test_target": "test",
+      "origin": "https://github.com/Parsely/streamparse.git",
+      "commit": "aabd9d057f0fbf568d29199e3d25a6d30d62f132",
+      "container_checkout": "/Project/project7",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p7_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project7/dynapyt.json",
+        "sha256": "7ddfeced5df6653106544c18661fee4ae05168bf357c82b241a4aa67f575c2b6",
+        "caller_count": 153,
+        "recorded_callee_count": 456
+      }
+    },
+    {
+      "project_id": 8,
+      "project_name": "dh-virtualenv",
+      "registry_row": 8,
+      "registry_test_target": "test",
+      "origin": "https://github.com/spotify/dh-virtualenv.git",
+      "commit": "9bd6d3fac3ea9b53e12bfedeef53f0a73c57b2cd",
+      "container_checkout": "/Project/project8",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p8_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project8/dynapyt.json",
+        "sha256": "66106045a9fb044530f64fb9014f211a737f1fe94638d7357328155bdc5da902",
+        "caller_count": 61,
+        "recorded_callee_count": 325
+      }
+    },
+    {
+      "project_id": 9,
+      "project_name": "pdoc",
+      "registry_row": 9,
+      "registry_test_target": "test",
+      "origin": "https://github.com/mitmproxy/pdoc.git",
+      "commit": "0550275026e2cf998545cdf472555a85e5909466",
+      "container_checkout": "/Project/project9",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p9_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project9/dynapyt.json",
+        "sha256": "28602b5db19a6dc2630404202a7b2d051f1d98f3c6af867eafaba863f7efd6a7",
+        "caller_count": 206,
+        "recorded_callee_count": 854
+      }
+    },
+    {
+      "project_id": 10,
+      "project_name": "click",
+      "registry_row": 10,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/pallets/click.git",
+      "commit": "725e3e4a8da6f45441d48ec9f6a526583b6e162c",
+      "container_checkout": "/Project/project10",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p10_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project10/dynapyt.json",
+        "sha256": "10c7dbece0a0f66fc92ec66ef53d3bb42b15904f01dd6510dffa89656b74cf06",
+        "caller_count": 402,
+        "recorded_callee_count": 1282
+      }
+    },
+    {
+      "project_id": 12,
+      "project_name": "python-patterns",
+      "registry_row": 12,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/faif/python-patterns.git",
+      "commit": "cc549613cec8fe824099c5b93aaba9b0639bbeb6",
+      "container_checkout": "/Project/project12",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p12_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project12/dynapyt.json",
+        "sha256": "59f1cfb5950ddf4f5e26bcacebc3093dce012f3d0a32602fb9f9575591babd3a",
+        "caller_count": 124,
+        "recorded_callee_count": 372
+      }
+    },
+    {
+      "project_id": 13,
+      "project_name": "uvicorn",
+      "registry_row": 13,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/encode/uvicorn.git",
+      "commit": "2351d5ff2b068d7bcba6eaccde83bc90b0727c89",
+      "container_checkout": "/Project/project13",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p13_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project13/dynapyt.json",
+        "sha256": "42a94e74ae849af6a66aa631a58bc9aa13967d6755a7cee460efe4d9fa495fea",
+        "caller_count": 320,
+        "recorded_callee_count": 1191
+      }
+    },
+    {
+      "project_id": 14,
+      "project_name": "pydub",
+      "registry_row": 14,
+      "registry_test_target": "test/test.py",
+      "origin": "https://github.com/jiaaro/pydub.git",
+      "commit": "996cec42e9621701edb83354232b2c0ca0121560",
+      "container_checkout": "/Project/project14",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p14_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project14/dynapyt.json",
+        "sha256": "edc60b8e084009cb4947f9d6fd8e2b6330012fb4e737cb343d73982505fe6f42",
+        "caller_count": 48,
+        "recorded_callee_count": 110
+      }
+    },
+    {
+      "project_id": 15,
+      "project_name": "pyjwt",
+      "registry_row": 15,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/jpadilla/pyjwt.git",
+      "commit": "0a99cc2427c751275ea0002acca9ba0c07c25834",
+      "container_checkout": "/Project/project15",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p15_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project15/dynapyt.json",
+        "sha256": "72395388296ed3e0af7fb9650c4c4562c5aa2c6051ec33722379323456970574",
+        "caller_count": 170,
+        "recorded_callee_count": 396
+      }
+    },
+    {
+      "project_id": 16,
+      "project_name": "cerberus",
+      "registry_row": 16,
+      "registry_test_target": "cerberus/tests",
+      "origin": "https://github.com/pyeve/cerberus.git",
+      "commit": "8765b317442c002a84e556bd5d9677b868e6deb2",
+      "container_checkout": "/Project/project16",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p16_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project16/dynapyt.json",
+        "sha256": "c45f828c11afe02a9eb2195cf4a5c4c6e0cff59b87335700f1d246d69eabe08e",
+        "caller_count": 24,
+        "recorded_callee_count": 149
+      }
+    },
+    {
+      "project_id": 17,
+      "project_name": "diskcache",
+      "registry_row": 17,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/grantjenks/python-diskcache.git",
+      "commit": "2d2cc8b39db3e0c0785dd304bde7902219d85ffe",
+      "container_checkout": "/Project/project17",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p17_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project17/dynapyt.json",
+        "sha256": "573f674803a9a90dad509ac296c706087ba34321423d454ec7a79b038fe5575d",
+        "caller_count": 235,
+        "recorded_callee_count": 920
+      }
+    },
+    {
+      "project_id": 18,
+      "project_name": "errbot",
+      "registry_row": 18,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/errbotio/errbot.git",
+      "commit": "1389003642e0e01990fa7d1fc3d9374fe27b7878",
+      "container_checkout": "/Project/project18",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p18_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project18/dynapyt.json",
+        "sha256": "fb7bc9855dde00b140b499b799d0fddcaa5a65e584a6b1467c2aefba2856efb2",
+        "caller_count": 180,
+        "recorded_callee_count": 601
+      }
+    },
+    {
+      "project_id": 20,
+      "project_name": "thefuck",
+      "registry_row": 20,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/nvbn/thefuck.git",
+      "commit": "ceeaeab94b5df5a4fe9d94d61e4f6b0bbea96378",
+      "container_checkout": "/Project/project20",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p20_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project20/dynapyt.json",
+        "sha256": "b0fd099d190984faa17f7d137bb4892e54d1b41d86e2bbfe1bf327b3d47ba9c0",
+        "caller_count": 1206,
+        "recorded_callee_count": 4357
+      }
+    },
+    {
+      "project_id": 21,
+      "project_name": "python-future",
+      "registry_row": 21,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/PythonCharmers/python-future.git",
+      "commit": "af1db970b0879b59e7aeb798c27a623144561cff",
+      "container_checkout": "/Project/project21",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p21_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project21/dynapyt.json",
+        "sha256": "233d08e302388a83c8d8328ed382d9e5cff84a5e61a075126724c75e83b16e85",
+        "caller_count": 72,
+        "recorded_callee_count": 388
+      }
+    },
+    {
+      "project_id": 22,
+      "project_name": "python-decouple",
+      "registry_row": 22,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/HBNetwork/python-decouple.git",
+      "commit": "9cc2f7e3b2f82d306b981975da2925f05a816f51",
+      "container_checkout": "/Project/project22",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p22_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project22/dynapyt.json",
+        "sha256": "a123d8498818a6b3df35f4ceebc3e9fb93a8a21d7ac47e87033623bf801b5502",
+        "caller_count": 59,
+        "recorded_callee_count": 263
+      }
+    },
+    {
+      "project_id": 23,
+      "project_name": "arrow",
+      "registry_row": 23,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/arrow-py/arrow.git",
+      "commit": "74a759b88447b6ecd9fd5de610f272c8fb6130a2",
+      "container_checkout": "/Project/project23",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p23_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project23/dynapyt.json",
+        "sha256": "d455052b8558aa3822501758d28a37dff9a61d0c8810b44c9bea1ac60e40c618",
+        "caller_count": 372,
+        "recorded_callee_count": 719
+      }
+    },
+    {
+      "project_id": 24,
+      "project_name": "pudb",
+      "registry_row": 24,
+      "registry_test_target": "test",
+      "origin": "https://github.com/inducer/pudb.git",
+      "commit": "cd27015ae203307cec09adf336cfe237d03cc076",
+      "container_checkout": "/Project/project24",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p24_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project24/dynapyt.json",
+        "sha256": "93f6d66ab1c47cc1f33ac94ba9b28245291b6ee3f9264604029d43a7294c3730",
+        "caller_count": 82,
+        "recorded_callee_count": 360
+      }
+    },
+    {
+      "project_id": 25,
+      "project_name": "akshare",
+      "registry_row": 25,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/akfamily/akshare.git",
+      "commit": "087025d8d6f799b30ca114013e82c1ad22dc9294",
+      "container_checkout": "/Project/project25",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p25_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project25/dynapyt.json",
+        "sha256": "0c94517fbe7db58d2aac0f38d4cdc3ef5f333c6c8c6e87236e7dc8a30cd0adbe",
+        "caller_count": 30,
+        "recorded_callee_count": 119
+      }
+    },
+    {
+      "project_id": 26,
+      "project_name": "seaborn",
+      "registry_row": 26,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/mwaskom/seaborn.git",
+      "commit": "a47b97e4b98c809db55cbd283de21acba89fe186",
+      "container_checkout": "/Project/project26",
+      "call_graph_truth": {
+        "archive_member": null,
+        "container_path": "/DyPyBench/temp/project26/dynapyt.json",
+        "sha256": "ebd71cccb510ba836818741c1ca1826c1571290263acad31e42fd7fb99c89793",
+        "caller_count": 41,
+        "recorded_callee_count": 254
+      }
+    },
+    {
+      "project_id": 28,
+      "project_name": "wtforms",
+      "registry_row": 28,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/wtforms/wtforms.git",
+      "commit": "96021e2574b82820a11a8ff6fa5367aebff88533",
+      "container_checkout": "/Project/project28",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p28_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project28/dynapyt.json",
+        "sha256": "56fc5a1e40110086eb5c3a331c4386c515976ec82c34b8fbb0860d346de8afee",
+        "caller_count": 422,
+        "recorded_callee_count": 1212
+      }
+    },
+    {
+      "project_id": 29,
+      "project_name": "funcy",
+      "registry_row": 29,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/Suor/funcy.git",
+      "commit": "5f23815f224e595b8a54822bcb330cd31a799c78",
+      "container_checkout": "/Project/project29",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p29_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project29/dynapyt.json",
+        "sha256": "fa41518c2e6022dd1996f44b9edc99d9718dfd6f9040cbeb5fe34667b1ce9889",
+        "caller_count": 425,
+        "recorded_callee_count": 1567
+      }
+    },
+    {
+      "project_id": 30,
+      "project_name": "graphene",
+      "registry_row": 30,
+      "registry_test_target": "graphene/tests",
+      "origin": "https://github.com/graphql-python/graphene.git",
+      "commit": "52143473efad141f6700237ecce79b22e8ff4e41",
+      "container_checkout": "/Project/project30",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p30_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project30/dynapyt.json",
+        "sha256": "ebfc7cb4cde238fc100ca96814cbef97c2ef7f3f358e77f7f5f344a1fc7b90df",
+        "caller_count": 79,
+        "recorded_callee_count": 260
+      }
+    },
+    {
+      "project_id": 31,
+      "project_name": "geopy",
+      "registry_row": 31,
+      "registry_test_target": "test",
+      "origin": "https://github.com/geopy/geopy.git",
+      "commit": "ef48a8cbb85f842c0820333e53e7ebde7db382a3",
+      "container_checkout": "/Project/project31",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p31_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project31/dynapyt.json",
+        "sha256": "52aa38e6cfae647663adb851ad1b22930c63b3883b3be58279a2434db42c50ee",
+        "caller_count": 219,
+        "recorded_callee_count": 728
+      }
+    },
+    {
+      "project_id": 32,
+      "project_name": "pyquery",
+      "registry_row": 32,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/gawel/pyquery.git",
+      "commit": "ca860115ee15ad30367b6386ed6abc8f8801600e",
+      "container_checkout": "/Project/project32",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p32_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project32/dynapyt.json",
+        "sha256": "7f0bcb4ceeac64350048c7ed3b92541fd6ca05a5047ce7ae0e6bbd4419c60564",
+        "caller_count": 95,
+        "recorded_callee_count": 176
+      }
+    },
+    {
+      "project_id": 33,
+      "project_name": "requests",
+      "registry_row": 33,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/psf/requests.git",
+      "commit": "61c324da43dd8b775d3930d76265538b3ca27bc1",
+      "container_checkout": "/Project/project33",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p33_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project33/dynapyt.json",
+        "sha256": "b696b47e750c2f8ce4108c9de05fe03d35da9e8b6291a2a9d611c85262a1291e",
+        "caller_count": 428,
+        "recorded_callee_count": 1080
+      }
+    },
+    {
+      "project_id": 35,
+      "project_name": "zerorpc-python",
+      "registry_row": 35,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/0rpc/zerorpc-python.git",
+      "commit": "99ee6e47c8baf909b97eec94f184a19405f392a2",
+      "container_checkout": "/Project/project35",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p35_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project35/dynapyt.json",
+        "sha256": "e8f1aa950b1937eacd396dcca4ed2aa2a2cbf282d58fbc54b2a5a54a0a52ff49",
+        "caller_count": 140,
+        "recorded_callee_count": 579
+      }
+    },
+    {
+      "project_id": 36,
+      "project_name": "elasticsearch-dsl-py",
+      "registry_row": 36,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/elastic/elasticsearch-dsl-py.git",
+      "commit": "5874ff6bd5a7a77086539159f041eb979b5235cc",
+      "container_checkout": "/Project/project36",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p36_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project36/dynapyt.json",
+        "sha256": "bf4f9441453bcf7eca06c759660f0bdcb1478df30f9c63faccbe7a60dee1a65c",
+        "caller_count": 471,
+        "recorded_callee_count": 1213
+      }
+    },
+    {
+      "project_id": 38,
+      "project_name": "pypdf",
+      "registry_row": 38,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/py-pdf/pypdf.git",
+      "commit": "d942a49074de9fb89ea374cd7f36f6d74a4a3451",
+      "container_checkout": "/Project/project38",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p38_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project38/dynapyt.json",
+        "sha256": "dca9794b8ab20734db350caf66497e1c82eea51ffb538238640d804dcb7f2196",
+        "caller_count": 463,
+        "recorded_callee_count": 1179
+      }
+    },
+    {
+      "project_id": 39,
+      "project_name": "lektor",
+      "registry_row": 39,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/lektor/lektor.git",
+      "commit": "74bce9096116caffe27ab69327ed4ba274e66e1e",
+      "container_checkout": "/Project/project39",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p39_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project39/dynapyt.json",
+        "sha256": "bf81fcc825d5c490a4e73d90b8b714d3efbeebfa319676e34d90b15d54362ff9",
+        "caller_count": 71,
+        "recorded_callee_count": 246
+      }
+    },
+    {
+      "project_id": 40,
+      "project_name": "celery",
+      "registry_row": 40,
+      "registry_test_target": "t",
+      "origin": "https://github.com/celery/celery.git",
+      "commit": "e54780f8003a16295ff91009f6eb380d8c0e1a06",
+      "container_checkout": "/Project/project40",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p40_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project40/dynapyt.json",
+        "sha256": "9330e0456f66f18d276fdd98734b97f023c95b45953cb66fef1ea918afb4f1fa",
+        "caller_count": 134,
+        "recorded_callee_count": 652
+      }
+    },
+    {
+      "project_id": 41,
+      "project_name": "furl",
+      "registry_row": 41,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/gruns/furl.git",
+      "commit": "774846234ff803606fdd289a7549f9b50b2b3677",
+      "container_checkout": "/Project/project41",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p41_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project41/dynapyt.json",
+        "sha256": "5e8e4aa7ba3852c3e0d05f16b9983fafb5e6334700f9b304f3b1c001e2972ec3",
+        "caller_count": 115,
+        "recorded_callee_count": 210
+      }
+    },
+    {
+      "project_id": 42,
+      "project_name": "moviepy",
+      "registry_row": 42,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/Zulko/moviepy.git",
+      "commit": "858bb81fba7e09f1f562283ed6d1394db883b6c7",
+      "container_checkout": "/Project/project42",
+      "call_graph_truth": {
+        "archive_member": null,
+        "container_path": "/DyPyBench/temp/project42/dynapyt.json",
+        "sha256": "5983459f4a1410f57d1330ff93b8091e78352af0cc6684e2c09c03525f40aaed",
+        "caller_count": 172,
+        "recorded_callee_count": 1156
+      }
+    },
+    {
+      "project_id": 44,
+      "project_name": "html2text",
+      "registry_row": 44,
+      "registry_test_target": "test",
+      "origin": "https://github.com/Alir3z4/html2text.git",
+      "commit": "a3ed67b69160746b03a5861bf5c1b7a5ba76a4e1",
+      "container_checkout": "/Project/project44",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p44_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project44/dynapyt.json",
+        "sha256": "035ee8ba179eeebb2ce3b6ae566c7582e8cce0ab911613daadfd0b587e9b574e",
+        "caller_count": 33,
+        "recorded_callee_count": 160
+      }
+    },
+    {
+      "project_id": 45,
+      "project_name": "gunicorn",
+      "registry_row": 45,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/benoitc/gunicorn.git",
+      "commit": "48eda22a4b3399b0a65677619b4938503cc207cb",
+      "container_checkout": "/Project/project45",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p45_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project45/dynapyt.json",
+        "sha256": "1b42e38cb1c614213f6bbaa767d3ad8f8f0f50f21ddabd961888b15af5324fee",
+        "caller_count": 21,
+        "recorded_callee_count": 92
+      }
+    },
+    {
+      "project_id": 46,
+      "project_name": "mezzanine",
+      "registry_row": 46,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/stephenmcd/mezzanine.git",
+      "commit": "e719286e06b5a9e376896ab7e4c27410c80c1586",
+      "container_checkout": "/Project/project46",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p46_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project46/dynapyt.json",
+        "sha256": "5e1159d512d27f5f48992e71168cf8fbf0b35bb812dc75c4e2f0971b5f74df91",
+        "caller_count": 142,
+        "recorded_callee_count": 1012
+      }
+    },
+    {
+      "project_id": 47,
+      "project_name": "code2flow",
+      "registry_row": 47,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/scottrogowski/code2flow.git",
+      "commit": "c2c22afe5e12f969cc256373bf8f4eec592dc762",
+      "container_checkout": "/Project/project47",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p47_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project47/dynapyt.json",
+        "sha256": "0cc0bacc19757e2837f30de5e9b278d4a3342a0ce1d60c8e317aa6513b72c034",
+        "caller_count": 30,
+        "recorded_callee_count": 149
+      }
+    },
+    {
+      "project_id": 48,
+      "project_name": "pickledb",
+      "registry_row": 48,
+      "registry_test_target": "./tests.py",
+      "origin": "https://github.com/patx/pickledb.git",
+      "commit": "fd3776366dad7d0a3fc8854920894e1b29bd3c58",
+      "container_checkout": "/Project/project48",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p48_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project48/dynapyt.json",
+        "sha256": "3fa56e9e577c2b67a07d69ccbfd8647f286caf5312a873430544e7cc56052632",
+        "caller_count": 14,
+        "recorded_callee_count": 49
+      }
+    },
+    {
+      "project_id": 49,
+      "project_name": "pyvips",
+      "registry_row": 49,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/libvips/pyvips.git",
+      "commit": "f45a63fbf0ae8ff75ed5d8d121d54a0f78fc7860",
+      "container_checkout": "/Project/project49",
+      "call_graph_truth": {
+        "archive_member": "dypybench-deploy-records/05-run-output/PASS/p49_dynapyt.json",
+        "container_path": "/DyPyBench/temp/project49/dynapyt.json",
+        "sha256": "8460a91d2ba51fc9ad336fd60143af6839568624114732b36b22db7ae73fcbae",
+        "caller_count": 122,
+        "recorded_callee_count": 501
+      }
+    },
+    {
+      "project_id": 50,
+      "project_name": "structlog",
+      "registry_row": 50,
+      "registry_test_target": "tests",
+      "origin": "https://github.com/hynek/structlog.git",
+      "commit": "bcfc7f9e60640c150bffbdaeed6328e582f93d1e",
+      "container_checkout": "/Project/project50",
+      "call_graph_truth": {
+        "archive_member": null,
+        "container_path": "/DyPyBench/temp/project50/dynapyt.json",
+        "sha256": "b265d4118de8798b9cfbbe20f680c21ff0cd47eedb1b8e37bbe7d90e98581eee",
+        "caller_count": 40,
+        "recorded_callee_count": 102
+      }
+    }
+  ]
+}

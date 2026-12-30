@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_03_closure_cell_anchor",
+  "category": "D1",
+  "tier": "anchor",
+  "provenance_project": "toolz",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "engines.make_runner.<locals>.inner_call",
+      "engines.TaxEngine.calc"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "engines.make_runner"
+    ],
+    [
+      "main.entry",
+      "engines.make_runner.<locals>.inner_call"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "engines.make_runner.<locals>.inner_call",
+      "engines.FlatDecoyEngine.calc"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "engines",
+      "scope": "TaxEngine.calc",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "engines",
+      "scope": "make_runner",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "engines",
+      "scope": "make_runner.<locals>.inner_call",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "engines",
+      "scope": "TaxEngine.calc",
+      "var": "self",
+      "types": [
+        "engines.TaxEngine"
+      ]
+    }
+  ]
+}

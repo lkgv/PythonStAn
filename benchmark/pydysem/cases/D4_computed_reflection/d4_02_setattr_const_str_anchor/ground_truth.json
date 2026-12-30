@@ -1,0 +1,64 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_02_setattr_const_str_anchor",
+  "category": "D4",
+  "tier": "anchor",
+  "provenance_project": "builtins",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 63,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "hooks.run_live"
+    ]
+  ],
+  "auxiliary_edges": [],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "hooks.run_stub_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "hooks",
+      "scope": "run_live",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "hooks",
+      "scope": "run_live",
+      "var": "n",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "box",
+      "types": [
+        "hooks.HookBox"
+      ]
+    }
+  ]
+}

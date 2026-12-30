@@ -1,0 +1,2146 @@
+{
+  "profile": {
+    "workers": 8,
+    "wall_limit_seconds": 240,
+    "address_space_bytes_per_worker": 2147483648,
+    "max_refinement_queries": 12
+  },
+  "observed_statuses": {
+    "OK": 352
+  },
+  "closed_fn_bugs": 0,
+  "workers": [
+    {
+      "project_id": 1,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 1.0598614630289376
+    },
+    {
+      "project_id": 1,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.6027911570854485
+    },
+    {
+      "project_id": 1,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 1.1998688192106783
+    },
+    {
+      "project_id": 1,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.4271737821400166
+    },
+    {
+      "project_id": 1,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 1.4920353670604527
+    },
+    {
+      "project_id": 1,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 1.1707424577325583
+    },
+    {
+      "project_id": 1,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 1.6006457195617259
+    },
+    {
+      "project_id": 1,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.2026035408489406
+    },
+    {
+      "project_id": 2,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 2.618794849142432
+    },
+    {
+      "project_id": 2,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.907978817820549
+    },
+    {
+      "project_id": 2,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 3.0955667328089476
+    },
+    {
+      "project_id": 2,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 3.8562888302840292
+    },
+    {
+      "project_id": 2,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 2.951517373789102
+    },
+    {
+      "project_id": 2,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 2.8548018648289144
+    },
+    {
+      "project_id": 2,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 3.8168181288056076
+    },
+    {
+      "project_id": 2,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.6221695668064058
+    },
+    {
+      "project_id": 3,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.8827849146910012
+    },
+    {
+      "project_id": 3,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.30093039525672793
+    },
+    {
+      "project_id": 3,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.828840509057045
+    },
+    {
+      "project_id": 3,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.0476509961299598
+    },
+    {
+      "project_id": 3,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.8667658059857786
+    },
+    {
+      "project_id": 3,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.7856049910187721
+    },
+    {
+      "project_id": 3,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 1.3663694239221513
+    },
+    {
+      "project_id": 3,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.16709800390526652
+    },
+    {
+      "project_id": 4,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.6766331382095814
+    },
+    {
+      "project_id": 4,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.2985302801243961
+    },
+    {
+      "project_id": 4,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.8456761157140136
+    },
+    {
+      "project_id": 4,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.1713757449761033
+    },
+    {
+      "project_id": 4,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.8067003679461777
+    },
+    {
+      "project_id": 4,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 1.0655851736664772
+    },
+    {
+      "project_id": 4,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 1.3206038530915976
+    },
+    {
+      "project_id": 4,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.142498389352113
+    },
+    {
+      "project_id": 5,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 13.137148393318057
+    },
+    {
+      "project_id": 5,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 6.51687701838091
+    },
+    {
+      "project_id": 5,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 19.137568476144224
+    },
+    {
+      "project_id": 5,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 27.987491622101516
+    },
+    {
+      "project_id": 5,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 18.25500067602843
+    },
+    {
+      "project_id": 5,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 18.60108705703169
+    },
+    {
+      "project_id": 5,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 27.487732379231602
+    },
+    {
+      "project_id": 5,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 1.199090417008847
+    },
+    {
+      "project_id": 6,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 3.6085609700530767
+    },
+    {
+      "project_id": 6,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 2.89349471591413
+    },
+    {
+      "project_id": 6,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 3.8660328136757016
+    },
+    {
+      "project_id": 6,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 4.6624270007014275
+    },
+    {
+      "project_id": 6,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 4.431340658571571
+    },
+    {
+      "project_id": 6,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 4.0974407978355885
+    },
+    {
+      "project_id": 6,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 4.561065301764756
+    },
+    {
+      "project_id": 6,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.8161647180095315
+    },
+    {
+      "project_id": 7,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 1.1441060728393495
+    },
+    {
+      "project_id": 7,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.5836199638433754
+    },
+    {
+      "project_id": 7,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 4.976879567373544
+    },
+    {
+      "project_id": 7,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 5.187024213373661
+    },
+    {
+      "project_id": 7,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 5.99699439201504
+    },
+    {
+      "project_id": 7,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 5.675627696793526
+    },
+    {
+      "project_id": 7,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 5.778651503380388
+    },
+    {
+      "project_id": 7,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.2579829157330096
+    },
+    {
+      "project_id": 8,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.25372278969734907
+    },
+    {
+      "project_id": 8,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.23247990757226944
+    },
+    {
+      "project_id": 8,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.3965314980596304
+    },
+    {
+      "project_id": 8,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 0.5405520773492754
+    },
+    {
+      "project_id": 8,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.387800645083189
+    },
+    {
+      "project_id": 8,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.4389663920737803
+    },
+    {
+      "project_id": 8,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 0.439879494253546
+    },
+    {
+      "project_id": 8,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.17654756782576442
+    },
+    {
+      "project_id": 9,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 1.205039937980473
+    },
+    {
+      "project_id": 9,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.7048499202355742
+    },
+    {
+      "project_id": 9,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 1.1709071341902018
+    },
+    {
+      "project_id": 9,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 2.288945558015257
+    },
+    {
+      "project_id": 9,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 1.2644321783445776
+    },
+    {
+      "project_id": 9,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 1.141260005068034
+    },
+    {
+      "project_id": 9,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 2.4386761924251914
+    },
+    {
+      "project_id": 9,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.29140739515423775
+    },
+    {
+      "project_id": 10,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 2.945488045923412
+    },
+    {
+      "project_id": 10,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.8266056282445788
+    },
+    {
+      "project_id": 10,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 3.1616737418808043
+    },
+    {
+      "project_id": 10,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 3.3208278408274055
+    },
+    {
+      "project_id": 10,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 3.239025068935007
+    },
+    {
+      "project_id": 10,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 3.3035095022059977
+    },
+    {
+      "project_id": 10,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 3.6086063007824123
+    },
+    {
+      "project_id": 10,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.5292815221473575
+    },
+    {
+      "project_id": 12,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.7105460432358086
+    },
+    {
+      "project_id": 12,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.4178742840886116
+    },
+    {
+      "project_id": 12,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.7326555177569389
+    },
+    {
+      "project_id": 12,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.2411698689684272
+    },
+    {
+      "project_id": 12,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.7574674664065242
+    },
+    {
+      "project_id": 12,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.7415768639184535
+    },
+    {
+      "project_id": 12,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 1.291626296006143
+    },
+    {
+      "project_id": 12,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.28018416464328766
+    },
+    {
+      "project_id": 13,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 1.2766665550880134
+    },
+    {
+      "project_id": 13,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.0488523547537625
+    },
+    {
+      "project_id": 13,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 1.8019651737995446
+    },
+    {
+      "project_id": 13,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.8850709293037653
+    },
+    {
+      "project_id": 13,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 1.787650910206139
+    },
+    {
+      "project_id": 13,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 1.9400487430393696
+    },
+    {
+      "project_id": 13,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 1.9676157380454242
+    },
+    {
+      "project_id": 13,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.3208923349156976
+    },
+    {
+      "project_id": 14,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.42004505218937993
+    },
+    {
+      "project_id": 14,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.4571964661590755
+    },
+    {
+      "project_id": 14,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.5310084410011768
+    },
+    {
+      "project_id": 14,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 0.5964392209425569
+    },
+    {
+      "project_id": 14,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.6243452108465135
+    },
+    {
+      "project_id": 14,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.42962783807888627
+    },
+    {
+      "project_id": 14,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 0.5389749649912119
+    },
+    {
+      "project_id": 14,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.19602150563150644
+    },
+    {
+      "project_id": 15,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 1.2088833870366216
+    },
+    {
+      "project_id": 15,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.6310119647532701
+    },
+    {
+      "project_id": 15,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 1.6890031029470265
+    },
+    {
+      "project_id": 15,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 3.169793530832976
+    },
+    {
+      "project_id": 15,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 1.5021078088320792
+    },
+    {
+      "project_id": 15,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 1.513181694317609
+    },
+    {
+      "project_id": 15,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 3.3228544523008168
+    },
+    {
+      "project_id": 15,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.20457176119089127
+    },
+    {
+      "project_id": 16,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 1.1433793939650059
+    },
+    {
+      "project_id": 16,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.8487590597942472
+    },
+    {
+      "project_id": 16,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 1.6634015589952469
+    },
+    {
+      "project_id": 16,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.808914961759001
+    },
+    {
+      "project_id": 16,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 2.1147186616435647
+    },
+    {
+      "project_id": 16,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 1.3290194068104029
+    },
+    {
+      "project_id": 16,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 1.9047494479455054
+    },
+    {
+      "project_id": 16,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.2453278419561684
+    },
+    {
+      "project_id": 17,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.9845178839750588
+    },
+    {
+      "project_id": 17,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.8346020439639688
+    },
+    {
+      "project_id": 17,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 1.023788187187165
+    },
+    {
+      "project_id": 17,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.2655361010693014
+    },
+    {
+      "project_id": 17,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 1.0017923712730408
+    },
+    {
+      "project_id": 17,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.9944439339451492
+    },
+    {
+      "project_id": 17,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 1.3878150722011924
+    },
+    {
+      "project_id": 17,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.3636222858913243
+    },
+    {
+      "project_id": 18,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 2.8505512359552085
+    },
+    {
+      "project_id": 18,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.4397624358534813
+    },
+    {
+      "project_id": 18,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 2.5274519622325897
+    },
+    {
+      "project_id": 18,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 3.051211766898632
+    },
+    {
+      "project_id": 18,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 2.6745224250480533
+    },
+    {
+      "project_id": 18,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 2.6059807972051203
+    },
+    {
+      "project_id": 18,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 3.0339170889928937
+    },
+    {
+      "project_id": 18,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.48495505284518003
+    },
+    {
+      "project_id": 20,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 5.993882364127785
+    },
+    {
+      "project_id": 20,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 2.7214830331504345
+    },
+    {
+      "project_id": 20,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 6.286781698931009
+    },
+    {
+      "project_id": 20,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 6.801496159750968
+    },
+    {
+      "project_id": 20,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 6.267012149095535
+    },
+    {
+      "project_id": 20,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 7.312254269141704
+    },
+    {
+      "project_id": 20,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 7.115067546721548
+    },
+    {
+      "project_id": 20,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.4112813947722316
+    },
+    {
+      "project_id": 21,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 6.6940997508354485
+    },
+    {
+      "project_id": 21,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 3.929231024812907
+    },
+    {
+      "project_id": 21,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 7.124867202248424
+    },
+    {
+      "project_id": 21,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 8.122727873269469
+    },
+    {
+      "project_id": 21,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 7.162803841754794
+    },
+    {
+      "project_id": 21,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 7.427017025649548
+    },
+    {
+      "project_id": 21,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 9.073547042906284
+    },
+    {
+      "project_id": 21,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 1.1767708100378513
+    },
+    {
+      "project_id": 22,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.30795693304389715
+    },
+    {
+      "project_id": 22,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.23826883174479008
+    },
+    {
+      "project_id": 22,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.32180809415876865
+    },
+    {
+      "project_id": 22,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 0.3822476821951568
+    },
+    {
+      "project_id": 22,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.4430597429163754
+    },
+    {
+      "project_id": 22,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.36096671829000115
+    },
+    {
+      "project_id": 22,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 0.35904642194509506
+    },
+    {
+      "project_id": 22,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.17639901442453265
+    },
+    {
+      "project_id": 23,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 5.5788808590732515
+    },
+    {
+      "project_id": 23,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 2.372090854216367
+    },
+    {
+      "project_id": 23,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 6.194807386025786
+    },
+    {
+      "project_id": 23,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 18.435426271054894
+    },
+    {
+      "project_id": 23,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 5.517162045929581
+    },
+    {
+      "project_id": 23,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 5.421459825243801
+    },
+    {
+      "project_id": 23,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 18.429372999817133
+    },
+    {
+      "project_id": 23,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.4239507061429322
+    },
+    {
+      "project_id": 24,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.9786463393829763
+    },
+    {
+      "project_id": 24,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.0768454265780747
+    },
+    {
+      "project_id": 24,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 6.9307703408412635
+    },
+    {
+      "project_id": 24,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 7.510562343988568
+    },
+    {
+      "project_id": 24,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 6.974527998827398
+    },
+    {
+      "project_id": 24,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 7.02404510974884
+    },
+    {
+      "project_id": 24,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 7.287654511630535
+    },
+    {
+      "project_id": 24,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.23181790532544255
+    },
+    {
+      "project_id": 25,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 19.41625372786075
+    },
+    {
+      "project_id": 25,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 67.10102578205988
+    },
+    {
+      "project_id": 25,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 31.1536544598639
+    },
+    {
+      "project_id": 25,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 31.93017194373533
+    },
+    {
+      "project_id": 25,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 29.316481666173786
+    },
+    {
+      "project_id": 25,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 30.284783632028848
+    },
+    {
+      "project_id": 25,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 30.03180899657309
+    },
+    {
+      "project_id": 25,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 1.5280360179021955
+    },
+    {
+      "project_id": 26,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 10.9906664788723
+    },
+    {
+      "project_id": 26,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 5.652970788069069
+    },
+    {
+      "project_id": 26,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 15.305555661208928
+    },
+    {
+      "project_id": 26,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 16.607687264680862
+    },
+    {
+      "project_id": 26,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 14.877522550988942
+    },
+    {
+      "project_id": 26,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 14.424182059243321
+    },
+    {
+      "project_id": 26,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 16.109055153094232
+    },
+    {
+      "project_id": 26,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 1.0057934140786529
+    },
+    {
+      "project_id": 28,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 1.8983151032589376
+    },
+    {
+      "project_id": 28,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.8870512871071696
+    },
+    {
+      "project_id": 28,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 2.0718326019123197
+    },
+    {
+      "project_id": 28,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 3.132095437962562
+    },
+    {
+      "project_id": 28,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 2.1593325920403004
+    },
+    {
+      "project_id": 28,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 2.1512736449949443
+    },
+    {
+      "project_id": 28,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 3.085716085974127
+    },
+    {
+      "project_id": 28,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.2259971909224987
+    },
+    {
+      "project_id": 29,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.8845101301558316
+    },
+    {
+      "project_id": 29,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.6300199879333377
+    },
+    {
+      "project_id": 29,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 1.0009810468181968
+    },
+    {
+      "project_id": 29,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.0812251982279122
+    },
+    {
+      "project_id": 29,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.926184908952564
+    },
+    {
+      "project_id": 29,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.8994255168363452
+    },
+    {
+      "project_id": 29,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 1.120117377024144
+    },
+    {
+      "project_id": 29,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.25922623788937926
+    },
+    {
+      "project_id": 30,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 4.033820690587163
+    },
+    {
+      "project_id": 30,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.4495338089764118
+    },
+    {
+      "project_id": 30,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 6.155662095639855
+    },
+    {
+      "project_id": 30,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 7.804996853228658
+    },
+    {
+      "project_id": 30,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 6.37541231000796
+    },
+    {
+      "project_id": 30,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 6.214209352154285
+    },
+    {
+      "project_id": 30,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 7.604293699841946
+    },
+    {
+      "project_id": 30,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.37164007127285004
+    },
+    {
+      "project_id": 31,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 2.483210939913988
+    },
+    {
+      "project_id": 31,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.2979243732988834
+    },
+    {
+      "project_id": 31,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 2.883159641176462
+    },
+    {
+      "project_id": 31,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 3.534157291986048
+    },
+    {
+      "project_id": 31,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 2.7357123638503253
+    },
+    {
+      "project_id": 31,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 2.8495208681561053
+    },
+    {
+      "project_id": 31,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 3.540942199062556
+    },
+    {
+      "project_id": 31,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.33831759821623564
+    },
+    {
+      "project_id": 32,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.4477363829500973
+    },
+    {
+      "project_id": 32,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.3363830209709704
+    },
+    {
+      "project_id": 32,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.5423384099267423
+    },
+    {
+      "project_id": 32,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 0.6031703352928162
+    },
+    {
+      "project_id": 32,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.53247583610937
+    },
+    {
+      "project_id": 32,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.5317603279836476
+    },
+    {
+      "project_id": 32,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 0.6071026879362762
+    },
+    {
+      "project_id": 32,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.16892723785713315
+    },
+    {
+      "project_id": 33,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 1.3616896239109337
+    },
+    {
+      "project_id": 33,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.8000298077240586
+    },
+    {
+      "project_id": 33,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 1.7428169432096183
+    },
+    {
+      "project_id": 33,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.9520435868762434
+    },
+    {
+      "project_id": 33,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 1.7137698200531304
+    },
+    {
+      "project_id": 33,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 1.6594307930208743
+    },
+    {
+      "project_id": 33,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 2.055979012977332
+    },
+    {
+      "project_id": 33,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.3084295471198857
+    },
+    {
+      "project_id": 35,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.627023468259722
+    },
+    {
+      "project_id": 35,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.1715547633357346
+    },
+    {
+      "project_id": 35,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 1.084002303890884
+    },
+    {
+      "project_id": 35,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.247194902971387
+    },
+    {
+      "project_id": 35,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 1.1195185128599405
+    },
+    {
+      "project_id": 35,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 1.0944673498161137
+    },
+    {
+      "project_id": 35,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 1.2537484229542315
+    },
+    {
+      "project_id": 35,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.20751641783863306
+    },
+    {
+      "project_id": 36,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 4.0140174916014075
+    },
+    {
+      "project_id": 36,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.2274850020185113
+    },
+    {
+      "project_id": 36,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 10.288145868107677
+    },
+    {
+      "project_id": 36,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 11.14222983783111
+    },
+    {
+      "project_id": 36,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 10.299520227592438
+    },
+    {
+      "project_id": 36,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 10.256510633043945
+    },
+    {
+      "project_id": 36,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 10.655165540985763
+    },
+    {
+      "project_id": 36,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.325329149607569
+    },
+    {
+      "project_id": 38,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 3.9738409682177007
+    },
+    {
+      "project_id": 38,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 2.568194864783436
+    },
+    {
+      "project_id": 38,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 4.4818806438706815
+    },
+    {
+      "project_id": 38,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 5.019062539096922
+    },
+    {
+      "project_id": 38,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 4.096076053101569
+    },
+    {
+      "project_id": 38,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 4.291655446402729
+    },
+    {
+      "project_id": 38,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 4.593431965913624
+    },
+    {
+      "project_id": 38,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.5891262339428067
+    },
+    {
+      "project_id": 39,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 3.745441180188209
+    },
+    {
+      "project_id": 39,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.7145070121623576
+    },
+    {
+      "project_id": 39,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 3.8878947901539505
+    },
+    {
+      "project_id": 39,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 4.676717483904213
+    },
+    {
+      "project_id": 39,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 3.938721178099513
+    },
+    {
+      "project_id": 39,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 4.042248426936567
+    },
+    {
+      "project_id": 39,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 4.543977453839034
+    },
+    {
+      "project_id": 39,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.44459771225228906
+    },
+    {
+      "project_id": 40,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 13.708400756120682
+    },
+    {
+      "project_id": 40,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 8.81318566808477
+    },
+    {
+      "project_id": 40,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 14.425807662773877
+    },
+    {
+      "project_id": 40,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 25.190312227699906
+    },
+    {
+      "project_id": 40,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 14.582583436742425
+    },
+    {
+      "project_id": 40,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 14.729387233965099
+    },
+    {
+      "project_id": 40,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 25.377074625808746
+    },
+    {
+      "project_id": 40,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 1.4539047400467098
+    },
+    {
+      "project_id": 41,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.3949708850122988
+    },
+    {
+      "project_id": 41,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.4154358860105276
+    },
+    {
+      "project_id": 41,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.40715783508494496
+    },
+    {
+      "project_id": 41,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 0.4826731509529054
+    },
+    {
+      "project_id": 41,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.41617784602567554
+    },
+    {
+      "project_id": 41,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.4325242289341986
+    },
+    {
+      "project_id": 41,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 0.4704436189495027
+    },
+    {
+      "project_id": 41,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.19780389685183764
+    },
+    {
+      "project_id": 42,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 3.1814243979752064
+    },
+    {
+      "project_id": 42,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.5001543899998069
+    },
+    {
+      "project_id": 42,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 4.778297883924097
+    },
+    {
+      "project_id": 42,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 5.077776871621609
+    },
+    {
+      "project_id": 42,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 4.353655679617077
+    },
+    {
+      "project_id": 42,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 4.30894315475598
+    },
+    {
+      "project_id": 42,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 5.032335062976927
+    },
+    {
+      "project_id": 42,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.36914803506806493
+    },
+    {
+      "project_id": 44,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.24329253984615207
+    },
+    {
+      "project_id": 44,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.42901542596518993
+    },
+    {
+      "project_id": 44,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.35306859901174903
+    },
+    {
+      "project_id": 44,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 0.36275639897212386
+    },
+    {
+      "project_id": 44,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.32730029383674264
+    },
+    {
+      "project_id": 44,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.3314706599339843
+    },
+    {
+      "project_id": 44,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 0.3496869457885623
+    },
+    {
+      "project_id": 44,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.18587009701877832
+    },
+    {
+      "project_id": 45,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 1.298362703062594
+    },
+    {
+      "project_id": 45,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.5340281217359006
+    },
+    {
+      "project_id": 45,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 1.811991567723453
+    },
+    {
+      "project_id": 45,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 2.0713467397727072
+    },
+    {
+      "project_id": 45,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 1.707498474046588
+    },
+    {
+      "project_id": 45,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 1.7948884372599423
+    },
+    {
+      "project_id": 45,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 2.2074944241903722
+    },
+    {
+      "project_id": 45,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.3283803309313953
+    },
+    {
+      "project_id": 46,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 2.3964622570201755
+    },
+    {
+      "project_id": 46,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.9945008354261518
+    },
+    {
+      "project_id": 46,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 2.8942216001451015
+    },
+    {
+      "project_id": 46,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 3.6675189691595733
+    },
+    {
+      "project_id": 46,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 3.037362672854215
+    },
+    {
+      "project_id": 46,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 3.065234632231295
+    },
+    {
+      "project_id": 46,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 3.704859568271786
+    },
+    {
+      "project_id": 46,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.3781314352527261
+    },
+    {
+      "project_id": 47,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.8193928678520024
+    },
+    {
+      "project_id": 47,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.603302810806781
+    },
+    {
+      "project_id": 47,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.9528277986682951
+    },
+    {
+      "project_id": 47,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.1392702828161418
+    },
+    {
+      "project_id": 47,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.95157500077039
+    },
+    {
+      "project_id": 47,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.9697529459372163
+    },
+    {
+      "project_id": 47,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 1.07267030980438
+    },
+    {
+      "project_id": 47,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.2766537149436772
+    },
+    {
+      "project_id": 48,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.1895437529310584
+    },
+    {
+      "project_id": 48,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.19361306400969625
+    },
+    {
+      "project_id": 48,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.19962182128801942
+    },
+    {
+      "project_id": 48,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 0.22002822207286954
+    },
+    {
+      "project_id": 48,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 0.2221442903392017
+    },
+    {
+      "project_id": 48,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 0.21688928361982107
+    },
+    {
+      "project_id": 48,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 0.2011356628499925
+    },
+    {
+      "project_id": 48,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.1335007520392537
+    },
+    {
+      "project_id": 49,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 0.9153899238444865
+    },
+    {
+      "project_id": 49,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 0.6968646170571446
+    },
+    {
+      "project_id": 49,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 0.9947608578950167
+    },
+    {
+      "project_id": 49,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 1.231155551970005
+    },
+    {
+      "project_id": 49,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 1.0088602537289262
+    },
+    {
+      "project_id": 49,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 1.04296642402187
+    },
+    {
+      "project_id": 49,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 1.2132929139770567
+    },
+    {
+      "project_id": 49,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.22165840910747647
+    },
+    {
+      "project_id": 50,
+      "preset": "Target-0",
+      "returncode": 0,
+      "wall_seconds": 1.923379398882389
+    },
+    {
+      "project_id": 50,
+      "preset": "Target-1A",
+      "returncode": 0,
+      "wall_seconds": 1.1319569949992
+    },
+    {
+      "project_id": 50,
+      "preset": "Target-1B",
+      "returncode": 0,
+      "wall_seconds": 2.0823688968084753
+    },
+    {
+      "project_id": 50,
+      "preset": "Target-2A",
+      "returncode": 0,
+      "wall_seconds": 2.2684318902902305
+    },
+    {
+      "project_id": 50,
+      "preset": "Target-2B",
+      "returncode": 0,
+      "wall_seconds": 2.1572991060093045
+    },
+    {
+      "project_id": 50,
+      "preset": "Target-2C",
+      "returncode": 0,
+      "wall_seconds": 1.9980278061702847
+    },
+    {
+      "project_id": 50,
+      "preset": "Target-Full",
+      "returncode": 0,
+      "wall_seconds": 2.169576939661056
+    },
+    {
+      "project_id": 50,
+      "preset": "Pure-LLM",
+      "returncode": 0,
+      "wall_seconds": 0.2501807352527976
+    }
+  ],
+  "analysis_commit": "7e587235f4f09044c6f8e5627d6b34826c85f74c",
+  "dataset_manifest_sha256": "14dda9bc7c4f639df05618d63e6a6915224685515e673386678124c50641101d",
+  "fixture_sha256": "47cae5db330c02fe03870533c4552a0de15462e4b569313336b1cfe7607fde64",
+  "cohort_csv_sha256": "095713cff067004bd826060682b1eeb2d75bdfb946fa439a2fefaee6c738df6a",
+  "environment": {
+    "conda_env": "pythonstan-reconstruction",
+    "python": "3.12.16",
+    "platform": "Linux-6.12.112-1-MANJARO-x86_64-with-glibc2.44",
+    "packages": {
+      "pythonstan": "2.0.0",
+      "immutables": "0.21",
+      "z3-solver": "5.4.1.0",
+      "PyYAML": "6.0.4",
+      "ruff": "0.17.6",
+      "mypy": "2.4.1",
+      "pytest": "9.2.0",
+      "coverage": "7.18.0",
+      "matplotlib": "3.11.2"
+    }
+  }
+}

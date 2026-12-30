@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_19_generator_send_command_state_machine",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "cpython",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 650,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "coro_sm.DispatchCmd.run",
+      "coro_sm.LiveHandler.execute"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "coro_sm.coro_loop",
+      "coro_sm.DispatchCmd.run"
+    ],
+    [
+      "main.entry",
+      "coro_sm.DispatchCmd.__init__"
+    ],
+    [
+      "main.entry",
+      "coro_sm.coro_loop"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "coro_sm.DispatchCmd.run",
+      "coro_sm.IdleDecoyHandler.execute"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "coro_sm",
+      "scope": "DispatchCmd.run",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "coro_sm",
+      "scope": "LiveHandler.execute",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "coro_sm",
+      "scope": "DispatchCmd.__init__",
+      "var": "inst",
+      "types": [
+        "coro_sm.LiveHandler"
+      ]
+    },
+    {
+      "module": "coro_sm",
+      "scope": "DispatchCmd.__init__",
+      "var": "self",
+      "types": [
+        "coro_sm.DispatchCmd"
+      ]
+    }
+  ]
+}

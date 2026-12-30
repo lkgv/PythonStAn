@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_11_dict_pop_revokes_stale_handler",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "fastapi",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 202,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.call_route",
+      "routing.FallbackV2Handler.serve"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.call_route"
+    ],
+    [
+      "main.entry",
+      "routing.make_table"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.call_route",
+      "routing.PoppedV1Decoy.serve"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "call_route",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "routing",
+      "scope": "FallbackV2Handler.serve",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "routing",
+      "scope": "make_table",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "call_route",
+      "var": "h",
+      "types": [
+        "routing.FallbackV2Handler"
+      ]
+    }
+  ]
+}

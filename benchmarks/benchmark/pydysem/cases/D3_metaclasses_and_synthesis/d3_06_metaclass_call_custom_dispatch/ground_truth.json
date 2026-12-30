@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_06_metaclass_call_custom_dispatch",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "graphene",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "resolvers.CompiledResolver.resolve"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "resolvers.DispatchMeta.__call__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "resolvers.RawUncompiledDecoy.resolve"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "resolvers",
+      "scope": "CompiledResolver.resolve",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "resolvers",
+      "scope": "DispatchMeta.__call__",
+      "var": "<return>",
+      "types": [
+        "resolvers.CompiledResolver"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "r",
+      "types": [
+        "resolvers.CompiledResolver"
+      ]
+    },
+    {
+      "module": "resolvers",
+      "scope": "CompiledResolver.resolve",
+      "var": "n",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

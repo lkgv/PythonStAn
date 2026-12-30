@@ -1,0 +1,89 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_12_async_exit_stack_enter_async_context",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "httpx",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 909,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "shields.AsyncShield.__aexit__",
+      "shields.RollbackCompensator.finish"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_tx"
+    ],
+    [
+      "main.run_tx",
+      "shields.AsyncShield.__aenter__"
+    ],
+    [
+      "main.run_tx",
+      "shields.AsyncShield.__aexit__"
+    ],
+    [
+      "main.run_tx",
+      "shields.AsyncShield.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "shields.AsyncShield.__aexit__",
+      "shields.DeadCommitDecoy.finish"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_tx",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "shields",
+      "scope": "AsyncShield.__aenter__",
+      "var": "<return>",
+      "types": [
+        "shields.AsyncShield"
+      ]
+    },
+    {
+      "module": "shields",
+      "scope": "AsyncShield.__aexit__",
+      "var": "<return>",
+      "types": [
+        "builtins.bool"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_tx",
+      "var": "log",
+      "types": [
+        "builtins.list"
+      ]
+    }
+  ]
+}

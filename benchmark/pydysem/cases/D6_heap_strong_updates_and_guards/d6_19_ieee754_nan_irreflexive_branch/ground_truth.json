@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_19_ieee754_nan_irreflexive_branch",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "pandas",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 0,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.clean_metric",
+      "imputers.NanImputer.fill_zero"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.clean_metric"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.clean_metric",
+      "imputers.NormalScalerDecoy.scale"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "imputers",
+      "scope": "NanImputer.fill_zero",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "clean_metric",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "imputers",
+      "scope": "NanImputer.fill_zero",
+      "var": "self",
+      "types": [
+        "imputers.NanImputer"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "clean_metric",
+      "var": "x",
+      "types": [
+        "builtins.float"
+      ]
+    }
+  ]
+}

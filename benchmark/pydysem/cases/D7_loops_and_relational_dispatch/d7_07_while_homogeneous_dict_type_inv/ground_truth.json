@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_07_while_homogeneous_dict_type_inv",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "pandas",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 420,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.summarize",
+      "counters.IntCounter.digest"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "counters.populate"
+    ],
+    [
+      "main.entry",
+      "main.summarize"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.summarize",
+      "counters.StrFallbackDecoy.abort"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "counters",
+      "scope": "IntCounter.digest",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "counters",
+      "scope": "populate",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "summarize",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "counters",
+      "scope": "IntCounter.digest",
+      "var": "self",
+      "types": [
+        "counters.IntCounter"
+      ]
+    }
+  ]
+}

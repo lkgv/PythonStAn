@@ -1,0 +1,2 @@
+[tenant]
+validator = "validators_ext:ConfiguredJwtValidator"

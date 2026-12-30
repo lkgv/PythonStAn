@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_05_setattr_tuple_spec_route_mount",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "cmd",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 42,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "router.handle_sync"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "router.mount_commands"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "router.handle_purge_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "router",
+      "scope": "handle_sync",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "bus",
+      "types": [
+        "router.CommandBus"
+      ]
+    },
+    {
+      "module": "router",
+      "scope": "handle_sync",
+      "var": "payload",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "router",
+      "scope": "mount_commands",
+      "var": "bus",
+      "types": [
+        "router.CommandBus"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_08_setup_cfg_entry_points_cli",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "setuptools",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 808,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.launch",
+      "cli_pkg.AdminCli.run"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.launch"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.launch",
+      "cli_pkg.LegacyCliDecoy.run"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "cli_pkg",
+      "scope": "AdminCli.run",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "launch",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "cli_pkg",
+      "scope": "AdminCli.run",
+      "var": "self",
+      "types": [
+        "cli_pkg.AdminCli"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "launch",
+      "var": "cls_name",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

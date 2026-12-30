@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_01_property_get_set_anchor",
+  "category": "D2",
+  "tier": "anchor",
+  "provenance_project": "builtins",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "models.Model.score",
+      "bounds.clamp_val"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "models.Model.__init__"
+    ],
+    [
+      "main.entry",
+      "models.Model.score"
+    ],
+    [
+      "models.Model.__init__",
+      "models.Model.score"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "models.Model.score",
+      "bounds.raw_bypass_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "bounds",
+      "scope": "clamp_val",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "models",
+      "scope": "Model.score",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "bounds",
+      "scope": "clamp_val",
+      "var": "v",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "m",
+      "types": [
+        "models.Model"
+      ]
+    }
+  ]
+}

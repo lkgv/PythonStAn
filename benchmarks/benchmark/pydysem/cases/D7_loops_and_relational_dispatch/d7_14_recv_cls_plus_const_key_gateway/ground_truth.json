@@ -1,0 +1,90 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_14_recv_cls_plus_const_key_gateway",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "sqlalchemy",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 501,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.exec_pg_write",
+      "gateways.PgWriteCompiler.emit"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "gateways.BaseGateway.pick"
+    ],
+    [
+      "main.entry",
+      "main.exec_pg_write"
+    ],
+    [
+      "main.exec_pg_write",
+      "gateways.BaseGateway.pick"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.exec_pg_write",
+      "gateways.PgReadDecoy.emit"
+    ],
+    [
+      "main.exec_pg_write",
+      "gateways.MySqlWriteDecoy.emit"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "gateways",
+      "scope": "BaseGateway.pick",
+      "var": "<return>",
+      "types": [
+        "gateways.PgReadDecoy",
+        "gateways.PgWriteCompiler"
+      ]
+    },
+    {
+      "module": "gateways",
+      "scope": "PgWriteCompiler.emit",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "exec_pg_write",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "gateways",
+      "scope": "BaseGateway.pick",
+      "var": "op_key",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

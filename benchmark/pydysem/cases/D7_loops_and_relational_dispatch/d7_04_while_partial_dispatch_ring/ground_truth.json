@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_04_while_partial_dispatch_ring",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "celery",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 60,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run",
+      "jobs.hi"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "jobs.build"
+    ],
+    [
+      "main.entry",
+      "main.run"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run",
+      "jobs.low_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "jobs",
+      "scope": "build",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "jobs",
+      "scope": "hi",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "jobs",
+      "scope": "build",
+      "var": "fn",
+      "types": [
+        "typing.Callable"
+      ]
+    }
+  ]
+}

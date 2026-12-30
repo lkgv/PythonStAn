@@ -1,0 +1,27 @@
+card_id,deployment_id,project_name,module,lexical_scope,var_location,candidate_type,observed_types,source_file,source_lines,source_context,reviewer_a,reviewer_b
+T-01,48,pickledb,pickledb,PickleDB.get,<return>,NoneType,"[""builtins.bool"", ""builtins.str""]",pickledb.py,"127,129","126:         try:
+127:             return self.db[key]
+128:         except KeyError:
+129:             return False
+130: ",Unreviewed,Unreviewed
+T-02,4,schedule,test_schedule,SchedulerTests.test_to_string_functools_partial_job_func,job_fun,typing.Callable,"[""functools.partial""]",test_schedule.py,"678,681","677:     def test_to_string_functools_partial_job_func(self):
+678:         def job_fun(arg):
+679:             pass
+680:
+681:         job_fun = functools.partial(job_fun, ""foo"")
+682:         job_str = str(every().minute.do(job_fun, bar=True, somekey=23))",Unreviewed,Unreviewed
+T-03,48,pickledb,pickledb,PickleDB.dcreate,<return>,NoneType,"[""builtins.bool""]",pickledb.py,236,"235:             self._autodumpdb()
+236:             return True
+237:         else:",Unreviewed,Unreviewed
+T-04,48,pickledb,pickledb,PickleDB.lcreate,<return>,NoneType,"[""builtins.bool""]",pickledb.py,168,"167:             self._autodumpdb()
+168:             return True
+169:         else:",Unreviewed,Unreviewed
+T-05,4,schedule,test_schedule,SchedulerTests.test_repr_functools_partial_job_func,job_fun,typing.Callable,"[""functools.partial""]",test_schedule.py,"668,671","667:     def test_repr_functools_partial_job_func(self):
+668:         def job_fun(arg):
+669:             pass
+670:
+671:         job_fun = functools.partial(job_fun, ""foo"")
+672:         job_repr = repr(every().minute.do(job_fun, bar=True, somekey=23))",Unreviewed,Unreviewed
+T-06,48,pickledb,pickledb,PickleDB.set,<return>,NoneType,"[""builtins.bool""]",pickledb.py,120,"119:             self._autodumpdb()
+120:             return True
+121:         else:",Unreviewed,Unreviewed

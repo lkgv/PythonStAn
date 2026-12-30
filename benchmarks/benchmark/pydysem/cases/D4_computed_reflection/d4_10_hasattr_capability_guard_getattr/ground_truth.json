@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_10_hasattr_capability_guard_getattr",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "urllib3",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 319,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.send_auto",
+      "transports.QuicH3Driver.send_h3"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.send_auto"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.send_auto",
+      "transports.LegacyH1Decoy.send_h1"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "send_auto",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "transports",
+      "scope": "QuicH3Driver.send_h3",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "send_auto",
+      "var": "cap",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "send_auto",
+      "var": "fallback",
+      "types": [
+        "transports.LegacyH1Decoy"
+      ]
+    }
+  ]
+}

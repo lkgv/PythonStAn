@@ -1,0 +1,2 @@
+deployment_id,project_name,python_files,status,exit_code,wall_time_sec,peak_rss_kib,adjacency_sha256,observed_project_local_edges,raw_native_edges,aligned_project_local_edges,observed_matches,observed_recall,pythonstan_target_0_status,pythonstan_target_0_recall,pythonstan_target_full_status,pythonstan_target_full_recall,pythonstan_truth_count_matches
+10,click,63,TIMEOUT,124,60.015853801742196,,,745,,,,,OK,0.040268456375838924,OK,0.040268456375838924,True

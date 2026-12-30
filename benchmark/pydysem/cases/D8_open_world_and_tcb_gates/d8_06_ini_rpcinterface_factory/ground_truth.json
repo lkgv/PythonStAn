@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_06_ini_rpcinterface_factory",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "supervisor",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 9001,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.boot_rpc",
+      "rpc_ext.make_xmlrpc_server"
+    ],
+    [
+      "main.entry",
+      "rpc_ext.XmlRpcServer.serve_call"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.boot_rpc"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "rpc_ext.FastcgiDecoyServer.serve_call"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "boot_rpc",
+      "var": "<return>",
+      "types": [
+        "rpc_ext.XmlRpcServer"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "rpc_ext",
+      "scope": "XmlRpcServer.serve_call",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "rpc_ext",
+      "scope": "make_xmlrpc_server",
+      "var": "<return>",
+      "types": [
+        "rpc_ext.XmlRpcServer"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "boot_rpc",
+      "var": "cp",
+      "types": [
+        "configparser.ConfigParser"
+      ]
+    }
+  ]
+}

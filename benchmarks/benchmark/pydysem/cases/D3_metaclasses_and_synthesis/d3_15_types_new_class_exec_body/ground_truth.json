@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_15_types_new_class_exec_body",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "types",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "dyn_cls.live_body_handler"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "dyn_cls",
+      "dyn_cls.PluginBase.__init_subclass__"
+    ],
+    [
+      "dyn_cls",
+      "dyn_cls.fill_ns"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "dyn_cls.dead_body_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "dyn_cls",
+      "scope": "live_body_handler",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "dyn_cls",
+      "scope": "PluginBase.__init_subclass__",
+      "var": "kwargs",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "dyn_cls",
+      "scope": "PluginBase.__init_subclass__",
+      "var": "tag",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "dyn_cls",
+      "scope": "fill_ns",
+      "var": "ns",
+      "types": [
+        "builtins.dict"
+      ]
+    }
+  ]
+}

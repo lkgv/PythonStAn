@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_15_task_add_done_callback_partial",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "asyncio",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 888,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "exporters.on_done",
+      "exporters.MetricsExporter.flush"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "exporters.on_done"
+    ],
+    [
+      "main.entry",
+      "main.job"
+    ],
+    [
+      "main.entry",
+      "main.run_with_cb"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "exporters.on_done",
+      "exporters.AlertDecoyExporter.flush"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "job",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_with_cb",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "exporters",
+      "scope": "MetricsExporter.flush",
+      "var": "self",
+      "types": [
+        "exporters.MetricsExporter"
+      ]
+    },
+    {
+      "module": "exporters",
+      "scope": "MetricsExporter.flush",
+      "var": "sink",
+      "types": [
+        "builtins.list"
+      ]
+    }
+  ]
+}

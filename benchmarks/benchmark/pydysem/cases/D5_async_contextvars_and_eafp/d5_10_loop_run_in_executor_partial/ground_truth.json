@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_10_loop_run_in_executor_partial",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "uvicorn",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 90,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.offload",
+      "chunk_codecs.compress_chunk"
+    ],
+    [
+      "chunk_codecs.compress_chunk",
+      "chunk_codecs.ZstdCodec.encode"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.offload"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "chunk_codecs.compress_chunk",
+      "chunk_codecs.GzipDecoyCodec.encode"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "chunk_codecs",
+      "scope": "ZstdCodec.encode",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "chunk_codecs",
+      "scope": "compress_chunk",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "offload",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "chunk_codecs",
+      "scope": "ZstdCodec.encode",
+      "var": "raw",
+      "types": [
+        "builtins.bytes"
+      ]
+    }
+  ]
+}

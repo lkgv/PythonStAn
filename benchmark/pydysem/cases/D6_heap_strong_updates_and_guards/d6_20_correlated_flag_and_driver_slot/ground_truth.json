@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_20_correlated_flag_and_driver_slot",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "urllib3",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 2000,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "h2_conn.Conn.request",
+      "h2_conn.H2Proto.send_headers"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "h2_conn.Conn.__init__"
+    ],
+    [
+      "main.entry",
+      "h2_conn.Conn.enable_h2"
+    ],
+    [
+      "main.entry",
+      "h2_conn.Conn.request"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "h2_conn.Conn.request",
+      "h2_conn.H1DecoyProto.send_headers"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "h2_conn",
+      "scope": "Conn.request",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "h2_conn",
+      "scope": "H2Proto.send_headers",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "h2_conn",
+      "scope": "Conn.__init__",
+      "var": "self",
+      "types": [
+        "h2_conn.Conn"
+      ]
+    },
+    {
+      "module": "h2_conn",
+      "scope": "Conn.enable_h2",
+      "var": "self",
+      "types": [
+        "h2_conn.Conn"
+      ]
+    }
+  ]
+}

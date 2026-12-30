@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d2_12_setattr_wrapping_assigned_callable",
+  "category": "D2",
+  "tier": "core_2hop",
+  "provenance_project": "pydantic",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "validated.ValidatedCall.__call__",
+      "validated.core_settle"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "validated.TaskBox.__setattr__"
+    ],
+    [
+      "main.entry",
+      "validated.ValidatedCall.__call__"
+    ],
+    [
+      "validated.TaskBox.__setattr__",
+      "validated.ValidatedCall.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "validated.ValidatedCall.__call__",
+      "validated.raw_unvalidated_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "validated",
+      "scope": "ValidatedCall.__call__",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "validated",
+      "scope": "core_settle",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "box",
+      "types": [
+        "validated.TaskBox"
+      ]
+    },
+    {
+      "module": "validated",
+      "scope": "TaskBox.__setattr__",
+      "var": "name",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

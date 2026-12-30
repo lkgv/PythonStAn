@@ -1,0 +1,34 @@
+{
+  "edges": [
+    {
+      "caller_scope": "pickledb:PickleDB.__init__",
+      "caller_module": "pickledb",
+      "callee_qualname": "pickledb:PickleDB.load",
+      "callsite_line": 0
+    },
+    {
+      "caller_scope": "pickledb:PickleDB.__init__",
+      "caller_module": "pickledb",
+      "callee_qualname": "pickledb:PickleDB.set_sigterm_handler",
+      "callsite_line": 0
+    },
+    {
+      "caller_scope": "pickledb:PickleDB.load",
+      "caller_module": "pickledb",
+      "callee_qualname": "pickledb:PickleDB._loaddb",
+      "callsite_line": 0
+    },
+    {
+      "caller_scope": "pickledb:load",
+      "caller_module": "pickledb",
+      "callee_qualname": "pickledb:PickleDB.__init__",
+      "callsite_line": 0
+    },
+    {
+      "caller_scope": "pickledb:load",
+      "caller_module": "pickledb",
+      "callee_qualname": "pickledb:PickleDB",
+      "callsite_line": 0
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d1_15_reduce_middleware_onion",
+  "category": "D1",
+  "tier": "core_2hop",
+  "provenance_project": "functools",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 125,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "onion.make_core.<locals>.core_call",
+      "onion.CoreLedger.settle"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "onion.make_core"
+    ],
+    [
+      "main.entry",
+      "onion.wrap_layer"
+    ],
+    [
+      "main.entry",
+      "onion.wrap_layer.<locals>.layer"
+    ],
+    [
+      "onion.wrap_layer.<locals>.layer",
+      "onion.make_core.<locals>.core_call"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "onion.make_core.<locals>.core_call",
+      "onion.BypassDecoyLedger.settle"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "onion",
+      "scope": "CoreLedger.settle",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "onion",
+      "scope": "make_core",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "onion",
+      "scope": "make_core.<locals>.core_call",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "onion",
+      "scope": "wrap_layer",
+      "var": "<return>",
+      "types": [
+        "typing.Callable"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_02_dict_const_key_overwrite_anchor",
+  "category": "D6",
+  "tier": "anchor",
+  "provenance_project": "requests",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 99,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "verifiers.OAuthVerifier.verify"
+    ]
+  ],
+  "auxiliary_edges": [],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "verifiers.LegacyDecoyVerifier.verify"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "verifiers",
+      "scope": "OAuthVerifier.verify",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "reg",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "verifiers",
+      "scope": "OAuthVerifier.verify",
+      "var": "self",
+      "types": [
+        "verifiers.OAuthVerifier"
+      ]
+    },
+    {
+      "module": "verifiers",
+      "scope": "OAuthVerifier.verify",
+      "var": "tok",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}

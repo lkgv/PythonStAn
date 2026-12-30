@@ -1,0 +1,78 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_18_dunder_class_state_promotion",
+  "category": "D3",
+  "tier": "core_2hop",
+  "provenance_project": "cpython",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 777,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "sessions.VerifiedSession.exec_admin"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "sessions.UnverifiedSessionDecoy.promote"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.entry",
+      "sessions.UnverifiedSessionDecoy.exec_admin"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "sessions",
+      "scope": "VerifiedSession.exec_admin",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "sess",
+      "types": [
+        "sessions.VerifiedSession"
+      ]
+    },
+    {
+      "module": "sessions",
+      "scope": "UnverifiedSessionDecoy.promote",
+      "var": "self",
+      "types": [
+        "sessions.UnverifiedSessionDecoy",
+        "sessions.VerifiedSession"
+      ]
+    },
+    {
+      "module": "sessions",
+      "scope": "VerifiedSession.exec_admin",
+      "var": "self",
+      "types": [
+        "sessions.VerifiedSession"
+      ]
+    }
+  ]
+}

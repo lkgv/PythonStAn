@@ -1,0 +1,56 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d3_02_staticmethod_override_anchor",
+  "category": "D3",
+  "tier": "anchor",
+  "provenance_project": "builtins",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.entry",
+      "frames.SubFrame.digest"
+    ]
+  ],
+  "auxiliary_edges": [],
+  "decoy_edges": [
+    [
+      "frames.BaseFrame.verify",
+      "frames.BaseFrame.digest"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "frames",
+      "scope": "SubFrame.digest",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "frames",
+      "scope": "SubFrame.digest",
+      "var": "n",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

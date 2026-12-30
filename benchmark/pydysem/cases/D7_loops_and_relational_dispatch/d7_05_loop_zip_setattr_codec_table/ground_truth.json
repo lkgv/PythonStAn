@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_05_loop_zip_setattr_codec_table",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "geopy",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 12,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run_frame",
+      "pkt_codecs.JsonCodec.decode"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_frame"
+    ],
+    [
+      "main.entry",
+      "pkt_codecs.build_table"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run_frame",
+      "pkt_codecs.AvroDecoyCodec.decode"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_frame",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "pkt_codecs",
+      "scope": "JsonCodec.decode",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "pkt_codecs",
+      "scope": "build_table",
+      "var": "<return>",
+      "types": [
+        "pkt_codecs.CodecTable"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "t",
+      "types": [
+        "pkt_codecs.CodecTable"
+      ]
+    }
+  ]
+}

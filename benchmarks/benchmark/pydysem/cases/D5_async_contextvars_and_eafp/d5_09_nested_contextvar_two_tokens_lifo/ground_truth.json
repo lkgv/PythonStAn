@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_09_nested_contextvar_two_tokens_lifo",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "opentelemetry",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 301,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.mid_coro",
+      "spans.TierOneSpan.record"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.mid_coro"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.mid_coro",
+      "spans.TierTwoDecoy.record"
+    ],
+    [
+      "main.mid_coro",
+      "spans.RootNoopDecoy.record"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "mid_coro",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "spans",
+      "scope": "TierOneSpan.record",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "mid_coro",
+      "var": "res",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "mid_coro",
+      "var": "tok1",
+      "types": [
+        "_contextvars.Token"
+      ]
+    }
+  ]
+}

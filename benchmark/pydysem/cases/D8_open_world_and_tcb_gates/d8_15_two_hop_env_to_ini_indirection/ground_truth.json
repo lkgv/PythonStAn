@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_15_two_hop_env_to_ini_indirection",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "supervisor",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 825,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.open_store",
+      "stores.RocksDbStore.put"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.open_store"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.open_store",
+      "stores.InMemDecoyStore.put"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "open_store",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "stores",
+      "scope": "RocksDbStore.put",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "open_store",
+      "var": "cls_name",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "open_store",
+      "var": "cp",
+      "types": [
+        "configparser.ConfigParser"
+      ]
+    }
+  ]
+}

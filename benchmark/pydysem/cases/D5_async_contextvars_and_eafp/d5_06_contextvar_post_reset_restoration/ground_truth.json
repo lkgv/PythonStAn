@@ -1,0 +1,77 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_06_contextvar_post_reset_restoration",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "starlette",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 125,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.after_scope",
+      "tracing.RootTracer.emit_span"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.after_scope"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.after_scope",
+      "tracing.TempWindowDecoy.emit_span"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "after_scope",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "tracing",
+      "scope": "RootTracer.emit_span",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "after_scope",
+      "var": "ms",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "tok",
+      "types": [
+        "_contextvars.Token"
+      ]
+    }
+  ]
+}

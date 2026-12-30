@@ -1,0 +1,85 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_17_hybrid_openseed_plus_strong_kill",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "requests",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 817,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.sign_high_sec",
+      "signers_ext.HsmHardwareSigner.sign"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.sign_high_sec"
+    ],
+    [
+      "main.sign_high_sec",
+      "main.SecBox.__init__"
+    ],
+    [
+      "main.sign_high_sec",
+      "main.load_hsm"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.sign_high_sec",
+      "signers_ext.ConfiguredBasicDecoy.sign"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "load_hsm",
+      "var": "<return>",
+      "types": [
+        "signers_ext.HsmHardwareSigner"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "sign_high_sec",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "signers_ext",
+      "scope": "HsmHardwareSigner.sign",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "SecBox.__init__",
+      "var": "self",
+      "types": [
+        "main.SecBox"
+      ]
+    }
+  ]
+}

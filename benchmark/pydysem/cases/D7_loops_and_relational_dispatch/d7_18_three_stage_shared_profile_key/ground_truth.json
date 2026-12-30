@@ -1,0 +1,90 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_18_three_stage_shared_profile_key",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "marshmallow",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 930,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run_tx",
+      "profiles.Ed25519Signer.sign"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_tx"
+    ],
+    [
+      "main.entry",
+      "profiles.fetch_signer"
+    ],
+    [
+      "main.run_tx",
+      "profiles.fetch_scale"
+    ],
+    [
+      "main.run_tx",
+      "profiles.fetch_signer"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run_tx",
+      "profiles.HmacLegacyDecoy.sign"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_tx",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "profiles",
+      "scope": "Ed25519Signer.sign",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "profiles",
+      "scope": "fetch_scale",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "profiles",
+      "scope": "fetch_signer",
+      "var": "<return>",
+      "types": [
+        "profiles.Ed25519Signer",
+        "profiles.HmacLegacyDecoy"
+      ]
+    }
+  ]
+}

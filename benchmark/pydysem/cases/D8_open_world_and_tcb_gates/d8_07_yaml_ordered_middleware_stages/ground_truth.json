@@ -1,0 +1,86 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d8_07_yaml_ordered_middleware_stages",
+  "category": "D8",
+  "tier": "core_2hop",
+  "provenance_project": "elasticsearch-dsl",
+  "is_closed_world": false,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 805,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.run_pipe",
+      "text_stages.StripHtmlStage.apply"
+    ],
+    [
+      "main.run_pipe",
+      "text_stages.TokenizeStage.apply"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.run_pipe"
+    ],
+    [
+      "main.run_pipe",
+      "main.load_stage"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.run_pipe",
+      "text_stages.DropAllDecoyStage.apply"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "load_stage",
+      "var": "<return>",
+      "types": [
+        "text_stages.StripHtmlStage",
+        "text_stages.TokenizeStage"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "run_pipe",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "text_stages",
+      "scope": "StripHtmlStage.apply",
+      "var": "<return>",
+      "types": [
+        "builtins.str"
+      ]
+    },
+    {
+      "module": "text_stages",
+      "scope": "TokenizeStage.apply",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d5_13_async_middleware_call_next_chain",
+  "category": "D5",
+  "tier": "core_2hop",
+  "provenance_project": "starlette",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.auth_mw",
+      "endpoints.BillingEndpoint.handle_async"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.dispatch_req",
+      "endpoints.ReqCtx.__init__"
+    ],
+    [
+      "main.dispatch_req",
+      "endpoints.ReqCtx.route_billing"
+    ],
+    [
+      "main.dispatch_req",
+      "main.auth_mw"
+    ],
+    [
+      "main.entry",
+      "main.dispatch_req"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.auth_mw",
+      "endpoints.AdminDecoyEndpoint.handle_async"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "endpoints",
+      "scope": "BillingEndpoint.handle_async",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "auth_mw",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "dispatch_req",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "endpoints",
+      "scope": "BillingEndpoint.handle_async",
+      "var": "amount",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

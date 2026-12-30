@@ -1,0 +1,1 @@
+{"active_hook": "auth.jwt_guard", "target": "plugins_hub:jwt_guard"}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d7_06_dict_comp_class_tag_router",
+  "category": "D7",
+  "tier": "core_2hop",
+  "provenance_project": "marshmallow",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 54,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.parse_wire",
+      "specs_mod.StrictIsoSpec.parse"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.parse_wire"
+    ],
+    [
+      "main.entry",
+      "specs_mod.build_router"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.parse_wire",
+      "specs_mod.LooseRfcDecoy.parse"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "parse_wire",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "specs_mod",
+      "scope": "StrictIsoSpec.parse",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "specs_mod",
+      "scope": "build_router",
+      "var": "<return>",
+      "types": [
+        "builtins.dict"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "r",
+      "types": [
+        "builtins.dict"
+      ]
+    }
+  ]
+}

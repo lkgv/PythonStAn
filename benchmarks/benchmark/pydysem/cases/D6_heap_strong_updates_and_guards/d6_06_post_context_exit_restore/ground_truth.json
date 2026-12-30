@@ -1,0 +1,93 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d6_06_post_context_exit_restore",
+  "category": "D6",
+  "tier": "core_2hop",
+  "provenance_project": "pytest",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 403,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "policy_restore.SecurityHolder.verify",
+      "policy_restore.DefaultDenyPolicy.check_access"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "policy_restore.SandboxContext.__enter__"
+    ],
+    [
+      "main.entry",
+      "policy_restore.SandboxContext.__exit__"
+    ],
+    [
+      "main.entry",
+      "policy_restore.SandboxContext.__init__"
+    ],
+    [
+      "main.entry",
+      "policy_restore.SecurityHolder.__init__"
+    ],
+    [
+      "main.entry",
+      "policy_restore.SecurityHolder.verify"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "policy_restore.SecurityHolder.verify",
+      "policy_restore.ElevatedSudoPolicy.check_access"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "policy_restore",
+      "scope": "DefaultDenyPolicy.check_access",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "policy_restore",
+      "scope": "SandboxContext.__enter__",
+      "var": "<return>",
+      "types": [
+        "policy_restore.SecurityHolder"
+      ]
+    },
+    {
+      "module": "policy_restore",
+      "scope": "SandboxContext.__exit__",
+      "var": "<return>",
+      "types": [
+        "builtins.bool"
+      ]
+    },
+    {
+      "module": "policy_restore",
+      "scope": "SecurityHolder.verify",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    }
+  ]
+}

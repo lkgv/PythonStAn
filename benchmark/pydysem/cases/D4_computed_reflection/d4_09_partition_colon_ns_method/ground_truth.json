@@ -1,0 +1,81 @@
+{
+  "schema_version": "pydysem_v2",
+  "case_id": "d4_09_partition_colon_ns_method",
+  "category": "D4",
+  "tier": "core_2hop",
+  "provenance_project": "celery",
+  "is_closed_world": true,
+  "entry_module": "main",
+  "entry_func": "entry",
+  "expected_return": 100,
+  "feasible_triggers": [
+    {
+      "args": [],
+      "env": {}
+    }
+  ],
+  "target_dynamic_edges": [
+    [
+      "main.exec_spec",
+      "services.LedgerSubSvc.settle_batch"
+    ]
+  ],
+  "auxiliary_edges": [
+    [
+      "main.entry",
+      "main.exec_spec"
+    ],
+    [
+      "main.entry",
+      "services.ServiceRoot.__init__"
+    ]
+  ],
+  "decoy_edges": [
+    [
+      "main.exec_spec",
+      "services.LedgerSubSvc.void_decoy"
+    ]
+  ],
+  "types_sidecar": [
+    {
+      "module": "main",
+      "scope": "entry",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "exec_spec",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "services",
+      "scope": "LedgerSubSvc.settle_batch",
+      "var": "<return>",
+      "types": [
+        "builtins.int"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "exec_spec",
+      "var": "fn",
+      "types": [
+        "typing.Callable"
+      ]
+    },
+    {
+      "module": "main",
+      "scope": "exec_spec",
+      "var": "meth",
+      "types": [
+        "builtins.str"
+      ]
+    }
+  ]
+}
