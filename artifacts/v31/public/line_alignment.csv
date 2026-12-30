@@ -1,0 +1,9 @@
+arm,project,tickets,selected,hits,mapped,trace_line,unique_mapped,unique_observed,unique_observed_picks,mapped_hits,unique_pair_hits,line_hits,unique_hits
+static,Arrow,80,80,26,80,43,74,39,39,26,22,24,20
+static,Furl,53,53,20,53,49,50,47,47,20,18,18,16
+static,Mezzanine,80,80,12,80,20,62,14,14,12,8,12,8
+static,Anchor-3,213,213,58,213,112,186,100,100,58,48,54,44
+model,Arrow,80,47,45,80,43,74,39,39,45,41,32,28
+model,Furl,53,48,46,53,49,50,47,46,46,44,46,44
+model,Mezzanine,80,54,13,80,20,62,14,14,13,9,13,9
+model,Anchor-3,213,149,104,213,112,186,100,99,104,94,91,81

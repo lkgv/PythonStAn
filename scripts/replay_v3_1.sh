@@ -12,3 +12,6 @@ python -m scripts.v31.replay_binding
 python -m scripts.v31.replay_safety
 python -m scripts.v31.extended_trials
 python -m scripts.v31.replay_entry
+python -m scripts.v31.cost_audit
+python -m scripts.v31.order_report
+python -m scripts.v31.site_alignment

@@ -2,6 +2,26 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 7 · What changes when candidates move?
+
+DeepSeek selected an observed caller–callee pair on **107 of 236** scheduled production calls with multiple candidates. Static rank one scored **49**. In the 70 menus where rank one missed and another candidate matched, the model found 59. It lost one of the 49 static hits. Of all 236 decisions, 84 agreed with rank one (35.59%). Among the 195 nonempty choices, agreement was 43.08%.
+
+| Menu presented to the model | Selected | Pair hits | First item chosen | Matches static rank one |
+|---|---:|---:|---:|---:|
+| Canonical opaque identifiers | 195 | 107 | 49 | 84 |
+| Static order | 194 | 108 | 90 | 90 |
+| Reversed static order | 199 | 108 | 34 | 89 |
+| Canonical, no source lookup | 198 | 102 | 47 | 82 |
+
+Reversing the order changed 20 decisions. Nine switched between two selected targets. The other eleven switched to or from abstention. Each order won one hit against the other. The equal totals therefore hide some sensitivity. The 221 calls outside the diagnostic panel gave 96 forward and 97 reversed hits. Source lookup gained six and lost one compared with the same canonical display without lookup. These are paired development measurements. Shared callers, fixed source revisions and reused identical requests limit inference.
+
+**A caller can invoke the same target on several lines.** Across all 213 scheduled Anchor-3 tickets, 54 of 58 static pair matches and 91 of 104 model matches had a witness at the mapped line. Restricting to the 100 witnessed lines with exactly one call starting there gave 44 static and 81 model matches, counting abstention as a miss. An unwitnessed target may still be possible.
+
+[Scores by project](artifacts/v31/public/order_scores.csv) · [Paired changes](artifacts/v31/public/order_pairs.csv) · [Line witnesses](artifacts/v31/public/line_alignment.csv) · [Request accounting](artifacts/v31/public/api_accounting.csv)
+
+Run `bash scripts/replay_v3_1.sh` to check the published evidence offline. To regenerate all 944 request fingerprints and recheck selected targets against the pinned public code, run `bash scripts/v31/get_sources.sh --all` followed by `python -m scripts.v31.order_sources`. No model key is needed. The separate native study remains locked to the original choices.
+
+
 ## Milestone 6 · Where static analysis catches up
 
 **Static and DeepSeek tie on the 160 DynMicro cases.** The extended checker proves 57 complete invocations, up from 39. All 165 function pairs and 57 scalar return values under those proofs matched. The other 103 cases retain their prior predictions.
