@@ -88,10 +88,15 @@ def graph_rows(edges):
     )
 
 
-def solve(path, preset, agents=(None, None, None), cfg=None):
+def solve(path, preset, agents=(None, None, None), cfg=None, *, refinement_cpu_ms=None):
     cfg = cfg or AnalysisConfig.from_preset(AblationPreset(preset))
     start = time.perf_counter()
-    output = DyPyBenchBatchRunner()._run_trusted(path, cfg, agents)
+    if refinement_cpu_ms is None:
+        output = DyPyBenchBatchRunner()._run_trusted(path, cfg, agents)
+    else:
+        from scripts.v31.deadlines import budgeted
+
+        output = budgeted(path, cfg, agents, refinement_cpu_ms)
     duration = time.perf_counter() - start
     edges = CallGraphClient().extract_call_graph(output, current=True)
     records = TypeInferenceClient().extract_project_types(output, current=True)

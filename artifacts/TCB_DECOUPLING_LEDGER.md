@@ -26,3 +26,11 @@ The provider runs in its own process with an explicit live flag. Source acquisit
 The new finite domain, operations and transfer in `pythonstan/tcb_core/gates/finite*_v31.py` take only source files, an entry and a fuel limit. They have no provider, score or observation input. Proof traces are diagnostic outputs. A stored trace alone is never a certificate for a later run. Calling `prove` re-parses and re-checks source, including the import closure, and returns no proof if an assumption fails. The runner uses the returned proof in the same invocation.
 
 Only call edges between proved callers and project functions are specialized. The caller must have actually been visited by the abstract transfer. Unvisited scopes and external edges retain their baseline exports. Unreached functions in loaded modules are recorded for this entry only. No global negative verdict follows. Unknown effects invalidate the entire proof. No model output can select a branch, overwrite a value or manufacture an exact fact here.
+
+## Milestone 3 · External cues and resource accounting
+
+* `frontend/config_cues_v31.py` parses bounded configuration data without importing a project. Unknown YAML tags, aliases, comments and invalid files confer no authority. No configuration literal becomes an exact proof.
+* `tcb_core/gates/reflect_v31.py` rejects foreign sites and incompatible call shapes. A registration decorator is recognized only as a syntactic compatibility witness. No effect, alias or callee identity follows from it. The gate returns V_H with an unresolved boundary.
+* `untrusted_llm/dispatch_v31.py` and `entry_prompt_v31.py` operate on the same locked open sites and exclude anchors with nonempty closed native support. Omissions and abstentions cannot delete an existing edge. Both static and model runs have the same masked option sets.
+* `untrusted_llm/native_links_v31.py` deduplicates two source spellings only if the symbol index resolves both to the same atom. Two different identities remain inadmissible.
+* `tcb_core/orchestrator.py` is explicitly outside the 23 frozen hashes. The optional CPU limit and separate telemetry event do not change any transfer or gate. With the option omitted the original limits and events are retained. A budget cutoff cannot certify absence.

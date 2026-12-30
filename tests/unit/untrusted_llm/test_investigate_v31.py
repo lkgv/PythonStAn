@@ -110,3 +110,17 @@ def test_unknown_keys_cannot_escape_via_token(tmp_path):
     assert inv.choose(ticket, '{"target": []}')[0] is None
     assert inv.choose(ticket, "null")[0] is None
     assert inv.choose(ticket, '{"target": ""}')[1] == "abstain"
+
+
+def test_spelling_and_identity_are_distinct():
+    from pythonstan.untrusted_llm.native_links_v31 import spellings
+
+    class Symbols:
+        def __init__(self, table):
+            self.resolve_qualname = table.get
+
+    a, b = "pkg:f", "src.pkg:f"
+    assert spellings(Symbols({a: 0, b: 0}), a) == ([a, b], True)
+    assert spellings(Symbols({a: 0, b: 1}), a) == ([a, b], False)
+    assert spellings(Symbols({b: 7}), a) == ([b], False)
+    assert spellings(Symbols({}), a) == ([], False)

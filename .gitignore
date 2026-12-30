@@ -13,3 +13,17 @@ dist/
 *.sqlite*
 # The pinned public PyJWT test contains embedded private-key fixtures.
 inputs/projects/15/tests/test_advisory.py
+
+# Private experiment inputs and per-machine results
+/inputs/
+/_llm_tuning_workspace/
+/artifacts/v31/checks/
+/artifacts/v31/stage0/
+/artifacts/v31/stage2/
+/artifacts/v31/stage3/
+/artifacts/v31/relay/
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx

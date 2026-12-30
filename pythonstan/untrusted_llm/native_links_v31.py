@@ -33,7 +33,8 @@ def owners(symbols, eligible):
 class LinkedSeed(RoutedSeed):
     """Only unresolved, unversioned anchors qualify. Static fallback shares the same total cap."""
 
-    def __init__(self, lens, decisions, limit=200):
+    def __init__(self, lens, decisions, limit=200, *, legacy_aliases=False):
+        self.legacy_aliases = legacy_aliases
         super().__init__(limit=limit, fallback=True)
         self.lookup = {}
         for site, name, closed in decisions:
@@ -50,7 +51,10 @@ class LinkedSeed(RoutedSeed):
             self.lookup[at] = path
 
     def _take(self, raw, stmt, slot, symbols, intern, norm):
-        targets = [q for q in (raw, "src." + raw) if symbols.resolve_qualname(q) is not None]
+        targets, equivalent = spellings(symbols, raw)
+        if equivalent and not self.legacy_aliases:
+            self.stats["equivalent spelling"] += 1
+            targets = targets[:1]
         if len(targets) != 1:
             self.stats["ambiguous or missing symbol"] += 1
             return None
@@ -92,3 +96,11 @@ class LinkedSeed(RoutedSeed):
         finally:
             self.limit = limit
         return (*routed.values(), *fallback)
+
+
+def spellings(symbols, raw):
+    names = (raw, "src." + raw)
+    resolved = {name: symbols.resolve_qualname(name) for name in names}
+    targets = [q for q in names if resolved[q] is not None]
+    same = len(targets) == 2 and len(set(resolved.values())) == 1
+    return targets, same

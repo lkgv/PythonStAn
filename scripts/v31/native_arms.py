@@ -42,6 +42,9 @@ class RolePolicy(PolicyAdvisor):
 
 
 def setup(uid, arm, root, limit):
+    legacy = arm not in {"AO2", "O2", "S2"}
+    if not legacy:
+        arm = arm[:-1]
     aliases = {"A": "H", "O": "H", "AO": "H", "S": "H"}
     cfg = configuration(aliases.get(arm, arm), limit)
     if arm in ("B", "U"):
@@ -59,17 +62,19 @@ def setup(uid, arm, root, limit):
     if arm in ("O", "AO", "S"):
         from scripts.v31.link_lens import source_seed
 
-        injector = source_seed(uid, limit, static=arm == "S")
+        injector = source_seed(uid, limit, static=arm == "S", legacy_aliases=legacy)
     return cfg, advisor, injector, {r.scope: r.unary for r in plan if r.unary is not None}
 
 
-def run(uid, arm, limit=200):
-    dest = ART / f"stage3/native/{arm}/{uid}.json"
+def run(uid, arm, limit=200, *, cpu_ms=None, experiment="native"):
+    dest = ART / f"stage3/{experiment}/{arm}/{uid}.json"
     root = ROOT / f"runs/v31/masked/{uid}"
     if not root.is_dir():
         raise FileNotFoundError(root)
     cfg, advisor, injector, unary = setup(uid, arm, root, limit)
-    raw, out, edges, types = solve(root, arm, (injector, None, advisor), cfg)
+    raw, out, edges, types = solve(
+        root, arm, (injector, None, advisor), cfg, refinement_cpu_ms=cpu_ms
+    )
     # The first trace access is after solver publication.
     obs, truth = truth_for(uid)
     audit(raw, out, edges, types, truth, NAMES[uid], None, None, None)
@@ -94,6 +99,9 @@ def run(uid, arm, limit=200):
         metrics=scores,
         **raw,
     )
+    from scripts.v31.deadlines import counters
+
+    rec["local_budget"] = counters(out)
     write(dest, rec)
     print(
         arm,

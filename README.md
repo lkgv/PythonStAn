@@ -2,6 +2,26 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 3 · Entry-sensitive dispatch
+
+The strongest static and DeepSeek configurations tied at **98.38% target-hop F1** on DynMicro-160. Both found 182/182 target calls, added six false positives and reached 97.83% whole-case F1. The measured audit found zero false silences in 488 matched functions and zero normal-exit flags in 546 checks. The result exceeds 96.2% but the required advantage over the strongest static arm has not been shown. There is no authorization by these results to expand the study.
+
+| Treatment | TP | FP | FN | Target F1 |
+|---|---:|---:|---:|---:|
+| Static, all eligible candidates | 182 | 28 | 0 | 92.86% |
+| Static, configuration matches only | 178 | 5 | 4 | 97.53% |
+| Static, construction evidence plus reachable caller | 182 | 6 | 0 | 98.38% |
+| DeepSeek, narrow context without settings | 179 | 24 | 3 | 92.99% |
+| DeepSeek, narrow context with settings | 182 | 17 | 0 | 95.54% |
+| DeepSeek, complete entry context | 182 | 8 | 0 | 97.85% |
+| DeepSeek, complete entry with reasoning enabled | 182 | 6 | 0 | 98.38% |
+
+The source-only opportunity rule produced 33 sites in 30 cases. All other cases retained the common finite-transfer result. [First trial](artifacts/v31/public/dynamic_dispatch.json) and [entry-context trial](artifacts/v31/public/entry_dispatch.json) include per-case scores and normalized choices. The stronger static control was developed during the same study. All 160 cases are development data. None of these results is evidence of unseen generalization.
+
+### Replay
+
+With Python 3.12 and PyYAML installed, run `bash scripts/replay_v3_1.sh`. This command uses the published native graphs and normalized receipts. It rebuilds the finite proofs, checks the masked requests, checks the heuristic admission gates and reproduces all 13 sets of 160 scores without API access. It does not rerun the provider. The native solver can be run separately with `PYTHONHASHSEED=0 python -m scripts.v31.micro_base`.
+
 ## Milestone 2 · Finite dispatch
 
 The source-only transfer checks an isolated no-argument invocation over a bounded subset of Python. It either specializes project function edges for the scopes it proved, or returns the full original graph on refusal. The entry-specific view is separate from whole-project reachability. It uses the same strong static control for every trial and no model calls.

@@ -25,3 +25,16 @@ entry_specialization,DynMicro-160,H_finite_128,cases,160,F1_percent,91.27907,art
 entry_specialization,DynMicro-160,H_finite_130,cases,160,F1_percent,91.27907,artifacts/v31/public/finite_130.json,single_invocation
 entry_specialization,DynMicro-160,H_finite_131,cases,160,F1_percent,91.5942,artifacts/v31/public/finite_131.json,single_invocation
 entry_specialization,DynMicro-160,H_finite_4096,cases,160,F1_percent,91.5942,artifacts/v31/public/finite_4096.json,single_invocation
+blind_dispatch,DynMicro-160,H,cases,160,F1_percent,96.04222,artifacts/v31/public/dynamic_dispatch.json,post_solver_projection
+blind_dispatch,DynMicro-160,configured,cases,160,F1_percent,97.53425,artifacts/v31/public/dynamic_dispatch.json,post_solver_projection
+blind_dispatch,DynMicro-160,finite,cases,160,F1_percent,91.5942,artifacts/v31/public/dynamic_dispatch.json,post_solver_projection
+blind_dispatch,DynMicro-160,model,cases,160,F1_percent,95.53806,artifacts/v31/public/dynamic_dispatch.json,post_solver_projection
+blind_dispatch,DynMicro-160,native,cases,160,F1_percent,85.88235,artifacts/v31/public/dynamic_dispatch.json,post_solver_projection
+blind_dispatch,DynMicro-160,no_data,cases,160,F1_percent,92.98701,artifacts/v31/public/dynamic_dispatch.json,post_solver_projection
+blind_dispatch,DynMicro-160,wide,cases,160,F1_percent,92.85714,artifacts/v31/public/dynamic_dispatch.json,post_solver_projection
+entry_evidence,DynMicro-160,connected,cases,160,F1_percent,98.37838,artifacts/v31/public/entry_dispatch.json,post_solver_projection
+entry_evidence,DynMicro-160,deliberate,cases,160,F1_percent,98.37838,artifacts/v31/public/entry_dispatch.json,post_solver_projection
+entry_evidence,DynMicro-160,deliberate_connected,cases,160,F1_percent,98.37838,artifacts/v31/public/entry_dispatch.json,post_solver_projection
+entry_evidence,DynMicro-160,plain,cases,160,F1_percent,97.84946,artifacts/v31/public/entry_dispatch.json,post_solver_projection
+entry_evidence,DynMicro-160,plain_connected,cases,160,F1_percent,97.84946,artifacts/v31/public/entry_dispatch.json,post_solver_projection
+entry_evidence,DynMicro-160,structure,cases,160,F1_percent,98.11321,artifacts/v31/public/entry_dispatch.json,post_solver_projection

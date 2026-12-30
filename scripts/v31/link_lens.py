@@ -8,7 +8,7 @@ from scripts.v31.tickets import materialize
 from pythonstan.untrusted_llm.native_links_v31 import LinkedSeed
 
 
-def source_seed(uid, limit, static):
+def source_seed(uid, limit, static, *, legacy_aliases=True):
     raw, chooser, index, schedule, _ = materialize(uid)
     rows = json.loads((ART / f"stage2/tickets/{uid}.decisions.json").read_text())
     chosen = {r["key"]: r for r in rows if r["scheduled"]}
@@ -23,4 +23,4 @@ def source_seed(uid, limit, static):
             decisions.append((ticket.site, name, ticket.site.location in exact))
         elif name is not None:
             raise ValueError("Unindexed target")
-    return LinkedSeed(chooser.lens, decisions, limit=limit)
+    return LinkedSeed(chooser.lens, decisions, limit=limit, legacy_aliases=legacy_aliases)

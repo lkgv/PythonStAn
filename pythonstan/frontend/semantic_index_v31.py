@@ -210,9 +210,7 @@ class Lens:
     def _scan(self, fn):
         for x in members(fn.node):
             if isinstance(x, ast.Call):
-                site = describe(fn, x)
-                if site is not None:
-                    self._remember(site)
+                self._call(fn, x)
             targets = (
                 x.targets
                 if isinstance(x, ast.Assign)
@@ -249,6 +247,13 @@ class Lens:
     def find_subclasses_implementing(self, base, method):
         return tuple(self.overrides.get((base, method), ())[:20])
 
+    def _call(self, fn, x):
+        site = describe(fn, x)
+        if site is None and not self.legacy_locations:
+            site = operator_site(fn, x)
+        if site is not None:
+            self._remember(site)
+
     def _remember(self, site):
         # Python gives f() and f().g() the same starting coordinates.
         # Preserve all distinct end positions, leaving the innermost ID stable.
@@ -259,3 +264,12 @@ class Lens:
                 raise ValueError("Duplicate source span")
             self.calls[outer.site] = outer
         self.calls[site.site] = site
+
+
+def operator_site(host, node):
+    inner = node.func
+    if not isinstance(inner, ast.Call) or not inner.args or len(node.args) != 1:
+        return None
+    if not isinstance(inner.args[0], ast.Constant) or not isinstance(inner.args[0].value, str):
+        return None
+    return Call(host, node, inner.args[0].value, ast.unparse(node.args[0]), "operator")

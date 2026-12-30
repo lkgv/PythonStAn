@@ -1124,6 +1124,7 @@ class _RefinementPass:
     attributes: _AttributeWindow | None = None
     bridge: worklist.DeterministicProtocolBridge | None = None
     executed: int = 0
+    visited_queries: int = 0
     slice_stmts: int = 0
     watchdog_hits: int = 0
 
@@ -1406,6 +1407,7 @@ def _run_cluster(
 ) -> int:
     rep = task.representative_query
     rep_summary, accepted = work._run_query(rep, view)
+    work.visited_queries += 1
     loops, rep_wd = rep_summary.verified_loop_proposals, rep_summary.hit_state_watchdog
     if accepted:
         _record_query_result(rep, rep_summary.target_slot_val, values, callees, watchdog=rep_wd)
@@ -1422,6 +1424,7 @@ def _run_cluster(
             loops += csum.verified_loop_proposals
             if cacc:
                 _record_query_result(consumer, csum.target_slot_val, values, callees, watchdog=csum.hit_state_watchdog)
+        work.visited_queries += 1
     return loops
 
 def _maybe_collect_closed_entry(
@@ -1445,6 +1448,7 @@ def _merge_overlay_pub(pub: CallConsumerPublication, ov: list[tuple[StmtId, _Val
 def _refine(
     session: AnalysisSession, view: protocols.PointsToGraphView, opts: _Refinement,
     snapshot: SourceSnapshot, metrics: _Telemetry, ai_opts: _AiOpts,
+    refinement_cpu_ms: int | None = None,
 ) -> _RefineResult:
     started, verified_loops, exhaustive = perf_counter_ns(), 0, opts.settings.slice_budget[1] >= 100_000
     work, interpreter, gate = _init_refinement_pass(session, opts, snapshot, metrics, ai_opts)
@@ -1454,11 +1458,14 @@ def _refine(
     tasks = worklist.order_clusters_for_execution(worklist.cluster_queries_by_root_producer(queries, work.slicer, view, session.intern))
     ordered = tuple(q for t in tasks for q in (t.representative_query, *t.dependent_consumers))
     work._prepare_attributes(ordered, view, interpreter)
-    values, callees, deadline = list[tuple[StmtId, _Val]](), list[tuple[StmtId, _Val]](), process_time_ns() + (300_000_000_000 if exhaustive else 60_000_000_000)
+    budget_ms = _cpu_budget(refinement_cpu_ms, exhaustive)
+    cpu_start = process_time_ns()
+    values, callees, deadline = list[tuple[StmtId, _Val]](), list[tuple[StmtId, _Val]](), cpu_start + budget_ms * 1_000_000
     for task in tasks:
         if _check_refine_deadline(deadline, exhaustive):
             break
         verified_loops += _run_cluster(work, task, view, deadline, values, callees, exhaustive)
+    _budget_event(refinement_cpu_ms, metrics, ordered, work.visited_queries, cpu_start)
     ov_cnt, ov_callees = _maybe_collect_closed_entry(session, view, opts, work, ai_opts, values, callees)
     verified_loops += ov_cnt
     if work.attributes is not None:
@@ -1541,6 +1548,7 @@ class DemandDrivenOrchestrator:
         *,
         pointer_opts: options.PointerAnalysisOptions = _DEFAULT_POINTER_OPTIONS,
         ai_opts: options.AbstractInterpOptions | None = None,
+        refinement_cpu_ms: int | None = None,
     ) -> SessionOutput:
         """Analyze the project with the selected independent stage switches."""
         stages = (enable_global_base, enable_local_refine, enable_smt, prefer_z3, enable_backfill)
@@ -1548,7 +1556,7 @@ class DemandDrivenOrchestrator:
         timeouts = (smt_branch_timeout_ms, smt_chain_timeout_ms, max_refinement_queries)
         agents = (seed_injector, loop_summarizer, partition_advisor)
         config = SessionConfiguration(*stages, *limits, *timeouts, *agents, pointer_opts, ai_opts)
-        return run_demand_driven_session(project_root, telemetry, config=config)
+        return run_demand_driven_session(project_root, telemetry, config=config, refinement_cpu_ms=refinement_cpu_ms)
 
 def _has_refinable_modules(session: AnalysisSession) -> bool:
     affected = session.residual_ports
@@ -1560,8 +1568,10 @@ def run_demand_driven_session(
     telemetry: tm.TelemetrySink = _NOOP,
     *,
     config: SessionConfiguration = protocols.DEFAULT_SESSION_CONFIGURATION,
+    refinement_cpu_ms: int | None = None,
 ) -> SessionOutput:
     """Run the configured pipeline, defaulting to deterministic full analysis."""
+    _validate_local_budget(refinement_cpu_ms)
     config.validate_collaborators()
     recorder = tm.InMemoryTelemetryRecorder()
     metrics = _Telemetry(recorder, telemetry)
@@ -1583,7 +1593,7 @@ def run_demand_driven_session(
         cbs = _smt_callbacks(*pos, record_branch_proofs=config.can_backfill, traffic=traffic)
         part = config.partition_for(ai_opts.trace_partition_mode)
         refine = _Refinement(config, *cbs, part, traffic)
-        refined = _refine(session, view, refine, snapshot, metrics, ai_opts)
+        refined = _refine(session, view, refine, snapshot, metrics, ai_opts, refinement_cpu_ms)
         if seeded:
             _check_compiled_cfgs(session.sym_index, session._compiled_cfgs)
         if (refine.replay is not None or refined[1]) and revision is not None:
@@ -1602,3 +1612,22 @@ def run_demand_driven_session(
     live = _Publication(solver, revision, epoch, snapshot, list(records), redirects, cfgs)
     live.checked_backfills()
     return SessionOutput(*ident, solver, *ev, *pub, _publication=live)
+
+
+def _validate_local_budget(value: int | None) -> None:
+    if value is not None and (type(value) is not int or value < 1):
+        raise ValueError("refinement_cpu_ms must be a positive integer")
+
+
+def _budget_event(budget_ms: int | None, metrics: _Telemetry, ordered: tuple[routing.QuerySpec, ...], visited: int, cpu_start: int) -> None:
+    if budget_ms is not None:
+        deferred = ordered[visited:]
+        counts = (
+            ("cpu_limit_ms", budget_ms), ("cpu_used_ms", (process_time_ns()-cpu_start)//1_000_000),
+            ("scheduled", len(ordered)), ("visited", visited), ("deferred", len(deferred)),
+            *(("deferred_stmt", int(q.stmt_id)) for q in deferred if q.stmt_id >= 0),
+        )
+        metrics.record(tm.TelemetryEvent("Stage2_Local", "refinement_budget", tm.TelemetryLevel.INFO, 0.0, counts))
+
+def _cpu_budget(explicit: int | None, exhaustive: bool) -> int:
+    return explicit or (300_000 if exhaustive else 60_000)
