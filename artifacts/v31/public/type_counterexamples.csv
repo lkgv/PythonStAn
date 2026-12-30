@@ -1,0 +1,9 @@
+project,arm,module,scope,variable,production,prior_prediction,missed,heuristic,open_callers,original_ports,guarded_status
+DiskCache,H,diskcache.core,Cache._sql,self,1,builtins.str,diskcache.core.Cache,1,1,0,open
+DiskCache,AO2,diskcache.core,Cache._sql,self,1,builtins.str,diskcache.core.Cache,1,1,0,open
+WTForms,B,tests.conftest,DummyField.__init__,data,0,NoneType,builtins.list|builtins.str,0,1,0,open
+WTForms,B,tests.conftest,DummyField.__init__,id,0,NoneType,builtins.str,0,1,0,open
+WTForms,B,tests.conftest,DummyField.__init__,label,0,NoneType,builtins.str|wtforms.fields.core.Label,0,1,0,open
+WTForms,B,tests.conftest,DummyField.__init__,name,0,NoneType,builtins.str,0,1,0,open
+WTForms,H,src.wtforms.form,BaseForm.__contains__,name,1,builtins.list,builtins.str,1,1,0,open
+WTForms,AO2,src.wtforms.form,BaseForm.__contains__,name,1,builtins.list,builtins.str,1,1,0,open

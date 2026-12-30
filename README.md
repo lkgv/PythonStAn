@@ -2,6 +2,25 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 12 · What the type safety guard costs
+
+We compared the original and guarded type views on **the same solver state** in 24 runs. The guard removed all eight observed contradictions at six distinct locations. It changed the open or closed classification while preserving inferred types and observed coverage. Earlier scores remain available.
+
+| Native configuration | Closed production records | Closed all-file records | Observed closed sites | Contradictions |
+|---|---:|---:|---:|---:|
+| Minimal B | 2,986 → 2,925 | 6,620 → 6,526 | 1,344 → 1,284 | 4 → 0 |
+| Uniform U | 2,986 → 2,925 | 6,633 → 6,520 | 1,354 → 1,284 | 0 → 0 |
+| Static H | 2,987 → 2,924 | 6,634 → 6,519 | 1,355 → 1,284 | 2 → 0 |
+| DeepSeek choices AO2 | 2,987 → 2,924 | 6,634 → 6,519 | 1,355 → 1,284 | 2 → 0 |
+
+**The two production errors also occur in the static control.** Both H and AO2 reported only a string for `Cache._sql.self` in DiskCache and a list for `BaseForm.__contains__.name` in WTForms. Observations included a Cache and a string respectively. B's four errors were in WTForms test helper `DummyField.__init__`. Its parameters `data`, `id`, `label` and `name` had been closed to None. Every affected formal had an incomplete caller set. The H and AO2 errors also relied on heuristic evidence.
+
+Both H and AO2 withdrew the same 115 records. Of these, 71 had dynamic observations. Two contradicted the old prediction and 69 had no observed contradiction. The other 44 lacked coverage. Uniform U also gave up 70 observed closures without a detected contradiction. This is the precision cost of withholding unsupported certificates.
+
+These are global analyses without local refinement or the new receiver adapter. All six projects supply source. Only PyJWT, DiskCache and WTForms supply dynamic type observations, including 1,212 normal exits per treatment with zero flagged. Closed records use the recovered counting rule. They cannot settle the historical exact-type gate.
+
+[Counterexamples](artifacts/v31/public/type_counterexamples.csv) · [All withdrawals](artifacts/v31/public/type_withdrawals.json) · [Aggregate cost](artifacts/v31/public/type_guard_summary.csv) · [Observed coverage](artifacts/v31/public/inclusion_dev6.csv) · [Per-project type counts](artifacts/v31/public/types_dev6.csv)
+
 ## Milestone 11 · Checking every input file and masked call location
 
 The production index deliberately skips tests. An audit of the two solver checkouts separately verified every Python file against its upstream pin, then compared the masked file digests across the checkouts. **All 366 files matched.** The source file count happens to equal the number of scheduled calls. They are separate populations.

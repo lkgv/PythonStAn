@@ -85,3 +85,7 @@ The only trusted implementation change is in `tcb_core/gates/houdini_v31.py`. Th
 ## Milestone 11 · Checking every input file and masked call location
 
 The production source digest continues to bind the source choices to the files the selector can see. A separate file manifest covers test modules used by the native solver. The two digests have different roles. The additional scripts compare file inventories, parse already-masked sources and map source coordinates to instruction identifiers. An exact instruction match is evidence of location alone. The independent open-anchor and signature checks still decide admission. An enclosing generator or nested comprehension never provides an inferred target. All trusted analyzer code and all 23 frozen paths are unchanged.
+
+## Milestone 12 · What the type safety guard costs
+
+These measurements exercise the existing guarded projection in `clients_and_eval/type_inference_client.py`. The old view is constructed only by the measurement script. It cannot flow back to the native store, gate or current publication. The supplemental receipts identify the observed counterexamples and all records that lost certification. No type-set extension, invented exact atom or erased boundary is involved. The cross-arm check compares both sites and evidence. The solver and all frozen paths remain unchanged.

@@ -1,0 +1,9 @@
+arm,view,projects,both,guarded_closed,heuristic_only,old_closed,open_callers_only,typed,withdrawn,observed_withdrawals,contradictions
+B,Production,6,0,2925,0,2986,61,5166,61,37,0
+B,All,6,0,6526,0,6620,94,9898,94,60,4
+H,Production,6,6,2924,1,2987,56,5548,63,38,2
+H,All,6,11,6519,1,6634,103,11324,115,71,2
+AO2,Production,6,6,2924,1,2987,56,5515,63,38,2
+AO2,All,6,11,6519,1,6634,103,11282,115,71,2
+U,Production,6,0,2925,0,2986,61,5361,61,37,0
+U,All,6,5,6520,0,6633,108,11102,113,70,0
