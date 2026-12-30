@@ -30,3 +30,5 @@ python -m scripts.v31.replay_indirect native
 python -m scripts.v31.replay_indirect_edges native
 python -m scripts.v31.replay_dispatch
 python -m scripts.v31.replay_furl global
+python -m scripts.v31.replay_queue
+python -m scripts.v31.queue_alignment

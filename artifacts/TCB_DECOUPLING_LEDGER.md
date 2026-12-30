@@ -109,3 +109,7 @@ Move rejection into the untrusted request builder as a cost optimization. Neithe
 ## Milestone 17 · When a better direct call has no new downstream effect
 
 This experiment changes one proposed source symbol before native admission or removes one request for receiver binding. A verified method is installed with heuristic provenance and an open port. The check for an eligible symbol, the IR gate, solver and client remain unchanged. No observed edge influences the solver. The same public receiver requests and source hashes are reused. The counterfactual graph comparison never creates a proof, suppresses a solver target or populates a type.
+
+## Milestone 18 · Arrow recovers 29 observed pairs when the query list changes
+
+The Arrow routing probe inspects the existing native scheduler and changes only which local query identities reach the existing queue. Matching consumes stable descriptors and reuses the destination solver's own verified objects. The original query pool, selected pool, pre-query raw state, intermediate raw changes, and public graph are recorded separately. No value, slot ID from a foreign solver, formula or new target is admitted by the measurement. All proof, publication and negative-reachability rules remain in place. This experiment has no effect on the default queue.

@@ -1,0 +1,10 @@
+arm,caller,candidate,line,statement,action,ports,anchor_closed,tags,raw_in_h,prelocal_in_h
+S2,arrow.arrow.Arrow.span_range,arrow.arrow.Arrow.range,457,1359,IR or signature refused,7,0,,1,1
+AO2,arrow.arrow.Arrow.span_range,arrow.arrow.Arrow.range,457,1359,IR or signature refused,7,0,,1,1
+AO2_hmenu,arrow.arrow.Arrow.span_range,arrow.arrow.Arrow.range,457,1359,IR or signature refused,7,0,,1,1
+S2,arrow.arrow.Arrow.span_range,arrow.arrow.Arrow.span,460,1378,IR or signature refused,2,0,,1,0
+S2,arrow.arrow.Arrow.span_range,arrow.arrow.Arrow.span,462,1392,IR or signature refused,2,0,,1,0
+AO2,arrow.arrow.Arrow.span_range,arrow.arrow.Arrow.span,460,1378,IR or signature refused,2,0,,1,0
+AO2,arrow.arrow.Arrow.span_range,arrow.arrow.Arrow.span,462,1392,IR or signature refused,2,0,,1,0
+AO2_hmenu,arrow.arrow.Arrow.span_range,arrow.arrow.Arrow.span,460,1378,IR or signature refused,2,0,,1,0
+AO2_hmenu,arrow.arrow.Arrow.span_range,arrow.arrow.Arrow.span,462,1392,IR or signature refused,2,0,,1,0

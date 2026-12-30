@@ -1,0 +1,3 @@
+view,original_loss,restored,still_missing,original_gain,retained,forgone,other_gain,other_loss
+Production,4,2,2,6,6,0,0,0
+All,31,29,2,6,6,0,0,0

@@ -306,3 +306,11 @@ furl_choice,Furl,S2 and O2 backgrounds,global_solves,8,line_1402_direct_gain,1,a
 furl_receiver,Furl,static target at 1402,global_backgrounds,2,five_hop_delta,33,artifacts/v31/public/furl_global.json,receiver on at 997 vs off
 furl_receiver,Furl,model target at 1402,global_backgrounds,2,five_hop_delta,32,artifacts/v31/public/furl_global.json,receiver on at 997 vs off
 furl_choice,Furl,global,production_exact_hits,8,per_solve,126,artifacts/v31/public/furl_global.csv,constant across all combinations
+arrow_queue,Arrow,AO2_vs_H,unique_query_identities,200,matching_at_original_cap,178,artifacts/v31/public/arrow_overlap.csv,posthoc_menu_overlap
+arrow_queue,Arrow,H+AO2,components,34,natural_checks_reproduced,34,artifacts/v31/public/arrow_schedule.json,two_natural_reruns
+arrow_queue,Arrow,AO2_hmenu,lost_production_pairs,4,restored,2,artifacts/v31/public/arrow_routing.csv,posthoc_400_pool_200_selected
+arrow_queue,Arrow,AO2_hmenu,lost_all_files_pairs,31,restored,29,artifacts/v31/public/arrow_routing.csv,posthoc_400_pool_200_selected
+arrow_queue,Arrow,AO2_hmenu,new_pairs,6,kept,6,artifacts/v31/public/arrow_routing.csv,production_and_all
+arrow_queue,Arrow,AO2_hmenu,all_files_exports,884,observed_hits,490,artifacts/v31/public/arrow_scores.csv,instrumented_transfer
+arrow_queue,Arrow,AO2_hmenu,production_exports,284,exact_supported_hits,84,artifacts/v31/public/arrow_scores.csv,instrumented_transfer
+arrow_queue,Arrow,H,H_only_observed_pairs,31,raw_at_visit_56,24,artifacts/v31/public/arrow_focus.csv,association_only

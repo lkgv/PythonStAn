@@ -2,6 +2,29 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 18 · Arrow recovers 29 observed pairs when the query list changes
+
+**Which calls the solver investigates accounted for most of Arrow's lost hits.** With DeepSeek's source and role decisions fixed, switching to the static query list restored 29 of 31 lost all-files pairs and kept all six gains. The result exceeded the static control by four observed pairs on each view.
+
+| Arrow treatment | Production hits / exports | Exact production hits | All-files hits / exports | Exact all-files hits | Local CPU seconds |
+|---|---:|---:|---:|---:|---:|
+| H, original static control | 93 / 282 | 84 | 486 / 882 | 477 | 519.5 |
+| S2, static source choices | 91 / 269 | 78 | 457 / 838 | 444 | 443.4 |
+| AO2, original DeepSeek decisions | 95 / 279 | 80 | 461 / 850 | 446 | 499.7 |
+| AO2, static query list | **97 / 284** | **84** | **490 / 884** | **477** | 463.1 |
+
+H and AO2 shared 178 of 200 natural queries. We found all 200 H descriptors in a separate 400-query AO2 pool. Each match required identical scope, instruction, line, query kind, observation, mode and target descriptor. The solver used its own objects and revision checks. All runs visited 200 queries, with no deferrals. The changed run also needs the H query list and the wider pool. Its measured CPU time leaves out the cost of acquiring the H list. These measurements establish a routing effect, with no claim of equal-cost deployment.
+
+In the masked `Arrow.fromdatetime` body, statement 743 returns a call to `cls`. The static scheduler included that query at rank 95. AO2 missed it at 200 and ranked it 319th when recomputed with 400 slots. With the same initial query list the solvers visited it at different times, because the native dependency ordering also uses the graph. The query added 59 raw rows at H visit 56 and 55 at AO2 visit 128. The other 17 raw additions in H appeared in AO2's natural run as well. Of the 31 lost observed pairs, 24 appeared among the additions at H visit 56. This timing alone cannot tell how many pairs the individual query can recover.
+
+**The static control still led on five-hop coverage.** The number of production pairs linked by observed hops rose from 54 to 71, short of H's 92. All-files support rose from 707 to 847, compared with 1,066 in H. The transferred run reached 58 production pairs through exact-supported hops and 688 on all files, tying H. The count of closed typed records remained 291 in production and 1,087 across all files. [Full scores](artifacts/v31/public/arrow_scores.csv) include open records and unsupported paths.
+
+The two lost pairs left after transfer both start at `Arrow.span_range` and lead to `Arrow.range` and `Arrow.span`. Both selectors proposed these targets. The native method check recorded [IR or signature refusals](artifacts/v31/public/arrow_unrecovered.csv) for them. A correct name by itself cannot establish dispatch. The new graph has 187 unmatched production exports and 394 unmatched all-files exports, two fewer than H in each view. Unobserved pairs need further validation.
+
+This is a post-hoc diagnostic. Both original instrumented runs reproduced 17 recorded signatures each. S2 timing is from the uninstrumented matched run. The transferred run has no independent negative-reachability audit yet. The [single-query controls](artifacts/v31/public/single_queue.md) include a separate repeat to check this.
+
+[Experiment design](artifacts/v31/public/schedule_plan.md) · [Pair accounting](artifacts/v31/public/arrow_routing.csv) · [Query costs](artifacts/v31/public/arrow_effort.csv) · [Raw additions](artifacts/v31/public/arrow_focus.csv) · [Verification data](artifacts/v31/public/arrow_schedule.json)
+
 ## Milestone 17 · When a better direct call has no new downstream effect
 
 **One Furl choice adds a direct hit in every comparison. Its indirect value depends on another call.** We changed a single answer at line 1402 of the masked Furl source and independently changed receiver binding on a call at line 997. Both selectors proposed `Fragment.load` at 997. Binding that method makes it available through the setter. The model's choice at 1402 reaches the same method in fewer calls.
