@@ -49,3 +49,11 @@ An observed call in a function can incorrectly credit a different call in the sa
 - **Evaluation.** The test examples motivated the experiment. Count all original 114 scheduled bodies and disclose the selected case. Check every possible prefix and distinct path separately from repeated invocations.
 - **Reproducibility.** Check both the original and stripped checkout, compare independent observers and run an uninstrumented baseline. Preserve and identify upstream failures under Python 3.12.
 - **Novelty.** The unary sieve lacks key-set information. The stronger structural baseline proves the same nested paths. This is evidence for a more expressive downstream client. It supplies no model-only advantage or basis for scale.
+
+## M24 · What would falsify a dictionary proof?
+
+- The proof must end before publication or mutation. PyJWT permits later registration and deletion. A later attribute read cannot inherit this answer without a separate preservation theorem.
+- A call occurrence and a dynamic callee represent different questions. The client reports only the occurrence. We withhold initializer credit in the four cases without an observable Python initializer.
+- A conditional display can produce a large map with no model help. The new structural baseline receives every admissible case, including the dynamic update path. A tie would favor the cheaper mechanism.
+- Three projects have no qualifying body. Keep these zeros in coverage. Do not infer prevalence from the single updating registry or count each path as a separately sampled function.
+- Time excludes indexing and downstream enumeration. Record both timing scope and the collapse of possible source positions. The position count measures a lookup problem, without a native edge or type gain.

@@ -336,3 +336,7 @@ expression_guard,Dev-6,DeepSeek,production_trace_pairs,1412,witnessed_exports,79
 expression_guard,Dev-6,rank1,production_trace_pairs,1412,witnessed_exports,773,artifacts/v31/public/anchor_global.csv,global_call_guard
 expression_guard,Dev-6,DeepSeek,previously_blocked_tickets,72,admitted_raw_exported_line,33,artifacts/v31/public/anchor_admissions.csv,conditional_line_credit
 nested_clock,WTForms,both,paired_solver_conditions,8,inner_raw_clock_edges,0,artifacts/v31/public/nested_calls_statements.csv,fixed_fallback_after_verification
+registry_control,Dev-6,structural,eligible_functions,16,complete_certificates,13,artifacts/v31/public/registry_static.csv,immediate_normal_return
+registry_control,Dev-6,structural,supported_key_queries,61,fixed_membership,49,artifacts/v31/public/registry_static.csv,remaining_12_conditional
+registry_monitor,PyJWT,original_and_masked,return_entry_observations,40,matched_initializer,36,artifacts/v31/public/registry_observations.csv,four_unobserved
+registry_lock,Dev-6,DeepSeek,locked_requests,16,upper_reservation_nano_usd,50485200,artifacts/v31/public/registry_schedule.json,pending_execution

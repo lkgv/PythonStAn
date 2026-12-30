@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from pythonstan.frontend.semantic_index_v31 import Lens
 from pythonstan.tcb_core.gates.houdini_v31 import joint
 
 
@@ -51,7 +52,7 @@ class Results:
         )
 
 
-def identity(index, q):
+def identity(index: Lens, q: str) -> Body:
     return Body(index.digest, q, index.defs[q].node.lineno)
 
 

@@ -93,7 +93,7 @@ def _private_spelling(n, body):
     )
 
 
-def mangled(name):
+def mangled(name: str) -> bool:
     return name.startswith("__") and not name.endswith("__")
 
 

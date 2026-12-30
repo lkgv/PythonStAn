@@ -1,0 +1,5 @@
+edition,mode,keys,identified,unobserved,conflicts,after_delete
+original,base,4,3,1,0,3
+original,extra,16,15,1,0,15
+masked,base,4,3,1,0,3
+masked,extra,16,15,1,0,15

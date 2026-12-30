@@ -2,6 +2,27 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 24 · VerifyGate identifies which expression supplied a dictionary value
+
+**A separate normal-return client proves 49 fixed keys and 12 conditional keys across 13 of 16 eligible functions.** The earlier structural checker found 33 fixed keys in six of these bodies. The new checker also identifies the value expression behind each key. These results apply at the instant a known body returns its fresh dictionary.
+
+| Project | Bodies checked / eligible | Prior fixed keys | Fixed now | Conditional | Keys supplied by calls |
+|---|---:|---:|---:|---:|---:|
+| PyJWT | 5 / 5 | 10 | 19 | 12 | 16 |
+| Furl | 4 / 4 | 23 | 23 | 0 | 10 |
+| Mezzanine | 4 / 7 | 0 | 7 | 0 | 1 |
+| Six projects | 13 / 16 | 33 | 49 | 12 | 27 |
+
+Arrow, DiskCache and WTForms had no eligible functions. Three Mezzanine bodies remain open because of another return, unverified map access or escape. Across the 61 supported body/key queries, filtering the union of candidate value expressions by key leaves 61 positions out of 535. Among 77 queries with explicit branch evidence, 65 keys were present and 12 absent. It proved the absence of one deliberately missing key per supported body. This is a client result. The production and all-files graphs stay unchanged. An expression can call an unknown target.
+
+**PyJWT.** The factory creates four entries and can add twelve more. For a key present only in the larger map, the answer depends on the branch. In four runs, with and without the optional dependency on original and masked trees, the initializer monitor identified the producing expression for 36 of 40 returned entries with zero conflicting locations. The remaining four instances had no Python initializer event. Deleting a key invalidated the lookup on that instance. A fresh call still included it. The public suite gave the same outcomes on both trees, with 248 passes, one skip and one expected failure each. No claim is carried to later lookups on a mutable attribute.
+
+**Model comparison locked.** Static enumeration and checking took 11.56 ms of process time summed over the six project medians, excluding indexing and client queries. This establishes a strong zero-token control. All 16 request fingerprints are fixed before provider access. Their total reservation is bounded by $0.050485200. No model-specific finding is claimed at this milestone.
+
+[Design](artifacts/v31/public/registry_plan.md) · [Request lock](artifacts/v31/public/registry_schedule.json) · [Source proof](artifacts/stage1_v3_1_blueprint.md) · [Results by function](artifacts/v31/public/registry_static_bodies.csv) · [Observed producer checks](artifacts/v31/public/registry_observations.csv)
+
+Use `bash scripts/replay_v3_1.sh` for offline evidence checks. The optional Linux command `bash scripts/v31/check_registry.sh` fetches a pinned PyJWT tree and dependencies and reruns the four observations and two test suites in disconnected sandboxes. With the six masked trees available, `python -m scripts.v31.registry_source runs/v31/masked` regenerates the proof and checks every request hash.
+
 ## Milestone 23 · Checking individual calls recovers 20 witnessed pairs and exposes a scoring error
 
 **The call guard improved direct recall but lost some downstream coverage.** The line guard blocked a proposal whenever another expression on the same line already had exact support. We tested a narrower rule that permits a proposal only at a unique open call with no exact target or exact edge. Twelve new global runs use the original 366 tickets, the same class representative and 200 admissions per project. All six projects are development data.

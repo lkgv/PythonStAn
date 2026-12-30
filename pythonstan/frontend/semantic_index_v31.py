@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 from collections import defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from hashlib import sha256
 from pathlib import Path
@@ -25,9 +26,9 @@ def production(mod: str) -> bool:
     )
 
 
-def members(fn):
+def members(fn: Fn) -> Iterator[ast.AST]:
     """Stay inside one lexical scope. Comprehensions share the surrounding source site."""
-    todo = list(reversed(fn.body))
+    todo: list[ast.AST] = list(reversed(fn.body))
     while todo:
         node = todo.pop()
         yield node
