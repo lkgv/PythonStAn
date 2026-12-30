@@ -188,3 +188,6 @@ hook_resolution,Dev-6,H,projects,6,constraints_identical,327003,artifacts/v31/pu
 hook_resolution,Dev-6,H,projects,6,slots_identical,285671,artifacts/v31/public/constraint_receipts.json,ordered_before_after
 hook_resolution,Dev-6,H,projects,6,atoms_identical,23056,artifacts/v31/public/constraint_receipts.json,ordered_before_after
 hook_resolution,Dev-6,H,projects,6,ports_identical,22851,artifacts/v31/public/constraint_receipts.json,ordered_before_after
+chained_assignment,adversarial,prior,tests,13,failures,7,tests/unit/tcb_core/test_chained_transfer_v31.py,before_guard
+chained_assignment,adversarial,guarded,tests,13,failures,0,tests/unit/tcb_core/test_chained_transfer_v31.py,after_guard
+chained_assignment,Dev-6,all,requests,121,changed_survivor_sets,0,scripts/v31/replay_contracts.py,joint_replay_after_guard

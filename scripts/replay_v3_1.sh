@@ -19,3 +19,4 @@ python -m scripts.v31.pilot_sites
 python -m scripts.v31.line_contrasts
 python -m scripts.v31.replay_hooks
 python -m scripts.v31.archive_probes
+python -m scripts.v31.replay_assignment

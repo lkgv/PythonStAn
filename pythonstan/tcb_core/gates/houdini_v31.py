@@ -109,13 +109,23 @@ def _iterate(node, env, heads, failed):
     return _flow(node.orelse, head, heads, failed)
 
 
+def _assignment(node, env):
+    """Only the first target can unpack a literal before the RHS has escaped."""
+    before = dict(env)
+    for pos, target in enumerate(node.targets):
+        if pos and not isinstance(target, ast.Name):
+            # Earlier targets may publish the object or call a descriptor that
+            # mutates its contents. This includes lists nested in a tuple.
+            _forget(env, target)
+        else:
+            _bind(target, node.value, before, env)
+
+
 def _flow(body, initial, heads, failed):
     env = dict(initial)
     for n in body:
         if isinstance(n, ast.Assign):
-            old = dict(env)
-            for target in n.targets:
-                _bind(target, n.value, old, env)
+            _assignment(n, env)
         elif isinstance(n, ast.AugAssign):
             _forget(env, n.target)
         elif isinstance(n, ast.If):

@@ -2,6 +2,22 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 10 · A soundness fix for chained assignment
+
+Python evaluates the right-hand side once, then writes assignment targets from left to right. The following function returns a self-referential list. The previous joint verifier incorrectly certified that it returned `x`.
+
+```python
+def overwrite(x, y):
+    r = r[0] = left, right = [x, y]
+    return left
+```
+
+The verifier now discards element facts for an unpacking target that follows another assignment target. This also handles a descriptor that changes the list and a tuple containing a mutable list. The first unpack and direct name copies retain their proofs. A loop that relied on an invalid element identity loses its invariant in the first round and its return proof in the next.
+
+Seven new tests reproduced the problem. All thirteen new tests and all 26 earlier verifier tests pass after the fix. Rechecking all 114 bodies and seven repair requests preserved the published 102 structural, 65 first-pass and 68 repaired clauses. This change affects the conditional proof client. It has no effect on native points-to sets or the running matched comparison.
+
+Run `python -m scripts.v31.replay_assignment` to check the examples offline. [Proof revision](artifacts/stage1_v3_1_blueprint.md) · [Regression tests](tests/unit/tcb_core/test_chained_transfer_v31.py)
+
 ## Milestone 9 · Native analysis survives cyclic attribute aliases
 
 The resolver for standard-library hooks used to recurse indefinitely on assignments such as `callback = callback.run` followed by `callback(value)`. MoviePy's `mask_and` and `mask_or` both triggered this path at line 34 of their public revision. In each function a local could be rebound through one of its own attributes. This happened while constructing the global constraints, before any model participation.
