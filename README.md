@@ -2,6 +2,14 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 20 · Recover safely when an HTTP error body times out
+
+A local HTTP 500 test exposed a second timeout while reading the error message. It escaped the live adapter and interrupted the caller. All eight new failure tests reproduced a problem on the preceding GitHub revision. All eight now pass. The wider adapter suite passed 25 tests in total and skipped two that require the independently staged DyPyBench PASS inputs.
+
+The adapter closes the error response and keeps the status code, plus a daily quota marker when present. It reads at most 1,024 diagnostic bytes and omits the body from the recorded status. It keeps the existing retry limits. A broken response cannot populate the answer cache.
+
+[Offline replay](scripts/v31/replay_transport.py) injects a timeout followed by a valid reply and a repeat of the request. It checks the token reservation, the cache and the number of attempts. A separate read-only audit matched 1,409 campaign responses and the smoke test with an unchanged SQLite database. This maintenance change made no model calls and changes no solver results.
+
 ## Milestone 19 · Three receiver checks change the value of one Furl answer
 
 **Choosing `Fragment.remove` instead of `furl.remove` at line 1402 added one observed direct pair in all 16 comparisons.** On the static background it added 14 distinct production destinations within five supported calls when the three setter bindings were off. With all three on, it added none. The same choice on the DeepSeek background added at most one destination.

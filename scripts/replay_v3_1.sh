@@ -34,3 +34,4 @@ python -m scripts.v31.replay_queue
 python -m scripts.v31.queue_alignment
 python -m scripts.v31.replay_projection
 python -m scripts.v31.furl_switches
+python -m scripts.v31.replay_transport

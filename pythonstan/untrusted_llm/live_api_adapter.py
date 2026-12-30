@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 
 from pythonstan.untrusted_llm import budget_and_cache as bc
 from pythonstan.untrusted_llm.budget_and_cache import LLMRequest, LLMResponse, LLMTaskKind
+from pythonstan.untrusted_llm.transport_status import http_reason, read_body
 
 _MOCK, _RECORDED, _JSON_CT = "deterministic-mock", "recorded-v2", "application/json"
 _GEMINI_BASE: Final = "https://generativelanguage.googleapis.com/v1beta"
@@ -290,7 +291,7 @@ def _build_req(cfg: LLMProviderConfig, req: LLMRequest, gemini: bool, no_think: 
 def _read_once(http_req: Request, timeout_sec: float) -> tuple[bytes, float]:
     t0 = time.monotonic()
     with urlopen(http_req, timeout=timeout_sec) as resp:
-        payload = resp.read(_MAX_BYTES + 1)
+        payload = read_body(resp, _MAX_BYTES + 1)
     if len(payload) > _MAX_BYTES:
         raise ValueError("Completion exceeds the response limit")
     return payload, round((time.monotonic() - t0) * 1000.0, 2)
@@ -309,7 +310,7 @@ def _send_retries(cfg: LLMProviderConfig, build: Callable[[], Request], gemini: 
             rem_t = min(cfg.timeout_seconds, max(0.001, deadline - time.monotonic()))
             return _read_once(build(), rem_t)
         except HTTPError as exc:
-            reason = f"HTTP {exc.code}: {exc.read(1024).decode('utf-8', errors='replace')}"
+            reason = http_reason(exc.code, exc)
             if _abort_http_retry(exc.code, attempt, retries, reason):
                 raise LLMTransportUnavailableError(f"Online unavailable ({reason})") from exc
         except (URLError, TimeoutError, OSError) as exc:

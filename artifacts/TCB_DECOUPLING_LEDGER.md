@@ -117,3 +117,7 @@ The Arrow routing probe inspects the existing native scheduler and changes only 
 ## Milestone 19 · Three receiver checks change the value of one Furl answer
 
 The experimental adapter only omits optional binding requests for verified proposals in the three Furl setters. The four independent switches vary one source decision and three requests for existing native binding. No native inference, withdrawal or proof rule changes. The supported-graph projection uses execution labels after solver publication, and cannot nominate, score or validate a solver candidate. Public evidence includes hashes and changed static type rows only. Replaying the analysis needs no API call. R10 retained no negative verdicts in these trials and dynamic types were unavailable.
+
+## Milestone 20 · Recover safely when an HTTP error body times out
+
+Changes confined to the live adapter, a stream helper and tests. The helper receives streams from the existing HTTP boundary. It opens no connection and imports no transport. The adapter reports a bounded status on failed diagnostic reads. Failure cannot populate the prompt cache. Protocol exceptions on the success stream fail the request without an additional retry. No verification rule, native semantics, campaign monetary reservation, original cache entry or frozen-file allowance changed. The transport regression probe uses in-memory streams and a private SQLite database.

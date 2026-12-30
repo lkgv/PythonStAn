@@ -320,3 +320,6 @@ furl_scoped_choice,Furl,S2+O2,target_switches,16,gained_one_direct_hit,16,artifa
 furl_attribution,Furl,S2,orders,24,target_marginal_destinations,5.166667,artifacts/v31/public/furl_marginal.csv,from_furl.remove
 furl_attribution,Furl,O2,orders,24,target_marginal_destinations,0.5,artifacts/v31/public/furl_marginal.csv,from_furl.remove
 furl_records,Furl,S2+O2,single_switches,64,type_differences,8,artifacts/v31/public/furl_record_changes.json,all_open_path_setter_only
+adapter_failure,offline,M19,synthetic_checks,8,failed,8,tests/unit/untrusted_llm/test_adapter_response_v31.py,preceding_GitHub_revision
+adapter_failure,offline,M20,synthetic_checks,8,failed,0,tests/unit/untrusted_llm/test_adapter_response_v31.py,injected_streams
+adapter_recovery,offline,M20,requests,3,mock_transport_attempts,2,scripts/v31/replay_transport.py,failure_success_cache
