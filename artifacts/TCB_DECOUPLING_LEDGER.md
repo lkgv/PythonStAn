@@ -34,3 +34,14 @@ Only call edges between proved callers and project functions are specialized. Th
 * `untrusted_llm/dispatch_v31.py` and `entry_prompt_v31.py` operate on the same locked open sites and exclude anchors with nonempty closed native support. Omissions and abstentions cannot delete an existing edge. Both static and model runs have the same masked option sets.
 * `untrusted_llm/native_links_v31.py` deduplicates two source spellings only if the symbol index resolves both to the same atom. Two different identities remain inadmissible.
 * `tcb_core/orchestrator.py` is explicitly outside the 23 frozen hashes. The optional CPU limit and separate telemetry event do not change any transfer or gate. With the option omitted the original limits and events are retained. A budget cutoff cannot certify absence.
+
+## Milestone 4 · Guarded normal-return facts
+
+| Component | Evidence | Permitted effect | Failure behavior |
+|---|---|---|---|
+| contracts_v31 | Masked bodies and optional static one-hop lookup | Propose a finite list of untrusted clauses | Reject invalid shape and truncated output, deduplicate identical clauses |
+| claims_v31 | Body syntax, lexical level, literal keys, source line | Admit the grammar to proof search | Ambiguous scope or unsupported syntax supplies no evidence |
+| houdini_v31 | Entry and back-edge entailment, normal result, other retained contracts | Remove failed hypotheses until stable | A later deletion forces rechecking all consumers |
+| normal_contracts_v31 | Recomputed proof on the indexed body | Answer guarded normal-type, identity and missing-key queries | Open dispatch and unknown targets retain the possibility of failure |
+
+All 23 original frozen files remain byte-identical. The new client never merges untrusted facts into native solver storage. It returns exact outer types only under the stated normal-body precondition. A graph match is used solely for evaluation. The full semantic scope and exclusions are documented in the blueprint.

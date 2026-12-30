@@ -8,12 +8,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def projects():
+def projects(*, include_anchors=False):
     rows = json.loads((ROOT / "artifacts/v31/public/pilot_sources.json").read_text())
     cohort = json.loads((ROOT / "benchmark/dypybench/pass_cohort.json").read_text())["projects"]
     ref = {p["project_id"]: p for p in cohort}
     if sorted(r["uid"] for r in rows) != [15, 17, 28]:
         raise ValueError("Wrong pilot")
+
+    if include_anchors:
+        anchors = json.loads((ROOT / "artifacts/v31/public/anchor_sources.json").read_text())
+        if sorted(r["uid"] for r in anchors) != [23, 41, 46]:
+            raise ValueError("Wrong anchors")
+        rows.extend(anchors)
     for r in rows:
         item = ref[r["uid"]]
         if r["pin"] != item["commit"] or r["url"] != item["origin"]:
@@ -45,10 +51,10 @@ def install(row, folder):
 
 def main():
     if sys.argv[1] == "pins":
-        for item in projects():
+        for item in projects(include_anchors="--all" in sys.argv[2:]):
             print(item["uid"], item["url"], item["pin"], item["tree"])
     elif sys.argv[1] == "install":
-        for item in projects():
+        for item in projects(include_anchors="--all" in sys.argv[2:]):
             install(item, Path(sys.argv[2]))
     else:
         raise ValueError("Use bash scripts/v31/get_sources.sh")

@@ -6,3 +6,4 @@ unset DEEPSEEK_API_KEY DEPESEEK_API_KEY GEMINI_API_KEY PYTHONSTAN_LLM_API_KEY PY
 export PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYXIS_MAX_API_BUDGET_USD=0 PYTHONPATH="$PWD"
 python -ISB scripts/v31/check_public.py
 python -m scripts.v31.replay_micro
+python -m scripts.v31.replay_contracts

@@ -2,6 +2,32 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 4 · Checking normal returns and guarded dictionary lookups
+
+A joint verifier checked 114 masked production bodies on six projects. After one correction pass, DeepSeek recovered **all 63 verified return and lookup facts** from a broader static search. Both methods established an outer type on five previously open, untyped returns. Both certified the same guarded lookup in PyJWT. Their difference is in how many loop-head facts they propose and retain.
+
+| Candidate source | Candidates in this check | Verified | Loop-head | Return / lookup | New outer types |
+|---|---:|---:|---:|---:|---:|
+| Structural search | 900 | 102 | 39 | 63 | 5 |
+| DeepSeek first pass | 72 | 65 | 5 | 60 | 5 |
+| Retained plus one repair pass | 69 | 68 | 5 | 63 | 5 |
+
+We ran the repair check on the 65 retained facts plus four new candidates. The first call set also had two truncations and one malformed proposal. Candidate count is a measure of verifier work, with no implication of lower end-to-end cost. The 121 model requests cost an estimated $0.02995. The control uses no tokens.
+
+At `PyJWS.decode`, the exact `decode_complete` body always returns a fresh dictionary with `header`, `payload` and `signature` on normal return. The verifier can rule out a missing `payload` on that direct branch. The query stays open for a possible override. The corresponding `PyJWT.decode` does not pass. Only this one proof needs a second function. All other results were also provable individually. The original primitive sieve cannot express this contract. Structural enumeration found it as well.
+
+[Initial experiment](artifacts/v31/public/contracts.csv) · [Repair](artifacts/v31/public/contract_repair.csv) · [Guarded query implementation](pythonstan/clients_and_eval/normal_contracts_v31.py) · [Proof obligations](artifacts/stage1_v3_1_blueprint.md)
+
+The offline replay checks receipt consistency. To reconstruct all six source snapshots and re-run the 121 request digests and every proof without any model call or private trace, use a fresh checkout with Python 3.12 and PyYAML.
+
+```sh
+bash scripts/v31/get_sources.sh --all
+python -m scripts.v31.replay_contracts --sources
+```
+
+The first command fetches pinned public GitHub revisions into `inputs/projects`. The second parses code without executing the packages. The native trace comparison requires the separate benchmark bundle.
+
+
 ## Milestone 3 · Entry-sensitive dispatch
 
 The strongest static and DeepSeek configurations tied at **98.38% target-hop F1** on DynMicro-160. Both found 182/182 target calls, added six false positives and reached 97.83% whole-case F1. The measured audit found zero false silences in 488 matched functions and zero normal-exit flags in 546 checks. The result exceeds 96.2% but the required advantage over the strongest static arm has not been shown. There is no authorization by these results to expand the study.

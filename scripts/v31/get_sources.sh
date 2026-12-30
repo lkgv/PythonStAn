@@ -3,9 +3,10 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/../.."
+[[ $# == 0 || ( $# == 1 && "$1" == "--all" ) ]] || exit 2
 stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
-python scripts/v31/get_sources.py pins > "$stage/pins"
+python scripts/v31/get_sources.py pins "$@" > "$stage/pins"
 while read -r uid url pin tree; do
     repo="$stage/$uid.git"
     git init --quiet --bare "$repo"
@@ -24,4 +25,4 @@ while read -r uid url pin tree; do
         git -C "$repo" cat-file blob "$oid" > "$stage/$uid/$path"
     done < "$stage/objects"
 done < "$stage/pins"
-python scripts/v31/get_sources.py install "$stage"
+python scripts/v31/get_sources.py install "$stage" "$@"

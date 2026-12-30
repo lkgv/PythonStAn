@@ -38,3 +38,6 @@ entry_evidence,DynMicro-160,deliberate_connected,cases,160,F1_percent,98.37838,a
 entry_evidence,DynMicro-160,plain,cases,160,F1_percent,97.84946,artifacts/v31/public/entry_dispatch.json,post_solver_projection
 entry_evidence,DynMicro-160,plain_connected,cases,160,F1_percent,97.84946,artifacts/v31/public/entry_dispatch.json,post_solver_projection
 entry_evidence,DynMicro-160,structure,cases,160,F1_percent,98.11321,artifacts/v31/public/entry_dispatch.json,post_solver_projection
+joint_contracts,Dev-6,structural,clauses,900,retained,102,artifacts/v31/public/contracts.csv,normal_body_conditional
+joint_contracts,Dev-6,deepseek,clauses,72,retained,65,artifacts/v31/public/contracts.csv,normal_body_conditional
+joint_contracts,Dev-6,repair,clauses,69,retained,68,artifacts/v31/public/contract_repair.csv,normal_body_conditional
