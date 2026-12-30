@@ -2,6 +2,27 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 19 · Three receiver checks change the value of one Furl answer
+
+**Choosing `Fragment.remove` instead of `furl.remove` at line 1402 added one observed direct pair in all 16 comparisons.** On the static background it added 14 distinct production destinations within five supported calls when the three setter bindings were off. With all three on, it added none. The same choice on the DeepSeek background added at most one destination.
+
+All 24 additional solver runs matched the [published count predictions](artifacts/v31/public/furl_factorial.md). They also reached exactly the destination sets reconstructed from the projected graphs. The eight earlier controls matched too. The earlier results helped design the projection, so only the 24 additional runs test the predictions prospectively.
+
+| Other source choices | Three receiver bindings | Production hits / exports | All-files hits / exports | Production destinations from `furl.remove` | Supported pairs across production | Supported pairs across all files |
+|---|---|---:|---:|---:|---:|---:|
+| Static | Off | 141/231 → 142/232 | 305/524 → 306/525 | 3 → 17 | 269 → 283 | 1,215 → 1,236 |
+| Static | On | 144/234 → 145/235 | 308/527 → 309/528 | 17 → 17 | 416 → 416 | 1,481 → 1,482 |
+| DeepSeek | Off | 144/234 → 145/234 | 308/527 → 309/527 | 19 → 20 | 301 → 302 | 1,270 → 1,272 |
+| DeepSeek | On | 147/237 → 148/237 | 311/530 → 312/530 | 20 → 20 | 435 → 435 | 1,511 → 1,512 |
+
+Each arrow changes just the choice at 1402, from static to model. The bindings control the ordinary receiver checks for `Fragment.load`, `Path.load` and `Query.load`. Every proposal still goes through the native gate. All rows come from global analysis with local refinement off. A supported path uses only observed pairs, excludes direct observed destinations and may combine incompatible executions.
+
+**The credit depends on the client.** Averaging the four changes over all 24 orders gives the model choice 5.17 of the 14 additional destinations on the static background. The three receiver checks share the remaining 8.83. For the whole production graph, they account for 141.83 of 147 additional supported five-hop pairs. Switching all four controls on also adds 98 unsupported production pairs on each background. With all other model decisions fixed, the average local contribution of line 1402 falls to 0.50.
+
+**Only one of the four switches changed any type records.** In all eight DeepSeek-background comparisons for the Path setter at line 503, two records in `Path.add` gained alternatives and a third open record appeared. Every changed record remained open. No comparison changed the count of exact-supported direct hits, which stayed at 126 in production and 235 across all files. Each run checked 108 observed functions with zero retained negative verdicts. This trace has no type-inclusion labels.
+
+[Actual vs projected](artifacts/v31/public/furl_projection.csv) · [All single changes](artifacts/v31/public/furl_switches.csv) · [Conditional contributions](artifacts/v31/public/furl_marginal.csv) · [Method](artifacts/v31/public/furl_attribution.md) · [Type evidence](artifacts/v31/public/furl_record_changes.json)
+
 ## Milestone 18 · Arrow recovers 29 observed pairs when the query list changes
 
 **Which calls the solver investigates accounted for most of Arrow's lost hits.** With DeepSeek's source and role decisions fixed, switching to the static query list restored 29 of 31 lost all-files pairs and kept all six gains. The result exceeded the static control by four observed pairs on each view.

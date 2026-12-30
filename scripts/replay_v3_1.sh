@@ -32,3 +32,5 @@ python -m scripts.v31.replay_dispatch
 python -m scripts.v31.replay_furl global
 python -m scripts.v31.replay_queue
 python -m scripts.v31.queue_alignment
+python -m scripts.v31.replay_projection
+python -m scripts.v31.furl_switches

@@ -314,3 +314,9 @@ arrow_queue,Arrow,AO2_hmenu,new_pairs,6,kept,6,artifacts/v31/public/arrow_routin
 arrow_queue,Arrow,AO2_hmenu,all_files_exports,884,observed_hits,490,artifacts/v31/public/arrow_scores.csv,instrumented_transfer
 arrow_queue,Arrow,AO2_hmenu,production_exports,284,exact_supported_hits,84,artifacts/v31/public/arrow_scores.csv,instrumented_transfer
 arrow_queue,Arrow,H,H_only_observed_pairs,31,raw_at_visit_56,24,artifacts/v31/public/arrow_focus.csv,association_only
+furl_projection,Furl,S2+O2,additional_cells,24,count_and_destination_set_matched,24,artifacts/v31/public/furl_projection.csv,counts_locked_sets_reconstructed
+furl_projection,Furl,S2+O2,earlier_cells,8,count_and_destination_set_matched,8,artifacts/v31/public/furl_projection.csv,used_in_design
+furl_scoped_choice,Furl,S2+O2,target_switches,16,gained_one_direct_hit,16,artifacts/v31/public/furl_switches.csv,global_only
+furl_attribution,Furl,S2,orders,24,target_marginal_destinations,5.166667,artifacts/v31/public/furl_marginal.csv,from_furl.remove
+furl_attribution,Furl,O2,orders,24,target_marginal_destinations,0.5,artifacts/v31/public/furl_marginal.csv,from_furl.remove
+furl_records,Furl,S2+O2,single_switches,64,type_differences,8,artifacts/v31/public/furl_record_changes.json,all_open_path_setter_only

@@ -113,3 +113,7 @@ This experiment changes one proposed source symbol before native admission or re
 ## Milestone 18 · Arrow recovers 29 observed pairs when the query list changes
 
 The Arrow routing probe inspects the existing native scheduler and changes only which local query identities reach the existing queue. Matching consumes stable descriptors and reuses the destination solver's own verified objects. The original query pool, selected pool, pre-query raw state, intermediate raw changes, and public graph are recorded separately. No value, slot ID from a foreign solver, formula or new target is admitted by the measurement. All proof, publication and negative-reachability rules remain in place. This experiment has no effect on the default queue.
+
+## Milestone 19 · Three receiver checks change the value of one Furl answer
+
+The experimental adapter only omits optional binding requests for verified proposals in the three Furl setters. The four independent switches vary one source decision and three requests for existing native binding. No native inference, withdrawal or proof rule changes. The supported-graph projection uses execution labels after solver publication, and cannot nominate, score or validate a solver candidate. Public evidence includes hashes and changed static type rows only. Replaying the analysis needs no API call. R10 retained no negative verdicts in these trials and dynamic types were unavailable.
