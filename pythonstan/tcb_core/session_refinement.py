@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Collection, Sequence
 from dataclasses import dataclass, field
 from time import perf_counter_ns
 from typing import TYPE_CHECKING, Never, TypeVar
 
 from pythonstan.frontend.global_tamper_indexer import GlobalTamperIndexer
-from pythonstan.graph.cfg_model import ScopeId, StmtId
+from pythonstan.graph.cfg_model import ControlFlowGraph, ScopeId, StmtId
+from pythonstan.frontend.symbol_index import ProjectSymbolIndex
 from pythonstan.tcb_core import errors, ir_nodes as ir, protocols, slice_telemetry_collector
 from pythonstan.tcb_core import telemetry as tm
 from pythonstan.tcb_core.backfill import producer_backfill as backfill
@@ -164,6 +165,7 @@ def _backfill(
     snapshot: SourceSnapshot,
     metrics: _Telemetry,
     verify: Callable[[], bool] | None,
+    batch: backfill.AdditiveRound | None = None,
 ) -> tuple[tuple[backfill.BackfillRecord, ...], object | None, bool]:
     started = perf_counter_ns()
     symbols, tamper = session.sym_index, session.tamper_indexer
@@ -175,7 +177,7 @@ def _backfill(
     names = {scope.module_qualname for scope in scopes}
     dependencies = summary.dependency_hashes(names, snapshot.hashes)
     fingerprint = incremental_solver.DependencyFingerprint(dependencies, sealed, epoch)
-    record = backfill.DualModeBackfillBridge().apply_refinement(
+    record = backfill.DualModeBackfillBridge(batch).apply_refinement(
         query.target_slot, cut, summary, certificates, fingerprint, solver, intern, epoch
     )
     counters: tuple[tuple[str, int], ...] = ()
@@ -247,3 +249,36 @@ def _backfill_evidence_changed(
     if expected is not None:
         return solver.settled_publication() is not expected
     return any(record.mode is backfill.BackfillMode.CERTIFIED_ANCHOR_REDIRECT for record in records)
+
+
+@dataclass(frozen=True, slots=True)
+class _RefinableSymbols:
+    """Present only unaffected scopes to query routing and its shared query budget."""
+
+    symbols: ProjectSymbolIndex
+    blocked: Collection[str]
+
+    def scope_ids_in_project(self) -> tuple[ScopeId, ...]:
+        return tuple(
+            scope
+            for scope in self.symbols.scope_ids_in_project()
+            if self.symbols.get_scope_unit(scope).module_qualname not in self.blocked
+        )
+
+    def get_scope_unit(self, scope_id: ScopeId) -> ir.IRScopeUnit:
+        return self.symbols.get_scope_unit(scope_id)
+
+    def get_cfg(self, scope_id: ScopeId) -> ControlFlowGraph:
+        return self.symbols.get_cfg(scope_id)
+
+    def resolve_qualname(self, qual_spec: str) -> ids.AtomId | None:
+        return self.symbols.resolve_qualname(qual_spec)
+
+    def all_module_qualnames(self) -> tuple[str, ...]:
+        modules = self.symbols.all_module_qualnames()
+        return tuple(name for name in modules if name not in self.blocked)
+
+def _refinable_symbols(session: AnalysisSession) -> protocols.SymbolIndexView:
+    if session.residual_ports:
+        return _RefinableSymbols(session.sym_index, session.residual_ports)
+    return session.sym_index

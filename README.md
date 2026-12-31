@@ -2,9 +2,13 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Scale-3 · Solver and reference checkpoint
+
+[Engineering checks](artifacts/v31/public/SCALE3_ENGINE.md) and [the dual-observer census](artifacts/v31/public/SCALE3_CENSUS.md) cover three pinned repositories with 140,154 input lines. The two CPython observers agreed on 5,112 passing tests. The production reference has 5,301 caller–callee pairs, 5,105 call-expression witnesses and 17,714 type coordinates. The [registration](artifacts/v31/public/SCALE3_REGISTRATION.md) reserves the other 48 projects.
+
 ## Milestone 85 · Which exact pairs depend on the nomination?
 
-The [finite-method study](artifacts/v31/public/FINITE_METHOD_REPORT.md) compares 2,992 fresh analyses of 160 programs. Directed P0 reaches 330 joint hits, L reaches 331 and exhaustive static enumeration reaches 334. The model supplies one useful direction at a call already present in the exact client graph. Neither protected policy loses a reference pair or adds an extra. The direct graph still misses the 99% target.
+The [finite-method study](artifacts/v31/public/FINITE_METHOD_REPORT.md) compares 2,992 fresh analyses of 160 programs. Directed P0 reaches 330 joint hits, L reaches 331 and exhaustive static enumeration reaches 334. The model supplies one useful direction at a call already present in the exact client graph. Neither protected policy loses a reference pair or adds an extra. [DynMicro has passed and is frozen](artifacts/v31/public/DYNMICRO_ACCEPTANCE.md) at 96.208% native, 99.110% events and 99.801% body F1 using the prospective decoder.
 
 ## Milestone 84 · Per-application decorator returns
 

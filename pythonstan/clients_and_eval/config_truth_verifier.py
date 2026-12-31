@@ -40,6 +40,8 @@ class OptionDifferentialProbe:
     expected: tuple[_Measured, _Measured]
     settings: _Setting = _POINTER
     global_base: bool = True
+    backfill: bool = False
+    max_slice_stmts: int = 4000
 
 
 @dataclass(frozen=True, slots=True)
@@ -409,18 +411,16 @@ _PROBES = (*native_probes(OptionDifferentialProbe),
 
 
 def _measure_probe(probe: OptionDifferentialProbe, directory: str, choice: _Choice) -> _Measured:
-    defaults = {item.name: getattr(probe.settings, item.name) for item in fields(probe.settings)}
-    opts = type(probe.settings)(**(defaults | {probe.option: choice}))
+    opts = replace(probe.settings, **{probe.option: choice})
     local = opts if isinstance(opts, options.AbstractInterpOptions) else None
     output = DemandDrivenOrchestrator().run_project(
         directory,
         enable_global_base=probe.global_base,
-        enable_local_refine=local is not None,
-        enable_smt=False,
-        enable_backfill=False,
+        enable_local_refine=local is not None or probe.backfill,
+        enable_smt=False, enable_backfill=probe.backfill,
         pointer_opts=opts if isinstance(opts, options.PointerAnalysisOptions) else _POINTER,
         ai_opts=local or _LOCAL,
-        max_refinement_queries=24,
+        max_refinement_queries=24, max_slice_stmts=probe.max_slice_stmts,
     )
     return None if output.syntax_residuals else probe.observe(output)
 

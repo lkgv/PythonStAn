@@ -208,10 +208,15 @@ class FixpointPlan:
     decorated_seeds: bool = False
     finite_root: str | None = None
     enumerate_finite_methods: bool = False
+    independent_stages: bool = False
 
     def __post_init__(self) -> None:
         _validate_roles(self.roles)
         self._validate_descriptors()
+        if type(self.independent_stages) is not bool:
+            raise ValueError("Invalid verification controls")
+        if self.independent_stages and not self.stage_one and self.queries:
+            raise ValueError("The isolated unverified tier takes no claims")
         self._validate_finite()
         if type(self.queries) is not tuple or len(self.queries) > 100_000:
             raise ValueError("Invalid contract queue")
@@ -263,6 +268,8 @@ class PointerAnalysisOptions:
     expand_starred_generators: bool = False
     literal_methodcaller: bool = False
     external_library_callers: bool = False
+    batch_additive_backfills: bool = False
+    enforce_slice_bounds: bool = False
     separate_decorator_returns: bool = False
 
     def __post_init__(self) -> None:
@@ -324,6 +331,8 @@ def validate_pointer_options(opts: PointerAnalysisOptions) -> None:
     _require_type("expand_starred_generators", opts.expand_starred_generators, bool)
     _require_type("literal_methodcaller", opts.literal_methodcaller, bool)
     _require_type("external_library_callers", opts.external_library_callers, bool)
+    _require_type("batch_additive_backfills", opts.batch_additive_backfills, bool)
+    _require_type("enforce_slice_bounds", opts.enforce_slice_bounds, bool)
     _require_type("separate_decorator_returns", opts.separate_decorator_returns, bool)
     if opts.fixpoint is not None and type(opts.fixpoint) is not FixpointPlan:
         raise ValueError("Invalid fixpoint plan")

@@ -120,6 +120,11 @@ CHECKS = (
     "s3_diagnostic",
     "fp_bounded_tables",
     "fp_bounded_evidence",
+    "s3_freeze",
+    "s3_alignment",
+    "s3_negative",
+    "s3_census",
+    "s3_micro_gate",
 )
 
 

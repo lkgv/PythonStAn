@@ -39,7 +39,7 @@ def _family(fresh, target, field, value, table):
         for q in ctx.requests(host, kind):
             if q.subject == field and _accepts(fresh, q, value, table):
                 return kind.value
-        if table is None and ctx.s._context_selector.role(host) is Role.BUILDER:
+        if not ctx.s._plan.independent_stages and table is None and ctx.s._context_selector.role(host) is Role.BUILDER:
             return "BuilderRecency"
     raise rec.Refused()
 
@@ -94,8 +94,8 @@ def _candidate(ctx, u, expr):
 
 
 def _active(plan):
-    return any(q.kind in {Kind.FIELD, Kind.MAP} for q in plan.queries) or any(
-        role is Role.BUILDER for _, role in plan.roles
+    return any(q.kind in {Kind.FIELD, Kind.MAP} for q in plan.queries) or (
+        not plan.independent_stages and any(role is Role.BUILDER for _, role in plan.roles)
     )
 
 

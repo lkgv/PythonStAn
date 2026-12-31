@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from pythonstan.graph.cfg_model import EdgeChannel
 from pythonstan.tcb_core import ir_nodes as ir
 from pythonstan.tcb_core.global_base.call_bind_processor import BindingPlan
-from pythonstan.tcb_core.global_base.constraints_decorators import decorator_stage
+from pythonstan.tcb_core.global_base.constraints_decorators import _matches_decorator_chain, decorator_stage
 from pythonstan.tcb_core.lattice import intern_table as ids
 
 _REFLECTIVE = frozenset({"$opaque_Delete", "locals", "globals", "exec", "eval", "vars"})
@@ -15,7 +15,7 @@ _REFLECTIVE = frozenset({"$opaque_Delete", "locals", "globals", "exec", "eval", 
 
 @dataclass(frozen=True, slots=True)
 class Applications:
-    """Unambiguous unmodified definitions and single-step module applications."""
+    """Unambiguous definitions and first applications of a raw function."""
 
     identities: dict[int, str]
     stages: dict[int, tuple[ids.SlotDescriptor, str]]
@@ -68,36 +68,54 @@ def _identity(solver, scope):
     return None
 
 
-def _stage(owner, scope, decl, i, stages):
-    if owner.kind is not ir.ScopeKind.MODULE or i + 1 >= len(owner.stmts):
+def _single(call, decl):
+    key = decl.target_var
+    return (isinstance(call, ir.IRCallStmt) and decl.decorator_vars == (call.func_var,)
+            and call.target == key and call.pos_args == ((key, False),) and not call.kw_args)
+
+
+def _stage(owner, scope, decl, i, stages, writers):
+    # The first call receives the definition. A later call can receive a
+    # replacement, even if the original spelling is reused by the frontend.
+    if i + 1 >= len(owner.stmts):
         return
     call = owner.stmts[i + 1]
-    if not isinstance(call, ir.IRCallStmt) or decl.decorator_vars != (call.func_var,):
-        return
-    key = decl.target_var
-    if call.target != key or call.pos_args != ((key, False),) or call.kw_args:
+    if len(decl.decorator_vars) > 1:
+        if not _matches_decorator_chain(owner.stmts, i, decl, writers):
+            return
+    elif not _single(call, decl):
         return
     raw = ids.make_var_slot_desc(owner.scope_id, decorator_stage(decl.stmt_id, 0))
     stages[call.stmt_id] = raw, scope.qualname
 
 
+def _definitions(solver):
+    counts = Counter(u.qualname for u in solver._scopes.values())
+    for owner in solver._scopes.values():
+        for i, decl in enumerate(owner.stmts):
+            if not isinstance(decl, ir.IRFuncDef) or not _ordinary(decl):
+                continue
+            scope = solver._scopes.get(decl.child_scope_id)
+            if scope and counts[scope.qualname] == 1 and scope.parent_scope_id == owner.scope_id:
+                yield owner, scope, i, decl
+
+
 def discover(solver):
-    """Compute immutable shape predicates once per solver construction."""
-    identities, stages = {}, {}
-    if solver._options.separate_decorator_returns:
-        counts = Counter(u.qualname for u in solver._scopes.values())
-        for owner in solver._scopes.values():
-            for i, decl in enumerate(owner.stmts):
-                if not isinstance(decl, ir.IRFuncDef) or not _ordinary(decl):
-                    continue
-                scope = solver._scopes.get(decl.child_scope_id)
-                if not scope or counts[scope.qualname] != 1 or scope.parent_scope_id != owner.scope_id:
-                    continue
-                if decl.decorator_vars:
-                    _stage(owner, scope, decl, i, stages)
-                elif name := _identity(solver, scope):
-                    identities[scope.scope_id] = name
-    return Applications(identities, stages)
+    """Preserve private chain intermediates. Final bindings remain opt-in."""
+    stages, candidates, writers = {}, [], {}
+    single = solver._options.separate_decorator_returns
+    for owner, scope, i, decl in _definitions(solver):
+        if not decl.decorator_vars:
+            candidates.append(scope)
+        elif owner.kind is ir.ScopeKind.MODULE and (single or len(decl.decorator_vars) > 1):
+            if len(decl.decorator_vars) > 1 and owner.scope_id not in writers:
+                writers[owner.scope_id] = Counter(v for s in owner.stmts for v in ir.stmt_write_vars(s))
+            _stage(owner, scope, decl, i, stages, writers.get(owner.scope_id, {}))
+    return Applications(_identities(solver, candidates) if stages else {}, stages)
+
+
+def _identities(solver, candidates):
+    return {scope.scope_id: name for scope in candidates if (name := _identity(solver, scope))}
 
 
 def _function(solver, value, label):

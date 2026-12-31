@@ -131,6 +131,7 @@ class PartitionedCFGWorklist:
         self._strategy = self._initial_strategy(strategy)
         self._inputs, self._on_widen, self._widen_override = inputs, on_widen, widen
         self._states, self._pending = dict[StateKey, _State](), dict[StateKey, None]()
+        self._split_count = 0
         self._processed, self._partition_counts = dict[StateKey, int](), dict[BlockId, int]()
         self._folded_blocks, self._observed_widening = set[BlockId](), set[StateKey]()
         self._watchdog, self._widenings, self._merges, self._galois_splits = False, 0, 0, 0
@@ -189,10 +190,12 @@ class PartitionedCFGWorklist:
         block = key[0]
         count = self._partition_counts.get(block, 0) + 1
         self._partition_counts[block] = count
+        self._split_count += 2 if count == 2 else int(count > 2)
         if count > self.opts.max_partitions_per_block:
             self._folded_blocks.add(block)
             assert is_monotone_coarsening(self._strategy, PartitionStrategy.ZERO_INSENSITIVE)
             self._merge((block, ""), tuple(c for c in self._states if c[0] == block))
+            self._split_count -= count if count > 1 else 0
             self._partition_counts[block] = 1
         elif count > 1 and driver._is_fine_partition_mode(self.opts.trace_partition_mode):
             self._galois_splits += 1
@@ -214,7 +217,7 @@ class PartitionedCFGWorklist:
     def _active_count(self, guided: bool) -> int:
         if not guided:
             return len(self._pending)
-        return max(len(self._pending), sum(c for c in self._partition_counts.values() if c > 1))
+        return max(len(self._pending), self._split_count)
 
     def _enforce_queue_cap(self) -> None:
         guided = driver._is_fine_partition_mode(self.opts.trace_partition_mode)
@@ -242,6 +245,7 @@ class PartitionedCFGWorklist:
             self._partition_counts[target[0]] = self._partition_counts.get(target[0], 0) + 1
             if len(keys) > 1 or any(key in pending for key in keys):
                 self._pending[target] = None
+        self._split_count = sum(c for c in self._partition_counts.values() if c > 1)
 
     def _pop(self, rank: Callable[[StateKey], int] | None = None) -> tuple[BlockId, _State]:
         key = next(iter(self._pending)) if rank is None else min(self._pending, key=rank)
@@ -269,6 +273,8 @@ def _below(left: _State, right: _State, worklist: PartitionedCFGWorklist) -> boo
         sup = right.heap_ver_map.get(ls.FieldSlotKey(key.owner_atom, "any_key", "*"))
         if sup is not None and val.join(sup[0], norm) == sup[0] and ev.union(sup[1]) == sup[1]:
             heap = heap.remove(key)
+    if heap is left.heap_ver_map:
+        return False
     return ls.join_local_states(replace(left, heap_ver_map=heap), right, norm, opts=opts) == right
 
 
@@ -322,7 +328,7 @@ def _descend(
                 alloc_counts=old.alloc_counts, gen_phase_map=old.gen_phase_map,
                 live_class_map=old.live_class_map, path_guards=old.path_guards,
             )
-            if _below(rev, old, wl) and _below(succ, rev, wl):
+            if rev != old and _below(rev, old, wl) and _below(succ, rev, wl):
                 trial[key] = rev
         if trial == current or not _covers(trial, nxt := _image(wl, trial, initial, transfer), wl):
             break

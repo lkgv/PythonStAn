@@ -56,6 +56,11 @@ class ProofIndex:
         self.module = {}
         self.tampered = set()
         self.residuals: frozenset[str] = frozenset()
+        self.dynamic_syntax: dict[str, bool] = {}
+        self.package_reads = None
+        self.package_sources = {}
+        self.stores = defaultdict(list)
+        self.property_writes = {}
         self.blocked_classes = set()
         self.count = s.contracts.count
         self._index()
@@ -79,6 +84,8 @@ class ProofIndex:
                     self.writers[u.scope_id, v].append(st)
                 for v in ir.stmt_read_vars(st):
                     self.uses[u.scope_id, v].append(st)
+                if isinstance(st, ir.IRStoreAttr):
+                    self.stores[st.attr_name].append(st)
                 if isinstance(st, ir.IRClassDef):
                     self.class_nodes[st.child_scope_id] = u, st
 

@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
+from pythonstan.frontend.symbol_resolution import resolve_atoms
 from pythonstan.frontend.module_exports import (
     ImportEdgeSpec,
     ImportSiteFacts,
@@ -114,15 +115,6 @@ def _canonical_scope_name(scope: IRScopeUnit) -> str:
     return f"{scope.module_qualname}.{qualified}"
 
 
-def _expand_alias(name: str, links: Mapping[str, set[str]]) -> tuple[str, set[str]]:
-    prefix = name
-    while prefix:
-        if prefix in links:
-            return prefix, {target + name[len(prefix) :] for target in links[prefix]}
-        prefix = prefix.rpartition(".")[0]
-    return "", set()
-
-
 def _target_module(edge: ImportEdgeSpec) -> str | None:
     return resolve_relative_qualname(
         edge.importing_module, edge.is_package_init, edge.module_qualname, edge.relative_level
@@ -146,6 +138,8 @@ class ProjectSymbolIndex(SymbolIndexView):
         self._statement_owners: Mapping[StmtId, ScopeId] | None = None
         self._cfgs: dict[ScopeId, ControlFlowGraph] = {}
         self._direct_symbols: dict[str, StaticSymbolEntry] = {}
+        self._resolution_cache: dict[str, AtomId | None] = {}
+        self._source_revision = 0
         self._intern: SessionInternTable | None = None
         self._reexport_aliases: dict[str, AtomId] = {}
         self._reexport_links: dict[str, set[str]] = {}
@@ -159,6 +153,15 @@ class ProjectSymbolIndex(SymbolIndexView):
         self._package_links: tuple[tuple[str, str, str], ...] = ()
         self._module_exports: dict[str, ModuleExportTable] = {}
 
+    @property
+    def source_revision(self) -> int:
+        """Session-local generation. Equal-size source replacement is still a revision."""
+        return self._source_revision
+
+    def _invalidate_names(self) -> None:
+        self._resolution_cache.clear()
+        self._source_revision += 1
+
     def register_module_units(
         self,
         scopes: Sequence[IRScopeUnit],
@@ -168,6 +171,7 @@ class ProjectSymbolIndex(SymbolIndexView):
         module_trees: Mapping[ScopeId, ast.Module] | None = None,
     ) -> None:
         """Index new IR units with optional export ASTs from the same source snapshot."""
+        self._invalidate_names()
         self._intern = intern
         ordered_scopes = sorted(scopes, key=lambda scope: scope.scope_id)
         replaced_ids = {
@@ -233,29 +237,7 @@ class ProjectSymbolIndex(SymbolIndexView):
                 )
 
     def _resolve_atoms(self, qualname: str) -> set[AtomId]:
-        work: list[tuple[str, frozenset[str]]] = [(qualname, frozenset())]
-        seen = set()
-        candidates: set[AtomId] = set()
-        while work:
-            name, traversed = work.pop()
-            # An exact alias has no inherited suffix, so all paths share its state.
-            if name in self._reexport_links:
-                traversed = frozenset()
-            if (name, traversed) in seen:
-                continue
-            seen.add((name, traversed))
-            direct = self._direct_symbols.get(name)
-            prefix, targets = _expand_alias(name, self._reexport_links)
-            if direct is not None:
-                candidates.add(direct.atom_id)
-                if prefix not in self._star_aliases:
-                    continue
-            namespace = self._namespaces.get(name)
-            if namespace is not None and (not targets or prefix in self._star_aliases):
-                candidates.add(namespace)
-            if prefix not in traversed:
-                work.extend((target, traversed | {prefix}) for target in targets)
-        return candidates
+        return resolve_atoms(self, qualname)
 
     def _index_package_links(self) -> None:
         modules = self.all_module_qualnames()
@@ -357,6 +339,7 @@ class ProjectSymbolIndex(SymbolIndexView):
 
     def finalize_reexports(self) -> None:
         """Resolve explicit imports and finite star-export propagation."""
+        self._invalidate_names()
         self._reexport_links.clear()
         self._reexport_aliases.clear()
         self._scope_imports.clear()
@@ -411,8 +394,13 @@ class ProjectSymbolIndex(SymbolIndexView):
         alias = self._reexport_aliases.get(name)
         if alias is not None:
             return alias
+        if name in self._resolution_cache:
+            return self._resolution_cache[name]
         candidates = self._resolve_atoms(name)
-        return next(iter(candidates)) if len(candidates) == 1 else None
+        result = next(iter(candidates)) if len(candidates) == 1 else None
+        if len(self._resolution_cache) < 131_072:
+            self._resolution_cache[name] = result
+        return result
 
     def get_scope_unit(self, scope_id: ScopeId) -> IRScopeUnit:
         """Return the scope, raising KeyError when not registered."""

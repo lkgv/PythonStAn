@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 
 import pytest
 
-from pythonstan.frontend import module_exports, symbol_index
+from pythonstan.frontend import module_exports, symbol_resolution
 from pythonstan.frontend.module_exports import (
     collect_all_scope_imports,
     compute_package_submodule_links,
@@ -357,7 +357,7 @@ def test_dense_star_graph_resolves_with_a_polynomial_walk(monkeypatch: pytest.Mo
         for i, name in enumerate(modules)
     )
     visits = 0
-    original = symbol_index._expand_alias
+    original = symbol_resolution._expand_alias
 
     def count(name: str, links: dict[str, set[str]]) -> tuple[str, set[str]]:
         nonlocal visits
@@ -365,10 +365,11 @@ def test_dense_star_graph_resolves_with_a_polynomial_walk(monkeypatch: pytest.Mo
         assert visits <= 2 * len(modules) ** 3
         return original(name, links)
 
-    monkeypatch.setattr(symbol_index, "_expand_alias", count)
+    monkeypatch.setattr(symbol_resolution, "_expand_alias", count)
     index = ProjectSymbolIndex()
     index.register_module_units(indexed, (), SessionInternTable())
     index.finalize_reexports()
+    assert visits > 0
     anchor = index.resolve_qualname("module_0.anchor")
     assert anchor is not None
     assert index.resolve_scope_import(indexed[-1].scope_id, "anchor") == (anchor,)

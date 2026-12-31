@@ -15,6 +15,11 @@ from pythonstan.tcb_core.backfill.sealed_call_overlays import (
     lexical_slot_desc as lexical_slot_desc,
     publish_sealed_overlays,
 )
+from pythonstan.tcb_core.backfill.additive_round import (
+    AdditiveRound as AdditiveRound,
+    SettlementRequired as SettlementRequired,
+    settle_additive_backfills as settle_additive_backfills,
+)
 from pythonstan.tcb_core.global_base.fast_path import QueryObsKind, QuerySpec, QueryTargetKind
 from pythonstan.tcb_core.global_base.incremental_solver import (
     DependencyFingerprint,
@@ -338,10 +343,6 @@ def make_additive_patch_query(
     uval = _Val(v_exact=patch.v_exact, omega_open=ports)
     q = QuerySpec(query.stmt_id, query.scope_id, uslot, query.obs_kind, target_kind=QueryTargetKind.VALUE)
     return q, BackwardSlice(query.stmt_id, query.scope_id, (query.scope_id,), (), True, (), 1), SliceRefinementSummary(uval, frozenset(), ImmutableMap.empty(), (), False, True)
-def settle_additive_backfills(solver: IncrementalPointsToSolver) -> int:
-    if solver.settled_publication() is not None:
-        return 0
-    return solver.propagate_incremental_delta() if solver._budget_exhausted else solver.solve_to_fixpoint()
 def _additive_delta(target_exact: AdaptiveBitSet, current_exact: AdaptiveBitSet, intern: SessionInternTable) -> AdaptiveBitSet:
     return bitset_from_ints(a for a in target_exact.difference(current_exact) if intern.get_atom(AtomId(a)).kind is not AtomKind.BUILTIN_FUNC)
 def _is_immut_builtin_val(bval: _Val, intern: SessionInternTable) -> bool:
@@ -381,6 +382,19 @@ def _redirect_candidate(root_anchor: SlotId, slice_obj: BackwardSlice, summary: 
     if not summary.used_heuristic_or_open and t.is_closed_exact() and not t.v_exact.is_empty(): return t
     return _closed_builtin_load(root_anchor, slice_obj.root_scope_id, slice_obj.root_query_stmt, solver, intern)
 class DualModeBackfillBridge:
+    def __init__(self, batch: AdditiveRound | None = None) -> None:
+        self.batch = batch
+
+    def _publish(self, solver: IncrementalPointsToSolver, slot: SlotId, value: _Val, cert: CertId) -> None:
+        if self.batch is None:
+            solver.add_base_fact(slot, value, cert)
+        else:
+            self.batch.stage(solver, slot, value, cert)
+
+    def _before_redirect(self) -> None:
+        if self.batch is not None and self.batch.pending:
+            raise SettlementRequired
+
     def apply_refinement(
         self, root_anchor: SlotId, slice_obj: BackwardSlice, summary: SliceRefinementSummary, seal_certs: Sequence[ModuleSealCertificate],
         dep_fp: DependencyFingerprint, solver: IncrementalPointsToSolver, intern: SessionInternTable, current_tamper_epoch: int,
@@ -389,11 +403,13 @@ class DualModeBackfillBridge:
         if (inventory and inventory != dict(dep_fp.ast_hashes).keys()) or not target.v_heur.is_empty(): return None
         if verify_four_closure_conditions(slice_obj, seal_certs, summary, dep_fp, current_tamper_epoch).can_eliminate_open_port:
             cand = _redirect_candidate(root_anchor, slice_obj, summary, solver, intern)
+            if cand is not None:
+                self._before_redirect()
             if cand is not None and (redirect := _try_redirect(root_anchor, slice_obj, cand, dep_fp, solver, intern, seal_certs)) is not None:
                 return replace(redirect, source_inventory=inventory) if inventory else redirect
         if dep_fp.tamper_epoch != current_tamper_epoch or (delta := _additive_delta(target.v_exact, solver.get_slot_val(root_anchor).v_exact, intern)).is_empty(): return None
         cert = intern.alloc_cert_id()
-        solver.add_base_fact(root_anchor, _Val(v_exact=delta), cert)
+        self._publish(solver, root_anchor, _Val(v_exact=delta), cert)
         return BackfillRecord(cert, BackfillMode.ADDITIVE_EXPAND, root_anchor, (), dep_fp, inventory)
     def revalidate_or_revoke_records(
         self, records: Sequence[BackfillRecord], current: DependencyFingerprint | Mapping[str, str | None], solver: IncrementalPointsToSolver

@@ -175,6 +175,8 @@ def test_pointer_default_schema() -> None:
         "fixpoint": None,
         "expand_starred_generators": False,
         "literal_methodcaller": False,
+        "batch_additive_backfills": False,
+        "enforce_slice_bounds": False,
         "external_library_callers": False,
         "separate_decorator_returns": False,
     }

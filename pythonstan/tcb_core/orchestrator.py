@@ -81,6 +81,7 @@ from pythonstan.tcb_core.session_models import (
     _unavailable_publication as _unavailable_publication,
 )
 from pythonstan.tcb_core.session_refinement import (
+    _refinable_symbols,
     _NOOP,
     _abort_changed_graph,
     _accept_redirect as _accept_redirect,
@@ -1077,6 +1078,7 @@ class _RefinementPass:
     records: list[backfill.BackfillRecord] = field(default_factory=list)
     attributes: _AttributeWindow | None = None
     bridge: worklist.DeterministicProtocolBridge | None = None
+    additions: backfill.AdditiveRound | None = None
     executed: int = 0
     visited_queries: int = 0
     slice_stmts: int = 0
@@ -1197,13 +1199,38 @@ class _RefinementPass:
         self.watchdog_hits += int(not projected and summary.hit_state_watchdog)
         return cut, summary, upstream
 
+    def _release(self) -> None:
+        if self.additions is None or not self.additions.pending:
+            return
+        self._check_publication()
+        if self.sources.changed_sources(self.session.sym_index, self.snapshot) is not None:
+            _abort_changed_graph(self.session, self.snapshot, self.records, self.sources)
+        solver = self.session.pt_solver
+        self.additions.release(solver)
+        self.expected = solver.settled_publication() if self.opts.replay is not None else None
+
     def _run_query(self, query: routing.QuerySpec, view: protocols.PointsToGraphView) -> tuple[transfer_engine.SliceRefinementSummary, bool]:
+        try:
+            return self._attempt(query, view)
+        except backfill.SettlementRequired:
+            # A narrowing candidate is recomputed in full against the new revision.
+            self._release()
+            return self._attempt(query, view)
+
+    def _attempt(self, query: routing.QuerySpec, view: protocols.PointsToGraphView) -> tuple[transfer_engine.SliceRefinementSummary, bool]:
         self._check_publication()
         opts, session = self.opts, self.session
         reads = _ProofReads(view) if opts.replay is not None or self.attributes is not None else None
         checked_view = view if reads is None else reads
         proof_epoch = session.tamper_indexer.current_epoch()
         cut = self._cut((query.scope_id, query.stmt_id, query.target_slot), checked_view)
+        if session.pt_solver._options.enforce_slice_bounds and cut.root_scope_id not in cut.included_scopes:
+            # The slicer rejected the root itself. Do not interpret its entire CFG
+            # anyway, publish a replacement or allow downstream cluster reuse.
+            counts = (("scope", int(query.scope_id)), ("site", int(query.stmt_id)))
+            self.metrics.record(tm.TelemetryEvent("Stage2_Local", "oversize_root", tm.TelemetryLevel.INFO, 0.0, counts))
+            empty = transfer_engine.SliceRefinementSummary(_Val.bottom(), frozenset(), ImmutableMap.empty(), (), True, False)
+            return empty, False
         cut, summary, upstream = self._eval_slice(query, cut, reads, checked_view)
         scopes = self.sources.add_cut(cut, session.sym_index, summary.source_inventory)
         self._check_publication()
@@ -1223,8 +1250,10 @@ class _RefinementPass:
         verify: Callable[[], bool] | None,
     ) -> bool:
         session = self.session
-        amendments, revision, accepted = _backfill(session, query, cut, summary, scopes, self.snapshot, self.metrics, verify)
-        if accepted and any(r.mode is backfill.BackfillMode.ADDITIVE_EXPAND for r in amendments):
+        args = session, query, cut, summary, scopes, self.snapshot, self.metrics, verify
+        amendments, revision, accepted = (_backfill(*args) if self.additions is None
+                                          else _backfill(*args, batch=self.additions))
+        if self.additions is None and accepted and any(r.mode is backfill.BackfillMode.ADDITIVE_EXPAND for r in amendments):
             backfill.settle_additive_backfills(session.pt_solver)
             revision = session.pt_solver.settled_publication()
         self.expected = revision if self.opts.replay is not None else None
@@ -1280,39 +1309,6 @@ def _current_global_observation(session: AnalysisSession, view: protocols.Points
     return revision is not None and type(view) is incremental_solver.IncrementalPointsToSolver and view is session.pt_solver and traffic.backend is not None
 
 
-@dataclass(frozen=True, slots=True)
-class _RefinableSymbols:
-    """Present only unaffected scopes to query routing and its shared query budget."""
-
-    symbols: ProjectSymbolIndex
-    blocked: Collection[str]
-
-    def scope_ids_in_project(self) -> tuple[ScopeId, ...]:
-        return tuple(
-            scope
-            for scope in self.symbols.scope_ids_in_project()
-            if self.symbols.get_scope_unit(scope).module_qualname not in self.blocked
-        )
-
-    def get_scope_unit(self, scope_id: ScopeId) -> ir.IRScopeUnit:
-        return self.symbols.get_scope_unit(scope_id)
-
-    def get_cfg(self, scope_id: ScopeId) -> ControlFlowGraph:
-        return self.symbols.get_cfg(scope_id)
-
-    def resolve_qualname(self, qual_spec: str) -> ids.AtomId | None:
-        return self.symbols.resolve_qualname(qual_spec)
-
-    def all_module_qualnames(self) -> tuple[str, ...]:
-        modules = self.symbols.all_module_qualnames()
-        return tuple(name for name in modules if name not in self.blocked)
-
-def _refinable_symbols(session: AnalysisSession) -> protocols.SymbolIndexView:
-    if session.residual_ports:
-        return _RefinableSymbols(session.sym_index, session.residual_ports)
-    return session.sym_index
-
-
 _AiOpts = options.AbstractInterpOptions | None
 
 def _init_refinement_pass(
@@ -1338,6 +1334,8 @@ def _init_refinement_pass(
     )
     work = _RefinementPass(session, opts, snap, m, slicer, interpret, verify_loop)
     work.expected = session.pt_solver.settled_publication() if opts.replay is not None else None
+    if opts.settings.can_backfill and session.pt_solver._options.batch_additive_backfills:
+        work.additions = backfill.AdditiveRound()
     return work, interpreter, gate
 
 def _record_query_result(
@@ -1419,6 +1417,10 @@ def _refine(
         if _check_refine_deadline(deadline, exhaustive):
             break
         verified_loops += _run_cluster(work, task, view, deadline, values, callees, exhaustive)
+    work._release()
+    if work.additions is not None:
+        counts = (("rounds", work.additions.rounds), ("facts", work.additions.expansions))
+        metrics.record(tm.TelemetryEvent("Stage4_Backfill", "additive_rounds", tm.TelemetryLevel.INFO, 0.0, counts))
     _budget_event(refinement_cpu_ms, metrics, ordered, work.visited_queries, cpu_start)
     ov_cnt, ov_callees = _maybe_collect_closed_entry(session, view, opts, work, ai_opts, values, callees)
     verified_loops += ov_cnt
@@ -1442,6 +1444,8 @@ def _contracts(session: AnalysisSession) -> AdmittedContracts | None:
     solver = session.pt_solver
     snapshot, trees = session.contract_snapshot, session.module_trees
     if solver._plan is None or snapshot is None or trees is None:
+        return None
+    if solver._plan.independent_stages and not solver._stage_one:
         return None
     if solver.settled_publication() is None or len(snapshot.paths) != len(snapshot.hashes):
         solver.contracts.count("incomplete_snapshot")

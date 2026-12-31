@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+from operator import itemgetter
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from enum import Enum
@@ -172,7 +173,7 @@ class ImmutableMap(Generic[K, V]):
         else:
             assert self._cow is not None
             pairs = self._cow.raw_items()
-        return tuple(sorted(pairs, key=lambda pair: pair[0]))
+        return tuple(sorted(pairs, key=itemgetter(0)))
 
     def keys(self) -> tuple[K, ...]:
         """Return keys in ascending order."""
@@ -192,7 +193,16 @@ class ImmutableMap(Generic[K, V]):
         return self._cow.size
 
     def __eq__(self, other: object) -> bool:
-        return isinstance(other, ImmutableMap) and self.items() == other.items()
+        if self is other:
+            return True
+        if not isinstance(other, ImmutableMap) or len(self) != len(other):
+            return False
+        if self._hamt is not None and other._hamt is not None:
+            return self._hamt == other._hamt
+        if self._cow is not None and other._cow is not None:
+            if (self._cow.small is None) == (other._cow.small is None):
+                return self._cow == other._cow
+        return self.items() == other.items()
 
 
 @dataclass(frozen=True, slots=True)
@@ -285,7 +295,7 @@ def _merge_bucket(
 ) -> Mapping[K, V]:
     if left is right:
         return left
-    incoming = sorted(right.items(), key=lambda pair: pair[0])
+    incoming = sorted(right.items(), key=itemgetter(0))
     updates = dict(_merge_updates(left, incoming, join_fn))
     return {**left, **updates} if updates else left
 
@@ -307,6 +317,38 @@ def _merge_shards(
     return _ShardedCowStorage(None, buckets, sum(len(bucket) for bucket in buckets))
 
 
+def _merge_hamt(
+    left: ImmutableMap[K, V], right: ImmutableMap[K, V], join_fn: Callable[[V, V], V]
+) -> ImmutableMap[K, V]:
+    assert left._hamt is not None
+    if left._hamt is right._hamt:
+        return left
+    editor = None
+    for key, value in _merge_updates(left._hamt, right.items(), join_fn):
+        if editor is None:
+            editor = left._hamt_ops().mutate()
+        editor[key] = value
+    return (
+        left if editor is None else ImmutableMap(MapBackendKind.C_HAMT, None, editor.finish())
+    )
+
+
+def _merge_cow(
+    left: ImmutableMap[K, V], right: ImmutableMap[K, V], join_fn: Callable[[V, V], V]
+) -> ImmutableMap[K, V]:
+    assert left._cow is not None
+    if left._cow.buckets is not None and right._cow is not None and right._cow.buckets is not None:
+        storage = _merge_shards(left._cow, right._cow, join_fn)
+        return left if storage is left._cow else ImmutableMap(left._backend, storage, None)
+    original = left._cow.small if left._cow.small is not None else dict(left.items())
+    incoming = (right._cow.small if right._cow is not None and right._cow.small is not None
+                else dict(right.items()))
+    entries = _merge_bucket(original, incoming, join_fn)
+    if entries is original:
+        return left
+    return immutable_map_from_pairs(entries.items(), prefer_c_hamt=False)
+
+
 def merge_immutable_maps(
     left: ImmutableMap[K, V], right: ImmutableMap[K, V], join_fn: Callable[[V, V], V]
 ) -> ImmutableMap[K, V]:
@@ -324,25 +366,10 @@ def merge_immutable_maps(
         Shared values and storage can be reused because joining an input
         with itself leaves it unchanged. Each shard joins in ascending key order.
     """
-    if left is right:
+    if left is right or not right:
         return left
+    if not left and left._backend is right._backend:
+        return right
     if left._hamt is not None:
-        if left._hamt is right._hamt:
-            return left
-        editor = None
-        for key, value in _merge_updates(left._hamt, right.items(), join_fn):
-            if editor is None:
-                editor = left._hamt_ops().mutate()
-            editor[key] = value
-        return (
-            left if editor is None else ImmutableMap(MapBackendKind.C_HAMT, None, editor.finish())
-        )
-    assert left._cow is not None
-    if left._cow.buckets is not None and right._cow is not None and right._cow.buckets is not None:
-        storage = _merge_shards(left._cow, right._cow, join_fn)
-        return left if storage is left._cow else ImmutableMap(left._backend, storage, None)
-    original = dict(left.items())
-    entries = _merge_bucket(original, dict(right.items()), join_fn)
-    if entries is original:
-        return left
-    return immutable_map_from_pairs(entries.items(), prefer_c_hamt=False)
+        return _merge_hamt(left, right, join_fn)
+    return _merge_cow(left, right, join_fn)

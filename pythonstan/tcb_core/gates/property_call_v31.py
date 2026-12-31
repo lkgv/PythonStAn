@@ -10,7 +10,7 @@ import ast
 from dataclasses import replace
 
 from pythonstan.tcb_core import ir_nodes as ir
-from pythonstan.tcb_core.gates import checked_sites_v31 as ck
+from pythonstan.tcb_core.gates import checked_sites_v31 as ck, initialized_member_v31 as initialized
 from pythonstan.tcb_core.gates import property_order_v31 as mro, property_path_v31 as path
 from pythonstan.tcb_core.gates.proof_calls_v31 import compatible
 from pythonstan.tcb_core.gates.proof_index_v31 import _span
@@ -43,24 +43,35 @@ def _spelling(ctx, u, call, st, base):
     raise Refused
 
 
+def _receiver(ctx, u, base, watch, matching):
+    plan = ctx.s._plan
+    if plan.independent_stages:
+        directed = bool(matching or plan.enumerate_property_calls)
+        return initialized.witness(ctx, u, base, watch, directed)
+    ident, cls = path.witness(ctx, u, base, watch)
+    return ident, cls, "Property", False
+
+
 def _verify(ctx, u, call, requests):
     key = ".".join(map(str, _span(call)))
     matching = [q for q in requests if q.subject == key]
-    require(matching or ctx.s._plan.enumerate_property_calls)
+    plan = ctx.s._plan
+    require(plan.independent_stages or matching or plan.enumerate_property_calls)
     st = _load(ctx, u, call, call.func_var)
     base = _load(ctx, u, st, st.base_var)
     require(st.attr_name not in ctx.s._attribute_writes)
     _spelling(ctx, u, call, st, base)
     watch = {}
-    ident, cls = path.witness(ctx, u, base, watch)
+    ident, cls, kind, single = _receiver(ctx, u, base, watch, matching)
     order = mro.order(ctx, cls, watch)
     path.integrity.validate(ctx, order, st.attr_name)
     target = mro.member(ctx, order, st.attr_name, "method")
     require(target and compatible(target.target.param_sig, call, True))
     require(not ctx.lens.defs[target.target.qualname].node.decorator_list)
     requested = any(ck.accepts(q.members, {target.target.qualname}) for q in matching)
-    require(requested or ctx.s._plan.enumerate_property_calls)
-    family = "RequestedPropertyInvocation" if requested else "EnumeratedPropertyInvocation"
+    require(single or requested or plan.enumerate_property_calls)
+    tier = "Structural" if single else ("Requested" if requested else "Enumerated")
+    family = tier + kind + "Invocation"
     write = ck.positive(ctx, u, family, base, Value.from_exact_atom(ident), watch)
     require(write is not None)
     anchor = ctx.slots._slot_map.get(ids.make_call_target_slot_desc(call.stmt_id))
@@ -73,13 +84,14 @@ def _verify(ctx, u, call, requests):
 
 
 def writes(ctx):
-    if not (ctx.s._plan.enumerate_property_calls or any(k is Kind.PROPERTY for _, k in ctx.queries)):
+    enabled = ctx.s._plan.independent_stages or ctx.s._plan.enumerate_property_calls
+    if not (enabled or any(k is Kind.PROPERTY for _, k in ctx.queries)):
         return
     for u in ctx.s._scopes.values():
         if u.kind is not ir.ScopeKind.FUNCTION or u.scope_id in ctx.s._frames.scopes:
             continue
         requests = ctx.requests(u, Kind.PROPERTY)
-        if not requests and not ctx.s._plan.enumerate_property_calls:
+        if not requests and not enabled:
             continue
         if ctx.signed(u.qualname) is not u or not isinstance(ck.source(ctx, u), ast.FunctionDef):
             continue

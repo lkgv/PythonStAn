@@ -8,7 +8,7 @@ from __future__ import annotations
 import ast
 
 from pythonstan.tcb_core import ir_nodes as ir
-from pythonstan.tcb_core.gates.recent_object_v31 import require
+from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
 
 
 def _loop(decorator, kwargs):
@@ -111,16 +111,26 @@ def _inspect(tree):
 
 
 def validate(ctx, seq, label):
-    for mod in {ctx.signed(q).module_qualname for q in seq}:
-        tree = ctx.lens.modules.get(mod)
-        require(tree is not None)
+    for name in seq:
+        unit = ctx.signed(name)
+        require(unit is not None)
+        mod = unit.module_qualname
+        if mod not in ctx.property_writes:
+            tree = ctx.lens.modules.get(mod)
+            require(tree is not None)
+            ctx.property_writes[mod] = _attributes(tree)
+        written = ctx.property_writes[mod]
+        require(written is not None and (label is None or label not in written))
+
+
+def _attributes(tree):
+    try:
         _inspect(tree)
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Attribute) and not isinstance(node.ctx, ast.Load):
-                require(node.attr != label)
+    except Refused:
+        return None
+    return frozenset(n.attr for n in ast.walk(tree)
+                     if isinstance(n, ast.Attribute) and not isinstance(n.ctx, ast.Load))
 
 
 def unique_store(ctx, field):
-    writers = [st for u in ctx.s._scopes.values() for st in u.stmts
-               if isinstance(st, ir.IRStoreAttr) and st.attr_name == field]
-    require(len(writers) == 1)
+    require(len(ctx.stores.get(field, ())) == 1)

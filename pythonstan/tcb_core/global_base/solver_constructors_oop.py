@@ -90,12 +90,23 @@ def _admissible_constructor_call(
     )
 
 
+def _constructor_sites(self: IncrementalPointsToSolver, scope: IRScopeUnit) -> tuple[IRStmt, ...]:
+    if self._scopes.get(scope.scope_id) is not scope:
+        return tuple(scope.stmts)
+    if scope.scope_id not in self._constructor_sites:
+        self._constructor_sites[scope.scope_id] = tuple(
+            st for st in scope.stmts if isinstance(st, (IRCallStmt, IRFuncDef))
+            or not _CONSTRUCTOR_HOOKS.isdisjoint(stmt_write_vars(st))
+        )
+    return self._constructor_sites[scope.scope_id]
+
+
 def _constructor_members(
     self: IncrementalPointsToSolver, scope: IRScopeUnit, sources: set[SlotId]
 ) -> ImmutableMap[str, _Value] | None:
     members: ImmutableMap[str, _Value] = ImmutableMap.empty()
     property_getters: set[str] = set()
-    for stmt in scope.stmts:
+    for stmt in _constructor_sites(self, scope):
         if isinstance(stmt, IRFuncDef) and stmt.decorator_vars == ("property",):
             property_getters.add(stmt.target_var)
         if isinstance(stmt, IRCallStmt):

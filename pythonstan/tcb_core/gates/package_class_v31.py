@@ -175,11 +175,17 @@ def _binding(ctx, unit, stmt, cache):
     if obj.kind is not ids.AtomKind.MODULE or not _unreplaced(ctx, unit, stmt.base_var, obj.qualname):
         return None
     key = (obj.qualname, stmt.attr_name)
-    if key not in cache:
-        cache[key] = _resolve(ctx, *key)
-    if cache[key] is None:
+    # Cache source decisions within this proof index only. Never cache the
+    # parent or class value, the mutation watch, or the certificate.
+    epoch = ctx.s._tamper_indexer.current_epoch()
+    stamp = (*key, epoch)
+    if stamp not in cache:
+        cache[stamp] = _resolve(ctx, *key)
+    if cache[stamp] is None or {None, stmt.attr_name} & ctx.s._attribute_writes:
         return None
-    source, atom = cache[key]
+    source, atom = cache[stamp]
+    if ctx.signed(source.qualname) is not source or _namespace(ctx, key[0]) is None:
+        return None
     if ctx.sole(ctx.source(source, stmt.attr_name), watch) != atom:
         return None
     if ctx.statement(unit, _span(stmt), ir.IRLoadAttr) is not stmt:
@@ -187,14 +193,35 @@ def _binding(ctx, unit, stmt, cache):
     return ck.positive(ctx, unit, "PackageClass", stmt, Value.from_exact_atom(atom), watch)
 
 
-def writes(ctx):
-    cache = {}
-    suffixes = {name.rsplit(".", 1)[-1] for name in ctx.module if "." in name}
+def _keys(ctx):
+    for name, pkg in ctx.module.items():
+        if not pkg.file_path.endswith("/__init__.py"):
+            continue
+        tree = ck.source(ctx, pkg)
+        if tree is None:
+            continue
+        for stmt in tree.body:
+            if isinstance(stmt, ast.ImportFrom) and stmt.level == 1 and stmt.module:
+                if name + "." + stmt.module in ctx.module:
+                    yield stmt.module
+
+
+def _reads(ctx):
+    names = frozenset(_keys(ctx))
+    if not names:
+        return
     for u in ctx.s._scopes.values():
+        for stmt in u.stmts:
+            if isinstance(stmt, ir.IRLoadAttr) and stmt.attr_name in names:
+                yield u, stmt
+
+
+def writes(ctx):
+    if ctx.package_reads is None:
+        ctx.package_reads = tuple(_reads(ctx))
+    for u, stmt in ctx.package_reads:
         if u.scope_id in ctx.s._frames.scopes or ctx.signed(u.qualname) is not u:
             continue
-        for stmt in u.stmts:
-            if isinstance(stmt, ir.IRLoadAttr) and stmt.attr_name in suffixes:
-                result = _binding(ctx, u, stmt, cache)
-                if result is not None:
-                    yield result
+        result = _binding(ctx, u, stmt, ctx.package_sources)
+        if result is not None:
+            yield result

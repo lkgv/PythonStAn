@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from functools import lru_cache
 from typing import TYPE_CHECKING
 
 from pythonstan.graph.cfg_model import StmtId
@@ -16,6 +17,14 @@ from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Val
 
 if TYPE_CHECKING:
     from pythonstan.tcb_core.global_base.incremental_solver import IncrementalPointsToSolver as Engine
+
+
+@lru_cache(maxsize=4096)
+def _linearize(
+    current: AtomId, edges: tuple[tuple[AtomId, tuple[AtomId, ...]], ...],
+) -> tuple[tuple[AtomId, ...], bool]:
+    """Pure C3 result. Keys contain the entire ordered graph, never live class data."""
+    return compute_c3_mro(current, dict(edges))
 
 
 def runtime_name(desc: AtomDescriptor) -> str | None:
@@ -39,7 +48,7 @@ def lookup(s: Engine, cls: str, name: str, dst: SlotId | None = None) -> Member 
     if dst is not None:
         for slot in src:
             s._add_dependency(slot, dst)
-    order, opened = compute_c3_mro(current, bases)
+    order, opened = _linearize(current, tuple(bases.items()))
     if opened:
         return None
     for atom in order[1:]:
@@ -59,7 +68,7 @@ def _inherited_field(s: Engine, cls: str, name: str, dst: SlotId | None) -> bool
     if dst is not None:
         for slot in src:
             s._add_dependency(slot, dst)
-    order, opened = compute_c3_mro(current, bases)
+    order, opened = _linearize(current, tuple(bases.items()))
     if opened:
         return False
     return any(name in index.writes.get(s._intern.get_atom(c).qualname, ()) for c in order[1:])
@@ -168,7 +177,7 @@ def _alternatives(
     if dst is not None:
         for slot in sources:
             s._add_dependency(slot, dst)
-    order, opened = compute_c3_mro(current, bases)
+    order, opened = _linearize(current, tuple(bases.items()))
     if opened:
         return ()
     for atom in order[1:]:

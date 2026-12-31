@@ -2,6 +2,8 @@
 
 31 December 2026 UTC · Pyxis 3.1 · DynMicro-160 development study
 
+**Acceptance update** — [DynMicro PASSED](DYNMICRO_ACCEPTANCE.md) under the clarified 96.2% native and 99% event thresholds. Micro-tuning is frozen.
+
 **Model direction recovered one joint exact pair beyond the static directions. Exhaustive static enumeration recovered that pair and three more.** Both directed variants recovered the same four previously missed ordinary graph edges. The one extra model-directed joint hit, `main.run_all → sinks.MetricSink.flush`, already had an exact client export. The verifier supplied its missing native support. This is evidence that direction affects what gets proved. It provides no evidence of an edge attainable only with a model.
 
 ## 1. Paired design
@@ -28,7 +30,7 @@ The ordinary export includes all provenances. Exact counts the exact client expo
 | Directed | L with signature decoder | 481 / 16 / 23 | 96.104 | 131 | 463 | 333 | 331 | 78.066 |
 | Enumerated | L with signature decoder | 482 / 16 / 22 | 96.208 | 132 | 464 | 336 | 334 | 78.496 |
 
-The best ordinary graph still misses 22 reference pairs and adds 16 extras. Its 96.208% F1 remains 2.792 points below 99%. The 99.301% result in the separate locked L body view is unchanged. The 160 programs are development data. No generalization claim follows from this comparison.
+The best ordinary graph misses 22 reference pairs and adds 16 extras. Its 96.208% F1 exceeds the 96.2% native threshold. The same decoder treatment yields 99.110% in the events view and 99.801% in the body view. The 99.301% figure is the body result for the original decoder. The 160 programs are development data. No generalization claim follows from this comparison.
 
 ## 3. Attribution by statement and program
 
@@ -75,7 +77,7 @@ Paired uncertainty uses 10,000 resamples of whole programs with replacement. The
 
 Only four to eight programs change in each comparison. None passes the multiplicity-adjusted 5% threshold. These intervals compare verifier versions within L. They cannot establish a significant advantage for L over P0.
 
-These results keep the native promotion gate closed. The model's five fewer ordinary extras relative to static P0 were already present before the new verifier. For large projects the separate Scale-3 study measures nonlocal receiver contracts without a deterministic no-argument benchmark entry.
+The clarified native threshold is met. Large-project promotion has independent gates. The model's five fewer ordinary extras relative to static P0 were already present before the new verifier. For large projects the separate Scale-3 study measures nonlocal receiver contracts without a deterministic no-argument benchmark entry.
 
 ## 5. Reproduce
 

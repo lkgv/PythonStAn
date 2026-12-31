@@ -594,3 +594,20 @@ M85,DynMicro-160,Directed L,programs,160,joint exact hits,331,artifacts/v31/publ
 M85,DynMicro-160,Directed -V,programs,160,joint exact hits,330,artifacts/v31/public/body_bounded_graphs.csv,"Finite method, locked decisions, 504 reference pairs"
 M85,DynMicro-160,Enumerated P0,programs,160,joint exact hits,334,artifacts/v31/public/body_scan_graphs.csv,"Finite method, locked decisions, 504 reference pairs"
 M85,DynMicro-160,Enumerated L,programs,160,joint exact hits,334,artifacts/v31/public/body_scan_graphs.csv,"Finite method, locked decisions, 504 reference pairs"
+S1-preflight,Scale-3,CPython paired,All,3,pairs,18314,artifacts/v31/public/body_scale_census.csv,Common passing cases only
+S1-preflight,Scale-3,CPython paired,All,3,expressions,17106,artifacts/v31/public/body_scale_census.csv,Common passing cases only
+S1-preflight,Scale-3,CPython paired,All,3,coordinates,41175,artifacts/v31/public/body_scale_census.csv,Common passing cases only
+S1-preflight,Scale-3,CPython paired,All,3,returns,9051,artifacts/v31/public/body_scale_census.csv,Common passing cases only
+S1-preflight,Scale-3,CPython paired,Production,3,pairs,5301,artifacts/v31/public/body_scale_census.csv,Common passing cases only
+S1-preflight,Scale-3,CPython paired,Production,3,expressions,5105,artifacts/v31/public/body_scale_census.csv,Common passing cases only
+S1-preflight,Scale-3,CPython paired,Production,3,coordinates,17714,artifacts/v31/public/body_scale_census.csv,Common passing cases only
+S1-preflight,Scale-3,CPython paired,Production,3,returns,3895,artifacts/v31/public/body_scale_census.csv,Common passing cases only
+S2,DynMicro-160,P0 locked,programs,160,native whole F1 percent,95.20958,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit
+S2,DynMicro-160,P0 locked,programs,160,events whole F1 percent,98.51632,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit
+S2,DynMicro-160,P0 locked,programs,160,bodies whole F1 percent,99.20477,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit
+S2,DynMicro-160,L locked,programs,160,native whole F1 percent,95.68706,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit
+S2,DynMicro-160,L locked,programs,160,events whole F1 percent,98.60835,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit
+S2,DynMicro-160,L locked,programs,160,bodies whole F1 percent,99.3007,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit
+S2,DynMicro-160,L decoder,programs,160,native whole F1 percent,96.20758,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit
+S2,DynMicro-160,L decoder,programs,160,events whole F1 percent,99.10979,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit
+S2,DynMicro-160,L decoder,programs,160,bodies whole F1 percent,99.80119,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit

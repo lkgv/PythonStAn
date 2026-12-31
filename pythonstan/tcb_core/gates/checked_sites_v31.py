@@ -104,7 +104,10 @@ def dynamic_writes(ctx, modules):
         tree = ctx.lens.modules.get(mod)
         if tree is None or mod in ctx.tampered:
             return True
-        if any(_dangerous(node) for node in ast.walk(tree)):
+        # Module trees belong to one signed snapshot. Live tamper state is checked above.
+        if mod not in ctx.dynamic_syntax:
+            ctx.dynamic_syntax[mod] = any(_dangerous(n) for n in ast.walk(tree))
+        if ctx.dynamic_syntax[mod]:
             return True
     return False
 

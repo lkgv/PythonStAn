@@ -207,8 +207,8 @@ def _has_pytest(units: Sequence[ir.IRScopeUnit]) -> bool:
     if any(u.kind is ir.ScopeKind.MODULE and u.module_qualname.partition(".")[0] == "pytest" for u in units): return False
     return any(isinstance(s, ir.IRImportStmt) and not s.relative_level and s.module_qualname.partition(".")[0] in _PYTEST_ROOTS for u in units for s in u.stmts)
 @lru_cache(maxsize=4)
-def _discover_cached(sym_index: ProjectSymbolIndex, stamp: tuple[tuple[int, int, int], ...]) -> tuple[tuple[PytestFixtureBinding, ...], tuple[PytestParametrizeRow, ...]]:
-    by_id = {ScopeId(sid): sym_index.get_scope_unit(ScopeId(sid)) for sid, _, _ in stamp}
+def _discover_cached(sym_index: ProjectSymbolIndex, revision: int) -> tuple[tuple[PytestFixtureBinding, ...], tuple[PytestParametrizeRow, ...]]:
+    by_id = {sid: sym_index.get_scope_unit(sid) for sid in sym_index.scope_ids_in_project()}
     units = tuple(by_id.values())
     if not _has_pytest(units): return (), ()
     mod_scans, fixtures, rows, marked = dict[ScopeId, _ScopeScan](), list[_FixtureDef](), list[PytestParametrizeRow](), set[ScopeId]()
@@ -225,5 +225,4 @@ def _discover_cached(sym_index: ProjectSymbolIndex, stamp: tuple[tuple[int, int,
 def discover_pytest_bindings(sym_index: ProjectSymbolIndex) -> tuple[tuple[PytestFixtureBinding, ...], tuple[PytestParametrizeRow, ...]]:
     """Resolve intra-module and ancestor conftest.py @pytest.fixture (including name= aliases)
     and @pytest.mark.parametrize constant/symbol rows using IRScopeUnit metadata only."""
-    stamp = tuple((int(sid), len(u.stmts), int(u.stmts[-1].stmt_id) if u.stmts else -1) for sid in sym_index.scope_ids_in_project() if (u := sym_index.get_scope_unit(sid)))
-    return _discover_cached(sym_index, stamp)
+    return _discover_cached(sym_index, sym_index.source_revision)

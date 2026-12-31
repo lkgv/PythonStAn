@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from pythonstan.tcb_core import ir_nodes as ir
 from pythonstan.tcb_core.gates.bound_v31 import request_method
+from pythonstan.tcb_core.gates.physical_call_v31 import lexical_calls
 from pythonstan.tcb_core.gates.calls_v31 import _binding, admit
 from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal
 from pythonstan.tcb_core.protocols import SeedCandidateDTO
@@ -23,11 +23,10 @@ def ir_span(q, st):
 
 def owners(symbols, eligible):
     results = defaultdict(list)
-    for sid in symbols.scope_ids_in_project():
-        scope = symbols.get_scope_unit(sid)
-        for st in scope.stmts:
-            if isinstance(st, ir.IRCallStmt) and st.stmt_id in eligible:
-                results[ir_span(scope.qualname, st)].append((scope.qualname, st.stmt_id))
+    units = {sid: symbols.get_scope_unit(sid) for sid in symbols.scope_ids_in_project()}
+    for host, scope, st in lexical_calls(units):
+        if st.stmt_id in eligible:
+            results[ir_span(host.qualname, st)].append((scope.qualname, st.stmt_id))
     return results
 
 

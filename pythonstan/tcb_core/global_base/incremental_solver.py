@@ -20,6 +20,7 @@ from pythonstan.graph.cfg_model import (
 )
 from pythonstan.graph.dominator import DominatorTree
 from pythonstan.tcb_core import ir_ops as ops, protocols
+from pythonstan.tcb_core.global_base.class_graph_cache import ClassGraphs
 from pythonstan.tcb_core.global_base import (
     builtin_summaries as summaries,
     solver_calls_async,
@@ -532,6 +533,9 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             for stmt in scope.stmts
         )
         self._class_defs = _class_definitions(self._scopes)
+        self._known_bases = ClassGraphs()
+        self._constructor_sites: dict[ScopeId, tuple[IRStmt, ...]] = {}
+        self._class_prefixes: dict[ScopeId, bool] = {}
         self._post_suite_property = self._plan_post_suite_property()
         self._property_shadow_modules = {
             scope.module_qualname for scope in self._scopes.values() if _property_shadowed(scope)
@@ -2698,7 +2702,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         ret = self._frames.version(ret, bit)
         value = self._slot(ret)
         if (
-            self._options.separate_decorator_returns and not bit and exact and receiver is None
+            not bit and exact and receiver is None
             and not item.synthetic_entry and not item.provenance_bit and not wrapped
             and item.stmt_id in self._return_stages.stages
             and _CALLABLE_METADATA.isdisjoint(self._attribute_writes)
@@ -2790,7 +2794,11 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         return solver_constructors_oop._stable_property_environment(self, scope)
 
     def _class_has_static_prefix(self, scope: IRScopeUnit) -> bool:
-        return solver_constructors_oop._class_has_static_prefix(self, scope)
+        if self._scopes.get(scope.scope_id) is not scope:
+            return solver_constructors_oop._class_has_static_prefix(self, scope)
+        if scope.scope_id not in self._class_prefixes:
+            self._class_prefixes[scope.scope_id] = solver_constructors_oop._class_has_static_prefix(self, scope)
+        return self._class_prefixes[scope.scope_id]
 
     def _constructor_layout(
         self, cls: AtomId, bases: tuple[AtomId, ...], sources: set[SlotId]
@@ -3574,7 +3582,9 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             ("per_scope_closed_funcs", self.closed_function_count()),
         )
 
-    def _plain_class_definition(self, desc: AtomDescriptor) -> IRClassDef | None:
+    def _plain_class_definition(
+        self, desc: AtomDescriptor, producers: list[SlotId] | None = None
+    ) -> IRClassDef | None:
         definitions = self._class_defs.get(desc.qualname, ())
         if desc.kind is not AtomKind.CLASS or len(definitions) != 1:
             return None
@@ -3584,7 +3594,10 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             if mod_u is None:
                 return None
             for dv in definition.decorator_vars:
-                d_val = self._slot(self._variable(mod_u, dv))
+                slot = self._variable(mod_u, dv)
+                if producers is not None:
+                    producers.append(slot)
+                d_val = self._slot(slot)
                 if not d_val.v_exact.is_empty() or d_val.omega_open.is_empty():
                     return None
         if definition.metaclass_var is not None or definition.keyword_vars:
@@ -3603,7 +3616,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             return (builtin_object,)
         if cls_desc.qualname not in self._class_defs and cls_desc.kind is AtomKind.CLASS:
             return (builtin_object,)
-        definition = self._plain_class_definition(cls_desc)
+        definition = self._plain_class_definition(cls_desc, producers)
         if definition is None:
             return None
         bases = []
@@ -3670,6 +3683,11 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         return () if opened else order
 
     def _class_graph(
+        self, cls_atom: AtomId
+    ) -> tuple[dict[AtomId, tuple[AtomId, ...]], tuple[SlotId, ...]]:
+        return self._known_bases.read(self, cls_atom)
+
+    def _build_class_graph(
         self, cls_atom: AtomId
     ) -> tuple[dict[AtomId, tuple[AtomId, ...]], tuple[SlotId, ...]]:
         builtin_object = self._intern.intern_atom(AtomDescriptor(AtomKind.CLASS, "builtins.object"))

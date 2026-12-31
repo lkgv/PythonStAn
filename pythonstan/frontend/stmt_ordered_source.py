@@ -262,15 +262,36 @@ def _deferred_member_call(expr: ast.expr, names: frozenset[str]) -> bool:
     """Keep the sole attribute read and its direct call inside the deferred scope."""
     match expr:
         case ast.Call(func=ast.Attribute(value=ast.Name(id=owner), attr=attr),
-                      args=[ast.Name(id=argument)], keywords=[]):
-            return _eager_plain_name(owner) and _eager_plain_name(attr) and argument in names
+                      args=args, keywords=[]):
+            if not _eager_plain_name(owner) or not _eager_plain_name(attr):
+                return False
+            return all(map(_plain_operand, args)) and (owner in names or any(
+                isinstance(arg, ast.Name) and arg.id in names for arg in args))
+    return False
+
+
+def _plain_operand(node: ast.expr) -> bool:
+    if isinstance(node, ast.Name):
+        return _eager_plain_name(node.id)
+    return _deferred_atomic(node)
+
+
+def _single_comparison(node: ast.expr, names: frozenset[str]) -> bool:
+    # A chain or short-circuit expression needs control flow of its own.
+    match node:
+        case ast.Compare(left=left, ops=[_], comparators=[right]):
+            if not _deferred_member_call(right, names):
+                return False
+            if isinstance(left, ast.Subscript):
+                return _plain_operand(left.value) and _plain_operand(left.slice)
+            return _plain_operand(left)
     return False
 
 
 def _deferred_child_expression(
     expression: ast.expr, names: frozenset[str], allow_calls: bool,
 ) -> bool:
-    if allow_calls and _deferred_member_call(expression, names):
+    if allow_calls and (_deferred_member_call(expression, names) or _single_comparison(expression, names)):
         return True
     unsupported = (ast.Await, ast.BoolOp, ast.IfExp, ast.Lambda, ast.NamedExpr, ast.comprehension)
     return not any(

@@ -569,3 +569,11 @@ Five decorator applications filter 20 crossed results. Library P0 and L retain 1
 ## 2026-12-31 · M85 Which exact pairs depend on the nomination?
 
 Paired 160-program experiments with the verifier directed by the locked decisions and with complete enumeration of the same supported fragment. On the 504-pair graph, L moves from 326 joint hits to 331 directed and 334 enumerated. Replacing the model verification directions by static directions removes the extra proof for MetricSink.flush. The exhaustive static control also proves it. The secondary signature treatment affects ordinary exports and leaves the joint count unchanged. No new provider calls. See [M85](v31/public/FINITE_METHOD_REPORT.md).
+
+## 2026-12-31 · Scale-3 source and observations
+
+Recovered the three primary checkouts on their pinned commits. The replacement Celery observations both passed 2,616 cases with continuous hook checks. Match events within a common passing test. Across three projects there are 18,314 all-file and 5,301 production pairs. Keep the count-only DynaPyt references and 7,582 matched-archive pairs separate. See [census](v31/public/SCALE3_CENSUS.md). Held-out traces remain sealed.
+
+## 2026-12-31 · S2 micro acceptance and large-project calibration
+
+The user confirmed 96.2% native and 99% event thresholds. [The M85 gate passes](v31/public/DYNMICRO_ACCEPTANCE.md). Freeze micro-tuning. Preserve the 223 registered treatments. Pair separate open-world library boundary changes against the matching baseline. Keep proposals, cap and deployment assumptions visible. Meter any exhaustive contrast separately with its candidate count, failed checks and incremental CPU time. Keep 48 projects sealed pending the joint criteria.

@@ -8,6 +8,7 @@ from itertools import chain
 from types import MappingProxyType
 from typing import Final, TypeVar
 
+from pythonstan.clients_and_eval.scope_projections import ScopeProjections, _param_names
 from pythonstan.tcb_core.gates.formal_closure_v31 import BoundFormals
 from pythonstan.tcb_core.global_base.provenance_contexts import SPECULATIVE_VERSION
 from pythonstan.clients_and_eval import exact_type_proj as _etp, local_refinement_proj as _lrp
@@ -221,6 +222,7 @@ def compute_type_recall_and_coverage(
 class _TypeLookup:
     def __init__(self, output: SessionOutput) -> None:
         self.output = output
+        self.projections = ScopeProjections()
         self.solved = any(e.stage == "Stage1_Global" and e.event_name == "solve" for e in output.telemetry_events)
         self.scoped: dict[ScopeId, dict[str, list[SlotId]]] = {}
         self.cells: dict[int, SlotId] = {}
@@ -298,12 +300,6 @@ def _merge_refined(lookup: _TypeLookup, base: ProductLatticeVal, refined: Produc
         return base
     return refined if _has_exact_support(refined) else lookup.combine((base, refined))
 
-def _param_names(scope: ir.IRScopeUnit) -> tuple[str, ...]:
-    if (sig := scope.param_sig) is None:
-        return ()
-    req = sig.posonly_params + sig.pos_or_kw_params + sig.kwonly_params
-    return (*req, *(n for n in (sig.vararg_name, sig.kwarg_name) if n is not None))
-
 def _return_type(scope: ir.IRScopeUnit, lookup: _TypeLookup, values: Mapping[str, ProductLatticeVal]) -> tuple[ProductLatticeVal, bool]:
     output, graph = lookup.output, lookup.output.sym_index.get_cfg(scope.scope_id)
     dom = _etp.compute_dominating_guards(graph, scope)
@@ -326,6 +322,10 @@ def _return_type(scope: ir.IRScopeUnit, lookup: _TypeLookup, values: Mapping[str
 def _scope_values(
     scope: ir.IRScopeUnit, lookup: _TypeLookup, rets: Mapping[ScopeId, ProductLatticeVal] = MappingProxyType({})
 ) -> dict[str, ProductLatticeVal]:
+    return lookup.projections.get(scope.scope_id, rets, lambda ret: _project_values(scope, lookup, ret))
+
+
+def _project_values(scope: ir.IRScopeUnit, lookup: _TypeLookup, rets: Mapping[ScopeId, ProductLatticeVal]) -> dict[str, ProductLatticeVal]:
     slots = lookup.scoped.get(scope.scope_id, {})
     values = {name: lookup.value(parts) for name, parts in slots.items()}
     for name, cell in scope.free_bindings:

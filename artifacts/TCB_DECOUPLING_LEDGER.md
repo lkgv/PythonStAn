@@ -395,3 +395,7 @@ An opt-in return projection requires an exact implementation and stable, noncapt
 ## Milestone 85 · Which exact pairs depend on the nomination?
 
 The bounded receiver interpreter checks a closed execution and uses an independently resolved source statement, allocation and method. A successful execution justifies a positive value and preserves the open alternative. Quarantine, witness withdrawal and call binding remain native. The untrusted request cannot supply an address, close a type or synthesize a negative. Enumeration bypasses the directions but uses the same checks. The proof is restricted to the supported finite fragment. These controls remain opt-in.
+
+## 2026-12-31 · Scale-3 source and observations
+
+The original S1 engine remains recoverable by digest. Cache revisions track source, class order and settled publication. Additive batches require a stable revision, closed positive inputs, release before dependent changes and settlement afterwards. Private decorator stages use the first actual operand and retain subsequent replacements. QA found one extra target in a two-application wrapper. Compare its correction separately from the S1 matrix. Check all 41 options with real differential probes. See [source identity and checks](v31/public/SCALE3_ENGINE.md).
