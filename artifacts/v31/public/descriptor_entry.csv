@@ -1,0 +1,6 @@
+arm,tp,fp,fn,whole_tp,whole_fp,whole_fn,f1,whole_f1,gained,lost,removed_extra,new_extra
+native,168,0,14,484,8,20,96.0,97.18876,3,0,0,0
+connected,182,0,0,499,8,5,100.0,98.71414,2,0,0,0
+deliberate,182,0,0,499,8,5,100.0,98.71414,2,0,0,0
+deliberate_connected,182,0,0,499,8,5,100.0,98.71414,2,0,0,0
+plain_connected,182,2,0,499,10,5,99.45355,98.51925,2,0,0,0

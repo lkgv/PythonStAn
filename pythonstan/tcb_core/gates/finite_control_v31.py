@@ -7,12 +7,18 @@ escape the proof as Unknown. A project handler cannot catch checker failures.
 from __future__ import annotations
 
 import ast
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from typing import cast
 
 from pythonstan.tcb_core.gates.finite_domain_v31 import (
+    Arguments,
     Builtin,
+    Definition,
     Frame,
     Function,
+    Module,
+    Position,
     Unknown,
     declared_name,
     lookup,
@@ -21,7 +27,7 @@ from pythonstan.tcb_core.gates.finite_domain_v31 import (
     scalar,
 )
 from pythonstan.tcb_core.gates.finite_ops_v31 import arity
-from pythonstan.tcb_core.gates.finite_v31 import inert
+from pythonstan.tcb_core.gates.finite_v31 import Machine, inert
 
 
 @dataclass(eq=False, frozen=True, slots=True)
@@ -36,11 +42,11 @@ class Signal:
 
 
 class Raised(Exception):
-    def __init__(self, value):
+    def __init__(self, value: Signal) -> None:
         self.value = value
 
 
-def builtin_errors():
+def builtin_errors() -> dict[str, ExceptionClass]:
     base = ExceptionClass("Exception")
     key = ExceptionClass("LookupError", base)
     return {
@@ -53,7 +59,9 @@ def builtin_errors():
     }
 
 
-def empty_exception(node, mod, errors):
+def empty_exception(
+    node: ast.ClassDef, mod: Module, errors: Mapping[str, object]
+) -> ExceptionClass | None:
     if len(node.bases) != 1 or not isinstance(node.bases[0], ast.Name):
         return None
     key = node.bases[0].id
@@ -66,7 +74,7 @@ def empty_exception(node, mod, errors):
     return ExceptionClass(mod.name + "." + declared_name(node.name), base)
 
 
-def accepts(error, parent):
+def accepts(error: ExceptionClass | None, parent: object) -> bool:
     require(isinstance(parent, ExceptionClass), "unsupported handler")
     while error:
         if error is parent:
@@ -75,7 +83,7 @@ def accepts(error, parent):
     return False
 
 
-def signature(n):
+def signature(n: Definition) -> tuple[str, ...]:
     args = n.args
     require(not getattr(n, "type_params", ()), "type parameters")
     require(not (args.vararg or args.kwarg or args.kwonlyargs or args.defaults), "signature")
@@ -84,17 +92,20 @@ def signature(n):
     return params
 
 
-def yielding(node):
-    require(len(node.body) == 1 and isinstance(node.body[0], ast.Try), "manager shape")
+def yielding(node: Definition) -> ast.Yield:
+    if not (len(node.body) == 1 and isinstance(node.body[0], ast.Try)):
+        raise Unknown("manager shape")
     protected = node.body[0]
-    require(len(protected.body) == 1 and isinstance(protected.body[0], ast.Expr), "manager entry")
+    if not (len(protected.body) == 1 and isinstance(protected.body[0], ast.Expr)):
+        raise Unknown("manager entry")
     selected = protected.body[0].value
-    require(isinstance(selected, ast.Yield) and selected.value is not None, "manager yield")
+    if not (isinstance(selected, ast.Yield) and selected.value is not None):
+        raise Unknown("manager yield")
     require(not any(isinstance(x, ast.Return) for x in ast.walk(node)), "manager return")
     return selected
 
 
-def _statement(child, node, mark):
+def _statement(child: ast.AST, node: Definition, mark: ast.Yield | None) -> None:
     if child is node or child is mark:
         return
     if isinstance(child, ast.Try):
@@ -107,14 +118,15 @@ def _statement(child, node, mark):
         reject_unsupported_binding(child, node)
 
 
-def _mode(n, mod):
+def _mode(n: Definition, mod: Module) -> str:
     mode = "direct"
     if isinstance(n, ast.AsyncFunctionDef):
         mode = "async"
     if n.decorator_list:
         require(mode == "async" and len(n.decorator_list) == 1, "decorator")
         d = n.decorator_list[0]
-        require(isinstance(d, ast.Name), "decorator expression")
+        if not isinstance(d, ast.Name):
+            raise Unknown("decorator expression")
         value = lookup(mod, d.id)
         require(
             isinstance(value, Builtin) and value.name == "contextlib.asynccontextmanager",
@@ -124,7 +136,7 @@ def _mode(n, mod):
     return mode
 
 
-def special_function(n, mod):
+def special_function(n: Definition, mod: Module) -> Function:
     """Validate module-level functions. Ordinary class methods keep the original rules."""
     mode = _mode(n, mod)
     name = n.name if n.name == "__getattr__" else declared_name(n.name)
@@ -144,18 +156,20 @@ def special_function(n, mod):
 @dataclass(eq=False, slots=True)
 class Suspended:
     fn: Function
-    args: tuple
-    origin: tuple
+    args: Arguments
+    origin: Position
     used: bool = False
 
-    def open(self, kind):
+    def open(self, kind: str) -> Function:
         require(self.fn.mode == kind and not self.used, "invalid resume")
         self.used = True
         return self.fn
 
 
-class Control:
-    def dispatch(self, target, args, at):
+class Control(Machine):
+    running: bool
+
+    def dispatch(self, target: object, args: Arguments, at: Position) -> object:
         if isinstance(target, ExceptionClass):
             require(len(args) <= 1, "exception arguments")
             for item in args:
@@ -166,8 +180,9 @@ class Control:
             return Suspended(target, args, at)
         return super().dispatch(target, args, at)
 
-    def drive(self, suspended):
-        require(isinstance(suspended, Suspended) and not self.running, "event loop")
+    def drive(self, suspended: object) -> object:
+        if not (isinstance(suspended, Suspended) and not self.running):
+            raise Unknown("event loop")
         fn = suspended.open("async")
         self.running = True
         try:
@@ -175,39 +190,42 @@ class Control:
         finally:
             self.running = False
 
-    def handle(self, n, frame, signal):
+    def handle(self, n: ast.Try, frame: Frame, signal: Raised) -> None:
         for handler in n.handlers:
-            if accepts(signal.value.kind, self.expr(handler.type, frame)):
+            if accepts(signal.value.kind, self.expr(cast(ast.expr, handler.type), frame)):
                 self.block(handler.body, frame)
                 return
         raise signal
 
-    def managed(self, n, frame):
+    def managed(self, n: ast.AsyncWith, frame: Frame) -> None:
         require(self.running and len(n.items) == 1 and not n.items[0].optional_vars, "with shape")
         require(
             len(n.body) == 1 and isinstance(n.body[0], ast.Raise), "manager needs explicit raise"
         )
         suspended = self.expr(n.items[0].context_expr, frame)
-        require(isinstance(suspended, Suspended), "unsupported manager")
+        if not isinstance(suspended, Suspended):
+            raise Unknown("unsupported manager")
         fn = suspended.open("manager")
         enter = Frame(fn, dict(zip(fn.params, suspended.args, strict=True)))
         self.calls.add((frame.fn.name, fn.name, n.lineno))
         self.visited.add(fn.name)
-        self.expr(yielding(fn.syntax).value, enter)
+        self.expr(cast(ast.expr, yielding(fn.syntax).value), enter)
         try:
             self.block(n.body, frame)
         except Raised as err:
-            self.handle(fn.syntax.body[0], enter, err)
+            self.handle(cast(ast.Try, fn.syntax.body[0]), enter, err)
             return
         raise Unknown("manager did not receive an exception")
 
-    def block(self, nodes, fr):
+    def block(self, nodes: Sequence[ast.stmt], fr: Frame) -> None:
         for n in nodes:
             if isinstance(n, ast.Raise):
                 self.tick()
-                require(n.exc and not n.cause, "bare or chained raise")
+                if not (n.exc and not n.cause):
+                    raise Unknown("bare or chained raise")
                 error = self.expr(n.exc, fr)
-                require(isinstance(error, Signal), "unsupported raise")
+                if not isinstance(error, Signal):
+                    raise Unknown("unsupported raise")
                 raise Raised(error)
             if isinstance(n, ast.Try):
                 self.tick()

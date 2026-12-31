@@ -384,3 +384,8 @@ test_constructor,Furl,O2,forwarded_conditions,4,production_hit_effect_old,0,arti
 test_constructor,Furl,O2,exported_call_records,14,raw_production_pairs,0,artifacts/v31/public/entry_contrast_calls.csv,four_challenged_pairs
 furl_dispatch,Furl,S2 O2 AS2 AO2,reversals,4,direct_hits_per_model_choice,1,artifacts/v31/public/furl_local.json,local_coarse
 furl_dispatch,Furl,S2 O2,backgrounds,2,marginal_destination_difference,-1,artifacts/v31/public/furl_local.csv,receiver_on_minus_off
+descriptor_entry,DynMicro-160,shared,prior_refusals,103,new_invocation_proofs,2,artifacts/v31/public/descriptor_entry.json,post_hoc
+descriptor_entry,DynMicro-160,shared,new_calls,6,observed_call_mismatches,0,artifacts/v31/public/descriptor_entry.json,invocation_only
+descriptor_entry,DynMicro-160,connected,cases,160,whole_f1_pct,98.71414,artifacts/v31/public/descriptor_entry.csv,function_only
+descriptor_entry,DynMicro-160,deliberate_connected,cases,160,whole_f1_pct,98.71414,artifacts/v31/public/descriptor_entry.csv,function_only
+descriptor_entry,DynMicro-160,connected,cases,160,missing_whole_pairs,5,artifacts/v31/public/descriptor_entry_residuals.csv,primary_still_tied

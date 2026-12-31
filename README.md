@@ -2,6 +2,26 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 33 · Recover two implicit property calls on DynMicro-160
+
+**Whole-case F1 increased from 98.51% to 98.71%.** We added an opt-in source interpreter for built-in properties. It proved two additional invocations. The 59 successful invocations now account for 171 in-project pairs and 59 scalar returns. Every one matched the recorded execution. No observed function was classified as absent in those invocations. The other 101 cases keep the earlier predictions.
+
+| Function-only projection over 160 cases | Target TP / FP / FN | Target F1 | Whole-case TP / FP / FN | Whole-case F1 |
+|---|---:|---:|---:|---:|
+| Earlier static with entry routing | 182 / 0 / 0 | 100.00% | 497 / 8 / 7 | 98.51% |
+| New transfer over native edges alone | 168 / 0 / 14 | 96.00% | 484 / 8 / 20 | 97.19% |
+| New transfer with static routing | 182 / 0 / 0 | 100.00% | 499 / 8 / 5 | 98.71% |
+| New transfer with deliberate DeepSeek routing | 182 / 0 / 0 | 100.00% | 499 / 8 / 5 | 98.71% |
+| New transfer with plain DeepSeek routing | 182 / 2 / 0 | 99.45% | 499 / 10 / 5 | 98.52% |
+
+**The two new calls are implicit.** In D2-01, assigning `self.score` in the initializer calls the setter defined on line 13. Reading the same attribute in `main.entry` calls the getter on line 9. Both definitions have the same qualified name, so the evidence retains each definition line. In D3-13, class access calls the getter on the metaclass. The new client reads syntax and refuses partial interpretations. Its result applies only to the isolated no-argument invocation.
+
+The remaining five missing whole-case pairs all have `main.entry` as their recorded caller. Four also appear under a different caller. The benchmark profiler walks the runtime stack to the nearest project frame, which can differ from the code that created or scheduled a coroutine. We keep all discrepancies in the score.
+
+The property study was designed after inspecting these misses. Both strong selectors already saturate the primary target metric. **The strict model-superiority gate remains open.** Run `bash scripts/replay_v3_1.sh` for the case-by-case replay.
+
+[Design and assumptions](artifacts/v31/public/descriptor_design.md) · [Scores](artifacts/v31/public/descriptor_entry.csv) · [Gains and remaining errors](artifacts/v31/public/descriptor_entry_residuals.csv) · [Checker](pythonstan/tcb_core/gates/finite_properties_v31.py) · [Client](pythonstan/clients_and_eval/descriptor_events_v31.py)
+
 ## Milestone 32 · Trace Furl’s apparent production gains to a test constructor and a redundant route
 
 **A test input accounts for four production hits.** Milestone 26 replaced a constructor in `test_unicode` with one in `test_username_and_password` at masked line 942. We now isolate the added call from the removed one. Every control charged the original 200 verified proposals. Empty slots stayed empty. Five new global solves and two prior controls agree.

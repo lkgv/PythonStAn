@@ -11,6 +11,8 @@ import ast
 import sys
 from dataclasses import dataclass, replace
 from hashlib import sha256
+from pathlib import Path
+from typing import Protocol
 
 from pythonstan.tcb_core.gates.finite_control_v31 import (
     Control,
@@ -21,12 +23,16 @@ from pythonstan.tcb_core.gates.finite_control_v31 import (
     special_function,
 )
 from pythonstan.tcb_core.gates.finite_domain_v31 import (
+    Arguments,
     Builtin,
     Certificate,
     Class,
+    Frame,
     Function,
     Instance,
     Module,
+    Position,
+    Sources,
     Unknown,
     bounded,
     ordinary,
@@ -35,31 +41,35 @@ from pythonstan.tcb_core.gates.finite_domain_v31 import (
 )
 from pythonstan.tcb_core.gates.finite_inputs_v31 import Inputs, decode, sibling
 from pythonstan.tcb_core.gates.finite_ops_v31 import arity, attribute
-from pythonstan.tcb_core.gates.finite_v31 import Machine, put, snapshot
+from pythonstan.tcb_core.gates.finite_v31 import put, snapshot
 
 
-def _generated_class(args, owner):
+def _generated_class(args: Arguments, owner: str) -> Class:
     arity(args, 3)
     name, bases, namespace = args
-    ordinary(name)
-    require(type(bases) is tuple and len(bases) == 1 and isinstance(bases[0], Class), "type bases")
-    require(type(namespace) is dict, "type namespace")
+    name = ordinary(name)
+    if not (type(bases) is tuple and len(bases) == 1 and isinstance(bases[0], Class)):
+        raise Unknown("type bases")
+    if type(namespace) is not dict:
+        raise Unknown("type namespace")
     generated = Class(owner + "." + name, bases[0])
     for key, value in namespace.items():
-        require(isinstance(value, Function) and value.mode == "direct", "dynamic member")
+        if not (isinstance(value, Function) and value.mode == "direct"):
+            raise Unknown("dynamic member")
         generated.members[ordinary(key)] = replace(value, mode="method")
     return generated
 
 
-def _has(args):
+def _has(args: Arguments) -> bool:
     arity(args, 2)
     obj, field = args
-    require(isinstance(obj, Instance), "unknown descriptor")
+    if not isinstance(obj, Instance):
+        raise Unknown("unknown descriptor")
     name = ordinary(field)
     return name in obj.fields or obj.owner.has(name)
 
 
-def _standard(name):
+def _standard(name: str) -> Module | None:
     exports = {
         "importlib": "import_module",
         "pathlib": "Path",
@@ -72,15 +82,15 @@ def _standard(name):
     return Module(name, {key: Builtin(name + "." + key)}) if key else None
 
 
-class Extended(Control, Machine):
-    def __init__(self, files, inputs, fuel):
+class Extended(Control):
+    def __init__(self, files: Sources, inputs: Inputs, fuel: int) -> None:
         super().__init__(files, fuel)
         self.inputs = inputs
-        self.allocations = set()
+        self.allocations: set[tuple[str, str, int]] = set()
         self.running = False
         self.extras = {"type": Builtin("type"), "hasattr": Builtin("hasattr"), **builtin_errors()}
 
-    def load(self, name):
+    def load(self, name: str) -> Module:
         if name in self.modules:
             return self.modules[name]
         require(
@@ -94,7 +104,7 @@ class Extended(Control, Machine):
             return known
         return super().load(name)
 
-    def module_stmt(self, n, mod):
+    def module_stmt(self, n: ast.stmt, mod: Module) -> None:
         if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
             self.tick()
             fn = special_function(n, mod)
@@ -113,15 +123,15 @@ class Extended(Control, Machine):
                 return
         super().module_stmt(n, mod)
 
-    def expr(self, n, fr):
-        if isinstance(n, ast.Name):
-            if (
-                n.id in self.extras
-                and n.id not in fr.fn.locals
-                and n.id not in fr.fn.module.bindings
-            ):
-                self.tick()
-                return self.extras[n.id]
+    def expr(self, n: ast.expr, fr: Frame) -> object:
+        if (
+            isinstance(n, ast.Name)
+            and n.id in self.extras
+            and n.id not in fr.fn.locals
+            and n.id not in fr.fn.module.bindings
+        ):
+            self.tick()
+            return self.extras[n.id]
         if isinstance(n, ast.Attribute):
             self.tick()
             obj = self.expr(n.value, fr)
@@ -135,7 +145,7 @@ class Extended(Control, Machine):
             return self.inputs.read(sibling(n, fr, self.expr))
         return super().expr(n, fr)
 
-    def attr(self, obj, name, at):
+    def attr(self, obj: object, name: object, at: Position) -> object:
         if isinstance(obj, Module) and ordinary(name) not in obj.bindings:
             target = obj.bindings.get("__getattr__")
             require(isinstance(target, Function), "missing module attribute")
@@ -144,19 +154,19 @@ class Extended(Control, Machine):
             return Builtin("str.split", obj)
         return attribute(obj, name)
 
-    def dispatch(self, target, args, at):
+    def dispatch(self, target: object, args: Arguments, at: Position) -> object:
         if isinstance(target, Class):
             self.allocations.add((at[0], target.name, at[1]))
         return super().dispatch(target, args, at)
 
-    def change(self, name, obj, args, at):
+    def change(self, name: str, obj: object, args: Arguments, at: Position) -> object:
         if name == "hasattr":
             return _has(args)
         if name == "type":
             return _generated_class(args, at[0])
         if name == "getattr":
             arity(args, 2)
-            return self.attr(*args, at)
+            return self.attr(args[0], args[1], at)
         if name == "str.split":
             arity(args, 1)
             return bounded(text(obj).split(text(args[0])))
@@ -181,13 +191,24 @@ class Invocation(Certificate):
     allocations: tuple[tuple[str, str, int], ...]
 
 
-def scalar_digest(result):
+def scalar_digest(result: object) -> str | None:
     if type(result) not in (str, bytes, int, bool, type(None)):
         return None
     return sha256((type(result).__name__ + "\0" + repr(result)).encode("utf8")).hexdigest()
 
 
-def _certify(m, digest, fn, result):
+class _State(Protocol):
+    allocations: set[tuple[str, str, int]]
+    inputs: Inputs
+    functions: set[str]
+    visited: set[str]
+    calls: set[tuple[str, str, int]]
+    writes: list[tuple[str, int, str, str]]
+    steps: int
+    loops: int
+
+
+def _certify(m: _State, digest: str, fn: Function, result: object) -> Invocation:
     require(not isinstance(result, Suspended), "deferred result")
     return Invocation(
         m.inputs.seal(digest),
@@ -205,7 +226,9 @@ def _certify(m, digest, fn, result):
     )
 
 
-def prove_extended(root, module, entry, *, fuel=4096):
+def prove_extended(
+    root: str | Path, module: str, entry: str, *, fuel: int = 4096
+) -> tuple[Invocation | None, str | None]:
     """Specialize a single invocation. The certificate is valid only for the matching digest."""
     try:
         require(type(fuel) is int and 0 < fuel <= 16384, "invalid proof budget")
@@ -213,9 +236,8 @@ def prove_extended(root, module, entry, *, fuel=4096):
         trees, digest = snapshot(root)
         machine = Extended(trees, inputs, fuel)
         fn = machine.load(module).bindings[entry]
-        require(
-            isinstance(fn, Function) and fn.mode == "direct" and fn.module.name == module, "entry"
-        )
+        if not (isinstance(fn, Function) and fn.mode == "direct" and fn.module.name == module):
+            raise Unknown("entry")
         result = machine.transfer(fn, (), None)
         if inputs.used:
             require(snapshot(root)[1] == digest, "changed sources")

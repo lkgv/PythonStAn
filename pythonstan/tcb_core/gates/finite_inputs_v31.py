@@ -12,13 +12,23 @@ import os
 import re
 import stat
 import tomllib
+from collections.abc import Callable
 from hashlib import sha256
 from pathlib import Path
+from typing import cast
 
-from pythonstan.tcb_core.gates.finite_domain_v31 import Builtin, Unknown, require, scalar, text
+from pythonstan.tcb_core.gates.finite_domain_v31 import (
+    Bindings,
+    Builtin,
+    Frame,
+    Unknown,
+    require,
+    scalar,
+    text,
+)
 
 
-def _file(path):
+def _file(path: Path) -> bytes:
     require(not path.is_symlink() and path.is_file(), "not a regular input")
     if not hasattr(os, "O_NOFOLLOW"):
         raise Unknown("no no-follow support")
@@ -33,20 +43,20 @@ def _file(path):
 
 
 class Inputs:
-    def __init__(self, root):
+    def __init__(self, root: str | Path) -> None:
         self.root = Path(root)
         require(not self.root.is_symlink() and self.root.is_dir(), "unsafe input directory")
-        self.used = {}
+        self.used: dict[str, bytes] = {}
 
-    def read(self, name):
+    def read(self, name: str) -> str:
         require(re.fullmatch(r"[A-Za-z0-9][\w.-]{0,70}\.(json|toml)", name), "input name")
         require(name not in {"ground_truth.json", "manifest.json"}, "evaluation metadata")
         if name not in self.used:
             require(len(self.used) < 4, "input file budget")
             self.used[name] = _file(self.root / name)
-        return scalar(self.used[name].decode("utf-8").replace("\r\n", "\n").replace("\r", "\n"))
+        return text(self.used[name].decode("utf-8").replace("\r\n", "\n").replace("\r", "\n"))
 
-    def seal(self, source_digest):
+    def seal(self, source_digest: str) -> str:
         if not self.used:
             return source_digest
         digest = sha256(b"source-and-data-v1\0" + bytes.fromhex(source_digest))
@@ -56,22 +66,28 @@ class Inputs:
         return digest.hexdigest()
 
 
-def _method(n, label, arity):
-    require(isinstance(n, ast.Call) and len(n.args) == arity, "unrecognized read")
-    require(isinstance(n.func, ast.Attribute) and n.func.attr == label, "read method")
+def _method(n: ast.expr, label: str, arity: int) -> ast.expr:
+    if not (isinstance(n, ast.Call) and len(n.args) == arity):
+        raise Unknown("unrecognized read")
+    if not (isinstance(n.func, ast.Attribute) and n.func.attr == label):
+        raise Unknown("read method")
     return n.func.value
 
 
-def sibling(call, frame, evaluate):
+def sibling(call: ast.Call, frame: Frame, evaluate: Callable[[ast.expr, Frame], object]) -> str:
     with_name = _method(call, "read_text", 0)
     require(len(call.keywords) == 1 and call.keywords[0].arg == "encoding", "encoding")
     encoding = call.keywords[0].value
     require(isinstance(encoding, ast.Constant) and encoding.value == "utf-8", "encoding")
     path = _method(with_name, "with_name", 1)
-    require(not with_name.keywords and isinstance(with_name.args[0], ast.Constant), "literal path")
-    require(isinstance(path, ast.Call) and not path.keywords and len(path.args) == 1, "Path call")
+    with_name = cast(ast.Call, with_name)
+    if with_name.keywords or not isinstance(with_name.args[0], ast.Constant):
+        raise Unknown("literal path")
+    if not (isinstance(path, ast.Call) and not path.keywords and len(path.args) == 1):
+        raise Unknown("Path call")
     filename = path.args[0]
-    require(isinstance(filename, ast.Name) and filename.id == "__file__", "relative input origin")
+    if not (isinstance(filename, ast.Name) and filename.id == "__file__"):
+        raise Unknown("relative input origin")
     require(
         filename.id not in frame.fn.locals and filename.id not in frame.fn.module.bindings,
         "file shadow",
@@ -81,7 +97,7 @@ def sibling(call, frame, evaluate):
     return text(with_name.args[0].value)
 
 
-def _checked(record):
+def _checked(record: object) -> object:
     todo = [(record, 0)]
     count = 0
     while todo:
@@ -99,13 +115,13 @@ def _checked(record):
     return record
 
 
-def _unique(pairs):
+def _unique(pairs: list[tuple[str, object]]) -> Bindings:
     obj = dict(pairs)
     require(len(obj) == len(pairs), "duplicate key")
     return obj
 
 
-def decode(name, arg):
+def decode(name: str, arg: object) -> object:
     body = text(arg)
     if name == "json.loads":
         return _checked(json.loads(body, object_pairs_hook=_unique))
