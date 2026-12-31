@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 59 · Seal 630 source-only review sites and a shared advisory protocol
+
+[The new directory](artifacts/v31/public/fixpoint_directory.json) fixes all six source hashes, top-20 lists, overflow names and static tie decisions before any new inference. The menu contains a production option at 625 sites. Five sites have only fixture symbols. Another 41 have fixture names outside a production menu. We disclose these separately. No test body, trace, witness or test default is passed to the provider. A lookup can propose a compatible symbol by name or opaque ID, and each selection still needs independent source and IR admission.
+
+To verify using the pinned masked trees, run `python -m scripts.v31.fp_directory check`. The six tables also reproduced from the original finite base graphs. Compact advisory tasks share the same initial instruction and project data. Both budget ceilings apply to the durable journal. This checkpoint uses zero additional inference calls.
+
 ## Milestone 58 · Add an isolated single-layer control with exact proposal matching
 
 The evaluation harness records each admission attempt and accepted atom, including its receiver and lexical anchor. Both runs use the same solver through admission. Only the experimental control rebuilds every slot under a union of exact and heuristic atoms, discards open ports and routes into one frame. Subsequent worklist joins use that same domain. This control is intentionally unsafe. It is unavailable through the production options.

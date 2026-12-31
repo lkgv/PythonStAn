@@ -283,3 +283,7 @@ A current, settled type projection reconstructs receiver evidence. It cannot aut
 ## Milestone 58 · Add an isolated single-layer control with exact proposal matching
 
 The ablation lives under scripts/v31 only. It never gives an untrusted caller mutation rights, a new production option, or a path around the production admission gate. The recorder scopes the experimental hook to a dedicated interpreter and one solve. The altered join and one-frame routing live on that solver instance. The control is unsuitable for deployment or safety claims.
+
+## Milestone 59 · Seal 630 source-only review sites and a shared advisory protocol
+
+Directory receipts only name hypotheses. New prompt tests reject partial, duplicate and extra keys, unexpected tool calls, excessive inputs and evaluation markers. The two independent charge ceilings use the same serial reservation. The clean M58 suite passed 4,825 tests with two externally dependent skips and all 468 files passed the boundary check. The prompt change passed 521 focused tests, including 13 new checks, and the added module passed the boundary check.

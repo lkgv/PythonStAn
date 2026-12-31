@@ -451,3 +451,7 @@ A four-project diagnostic confirmed that fixing the receiver vectors alone still
 ## 2026-12-31 · M58 Add an isolated single-layer control with exact proposal matching
 
 Charter M45. The matched boundary includes the source choices, policy and query digests, attempted insertions, actual admitted bindings and pre-projection slot totals. It precedes domain collapse, so an oracle cannot benefit from a different menu just because the unknown ports would otherwise be absent. R10 is scored before and after withdrawal by the evaluator. The collapsed control uses the before-withdrawal verdict. Tests confirm that three model-shaped alternatives remained open in the protected run and became a closed three-atom set in the control. This is a mechanism check. The safety claim is reserved for measured trace outcomes.
+
+## 2026-12-31 · M59 Seal 630 source-only review sites and a shared advisory protocol
+
+The six inventories have 4, 103, 116, 97, 47 and 263 sites. There are 292 multi-choice menus, 22 static tie changes, and three sites with additional production alternatives outside the display budget. We kept fixture-only names separate from the production ranking. An apparent retrieval improvement still needs live selection and native publication.

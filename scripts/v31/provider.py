@@ -23,6 +23,7 @@ MODEL = "deepseek-flash"
 ENDPOINT = "https://api.deepseek.com"
 D = 10**9
 OLD_RESERVE = 30 * D
+NEW_LIMIT = 30 * D
 LIMIT = 50 * D
 REVIEW = 3 * D
 LEDGER = ROOT / "artifacts/api_cost_ledger.csv"
@@ -137,7 +138,7 @@ def reserve(con, job, rid):
         raise ValueError("Outside request envelope")
     # Upper bound by uncompressed UTF-8 bytes plus generous framing and hidden prompt allowance.
     held = cost(0, n + 4096, job["max_tokens"])
-    if OLD_RESERVE + total + held > cap:
+    if total + held > NEW_LIMIT or OLD_RESERVE + total + held > cap:
         raise RuntimeError("Hard budget stop")
     if con.execute(
         "SELECT 1 FROM attempts WHERE req=? AND status IN ('pending','ok','truncated','invalid_json')",
