@@ -49,7 +49,7 @@ def verify(output):
         assert expected.verdicts[name] is V.OPEN_GUARDED_UNKNOWN
     for view in table.values():
         assert view["surface.Menu.option"] is V.REACHABLE
-        assert view["surface.call.<locals>.unused_inner"] is V.OPEN_GUARDED_UNKNOWN
+        assert view["surface.call.<locals>.unused_inner"] is V.CERTIFIED_UNREACHABLE
     return expected
 
 

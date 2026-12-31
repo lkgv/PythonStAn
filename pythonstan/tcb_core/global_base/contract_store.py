@@ -169,10 +169,30 @@ class ContractStore:
                    for k in (link.operand, link.anchor))
 
     @staticmethod
+    def _new_member_dispatch(s: Engine, w: Write) -> bool:
+        """A live producer may already exist while the verified target is absent."""
+        if not w.family.endswith(("PropertyInvocation", "FieldInvocation", "CachedInvocation")):
+            return False
+        current = s._slot(w.slot)
+        if current.v_heur or not w.uses:
+            return False
+        missing = False
+        for link in w.uses:
+            if link.implicit or link.observe_only or not current.v_exact.contains(link.source):
+                return False
+            operand = s._slot(link.operand)
+            if operand.v_heur or not operand.v_exact.contains(link.source):
+                return False
+            missing |= not s._slot(link.anchor).v_exact.contains(link.target)
+        return missing
+
+    @staticmethod
     def _adds_support(s: Engine, w: Write) -> bool:
         if w.exact == s._slot(w.slot) and any(link.implicit for link in w.uses):
             return True
-        return w.exact.join(s._slot(w.slot), s._norm) != s._slot(w.slot)
+        if w.exact.join(s._slot(w.slot), s._norm) != s._slot(w.slot):
+            return True
+        return ContractStore._new_member_dispatch(s, w)
 
     @staticmethod
     def _can_replace(s: Engine, w: Write) -> bool:

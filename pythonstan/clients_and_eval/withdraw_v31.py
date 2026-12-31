@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import defaultdict, deque
 
 from pythonstan.clients_and_eval.call_graph_client import canonical_call_pair
-from pythonstan.tcb_core import ir_nodes as ir
+from pythonstan.clients_and_eval import function_reads_v31
 
 # Python can enter these through a protocol even when the IR has no call with that spelling.
 PROTOCOLS = frozenset(
@@ -18,31 +18,16 @@ __instancecheck__ __subclasscheck__ __class_getitem__ __await__ __missing__ __fs
 )
 
 
-def _names(scopes):
-    named = set()
-    selected = set()
-    for unit in scopes:
-        for st in unit.stmts:
-            if isinstance(st, ir.IRLoadAttr):
-                selected.add(st.attr_name)
-            if isinstance(st, ir.IRAssignConst) and type(st.lit_val) is str:
-                selected.add(st.lit_val)
-            if not isinstance(st, (ir.IRFuncDef, ir.IRClassDef)):
-                named.update(ir.stmt_read_vars(st))
-    return named, selected
-
-
 def initial_hazards(units, owners, universe):
     """Use all statically loaded code. Unresolved names can also escape from nested scopes."""
-    named, selected = _names(units)
-    referenced = named | selected
+    reads, selected, referenced = function_reads_v31.hazards(tuple(units))
     hazards = {}
     for q in sorted(universe):
         name = q.rsplit(".", 1)[-1]
         cls = owners.get(q)
         if cls and name in PROTOCOLS:
             hazards[q] = "implicit Python protocol"
-        elif not cls and name in named:
+        elif not cls and q in reads:
             hazards[q] = "function value read"
         elif cls and name in selected and cls.rsplit(".", 1)[-1] in referenced:
             hazards[q] = "alternative receiver has a referenced method"

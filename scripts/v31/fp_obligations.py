@@ -11,7 +11,7 @@ from pythonstan.tcb_core.options import ContractKind as K
 from pythonstan.untrusted_llm.fixpoint_prompts import clip, compact, digest
 
 from scripts.v31.fp_questions import (
-    INSTRUCTIONS as INSTRUCTIONS, LIMITS, SENTINEL as SENTINEL,
+    INSTRUCTIONS as INSTRUCTIONS, LIMITS, PANEL_LIMITS, SENTINEL as SENTINEL,
     answer as answer, job as job,
 )
 
@@ -282,14 +282,31 @@ class ScopeBook:
             yield from self._reflections(f, q, nodes)
 
     @staticmethod
-    def _getattr_pattern(n):
+    def _getattr_pattern(n, nodes=()):
         if not isinstance(n, ast.Call) or dotted(n.func) != "getattr" or len(n.args) < 2:
             return None
-        return prefix(n.args[1])
+        key = n.args[1]
+        if not isinstance(key, ast.Name):
+            return prefix(key)
+        stores = [item for item in nodes if isinstance(item, ast.Name)
+                  and item.id == key.id and isinstance(item.ctx, (ast.Store, ast.Del))]
+        if len(stores) != 1:
+            return None
+        return ScopeBook._written_prefix(n, nodes, stores)
+
+    @staticmethod
+    def _written_prefix(n, nodes, stores):
+        for item in nodes:
+            if not isinstance(item, (ast.Assign, ast.AnnAssign)):
+                continue
+            targets = item.targets if isinstance(item, ast.Assign) else [item.target]
+            if targets == stores and (item.end_lineno, item.end_col_offset) <= (n.lineno, n.col_offset):
+                return prefix(item.value)
+        return None
 
     def _reflections(self, f, q, nodes):
         for n in nodes:
-            pattern = self._getattr_pattern(n)
+            pattern = self._getattr_pattern(n, nodes)
             if not pattern or not pattern.isidentifier():
                 continue
             names = [s for s, fn in self.lens.defs.items() if fn.short.startswith(pattern)]
@@ -348,7 +365,7 @@ class ScopeBook:
                     "sentinel", q, "return", (caller,), clip(ast.unparse(call), 200), len(guards)
                 )
 
-    def tasks(self):
+    def tasks(self, *, panel=False):
         result = {}
         for t in (
             *self.slots(),
@@ -363,7 +380,8 @@ class ScopeBook:
             key = t.kind, group, t.subject, t.related if t.kind == "sentinel" else ()
             if key not in result or result[key].priority < t.priority:
                 result[key] = t
-        limits = {k.value: n for k, n in LIMITS.items()} | {"sentinel": 12}
+        cap = PANEL_LIMITS if panel else LIMITS
+        limits = {k.value: n for k, n in cap.items()} | {"sentinel": 12}
         count = Counter()
         for t in sorted(result.values(), key=lambda x: (x.kind, -x.priority, x.key)):
             if count[t.kind] < limits[t.kind]:

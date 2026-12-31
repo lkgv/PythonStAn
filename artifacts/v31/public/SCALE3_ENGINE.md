@@ -1,54 +1,41 @@
-# Scale-3 engineering checkpoint · registered S1 and the QA correction
+# Scale-3 solver and replay protocol · S2R
 
-31 December 2026 UTC · [Design and stopping conditions](SCALE3_REGISTRATION.md) · [Cost calibration](SCALE3_CALIBRATION_REPORT.md) · [Observation protocol](SCALE3_OBSERVER_PROTOCOL.md)
+[Preflight evidence](SCALE3_S2R_PREFLIGHT.md) · [Registration](SCALE3_REGISTRATION.md) · [Calibration](SCALE3_CALIBRATION_REPORT.md) · [Observation rules](SCALE3_OBSERVER_PROTOCOL.md)
 
-## What the measurements mean
+## Which engine runs the experiment?
 
-S1 measures a fixed solver across nine development projects, two independent source builds and five scheduling budgets on the three large projects. The registered [matrix](scale3_matrix_plan.json) contains 223 treatments. Source, statement and slot identities are rebuilt for every run. No test outcomes or runtime witnesses enter solver decisions. The 48-project panel stays blind.
+Every treatment uses the same QA-corrected package at this commit, including Celery and the collapsed controls. The [manifest](scale3_source_manifest.json) lists each file and its SHA-256. The manifest covers 256 package modules and 357 experiment modules. It excludes the download and packaging utilities and two separate historical evidence jobs. The source verifier reconstructs the package directly from the versioned modules. The prior four-text rollback file and reconstruction branch have been removed.
 
-One QA failure affects precision in an existing stacked-decorator example. The working engine contains a correction. S1 retains its registered source so that every main comparison has the same treatment. Treat any reruns of the correction separately. This report records the source and checks. It does not assign results to unfinished treatments.
-
-## Source identity
-
-| Item | Receipt |
+| Object | Canonical SHA-256 |
 |---|---|
-| S1 snapshot | [586 SHA-256 entries](scale3_source_manifest.json) |
-| Canonical dictionary SHA-256 | `405a836f244073375ea915c753f434e6a9feb2fbe7ced4438662eeecc0603bc1` |
-| Solver alone | 251 Python modules, canonical dictionary SHA-256 `951685da1057886d654a28b2dbbb1e6d5295aa38a5cc8cc01321455444ff7e20` |
-| Four earlier module texts needed to recover S1 | [Source before the QA correction](scale3_engine_before_qa.json) |
-| Treatment map SHA-256 | `e02027d0204c607337cdeee1a69aae75265236caaf6ae23771170827bb282890` |
+| 256 package modules | `2fe318f94154604da068fafb88a483526108af6a2992cbb01dddb816388b0e77` |
+| 613 sources | `88f19f56cc0c9b5c5b2c9a5981877eb8b66c603f57d9d19890bbd4a1c863b3c4` |
+| [286 treatments](scale3_matrix_plan.json) | `ccfca077d376a9f12609e78a9976f20b6fc79425fe7d31e69aba67f0f46a4f19` |
+| [Initial requests, strata and budgets](scale3_request_lock.json) | `0c5cbe61bd6ba532a5262bff98870f5426618ff1a788b19da4c91bd60c685668` |
 
-The 586 entries cover the package and the two research script trees at registration. Analysis and accounting scripts continue to evolve. The reconstruction command below restores only the 251-module package. The two configuration probes and the two global-solver files are the four package differences at this checkpoint. The launch driver also supports a single-process entry point so a shell can launch a fresh interpreter per treatment. It never reuses analysis state across treatments. A result collector can reuse whole-project client scans within the same settled publication, source revision and tamper epoch, after the solver CPU clock stops.
+The experiment hashes sorted compact JSON. Each file entry hashes the literal file bytes. A fresh Python 3.12 interpreter checks the locked files and the finite treatment map on every run. B supplies only structural query descriptions to later schedules. Values, hints, proof ownership and client verdicts are recomputed. Each library build uses its own production-only sources, B and statement identifiers.
 
-## Mechanics and controls
+## Evidence conditions
 
-| Mechanism | Native check or measurement | Evidence |
-|---|---|---|
-| Package binding | Restrict the package lookup to indexed initializer exports. Check declarations, input freshness, writes and receiver resolution. Keep source, MRO and immutable-map caches local to their session. | Furl, 161 retained allocation proofs, 155.834 seconds in the solver, 171.085 through graph and type export. The prior package treatment took 1,136.507 CPU seconds through export. The new treatment also changes the slice cap and query distribution. |
-| Local work | Use the same B query universe for each arm at one project and source mode. Filter oversize roots first, take a stable prefix, then record the realized slices. Stage only additive deltas on a common publication. Release them and settle before a dependent read or destructive redirect. | On the Furl preflight, 1,426 eligible plus 2,904 oversized. All 200 scheduled queries were visited, with 193 truncated slices and 76 state watchdogs. A visit need not finish its slice. |
-| Two-hop receiver | Resolve the base and an initialized member or independently verified descriptor, then require a compatible native method binding at the physical call. Preserve open alternatives. Withdraw stale certificates and downstream uses. | Count current owners, confirmed native uses, published client links, and joint observed pairs separately. A retained allocation is insufficient for credit. |
-| Source coordinates | Descend into comprehension and generator child scopes only for a unique eligible statement. | [DiskCache](scale3_alignment.json) improves from 99/103 to 103/103 physical matches. All 99 previous matches survive. |
-| Signature decoding | Resolve an exact unique non-truncated signature only within the actual displayed menu. Keep the native admission gate. | The [74 stored micro answers](scale3_alignment.json) reproduce 14 unique normalizations and 60 unchanged responses. There are no new provider charges for replay. |
-| Library exposure | Public methods and rendering or truth protocols can receive external inputs. External callers are open. | [Six synthetic programs](scale3_negative_controls.json) test missing entries, reads, escapes and decoys. Four of seven surface functions lose an erroneous unreachable verdict. Neither policy certifies any of four truly dead nested functions. This limits the evidence for useful negative results. |
+* **Decorator returns.** The prior regression involved two uses of one argument-preserving decorator. Pooled returns entered a different outer wrapper. The corrected transfer verifies the raw operand against the compiler slot and an untampered identity return. Later layers retain their own semantics. A two-hop decorated target additionally requires a signed, live chain of exact decorator applications. A replacement wrapper or unsupported effect cannot discharge that proof.
+* **External roots.** Convention mode exposes exports, public APIs, protocols and escaped or dynamically discoverable bindings. Inclusive client evaluation opens all addressable named functions. Native library solves use the convention surface. Both post-solve evaluations classify the same graph. Negative coverage and false silences are scored separately per policy. A caller can independently request inclusive native roots through `include_private_library_callers`.
+* **Value escape.** Nested declarations alone provide no escape evidence. A use, alias, protocol, decorator, or open access can still defeat a negative verdict. Module names, resolved imports and lexical bindings constrain read hazards. Evidence at a sibling file's unrelated local variable cannot determine a module-level function's verdict.
+* **Property calls.** One exact constructor witness or a bounded set of live constructor alternatives is required. A conditional field store is insufficient. For an explicit conditional expression the proof covers every live leaf, with at most four receivers. All resolved implementations must bind this call. Receiver-specific MRO and write checks run for each implementation. Unknown, wildcard and same-family writes can block admission. A directed answer must cover the verified implementation set. The native transfer adds positive facts with dependencies. A proof visit, a surviving write, a closed singleton and a witnessed exported pair are four different observations.
+* **Scan.** Only the six registered comparisons enable exhaustive property enumeration. They keep the matched L roster and its other contract inputs. P0 and −V retain deterministic Stage 1. NoV disables both stages. A shared result from deterministic analysis cannot be credited as incremental semantic evidence.
+* **CPU.** Record process time for contract generation and checking, its property subset, commit work, propagation, the complete solver and export. Invocation counters include revisits across phases. Preserve shape failures, attempted, refused and admitted checks, distinct visited sites and surviving proof owners separately. Cache repeated client input scans only after timed graph and type extraction in a single unchanged publication. Always rerun root-specific classification.
 
-## Regression investigation
+## Replay
 
-The initial full run produced 5,528 passes, two optional-input skips and four failures. Three failures concerned stale verification coverage. The authority inventory now has 41 fields. New probes independently measure exposed library scopes, an actual positive batch release, rejection of oversize root queries and the callee set at a decorated call. The dense star-import test counts visits at the extracted alias resolver and requires a positive count below its polynomial bound.
-
-The fourth failure was a genuine extra exact target. Two applications of the same argument-preserving decorator pooled their return values. That polluted the input to a distinct outer wrapper. The correction checks the raw operand of the first application against the compiler's private slot and requires a unique, untampered identity return before filtering. It does not assume that later layers return the original function. Separate tests exercise replacement decorators in both orders, ordinary transfers, refinement and the fixpoint plan. This QA observation came from the existing unit suite, outside the 18 reserved inference transcripts.
-
-A fresh full run passed 5,544 tests in 991.55 seconds. Two optional adapter checks skipped because the independent PASS inputs were absent from the isolated checkout. A small complexity refactor extracted the identity lookup without changing its predicate. The final 562 focused checks, including the original regressions, golden probes and algebraic laws, passed. The boundary audit passed across 624 files.
-
-## Reproduce
-
-Run from the branch root with Python 3.12. The source replay needs no model credentials or benchmark checkout. The optional extraction target must be a fresh path.
+Run from a clean tree with assertions enabled. These public checks require neither model credentials nor project checkout data.
 
 ```sh
 python -m scripts.v31.s3_freeze
-python -m scripts.v31.s3_freeze --extract /tmp/pyxis-s1-solver
-python -m scripts.v31.s3_alignment
+python -m scripts.v31.s3_commitments
 python -m scripts.v31.s3_negative
+python -m scripts.v31.s3_micro_gate
+python -m scripts.v31.cost_audit
+python scripts/lint_tcb_boundary.py
 bash scripts/replay_v3_1.sh
 ```
 
-For a fresh analysis, put the extracted package first on the import path and use the registered [treatments](scale3_matrix_plan.json) with the source and observer protocols. The full release separates the compact public measurement receipts from masked trees, private model responses, caches and secrets. Re-executing analysis requires prepared sources and the corresponding decisions.
+The optional command `python -m scripts.v31.s3_freeze --extract NEW_DIRECTORY` exports the verified 256 modules. Rebuilding treatments requires the masked sources, staging inventories and applicable signed decisions. Public replay checks the released commitments and measurements. Private prompts, responses, SQLite journals and keys are excluded.

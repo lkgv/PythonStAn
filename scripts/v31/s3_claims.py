@@ -5,6 +5,7 @@ import ast
 from dataclasses import asdict
 from collections import Counter
 
+from pythonstan.frontend.semantic_index_v31 import dotted
 from pythonstan.tcb_core.options import ContractKind as K
 from pythonstan.untrusted_llm.fixpoint_prompts import clip, compact, take
 from scripts.v31.fp_obligations import ScopeBook, Task
@@ -20,6 +21,44 @@ INSTRUCTION = (
     "value, open mutation, custom lookup, or unresolved alternatives. Return only "
     '{"members":["fully.qualified.method"]} or {"members":[]} if uncertain.'
 )
+
+
+PANEL_INSTRUCTION = (
+    "ClaimIR PropertyInvocation. Trace the receiver through initialization, any inherited "
+    "method, property or cached_property and all writes. Return the complete set of one "
+    "to four concrete declarations implementing the final method, never a getter. Check "
+    "C3 order, overrides and argument binding. An ordinary decorator must return its "
+    "function argument unchanged on every normal exit. Abstain on missing alternatives, "
+    "opaque decorators, open mutation or insufficient receiver evidence. Return only "
+    '{"members":["fully.qualified.method"]} or {"members":[]} if uncertain.'
+)
+
+
+def preserves(lens, fn):
+    # Request screening only. The native gate independently checks IR and live applications.
+    for expr in fn.node.decorator_list:
+        target = lens.resolve(fn.module, dotted(expr), lens.defs)
+        if not target or not isinstance(expr, (ast.Name, ast.Attribute)):
+            return False
+        obj = lens.defs[target].node
+        if not isinstance(obj, ast.FunctionDef) or obj.decorator_list:
+            return False
+        if not _preserved_argument(obj):
+            return False
+    return True
+
+
+def _preserved_argument(obj):
+    args = obj.args
+    first = (*args.posonlyargs, *args.args)
+    if len(first) != 1 or any((args.kwonlyargs, args.vararg, args.kwarg, args.defaults)):
+        return False
+    name = first[0].arg
+    returned = [n.value for n in ast.walk(obj) if isinstance(n, ast.Return)]
+    if not returned or any(not isinstance(v, ast.Name) or v.id != name for v in returned):
+        return False
+    return not any(isinstance(n, ast.Name) and n.id == name and isinstance(n.ctx, ast.Store)
+                   for n in ast.walk(obj))
 
 
 def family(lens, owner):
@@ -63,44 +102,46 @@ def access(lens, site):
     return task, sorted(attrs), reads, writers, targets
 
 
-def candidates(d):
+def candidates(d, *, panel=True):
     # Admit the first unmodified bound formal only, as required by the native bridge.
     for site in d.prod.calls.values():
         if not composite(site) or not site.host.owner or site.host.name in d.prod.ambiguous:
             continue
         node = site.host.node
         args = (*node.args.posonlyargs, *node.args.args)
-        if not args or node.decorator_list or args[0].arg != site.node.func.value.value.id:
+        if not args or args[0].arg != site.node.func.value.value.id:
+            continue
+        if node.decorator_list and (not panel or not preserves(d.prod, site.host)):
             continue
         proof = access(d.prod, site)
         if proof is not None:
             yield proof
 
 
-def composite_job(d, proof):
+def composite_job(d, proof, *, panel=True):
     t, attrs, reads, writers, targets = proof
     lens = d.prod
     fn = lens.defs[t.scope]
     signatures = [lens.defs[q].signature for q in sorted(targets)]
     support = [[q, region(lens.defs[q], attrs[0], 700)] for q in dict.fromkeys([*reads, *writers]) if q != t.scope]
-    payload = dict(task=INSTRUCTION, family=t.kind, scope=t.scope, span=t.subject,
+    payload = dict(task=PANEL_INSTRUCTION if panel else INSTRUCTION, family=t.kind, scope=t.scope, span=t.subject,
                    focus=t.focus, caller=region(fn, t.focus.split("(")[0], 920),
                    skeleton=take([skeleton(lens, q) for q in family(lens, fn.owner)], 1170),
                    paths=attrs[:10], definitions=take(support, 2190), methods=take(signatures, 940))
     if not payload["definitions"] or not payload["methods"]:
         return None
-    return d.book.job("contracts", payload, tokens=176)
+    return d.book.job("contracts", payload, tokens=320 if panel else 176)
 
 
 def questions(d, include_other=True):
     if include_other:
-        for t in ScopeBook(d.prod).tasks():
+        for t in ScopeBook(d.prod).tasks(panel=True):
             yield t, job(d, t)
     keys = set()
-    proofs = sorted(candidates(d), key=lambda x: (-x[0].priority, x[0].key))
+    proofs = sorted(candidates(d, panel=include_other), key=lambda x: (-x[0].priority, x[0].key))
     for candidate in proofs:
         t = candidate[0]
-        if req := composite_job(d, candidate):
+        if req := composite_job(d, candidate, panel=include_other):
             assert t.key not in keys
             keys.add(t.key)
             yield t, req

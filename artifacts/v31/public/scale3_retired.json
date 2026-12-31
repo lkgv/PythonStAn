@@ -1,0 +1,31 @@
+{
+  "attempts": 1046,
+  "cache_hits": 2356480,
+  "disposition": "retired",
+  "estimated": 131948490,
+  "files": 440,
+  "ids": [
+    2654,
+    3699
+  ],
+  "inputs": 3106787,
+  "outputs": 20555,
+  "prompt_ledger": "6767b6b11212ec5ceccfb1c3d5993b4b39ef95f3c1f69d8698b999100e29079b",
+  "public_commit": "18f3a3c32a044a06d98a6fae7d68e7481f7adae3",
+  "quarantine": "c3384b8b0608c660a9200e501765428f0f2ff7f585b9c5083febfd096aa3ece1",
+  "s1": [
+    31,
+    "5af26fb2662d4d80b10a154db89beb4c75a278a437d292a84d76dde8bb83d264"
+  ],
+  "s1_proof": [
+    28,
+    "dbb58b5961a233de0967d8c49482e4f75d5bce89d27d7d216bd1346534e8c6d5"
+  ],
+  "s1_scores": [
+    28,
+    "da3a5503e921848d2f9cfec8d10340c7de53aec7ab5e9f1943f7b5191df17ec6"
+  ],
+  "status": "ok",
+  "uid": 6,
+  "upper": 263896980
+}

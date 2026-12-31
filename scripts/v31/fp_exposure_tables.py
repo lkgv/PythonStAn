@@ -5,14 +5,15 @@ import csv
 import io
 import json
 import sys
+from types import MappingProxyType
 
 from scripts.v31.fp_dev_receipts import PUBLIC
 from scripts.v31.fp_matrix import MAIN
 from scripts.v31.fp_transfer_panels import ARMS, compare, validate
 from scripts.v31.native import NAMES, write
 
-FIRST = {15: MAIN, 17: ARMS, 28: ARMS, 41: ARMS}
-NAMESPACES = {x: ("external_"+x, "external_"+x) for x in ("reference", "native")}
+FIRST = MappingProxyType({15: MAIN, 17: ARMS, 28: ARMS, 41: ARMS})
+NAMESPACES = MappingProxyType({x: ("external_"+x, "external_"+x) for x in ("reference", "native")})
 COMP = (("reference", "native"),)
 
 

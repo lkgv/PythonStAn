@@ -271,6 +271,7 @@ class PointerAnalysisOptions:
     batch_additive_backfills: bool = False
     enforce_slice_bounds: bool = False
     separate_decorator_returns: bool = False
+    include_private_library_callers: bool = False
 
     def __post_init__(self) -> None:
         validate_pointer_options(self)
@@ -331,6 +332,7 @@ def validate_pointer_options(opts: PointerAnalysisOptions) -> None:
     _require_type("expand_starred_generators", opts.expand_starred_generators, bool)
     _require_type("literal_methodcaller", opts.literal_methodcaller, bool)
     _require_type("external_library_callers", opts.external_library_callers, bool)
+    _require_type("include_private_library_callers", opts.include_private_library_callers, bool)
     _require_type("batch_additive_backfills", opts.batch_additive_backfills, bool)
     _require_type("enforce_slice_bounds", opts.enforce_slice_bounds, bool)
     _require_type("separate_decorator_returns", opts.separate_decorator_returns, bool)

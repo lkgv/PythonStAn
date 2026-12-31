@@ -25,7 +25,39 @@ def _suffix(ctx, u, expr, watch):
     return result if type(result) is str else None
 
 
+def _local_key(ctx, u, key, st):
+    if not isinstance(key, ast.Name):
+        return key
+    if key.id in (u.free_vars | u.cell_vars) or key.id not in u.local_vars:
+        return None
+    if ctx.single(u, key.id, st.stmt_id) is None:
+        return None
+    owner = ck.source(ctx, u)
+    for stmt in getattr(owner, "body", ()):
+        if not isinstance(stmt, (ast.Assign, ast.AnnAssign)):
+            continue
+        targets = stmt.targets if isinstance(stmt, ast.Assign) else [stmt.target]
+        if len(targets) == 1 and isinstance(targets[0], ast.Name) and targets[0].id == key.id:
+            if (stmt.end_lineno, stmt.end_col_offset) <= (key.lineno, key.col_offset):
+                return stmt.value
+    return None
+
+
+def _composed(ctx, u, key, pattern, watch):
+    if not isinstance(key.left, ast.Constant) or not isinstance(key.right, (ast.Name, ast.Constant)):
+        return None
+    suffix = _suffix(ctx, u, key.right, watch)
+    if isinstance(key.op, ast.Add) and key.left.value == pattern:
+        # Refuse arbitrary reflected __radd__. A string prefix alone cannot establish its result.
+        return None if suffix is None else (pattern + suffix, False)
+    if isinstance(key.op, ast.Mod) and key.left.value == pattern + "%s":
+        return ("", False) if suffix is None else (pattern + suffix, False)
+    return None
+
+
 def _label(ctx, u, key, pattern, watch):
+    if isinstance(key, ast.BinOp):
+        return _composed(ctx, u, key, pattern, watch)
     match key:
         case ast.Constant(value=str(value)) if value == pattern:
             return (value, True)
@@ -121,7 +153,10 @@ def _lookup(ctx, u, node, query):
     st = ck.canonical(ctx, u, node, "getattr", watch)
     if st is None or len(node.args) not in (2, 3) or len(node.args) != len(st.pos_args):
         return None
-    label = _label(ctx, u, node.args[1], query.subject, watch)
+    key = _local_key(ctx, u, node.args[1], st)
+    label = _label(ctx, u, key, query.subject, watch)
+    if label and key is not node.args[1] and label[1]:
+        return None
     if label is None:
         return None
     return _resolve(ctx, u, st, query, label, watch)

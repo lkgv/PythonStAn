@@ -78,6 +78,7 @@ def unit(base, uid, prior):
                   maximum=max(x[1] for x in values), maximum_payload=max(x[2] for x in values),
                   samples=labels, requests=len(jobs), reserve=plan["reserve"])
     reused = sum(r["request"] in prior for r in plan["rows"])
+    assert not reused, "Staged jobs intersect the prior campaign"
     use(base / f"plans/screen-{uid}.json", result)
     print(uid, len(jobs), len(prefix), result["maximum"], "prior", reused, flush=True)
 

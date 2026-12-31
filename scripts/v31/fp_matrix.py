@@ -98,7 +98,7 @@ def calculate(root, uid, arm, config, *, roots=None, project=None):
     assert arm in MAIN + SENSITIVITY
     cfg, seed, advisor, meta = config
     assert cfg.enable_local_refine == cfg.enable_smt == cfg.enable_backfill == (arm != "B")
-    assert cfg.max_refinement_queries == (0 if arm == "B" else LIMIT)
+    assert cfg.max_refinement_queries == (0 if arm == "B" else meta.get("refinement_cap", LIMIT))
     start = process_time_ns()
     clock = perf_counter()
     with domain(merged=arm in COLLAPSED) as treatment:

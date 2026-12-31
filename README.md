@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Scale-3 · S2R restart
+
+The [amended preflight](artifacts/v31/public/SCALE3_S2R_PREFLIGHT.md) covers **286 solves, 5,967 initial DeepSeek Flash operations and nine development inputs**. The branch uses one corrected solver. Nested-dead controls recover 4 of 4 in ordinary and library evaluations. [Earlier pilot activity](artifacts/v31/public/scale3_retired.json) is segregated and billed. All 48 blind projects remain reserved.
+
 ## Scale-3 · Solver and reference checkpoint
 
 [Engineering checks](artifacts/v31/public/SCALE3_ENGINE.md) and [the dual-observer census](artifacts/v31/public/SCALE3_CENSUS.md) cover three pinned repositories with 140,154 input lines. The two CPython observers agreed on 5,112 passing tests. The production reference has 5,301 caller–callee pairs, 5,105 call-expression witnesses and 17,714 type coordinates. The [registration](artifacts/v31/public/SCALE3_REGISTRATION.md) reserves the other 48 projects.

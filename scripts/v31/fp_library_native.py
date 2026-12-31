@@ -53,11 +53,24 @@ def _audit_callers(s, candidates, selected, audit, enabled, merged):
         audit["split"] += sid in s._frames.scopes
         audit["separate_input"] += sid in s._frames.external
         audit["mixed"] += sid in s._frames.active and sid in s._frames.clean
-        if enabled:
+        if enabled and sid in selected:
             assert sid in s._caller_closure._escaped and not s.is_all_callers_closed(sid)
         if unit.param_sig is None:
             continue
-        _audit_slots(s, unit, sid, audit, merged, enabled)
+        _audit_slots(s, unit, sid, audit, merged, enabled and sid in selected)
+
+
+def _surfaces(s):
+    candidates = addressable(s._scopes, True)
+    selected = s.open_library_scopes
+    enabled = s._options.external_library_callers
+    assert selected <= candidates
+    if not enabled or s._options.include_private_library_callers:
+        assert selected == (candidates if enabled else frozenset())
+    for sid in candidates - selected if enabled else ():
+        name = s._scopes[sid].qualname.rsplit(".", 1)[-1]
+        assert name.startswith("_") and not (name.startswith("__") and name.endswith("__"))
+    return candidates, selected, enabled
 
 
 def observe(out, edges, *, merged=False):
@@ -65,10 +78,7 @@ def observe(out, edges, *, merged=False):
     publication = s.settled_publication()
     assert publication is not None
     result = project(out, edges)
-    candidates = addressable(s._scopes, True)
-    selected = s.open_library_scopes
-    enabled = s._options.external_library_callers
-    assert selected == (candidates if enabled else frozenset())
+    candidates, selected, enabled = _surfaces(s)
     required = selected & s._frames.scopes
     if merged:
         assert not s._frames.external and not s._frames.active
@@ -77,6 +87,8 @@ def observe(out, edges, *, merged=False):
         assert s._frames.external == required
         assert required <= s._frames.active
     audit = Counter()
+    if enabled:
+        audit["private_omitted"] = len(candidates - selected)
     _audit_callers(s, candidates, selected, audit, enabled, merged)
     types = assess_library_types(out)
     audit["coordinates"] = len(types.external)

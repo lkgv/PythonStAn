@@ -83,7 +83,7 @@ def _inside(ctx, owner, order, prop, kind):
 
 def witness(ctx, unit, producer, watch, directed):
     """A class label is never a receiver. Validate both live constructor invocations."""
-    owner = cb._self(ctx, unit, producer.base_var)
+    owner = cb._self(ctx, unit, producer.base_var, watch)
     order = mro.order(ctx, owner, watch)
     field, kind = _chain(ctx, order, producer.attr_name)
     integrity.unique_store(ctx, field)

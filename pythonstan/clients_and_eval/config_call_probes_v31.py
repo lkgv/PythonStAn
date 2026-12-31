@@ -4,6 +4,8 @@ from __future__ import annotations
 from functools import partial
 from typing import TYPE_CHECKING
 
+from pythonstan.tcb_core.options import PointerAnalysisOptions
+
 if TYPE_CHECKING:
     from pythonstan.tcb_core.orchestrator import SessionOutput
 
@@ -91,6 +93,11 @@ def native_probes(probe):
     )
     yield probe(
         "external_library_callers", _EXPOSE, (False, True), _exposed, ((), ("sample.relay",)),
+    )
+    yield probe(
+        "include_private_library_callers", "def _unused(x): return x\n", (False, True),
+        _exposed, ((), ("sample._unused",)),
+        settings=PointerAnalysisOptions(external_library_callers=True),
     )
     yield probe(
         "batch_additive_backfills", _ADDITIONS, (False, True), _rounds,

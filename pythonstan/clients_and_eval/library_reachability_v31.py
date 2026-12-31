@@ -71,7 +71,18 @@ def library_views(
         return classify_three_valued_reachability(output, inputs, baseline | extra, frozenset())[1]
 
     normal = classify(frozenset())
-    convention = retreat(normal, classify(public))
+    solver = getattr(output, "pt_solver", None)
+    if getattr(solver, "open_library_scopes", ()):
+        # A broad native run can still project both input assumptions on exactly
+        # this graph. The native transfer and settled reachability do not change.
+        selected = getattr(solver, "library_convention", solver.open_library_scopes)
+        public = frozenset(canonical_call_pair("", solver._scopes[sid].qualname)[1] for sid in selected)
+        assert public <= named
+        convention = classify_three_valued_reachability(
+            output, inputs, baseline, frozenset(), external=public
+        )[1]
+    else:
+        convention = retreat(normal, classify(public))
     # Keep every earlier withdrawal even if a larger root set changes provider behavior.
     inclusive = retreat(convention, classify(named))
     return dict(closed=normal, convention=convention, inclusive=inclusive), dict(

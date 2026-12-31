@@ -178,6 +178,7 @@ def test_pointer_default_schema() -> None:
         "batch_additive_backfills": False,
         "enforce_slice_bounds": False,
         "external_library_callers": False,
+        "include_private_library_callers": False,
         "separate_decorator_returns": False,
     }
     validate_pointer_options(_POINTER)

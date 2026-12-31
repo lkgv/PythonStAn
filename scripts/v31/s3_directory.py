@@ -45,7 +45,7 @@ def blind(base, uid):
     data = d.snapshot()
     summary = _summary(d, edges, usable)
     print(uid, "inventory", dict(summary), flush=True)
-    tasks = [asdict(t) for t in ScopeBook(d.prod).tasks()]
+    tasks = [asdict(t) for t in ScopeBook(d.prod).tasks(panel=True)]
     full = Lens(inputs(base, uid), non_test=False)
     for t in d.open.values():
         other = full.calls.get(t.key)

@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import csv
 from fractions import Fraction
+from types import MappingProxyType
 import sys
 
 from scripts.v31.fp_body_tables import emit
 from scripts.v31.native_report import PUB
 
-TARGETS = {"native": Fraction(962, 1000), "events": Fraction(99, 100), "bodies": Fraction(99, 100)}
+TARGETS = MappingProxyType({"native": Fraction(962, 1000), "events": Fraction(99, 100), "bodies": Fraction(99, 100)})
 
 
 def read(kind):

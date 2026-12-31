@@ -16,9 +16,16 @@ from scripts.v31.s3_directory import get
 from scripts.v31.s3_sources import PANEL
 
 
+def registered(job):
+    """Prevent an S1 response from satisfying an amended PANEL request."""
+    return dict(job, label=job["label"] + ".s2r")
+
+
 def stage(base, uid, d):
     records, jobs = [], {}
     for row, job in stream(d, uid in PANEL):
+        if uid in PANEL:
+            job = registered(job)
         key = rid(job)
         assert key not in jobs and row.keys().isdisjoint({"request", "label"})
         jobs[key] = job

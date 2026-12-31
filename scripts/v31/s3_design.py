@@ -23,22 +23,30 @@ def matrix():
         if uid in PANEL or uid == 46:
             yield uid, "full", "Shared", 200
         if uid in PANEL:
-            for cap in CAPS[:-1]:
-                for label in SCHEDULERS:
-                    yield uid, "full", label, cap
-            yield uid, "full", "Uniform", 200
+            for mode in ("full", "library"):
+                yield uid, mode, "Scan", 200
+                for cap in CAPS:
+                    for label in SCHEDULERS:
+                        if cap != 200 or label == "Uniform":
+                            yield uid, mode, label, cap
 
 
 def hashes():
     files = [*sorted((ROOT / "pythonstan").rglob("*.py")),
              *sorted((ROOT / "scripts/v31").glob("*.py")),
              *sorted((ROOT / "scripts/v3").glob("*.py"))]
-    return {str(p.relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in files}
+    # Transport packaging and two unregistered historical studies are outside S2R.
+    auxiliary = {"download.py", "package.py", "fp_package_evidence.py", "fp_property_evidence.py"}
+    return {str(p.relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in files
+            if p.parent != ROOT / "scripts/v31" or p.name not in auxiliary}
 
 
 def manifest():
     rows = list(matrix())
-    assert len(rows) == len(set(rows)) == 223
+    assert len(rows) == len(set(rows)) == 286
+    assert sum(label == "Scan" for _, _, label, _ in rows) == 6
+    assert all(cap == 200 for _, _, label, cap in rows if label not in SCHEDULERS)
+    assert sum(k != 200 or a == "Uniform" for uid, m, a, k in rows if m == "library") == 48
     return {":".join(map(str, item)): item for item in rows}
 
 
@@ -68,12 +76,7 @@ def execute(base, tag, names):
     assert prior == hashes() and digest(plan) == digest(json.loads((base / tag / "matrix.json").read_bytes()))
     for name in names:
         assert prior == hashes()
-        if name.endswith(":Scan:200"):
-            uid, mode, label, cap = name.split(":")
-            item = int(uid), mode, label, int(cap)
-            assert item[0] in DEV + PANEL and mode in ("full", "library")
-        else:
-            item = plan[name]
+        item = plan[name]
         if validate_file(base, tag, item):
             print("verified", name, flush=True)
             continue

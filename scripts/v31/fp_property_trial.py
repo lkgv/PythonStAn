@@ -44,8 +44,9 @@ def phase(s):
     records = []
     for cid, owner in s.contracts.owned.items():
         w = owner.write
-        if w.family.endswith("PropertyInvocation"):
-            link, = w.uses
+        if not w.family.endswith(("PropertyInvocation", "FieldInvocation", "CachedInvocation")):
+            continue
+        for link in w.uses:
             assert not owner.removed and not w.narrow and not w.use_only
             assert w.inputs_current(s) and all(not v.v_heur for _, v in w.inputs)
             atom = s._intern.get_atom(link.target)

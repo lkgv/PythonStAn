@@ -611,3 +611,13 @@ S2,DynMicro-160,L locked,programs,160,bodies whole F1 percent,99.3007,artifacts/
 S2,DynMicro-160,L decoder,programs,160,native whole F1 percent,96.20758,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit
 S2,DynMicro-160,L decoder,programs,160,events whole F1 percent,99.10979,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit
 S2,DynMicro-160,L decoder,programs,160,bodies whole F1 percent,99.80119,artifacts/v31/public/body_micro_acceptance.csv,M85 frozen gate audit
+S2R,Dev-9,all,registered solves,286,builds,18,artifacts/v31/public/scale3_matrix_plan.json,145 full and 141 library
+S2R,Scale-3,Scan,solves,6,incremental operations,0,artifacts/v31/public/scale3_matrix_plan.json,K=200 offline
+S2R,Scale-3,Uniform/-A/L,scheduler points,108,maximum K,512,artifacts/v31/public/scale3_matrix_plan.json,12 points reuse main cells
+S2R,Dev-9,deepseek-flash,initial operations,5967,reserve USD,32.623215300,artifacts/v31/public/scale3_request_lock.json,47 batches excluding follow-ups
+S2R,supervisor,retired,attempts,1046,peak USD,0.263896980,artifacts/v31/public/scale3_retired.json,IDs 2654 through 3699
+S2R,Synthetic,ordinary,dead helpers,4,certified unreachable,4,artifacts/v31/public/scale3_negative_controls.json,read and escape retained
+S2R,Synthetic,library inclusive,dead helpers,4,certified unreachable,4,artifacts/v31/public/scale3_negative_controls.json,read and escape retained
+S2R,Synthetic,library convention,dead helpers,4,certified unreachable,4,artifacts/v31/public/scale3_negative_controls.json,private decoy retained
+S2R,Scale-3,preflight,seed offers per build,3937,missing physical statement,20,artifacts/v31/public/scale3_preflight.json,all occur inside generator expressions
+S2R,Dev-9,QA,boundary files,634,failures,0,artifacts/v31/public/scale3_preflight.json,post-QA corrected solver

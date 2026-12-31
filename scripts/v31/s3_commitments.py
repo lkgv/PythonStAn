@@ -1,7 +1,8 @@
-"""Publish hashes, families, budget bounds and the deterministic sample before inference."""
+"""S2R commitments. Superseded requests are billed but never in the replacement sample."""
 from __future__ import annotations
 
 from collections import Counter
+import csv
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -68,16 +69,41 @@ def check_batches(r, uid, requests):
 
 def check(payload):
     manifest = json.loads((PUB / "scale3_matrix_plan.json").read_bytes())
-    assert len(manifest) == 223 and payload["matrix"] == digest(manifest)
-    assert len(payload["solver"]) == 64
+    assert len(manifest) == 286 and payload["matrix"] == digest(manifest)
+    assert payload["matrix"] == "ccfca077d376a9f12609e78a9976f20b6fc79425fe7d31e69aba67f0f46a4f19"
+    assert payload["campaign"] == "S2R"
+    assert payload["solver"] == digest(json.loads((PUB / "scale3_source_manifest.json").read_bytes()))
+    assert payload["retired"] == digest(json.loads((PUB / "scale3_retired.json").read_bytes()))
+    _requests(payload)
+
+
+def _quarantine(jobs, keys):
+    # Validate against the published pre-amendment prefix, even after the new run.
+    ledger = PUB.parents[1] / "api_cost_ledger.csv"
+    with ledger.open(newline="") as stream:
+        _, *rows = csv.DictReader(stream)
+    old = {r["request_sha256"] for r in rows[:3699]}
+    assert len(old) == 3699 and old.isdisjoint(keys)
+    assert digest(jobs[3:]) == "266ccd284c714947ba5fd19c1d86ac3d979f350b01a4abc2c4abe8e3b3fcfb48"
+    evidence = json.loads((PUB / "scale3_retired.json").read_bytes())
+    assert evidence["ids"] == [2654, 3699] and evidence["upper"] == 263896980
+    assert evidence["s1"][0] == 31 and evidence["s1_scores"][0] == 28
+
+
+def _requests(payload):
     jobs = payload["projects"]
     assert tuple(r["uid"] for r in jobs) == PROJECTS
     for r in jobs:
         verify(r)
     keys = [x[0] for r in jobs for x in r["rows"]]
     reserve = sum(r["reserve"] for r in jobs)
-    assert len(keys) == len(set(keys)) == 5703
-    assert reserve == 30956997600 <= 50_000_000_000
+    assert len(keys) == len(set(keys)) == 5967
+    _quarantine(jobs, keys)
+    assert [j["requests"] for j in jobs] == [1788, 1100, 2913, 4, 78, 30, 9, 43, 2]
+    assert sum(len(j["batches"]) for j in jobs) == 47
+    assert reserve == 32623215300 and reserve + 263896980 < 50_000_000_000
+    assert all(0 <= k <= 48 for p in jobs[:3] for key, k in p["counts"].items()
+               if bucket(key) == "other")
     print("request lock", len(keys), reserve, digest(payload), flush=True)
 
 
@@ -86,12 +112,14 @@ def main():
         raise SystemExit("Replay with no arguments or supply STAGING before inference")
     if len(sys.argv) == 2:
         base = Path(sys.argv[1])
-        s = base / "s1"
-        data = dict(projects=[snapshot(base, uid) for uid in PROJECTS],
+        s = base / "s2r"
+        retired = json.loads((PUB / "scale3_retired.json").read_bytes())
+        data = dict(campaign="S2R", retired=digest(retired),
+                    projects=[snapshot(base, uid) for uid in PROJECTS],
                     solver=digest(json.loads((s / "source.json").read_bytes())),
                     matrix=digest(json.loads((s / "matrix.json").read_bytes())))
         check(data)
-        if not LOCK.exists():
+        if not LOCK.exists() or "campaign" not in json.loads(LOCK.read_bytes()):
             LOCK.write_text(json.dumps(data, sort_keys=True, separators=(",", ":")) + "\n")
         assert json.loads(LOCK.read_bytes()) == data
     check(json.loads(LOCK.read_bytes()))

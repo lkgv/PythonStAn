@@ -45,7 +45,7 @@ from pythonstan.tcb_core.gates.seed_admission_v31 import apply_proposals
 from pythonstan.tcb_core.gates.fixpoint_v31 import AdmittedContracts
 from pythonstan.tcb_core.local_refine.transfer_stdlib_protocols import make_loop_step_replayer
 from pythonstan.tcb_core.gates.inductive_proof_gate import InductiveProofGate
-from pythonstan.tcb_core.global_base import fast_path as routing, incremental_solver
+from pythonstan.tcb_core.global_base import fast_path as routing, incremental_solver, library_surface_v31
 from pythonstan.tcb_core.global_base.constraint_builder import ConservativeConstraintBuilder
 from pythonstan.tcb_core.lattice import intern_table as ids, product_lattice as lattice
 from pythonstan.tcb_core.local_refine import (
@@ -167,6 +167,8 @@ class AnalysisSession:
         self.pt_solver = incremental_solver.IncrementalPointsToSolver(
             intern, self.norm, self.sym_index, self.tamper_indexer, options=pointer_opts
         )
+        if isinstance(module_trees, transfer_engine.FrontendModuleSources):
+            library_surface_v31.install(self.pt_solver, module_trees)
         self.owned_redirects: _Redirects = {}
         self.contract_snapshot: SourceSnapshot | None = None
 

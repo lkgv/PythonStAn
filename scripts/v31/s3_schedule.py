@@ -18,7 +18,7 @@ from scripts.v31.fp_domain import digest
 
 STMT_LIMIT = 128
 FUNCS = 2
-CAPS = (16, 32, 64, 128, 200)
+CAPS = (16, 32, 64, 128, 200, 512)
 ADMITTED = (ids.SlotKind.PRODUCER_ANCHOR, ids.SlotKind.CALL_TARGET_ANCHOR, ids.SlotKind.VAR)
 
 

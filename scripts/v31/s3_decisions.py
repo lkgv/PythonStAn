@@ -35,8 +35,8 @@ def lookup_requests(d, plan, raw):
         if not ask or not valid_lookup(ask["lookup"]):
             continue
         t = d.open[row["site"]]
-        assert key == fp_prepare.rid(d.seed_job(t))
-        job = d.follow_up(t, ask["lookup"])
+        assert key == fp_prepare.rid(s3_plan.registered(d.seed_job(t)))
+        job = s3_plan.registered(d.follow_up(t, ask["lookup"]))
         yield job, dict(parent=key, request=fp_prepare.rid(job), ticket=t.ident,
                         query_hash=digest(compact(ask["lookup"])), budget=fp_prepare.validate(job))
 
@@ -71,14 +71,14 @@ def vote(d, row, jobs, raw, follow):
     if "site" not in row:
         return dict(**fp_decisions.decide(d, row, env, {}, {}), **details)
     t = d.open[row["site"]]
-    assert key == fp_prepare.rid(d.seed_job(t))
+    assert key == fp_prepare.rid(s3_plan.registered(d.seed_job(t)))
     job = jobs[key]
     if page := follow.get(key):
         request = decode(env, ["lookup"])["lookup"]
         assert page["ticket"] == t.ident and digest(compact(request)) == page["query_hash"]
         key = page["request"]
         env, job = raw[key], jobs[key]
-        assert key == fp_prepare.rid(d.follow_up(t, request))
+        assert key == fp_prepare.rid(s3_plan.registered(d.follow_up(t, request)))
         details.update(follow=key, lookup=request[0], follow_sha256=digest(env["content"]),
                        follow_status=env["status"])
     assert env["request_sha256"] == key

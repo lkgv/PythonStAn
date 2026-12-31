@@ -9,7 +9,7 @@ import ast
 from dataclasses import replace
 
 from pythonstan.tcb_core import ir_nodes as ir
-from pythonstan.tcb_core.gates import checked_sites_v31 as ck, dispatch_use_v31 as use
+from pythonstan.tcb_core.gates import checked_sites_v31 as ck, dispatch_use_v31 as use, property_method_v31
 from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
 from pythonstan.tcb_core.gates.value_origins_v31 import unshared
 from pythonstan.tcb_core.lattice import intern_table as ids
@@ -48,9 +48,12 @@ def _origin(ctx, ident, watch):
     return u, constructor, cls.qualname
 
 
-def _self(ctx, u, name):
+def _self(ctx, u, name, watch=None):
     node = ck.source(ctx, u)
-    require(isinstance(node, ast.FunctionDef) and not node.decorator_list)
+    require(isinstance(node, ast.FunctionDef))
+    if node.decorator_list:
+        require(watch is not None)
+        property_method_v31.identity(ctx, u, watch)
     args = (*node.args.posonlyargs, *node.args.args)
     require(args and name == args[0].arg and not ctx.writers.get((u.scope_id, name)))
     require(name not in u.cell_vars and name not in u.free_vars)

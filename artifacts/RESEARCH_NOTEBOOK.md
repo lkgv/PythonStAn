@@ -577,3 +577,7 @@ Recovered the three primary checkouts on their pinned commits. The replacement C
 ## 2026-12-31 · S2 micro acceptance and large-project calibration
 
 The user confirmed 96.2% native and 99% event thresholds. [The M85 gate passes](v31/public/DYNMICRO_ACCEPTANCE.md). Freeze micro-tuning. Preserve the 223 registered treatments. Pair separate open-world library boundary changes against the matching baseline. Keep proposals, cap and deployment assumptions visible. Meter any exhaustive contrast separately with its candidate count, failed checks and incremental CPU time. Keep 48 projects sealed pending the joint criteria.
+
+## 2026-12-31 · S2R restart
+
+The [S2R amendment](v31/public/SCALE3_S2R_PREFLIGHT.md) retires the earlier pilot after 1,046 Supervisor requests and 31 completed static solves, 28 already scored. Preserve the charge, prior exposure and retirement hashes. Rebuild the matrix with six deterministic enumeration comparisons and a six-point scheduler sweep in both builds. The 286 configurations and 5,967 screened initial requests use one solver. Preserve the Dev-6 prefix and all 48 blind projects. The declared 18 transcripts remain fixed by digest. The locked micro gate still passes.

@@ -12,9 +12,10 @@ import sys
 import time
 
 from pythonstan.tcb_core.orchestrator import DemandDrivenOrchestrator
+from pythonstan.tcb_core.options import ContractKind
 from scripts.v31 import fp_policy
 from scripts.v31.fp_domain import digest
-from scripts.v31.fp_joint_config import trace
+from scripts.v31.fp_joint_config import trace, METERS, CLOCKS
 from scripts.v31.fp_matrix import COLLAPSED, MAIN, calculate, controls
 from scripts.v31.fp_pairs import check
 from scripts.v31.input_audit import files
@@ -51,6 +52,13 @@ def guided(base, uid, arm, label, root, mode):
     plan = replace(cfg.pointer.fixpoint, stage_one=enabled, independent_stages=True,
                    package_classes=enabled, decorated_seeds=True,
                    enumerate_property_calls=label == "Scan")
+    if label == "Scan":
+        # Exact pairing to L except for candidate generation at the property gate.
+        # Retain the same seed roster, roles and unrelated contract directions.
+        key = ContractKind.PROPERTY
+        plan = replace(plan, queries=tuple(q for q in plan.queries if q.kind is not key))
+        rest = [q for q in meta["queries"] if q[1] != key.value]
+        meta.update(offered_queries_sha256=meta["queries_sha256"], queries=rest, queries_sha256=digest(rest))
     if label == "Uniform":
         cfg = replace(cfg, ai=controls("U")[0].ai)
         plan = replace(plan, roles=())
@@ -73,11 +81,27 @@ def config(base, uid, label, root, mode):
                 separate_decorator_returns=True, literal_methodcaller=True,
                 expand_starred_generators=True, batch_additive_backfills=True, enforce_slice_bounds=True)
     cfg = replace(cfg, pointer=p, max_slice_stmts=STMT_LIMIT, max_slice_funcs=FUNCS)
-    meta.update(label=label, mode=mode, policy=arm, slice_limit=[FUNCS, STMT_LIMIT])
+    scan = bool(p.fixpoint and p.fixpoint.enumerate_property_calls)
+    assert scan == (label == "Scan")
+    meta.update(label=label, mode=mode, policy=arm, slice_limit=[FUNCS, STMT_LIMIT],
+                exhaustive_property=scan)
     return cfg, seed, advisor, meta
 
 
+def _accounting(row):
+    for k in METERS + CLOCKS:
+        assert row[k] >= 0 and row[k] == sum(phase[k] for phase in row["phases"])
+    assert row["property_candidates_attempted"] == (
+        row["property_candidates_refused"] + row["property_candidates_admitted"])
+    assert row["property_cpu_ns"] <= row["contracts_cpu_ns"] <= row["solver_cpu_ns"]
+    if row["label"] in ("-V", "P0", "Scan", "NoV"):
+        assert not row["property_directed_attempts"]
+    if row["label"] == "Scan":
+        assert row["uid"] in PANEL and row["k"] == 200 and row["property_cpu_ns"]
+
+
 def validate(row):
+    _accounting(row)
     if row["label"] == "NoV":
         assert not row["stage_one"] and not row["dispatch"]["owned"] and not row["queries"]
         assert not row["phases"] or not any(p["property"]["owners"] for p in row["phases"])
@@ -110,7 +134,8 @@ def solver_clock():
 
 def run(base, tag, uid, mode, label, k):
     output = filename(base, tag, mode, uid, label, k)
-    assert not output.exists() and (k == 200 or label in SCHEDULERS)
+    from scripts.v31.s3_design import manifest
+    assert f"{uid}:{mode}:{label}:{k}" in manifest() and not output.exists()
     start = time.process_time_ns()
     root = inputs(base, uid, mode)
     chosen = config(base, uid, label, root, mode)
@@ -121,11 +146,14 @@ def run(base, tag, uid, mode, label, k):
         assert baseline["source_sha256"] == digest(files(root))
         roles = chosen[2].roles if chosen[2] else {}
         schedule = Schedule(baseline["projection"]["universe"], k, roles)
+        cfg, seed, advisor, meta = chosen
+        chosen = replace(cfg, max_refinement_queries=k), seed, advisor, dict(meta, refinement_cap=k)
     obs = partial(measure, merged=arm in COLLAPSED, baseline=arm == "B")
     phases = []
     print("begin", uid, mode, label, k, flush=True)
     with solver_clock() as clock, trace(phases), (schedule.bind() if schedule else nullcontext()):
         row = calculate(root, uid, arm, chosen, project=obs)
+    row.update({key: sum(p[key] for p in phases) for key in METERS + CLOCKS})
     solver_cpu_ns, = clock
     assert 0 < solver_cpu_ns <= row["cpu_ns"]
     row.update(phases=phases, solver_cpu_ns=solver_cpu_ns, k=k, schedule=schedule.receipt(row) if schedule else None,

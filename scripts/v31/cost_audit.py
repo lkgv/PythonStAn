@@ -138,6 +138,23 @@ def verify_batches(records):
     return len(consumed)
 
 
+def retired(rows):
+    """The interrupted provisional run has signed SQLite responses and no active batches."""
+    data = json.loads((PUB / "scale3_retired.json").read_bytes())
+    first, last = data["ids"]
+    assert (first, last) == (START_ID+1, 3699)
+    subset = rows[first-1:last]
+    assert len(subset) == data["attempts"] == 1046
+    masked = [(int(r["attempt"]), r["request_sha256"], r["status"],
+               int(D*Decimal(r["peak_usd"])), int(D*Decimal(r["estimated_usd"])),
+               int(r["input_tokens"]), int(r["cache_hit_tokens"]), int(r["completion_tokens"]))
+              for r in subset]
+    assert sha256(canonical(masked).encode()).hexdigest() == data["prompt_ledger"]
+    assert sum(x[3] for x in masked) == data["upper"]
+    assert sum(x[4] for x in masked) == data["estimated"]
+    return {r["request_sha256"] for r in subset}
+
+
 def verify_private(rows):
     source = PRIVATE / "responses.sqlite3"
     start = sha256(source.read_bytes()).digest()
@@ -148,13 +165,15 @@ def verify_private(rows):
     con.close()
     records = {r["req"]: verify_reply(row, r) for row, r in zip(rows, db, strict=True)}
     assert len(records) == len(rows)
-    n = verify_batches(records)
+    inactive = retired(rows)
+    n = verify_batches({k: v for k, v in records.items() if k not in inactive})
     assert sha256(source.read_bytes()).digest() == start
     return dict(
         integrity="ok",
         cache_hits=len(records),
         identical_batch_replies=n,
-        smoke_replies=len(records) - n,
+        smoke_replies=len(records) - n - len(inactive),
+        quarantined_replies=len(inactive),
         unchanged_database=True,
         requests_digest=fingerprint([r["request_sha256"] for r in rows]),
         ledger_sha256=sha256(LEDGER.read_bytes()).hexdigest(),
@@ -173,7 +192,9 @@ def run(private):
     evidence = json.loads(PROOF.read_text())
     assert evidence["ledger_sha256"] == sha256(LEDGER.read_bytes()).hexdigest()
     assert evidence["requests_digest"] == fingerprint([r["request_sha256"] for r in rows])
-    assert evidence["cache_hits"] == len(rows) == evidence["identical_batch_replies"] + 1
+    assert evidence["smoke_replies"] == 1 and evidence["quarantined_replies"] == len(retired(rows))
+    assert evidence["cache_hits"] == len(rows) == (
+        evidence["identical_batch_replies"] + evidence["quarantined_replies"] + 1)
     print(table[-1])
     print("Verified SQLite cache and batch files" if private else "Verified public accounting")
 

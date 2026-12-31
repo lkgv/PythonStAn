@@ -34,6 +34,7 @@ INSTRUCTIONS = MappingProxyType({
     ),
 })
 LIMITS = MappingProxyType({K.ENVELOPE: 12, K.NORMAL: 10, K.MAP: 10, K.FIELD: 10, K.PREFIX: 10})
+PANEL_LIMITS = MappingProxyType({kind: 48 for kind in LIMITS})
 SENTINEL = (
     "Cross-function OnNormalReturn. The producer may return one of its formal "
     "arguments unchanged on a miss. Follow this actual caller, omitted Boolean "
@@ -138,5 +139,7 @@ def answer(t, envelope):
     except (TypeError, ValueError):
         return None, "schema"
     if (task is K.ENVELOPE and len(q.members) > 5) or (task is K.NORMAL and len(q.members) != 1):
+        return None, "cardinality"
+    if task is K.PROPERTY and len(q.members) > 4:
         return None, "cardinality"
     return q, "request"

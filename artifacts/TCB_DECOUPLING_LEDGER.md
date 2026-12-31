@@ -399,3 +399,7 @@ The bounded receiver interpreter checks a closed execution and uses an independe
 ## 2026-12-31 · Scale-3 source and observations
 
 The original S1 engine remains recoverable by digest. Cache revisions track source, class order and settled publication. Additive batches require a stable revision, closed positive inputs, release before dependent changes and settlement afterwards. Private decorator stages use the first actual operand and retain subsequent replacements. QA found one extra target in a two-application wrapper. Compare its correction separately from the S1 matrix. Check all 41 options with real differential probes. See [source identity and checks](v31/public/SCALE3_ENGINE.md).
+
+## 2026-12-31 · S2R restart
+
+The S2R verifier checks the same 256 modules for every treatment. Negative reachability now inspects actual reads, lexical owners and resolved aliases. Library surfaces protect protocols, public bindings, exported names and reflection. A positive two-hop transfer must check the complete bounded receiver envelope, live identity decorations, family writes and arity. Fresh call support requires a physical dispatch and current dependencies. Membership guesses and role priorities have no proof authority. All phases distinguish candidate rejection, admission, surviving proof and solver CPU. [Conditions and checks](v31/public/SCALE3_ENGINE.md).

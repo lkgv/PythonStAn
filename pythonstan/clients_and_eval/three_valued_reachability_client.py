@@ -69,7 +69,7 @@ def _record_fdef_signals(sc: ir.IRScopeUnit, st: ir.IRFuncDef, units: Mapping[in
     if (child := units.get(int(st.child_scope_id))) is not None:
         fq, short = _canon(child.qualname), st.target_var; local_defs[short] = fq
         if st.decorator_vars or (short.startswith("__") and short.endswith("__")) or short.startswith(_HOOK_PREFIXES): sig5.add(fq)
-        if st.decorator_vars or sc.kind is ir.ScopeKind.FUNCTION: escaped.add(fq)
+        if st.decorator_vars: escaped.add(fq)
 def _record_cdef_5sig(st: ir.IRClassDef, units: Mapping[int, ir.IRScopeUnit], sig5: set[str]) -> None:
     if st.metaclass_var and (c_sc := units.get(int(st.child_scope_id))) is not None: sig5.update(_canon(units[int(cs.child_scope_id)].qualname) for cs in c_sc.stmts if isinstance(cs, ir.IRFuncDef) and int(cs.child_scope_id) in units)
 def _is_closed_ref(calls: cgc._Calls, sid: int) -> bool: return (ref := calls.output.call_target_refinements.get(sid)) is not None and bool(ref.v_exact) and ref.is_closed_exact()
@@ -256,16 +256,17 @@ def _compute_verdicts(universe: frozenset[str], reached: frozenset[str], epairs:
         for fn in cand_set:
             if fn not in may and _fn_in_open_step(fn, st, frozenset(may), facts): may.add(fn); may.update(facts.cls_companions.get(fn, ())); changed = True
     return {fn: _verdict_of(fn, reached, may) for fn in sorted(universe)}
-def _withhold_library(output, negatives, reached, epairs, facts, reasons):
+def _withhold_library(output, negatives, reached, epairs, facts, reasons, external):
     # Run the may analysis again. Its enlarged positive set is not a proved root set.
-    if not negatives or not (additional := external_callers(output) - reached):
+    sources = external_callers(output) if external is None else external
+    if not negatives or not (additional := sources - reached):
         return
     possible = compute_transitive_reachable(reached | additional, epairs, facts.cls_companions, facts.structural_edges)
     wider = _compute_verdicts(negatives, possible, epairs, facts)
     for fn in sorted(negatives):
         if wider[fn] is not ReachabilityVerdict.CERTIFIED_UNREACHABLE:
             reasons.setdefault(fn, "external library caller" if fn in additional else "possible library consequence")
-def classify_three_valued_reachability(output: SessionOutput, edges: Iterable[NormalizedCallEdge], entry_roots: frozenset[str], executed_funcs: frozenset[str], *, eval_universe: frozenset[str] | None = None, tool_label: str = "PythonStAn-3Val", verify_negatives: bool = True, withdrawn: dict[str, str] | None = None) -> tuple[ReachabilityEvalReport, Mapping[str, ReachabilityVerdict]]:
+def classify_three_valued_reachability(output: SessionOutput, edges: Iterable[NormalizedCallEdge], entry_roots: frozenset[str], executed_funcs: frozenset[str], *, eval_universe: frozenset[str] | None = None, tool_label: str = "PythonStAn-3Val", verify_negatives: bool = True, withdrawn: dict[str, str] | None = None, external: frozenset[str] | None = None) -> tuple[ReachabilityEvalReport, Mapping[str, ReachabilityVerdict]]:
     """Classify every target function into REACHABLE, CERTIFIED_UNREACHABLE, or OPEN_GUARDED_UNKNOWN."""
     facts, epairs = _extract_project_facts(output, eval_only_lib=(eval_universe is None)), [canonical_call_pair(e.caller_scope, e.callee_qualname) for e in edges]
     universe = eval_universe if eval_universe is not None else facts.eval_funcs
@@ -274,7 +275,7 @@ def classify_three_valued_reachability(output: SessionOutput, edges: Iterable[No
     if verify_negatives:
         negatives = frozenset(k for k,v in verdicts.items() if v is ReachabilityVerdict.CERTIFIED_UNREACHABLE)
         reasons = uncertain_targets(output,facts,epairs,negatives)
-        _withhold_library(output, negatives, reached, epairs, facts, reasons)
+        _withhold_library(output, negatives, reached, epairs, facts, reasons, external)
         if withdrawn is not None: withdrawn.update(reasons)
         for fn in reasons: verdicts[fn] = ReachabilityVerdict.OPEN_GUARDED_UNKNOWN
     return _summarize_verdicts(tool_label, universe, executed_funcs & universe, verdicts), verdicts

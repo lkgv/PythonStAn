@@ -29,10 +29,10 @@ obj = choose(True)
 """
 
 
-def evaluate(folder, local, stmts):
+def evaluate(folder, local, stmts, limit=200):
     return core.DemandDrivenOrchestrator().run_project(
         str(folder), enable_local_refine=local, enable_backfill=local, enable_smt=local,
-        max_refinement_queries=200 if local else 0,
+        max_refinement_queries=limit if local else 0,
         pointer_opts=PointerAnalysisOptions(enforce_slice_bounds=True, batch_additive_backfills=True),
         max_slice_funcs=2, max_slice_stmts=stmts, refinement_cpu_ms=5000 if local else None)
 
@@ -56,13 +56,14 @@ def test_rejected_slices_cannot_write_or_enter_interpreter(tmp_path):
     assert bounded.pt_solver.call_edges() == plain.pt_solver.call_edges()
 
 
-def test_stable_rebinding_runs_real_query(tmp_path):
+@pytest.mark.parametrize("cap", [16, 200, 512])
+def test_stable_rebinding_runs_real_query(tmp_path, cap):
     (tmp_path / "example.py").write_text(SOURCE)
     roster = universe(evaluate(tmp_path, False, 128).pt_solver)
     assert roster["available"]
-    new = Schedule(roster, 16)
+    new = Schedule(roster, cap)
     with new.bind():
-        result = evaluate(tmp_path, True, 128)
+        result = evaluate(tmp_path, True, 128, cap)
     assert result.pt_solver.settled_publication() and new.interpreted
     assert set(new.planned) == set(new.visits)
     assert universe(evaluate(tmp_path, False, 128).pt_solver) == roster
@@ -70,7 +71,7 @@ def test_stable_rebinding_runs_real_query(tmp_path):
 
 @pytest.mark.parametrize("roles", [{}, {"m.x": "sink", "m.y": "builder", "m.z": "router"}])
 def test_fixed_cap_prefix_and_role_order(roles):
-    rows = [[n, n, ("m.x", "m.y", "m.z")[n % 3]] for n in range(300)]
+    rows = [[n, n, ("m.x", "m.y", "m.z")[n % 3]] for n in range(max(CAPS) + 100)]
     panel = dict(items=rows, ordered=digest(rows))
     previous = []
     for k in CAPS:

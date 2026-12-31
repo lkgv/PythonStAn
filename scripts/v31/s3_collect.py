@@ -77,11 +77,7 @@ def batch(base, tag, name):
     plans = manifest()
     prior = json.loads((base / tag / "source.json").read_bytes())
     assert prior == hashes() and digest(plans) == digest(json.loads((base / tag / "matrix.json").read_bytes()))
-    if name.endswith(":Scan:200"):
-        item = plans[name.replace(":Scan:", ":L:")]
-        item = item[0], item[1], "Scan", item[3]
-    else:
-        item = plans[name]
+    item = plans[name]
     collect(base, tag, item)
 
 

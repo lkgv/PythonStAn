@@ -39,7 +39,7 @@ def example(root, body=SOURCE, plan=FixpointPlan(), enabled=True,
             discovery=EntryPointDiscoveryMode.FRAMEWORK_AWARE_ROOTS):
     (root / "example.py").write_text(dedent(body))
     opts = PointerAnalysisOptions(fixpoint=plan, entry_point_discovery=discovery,
-                                  external_library_callers=enabled)
+                                  external_library_callers=enabled, include_private_library_callers=True)
     out = DemandDrivenOrchestrator().run_project(
         str(root), pointer_opts=opts, enable_local_refine=False
     )

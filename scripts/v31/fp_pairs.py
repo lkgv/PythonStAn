@@ -14,10 +14,12 @@ def check(row):
     assert exp["merged"] == (arm in COLLAPSED)
     assert exp["merged"] != row["verify_negatives"]
     assert row["settled"] and not row["exhausted"]
-    assert row["max_queries"] == (0 if arm == "B" else LIMIT)
+    cap = row.get("refinement_cap", LIMIT)
+    assert cap == row.get("k", LIMIT)
+    assert row["max_queries"] == (0 if arm == "B" else cap)
     budget = row["local_budget"]
     if budget:
-        assert budget["scheduled"] == budget["visited"] + budget["deferred"] <= LIMIT
+        assert budget["scheduled"] == budget["visited"] + budget["deferred"] <= cap
         assert len(budget["deferred_stmt"]) == budget["deferred"]
         assert budget["cpu_limit_ms"] == BUDGET and arm != "B"
     if arm in ("B", "U"):
