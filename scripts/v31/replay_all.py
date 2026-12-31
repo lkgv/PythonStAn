@@ -72,6 +72,7 @@ CHECKS = (
     "replay_property",
     "replay_recursive",
     "replay_runtime",
+    "replay_loop",
 )
 
 

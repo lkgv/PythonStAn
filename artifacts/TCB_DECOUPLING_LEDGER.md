@@ -181,3 +181,7 @@ The conditional view reads a settled publication and emits only heuristic altern
 ## Milestone 35 · Which Python frames account for the five remaining misses?
 
 Only the optional observation commands execute the bundled public examples. The default offline path checks stored evidence, normalized paths, per-case inputs and source digests. Sidecars and frames remain evaluation data. The solver, static client and dynamic scoring rules stay unchanged. Matching two CPython versions and the supplied finite triggers establishes reproducibility for these runs. It provides no all-version or all-input guarantee.
+
+## Milestone 36 · Account for scheduled bodies without erasing their direct callers
+
+Only the optional client looks at source and existing pairs. It preserves the original graph and returns proposed ancestors separately. No transfer changes the trusted code, a settled graph, the evaluator or any certificate. Local bindings and incomplete scheduling semantics limit coverage. Conditional edges can still be absent at runtime. Direct calls and task owners are distinct evidence and cannot safely be interchanged for a negative decision.

@@ -400,3 +400,7 @@ runtime_repeat,DynMicro-160,CPython 3.12.14 and 3.13.5,normalized pair,504,cross
 runtime_drift,DynMicro-160,CPython 3.12.14 and 3.13.5,runtime variable,1801,different label sets,3,artifacts/v31/public/cpython_profiles_changes.csv,0 of the 791 sidecar sites
 runtime_callers,DynMicro-160,connected,missing pair,5,external frames between endpoints,5,artifacts/v31/public/cpython_profiles_residuals.csv,unchanged M33 predictions
 runtime_callers,DynMicro-160,connected,extra pair,8,callee present with another caller,7,artifacts/v31/public/cpython_profiles_residuals.csv,one remaining generator without a frame
+loop_owners,DynMicro-160,static connected,whole pair,504,discovered,504,artifacts/v31/public/loop_events.csv,"8 unmatched pairs, 0 missing, known cases"
+loop_owners,DynMicro-160,DeepSeek deliberate connected,whole pair,504,discovered,504,artifacts/v31/public/loop_events.csv,"8 unmatched pairs, 0 missing, known cases"
+loop_probes,70 synthetic examples,native,observed outer helper,58,hits,36,artifacts/v31/public/loop_events_summary.csv,"35 patterns in two import styles, per runtime"
+loop_probes,70 synthetic examples,broad,observed outer helper,58,hits,40,artifacts/v31/public/loop_events_summary.csv,"all helper links available to coordinator, per runtime"

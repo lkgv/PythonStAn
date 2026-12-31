@@ -2,6 +2,49 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 36 · Account for scheduled bodies without erasing their direct callers
+
+**The optional event-loop view recovers all five whole-graph misses in the connected projection.** It adds two task owners, a gathered coroutine, a done callback and a possible async-generator shutdown visit. Each event cites a direct `asyncio.run` caller, an async coordinator and a target, with a source position in both callers. Both legs must already exist in the supplied graph. The added link means the outer frame may be an ancestor when the target runs. It gives no authority to delete a call, narrow a type or rule out a path.
+
+| DynMicro arm | Target F1 | Whole TP / FP / FN | Whole F1 before → after |
+|---|---:|---:|---:|
+| Native | 96.00% | 489 / 8 / 15 | 97.19% → 97.70% |
+| Connected static | 100.00% | 504 / 8 / 0 | 98.71% → 99.21% |
+| Deliberate DeepSeek | 100.00% | 504 / 8 / 0 | 98.71% → 99.21% |
+| Connected deliberate DeepSeek | 100.00% | 504 / 8 / 0 | 98.71% → 99.21% |
+| Connected plain DeepSeek | 99.45% | 504 / 10 / 0 | 98.52% → 99.02% |
+
+We designed this transfer after inspecting the M35 callers. Only four cases changed, and all five arms gained exactly the same five pairs. The original targets and static tie remain. No production improvement follows from these results.
+
+### A separate check on 35 programs with two import spellings
+
+We sealed both input graphs and the predictions before executing the 70 new examples. Two independent local graph builds agreed. CPython 3.12.14 and 3.13.5 agreed on every return and pair set. The two spellings are paired tests of import resolution. The table counts each fixture and helper once per interpreter.
+
+| Root-to-helper view | Observed | Recovered | Extra | Missing |
+|---|---:|---:|---:|---:|
+| Direct graph only | 58 | 0 | 0 | 58 |
+| Event view on the native graph | 58 | 36 (62.07%) | 0 | 22 |
+| Event view with all helper links supplied to the coordinator | 58 | 40 (68.97%) | 0 | 18 |
+
+The broader input recovers four generator-comprehension cases. The 18 remaining misses span nine patterns including local aliases, a previously constructed coroutine, conditional execution, another scheduling API and generators with multiple references or resumptions. Ten observations include both the coordinator and outer caller for the same target. Dropping a scheduling link merely because its outer caller was seen would lose information.
+
+Use `loop_events(sources, pairs)` from [the optional client](pythonstan/clients_and_eval/asyncio_events_v31.py) with a mapping of module names to source text and normalized caller–callee pairs. The immutable result exposes `original`, `events`, `added` and `pairs`. [Study plan](artifacts/v31/public/scheduler_design.md) · [DynMicro](artifacts/v31/public/loop_events.csv) · [Event positions](artifacts/v31/public/loop_events_detail.csv) · [Every probe](artifacts/v31/public/loop_events_tests.csv).
+
+`python -m scripts.v31.replay_loop` recomputes the transfer and checks stored outcomes without executing a target. For an optional fresh measurement in a disposable account with the dependencies installed, run the commands below from the checkout. Only the two `loop_observe` calls execute the fixed synthetic programs.
+
+```bash
+out=$(mktemp -d)
+python -m scripts.v31.loop_native record "$out/native-1.json"
+python -m scripts.v31.loop_native record "$out/native-2.json"
+python -m scripts.v31.loop_forecast record "$out"
+for py in python3.12 python3.13; do
+  env -i PATH=/usr/bin:/bin PYTHONPATH="$PWD" LC_ALL=C.UTF-8 \
+    PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 \
+    "$(command -v "$py")" -B -m scripts.v31.loop_observe record "$out"
+done
+python -m scripts.v31.replay_loop "$out"
+```
+
 ## Milestone 35 · Which Python frames account for the five remaining misses?
 
 **All five missing whole-graph edges pass through the event loop.** We ran the bundled public synthetic cases twice each on CPython 3.12.14 and 3.13.5. The two snapshots within each interpreter matched byte for byte. All 161 trigger result hashes and all 504 normalized caller–callee pairs agreed across interpreters. Every required label at 791 sidecar coordinates appeared on both versions.
