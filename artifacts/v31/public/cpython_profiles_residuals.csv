@@ -1,0 +1,14 @@
+case,kind,caller,callee,relation,matching_visits,observed_callers,external_depths
+d2_13_operator_or_pipe_combinator,extra,pipes.PipeStep.__call__,main.double_val,different caller,1,pipes.PipeStep.__or__,0
+d2_13_operator_or_pipe_combinator,extra,pipes.PipeStep.__call__,pipes.commit_ledger,different caller,1,pipes.PipeStep.__or__,0
+d3_14_dataclass_post_init_wiring,extra,drivers.TransportConfig,drivers.TransportConfig.__post_init__,different caller,1,main.entry,1
+d5_05_contextvar_scoped_set_get_reset,missing,main.entry,main.verify_in_task,definition line,1,main.entry,6
+d5_05_contextvar_scoped_set_get_reset,extra,main.handle_req,main.verify_in_task,different caller,1,main.entry,6
+d5_11_asyncio_gather_comprehension_fanout,missing,main.entry,probes.run_probe,definition line,2,main.entry,6
+d5_11_asyncio_gather_comprehension_fanout,extra,main.fanout,probes.run_probe,different caller,2,main.entry,6
+d5_14_async_gen_pipeline_anext_transform,missing,main.entry,rows.row_stream,later line,1,main.entry,8
+d5_15_task_add_done_callback_partial,missing,main.entry,exporters.on_done,definition line,1,main.entry,6
+d5_15_task_add_done_callback_partial,missing,main.entry,main.job,definition line,1,main.entry,6
+d5_15_task_add_done_callback_partial,extra,main.run_with_cb,exporters.on_done,different caller,1,main.entry,6
+d5_15_task_add_done_callback_partial,extra,main.run_with_cb,main.job,different caller,1,main.entry,6
+d5_20_unconsumed_generator_and_post_raise_prune,extra,main.entry,pruning.lazy_stream,no observed callee,0,,

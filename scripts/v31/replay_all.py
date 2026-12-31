@@ -71,6 +71,7 @@ CHECKS = (
     "descriptor_trials",
     "replay_property",
     "replay_recursive",
+    "replay_runtime",
 )
 
 

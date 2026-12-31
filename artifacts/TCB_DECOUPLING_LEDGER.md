@@ -177,3 +177,7 @@ Descriptor specialization is opt-in and entry-specific. The earlier base interpr
 ## Milestone 34 · Recover property reads that depend on a spurious recursive call
 
 The conditional view reads a settled publication and emits only heuristic alternatives. Directly observing a pair does not prove its receiver, target expression, class identity or descriptor behavior. The view supplies no facts to the solver and cannot close an input, infer an entry point or justify a negative. All 24 recursive comparisons report zero observed false silences, normal-exit flags or closed-type violations. These are finite checks. No trusted implementation changed.
+
+## Milestone 35 · Which Python frames account for the five remaining misses?
+
+Only the optional observation commands execute the bundled public examples. The default offline path checks stored evidence, normalized paths, per-case inputs and source digests. Sidecars and frames remain evaluation data. The solver, static client and dynamic scoring rules stay unchanged. Matching two CPython versions and the supplied finite triggers establishes reproducibility for these runs. It provides no all-version or all-input guarantee.

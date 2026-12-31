@@ -2,6 +2,43 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 35 · Which Python frames account for the five remaining misses?
+
+**All five missing whole-graph edges pass through the event loop.** We ran the bundled public synthetic cases twice each on CPython 3.12.14 and 3.13.5. The two snapshots within each interpreter matched byte for byte. All 161 trigger result hashes and all 504 normalized caller–callee pairs agreed across interpreters. Every required label at 791 sidecar coordinates appeared on both versions.
+
+| Whole-graph discrepancy | Cases | Observation on both runtimes |
+|---|---|---|
+| 4 missing, 4 extra | D5 05, 11, 15 | Six external frames separate `main.entry` from the task, probe or callback. The graph attributes each callee to its scheduling function. |
+| 1 missing | D5 14 | The consumer directly enters `row_stream` on line 9. A second visit at line 11 has eight intervening frames and maps to `main.entry`. |
+| 2 extra | D2 13 | The normalized caller for the two callbacks is the enclosing `__or__` of a lambda. The graph also includes `__call__`. |
+| 1 extra | D3 14 | The generated dataclass initializer is outside the case files. The profiler reaches `__post_init__` from `main.entry`. |
+| 1 extra | D5 20 | Creating the generator never enters the body of `lazy_stream`. |
+
+The original whole-graph score stays at **499 true positives, 8 extras and 5 misses**. Reassigning callers from the profiler would leak evaluation evidence into predictions. The public [residuals](artifacts/v31/public/cpython_profiles_residuals.csv) and [45 frame visits](artifacts/v31/public/cpython_profiles_frames.csv) let readers inspect those differences.
+
+**Three of 1,801 recorded type coordinates changed.** D3 05, 10 and 16 iterate over a class namespace in a metaclass. The final value of the local `v` changes from a user function to the tuple at `__static_attributes__` on 3.13. The additional observer checked object identity and the final key where bound. All three [changes](artifacts/v31/public/cpython_profiles_changes.csv) fall outside the sidecar requirements.
+
+### Checking the runtime evidence
+
+`python -m scripts.v31.replay_runtime` checks the bundled snapshots and source digests offline. It never runs target programs. For fresh observation, use a clean disposable environment with the two named CPython builds and project dependencies installed. From the repository root, the following optional commands execute the bundled synthetic cases. They require a new output directory.
+
+```bash
+out=$(mktemp -d)
+observe() {
+  env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 PYTHONPATH="$PWD" \
+    PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 \
+    "$(command -v "$1")" -B -m "scripts.v31.$2" record "$3"
+}
+for py in python3.12 python3.13; do
+  observe "$py" profile_snapshot "$out/one"
+  observe "$py" profile_snapshot "$out/two"
+done
+for py in python3.12 python3.13; do
+  observe "$py" profile_context "$out"
+done
+python -m scripts.v31.replay_runtime "$out"
+```
+
 ## Milestone 34 · Recover property reads that depend on a spurious recursive call
 
 **A correct proposal can lower a pair score.** At three `asdict` calls in Furl the static ranker chose the enclosing method. DeepSeek selected the respective Path, Query and Fragment methods. We crossed these three choices on two fixed backgrounds. Removing the last self-call removed nine observed getter pairs in each of the six transitions. In every case the solver gained the correct raw dispatch. The graph lost between five and eight observed production pairs overall.

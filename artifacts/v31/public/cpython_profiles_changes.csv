@@ -1,0 +1,4 @@
+case,module,function,variable,in_sidecar,iteration,prior_key,prior_type,later_key,later_type
+d3_05_metaclass_new_method_rewiring,schema_meta,RuleMeta.__new__,v,0,items,rule_decoy,builtins.function,__static_attributes__,builtins.tuple
+d3_10_declarative_field_extraction_meta,forms,FormMeta.__new__,v,0,items,clean,builtins.function,__static_attributes__,builtins.tuple
+d3_16_method_tag_decorator_meta_scan,rpc_scan,ServiceMeta.__new__,v,0,values,internal_decoy,builtins.function,__static_attributes__,builtins.tuple

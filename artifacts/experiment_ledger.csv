@@ -396,3 +396,7 @@ getter_view,Dev-6 stripped,S2.O2,production_pairs,1412,net_observed_advantage,45
 getter_view,Dev-6 stripped,S2.O2,production_pairs,1412,unwitnessed_export_change,-62,artifacts/v31/public/getter_view_pairs.csv,equal_client
 recursive_seed,Furl,S2 O2,final_switches,6,lost_getter_pairs_per_switch,9,artifacts/v31/public/recursive_seed_cells.csv,unmodified_projection
 recursive_seed,Furl,S2 O2,final_switches,6,conditional_gain_per_switch,1,artifacts/v31/public/recursive_seed_effects.csv,conditional_projection
+runtime_repeat,DynMicro-160,CPython 3.12.14 and 3.13.5,normalized pair,504,cross-version matches,504,artifacts/v31/public/cpython_profiles.csv,two fresh runs per interpreter
+runtime_drift,DynMicro-160,CPython 3.12.14 and 3.13.5,runtime variable,1801,different label sets,3,artifacts/v31/public/cpython_profiles_changes.csv,0 of the 791 sidecar sites
+runtime_callers,DynMicro-160,connected,missing pair,5,external frames between endpoints,5,artifacts/v31/public/cpython_profiles_residuals.csv,unchanged M33 predictions
+runtime_callers,DynMicro-160,connected,extra pair,8,callee present with another caller,7,artifacts/v31/public/cpython_profiles_residuals.csv,one remaining generator without a frame
