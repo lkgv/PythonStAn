@@ -267,3 +267,7 @@ The trusted gate rebuilds the source index from the compilation. It refuses inco
 ## Milestone 54 · Prove bounded reflective dispatch and preserve independent positive support
 
 The native solver never promotes an operand based on frame support. Heuristic-only dispatch remains conditional. DRed clears support. Reflective proposals carry qualified names only. The gate checks the receiver atom, actual builtin, declaration identity, search order and known writes. A guessed subset is refused. An additive effect cannot suppress an unknown alternative. No changes to the golden probes.
+
+## Milestone 55 · Check fresh initialization, explicit registration and strong reads
+
+The verifier checks object identity at an actual constructor site, source-level writes, ordinary methods, unambiguous fields, positional argument correspondence, bounded initializer depth and absence of an intervening escape. A role or contract only schedules the check. For a method-internal dispatch the checker may add positive support for a specific receiver without closing unrelated callers. No assumption of global heap uniqueness is made.

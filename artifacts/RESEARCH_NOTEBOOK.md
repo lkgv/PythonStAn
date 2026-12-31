@@ -435,3 +435,7 @@ Charter M43 and M44. Stage 1 is deterministic. A shape claim can ask for a proof
 ## 2026-12-31 · M54 Prove bounded reflective dispatch and preserve independent positive support
 
 The original one-bit prototype demoted even independent globals at an exact call with open data. The new support bit records why the speculative frame is active. It does not add a third return frame. Tests combine both entry kinds in both source orders and delete the sole exact route. The prefix suite checks literals, static and unknown suffixes, a derived-class override, omitted members, shadowing and explicit monkey patches. The focused snapshot ran 576 tests.
+
+## 2026-12-31 · M55 Check fresh initialization, explicit registration and strong reads
+
+Charter M43 and M44. Both an initializer calling a helper and a separate registration call are supported. All operands come from the current source and solver. Tests reject mutation through an alias, a receiver escaping between initialization and the read, unexpected class construction, unknown keys, conditional updates, rebound methods and a decorated consumer. The whole heap was deliberately left weak. The gain comes from proving a specific normal read.

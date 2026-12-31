@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 55 · Check fresh initialization, explicit registration and strong reads
+
+A builder role now schedules a recency proof in addition to one-object context selection. The checker follows a fresh receiver through direct field writes and straight-line helper calls. It can prove a field or literal-key lookup in a later method. The consumer result gets its own retractable write. The shared heap keeps its full may-set.
+
+In the two-object regression, the first object was initialized with 13, overwritten with 17 and read before escape. The second was initialized with 23. Only the two individual reads closed to 17 and 23. In another test the initializer inserted one implementation and a register method inserted a second. The consumer's key selected only the second implementation. Run `python -m pytest -q tests/soundness/test_recent_objects.py` for all 24 cases.
+
 ## Milestone 54 · Prove bounded reflective dispatch and preserve independent positive support
 
 An unknown argument and a guessed target need different treatment. An independently supported entry with an open operand can still support a literal or a known global in the body. Both use the speculative return frame. A callback that arrived only as a heuristic stays heuristic even when an independently known entry shares that frame.
