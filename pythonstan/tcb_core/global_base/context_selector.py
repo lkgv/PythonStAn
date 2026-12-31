@@ -24,10 +24,18 @@ from pythonstan.tcb_core.options import (
     ContextPolicyKind,
     KeywordContextMode,
     PointerAnalysisOptions,
+    SemanticRole,
 )
 
 ContextId = NewType("ContextId", int)
 _Policy = ContextPolicyKind
+
+
+class ProvenanceContext(IntEnum):
+    """The bit identifies the incoming provenance, independently of heap sensitivity."""
+
+    CLOSED_EXACT = 0
+    SPECULATIVE_OR_OPEN = 1
 
 
 class _Dimension(IntEnum):
@@ -144,6 +152,16 @@ class ContextSelector:
         self._rules: dict[tuple[str, str], ContextPolicyKind] = {}
         self._suspending: set[ScopeId] = set()
         self._factory: dict[ScopeId, bool] = {}
+        self._roles = dict(opts.fixpoint.roles) if opts.fixpoint else {}
+
+    def role(self, unit: IRScopeUnit) -> SemanticRole | None:
+        return self._roles.get(unit.qualname, self._roles.get(unit.qualname.removeprefix("src.")))
+
+    @staticmethod
+    def provenance(caller: int, exact: bool, target_closed: bool, args_closed: bool) -> ProvenanceContext:
+        if caller or not exact or not target_closed or not args_closed:
+            return ProvenanceContext.SPECULATIVE_OR_OPEN
+        return ProvenanceContext.CLOSED_EXACT
 
     def root_context(self) -> ContextId:
         """Return the session's shared empty context."""
@@ -160,6 +178,16 @@ class ContextSelector:
         return _returned_parameter(parent), factory
 
     def _rule(self, scope: IRScopeUnit) -> ContextPolicyKind:
+        match self.role(scope):
+            case SemanticRole.BUILDER:
+                return _Policy.OBJ_1
+            case SemanticRole.ROUTER:
+                return _Policy.CALL_1
+            case SemanticRole.SINK:
+                return _Policy.INSENSITIVE
+        return self._configured_rule(scope)
+
+    def _configured_rule(self, scope: IRScopeUnit) -> ContextPolicyKind:
         key = (scope.module_qualname, scope.qualname)
         if self._opts.method_context_rules and key not in self._rules:
             exact = wildcard = None
@@ -239,6 +267,8 @@ class ContextSelector:
     ) -> ContextId:
         """Project caller history and append the selected callee's provenance."""
         policy = self._rule(callee_scope)
+        if self.role(callee_scope) is SemanticRole.SINK:
+            return self.root_context()
         if policy is _Policy.SELECTIVE_1OBJ_INIT:
             policy = self._selective(callee_scope, receiver_atom)
         current = self._intern.get_context(caller_ctx)

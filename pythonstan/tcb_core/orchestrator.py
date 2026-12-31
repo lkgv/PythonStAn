@@ -474,9 +474,7 @@ def _seed(
             continue
         slot = receipt.target_slot
         heuristic = _seed_heuristic_bits(session, atom, slot, scopes)
-        engine.add_base_fact(slot, _Val(v_heur=heuristic))
-        v_h = engine.get_slot_val(slot).v_heur
-        applied += int(any(v_h.contains(a) for a in heuristic))
+        applied += int(engine.add_open_proposal(slot, _Val(v_heur=heuristic)))
     methods.report(metrics)
     tm.emit_metric_safe(
         metrics, "Stage3_LLM", "seed_proposals", start, (("open_seed_accepted", applied),)

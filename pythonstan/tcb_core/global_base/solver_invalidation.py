@@ -166,6 +166,7 @@ def _suspend_coarse_producers(self: IncrementalPointsToSolver, anchor: SlotId) -
 
 def _rederive(self: IncrementalPointsToSolver, seeds: Sequence[SlotId]) -> None:
     self._context_returns.clear()
+    self._frames.reset()
     self._context_progress = False
     outgoing = {src: list(edges) for src, edges in self._out_edges.items()}
     for src, targets in self._dependencies.items():

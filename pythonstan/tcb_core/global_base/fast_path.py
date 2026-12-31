@@ -10,6 +10,7 @@ from math import log2
 from types import MappingProxyType
 from typing import Final
 
+from pythonstan.tcb_core.global_base.provenance_contexts import SPECULATIVE_VERSION
 from pythonstan.graph.cfg_model import ScopeId, StmtId
 from pythonstan.tcb_core import ir_nodes as ir, ir_ops as ops
 from pythonstan.tcb_core.global_base.incremental_solver import IncrementalPointsToSolver
@@ -407,6 +408,8 @@ def collect_prioritized_seed_sites(view: PointsToGraphView, intern: SessionInter
     groups: defaultdict[tuple[int, bool], list[_SeedSite]] = defaultdict(list)
     solver = view if isinstance(view, IncrementalPointsToSolver) and view._budget_exhausted else None
     for slot, desc in slots:
+        if desc.version_tag == SPECULATIVE_VERSION:
+            continue
         slot_val = solver._slot(slot) if solver is not None else view.get_slot_val(slot)
         for site, prio in _slot_seed_ranks(slot_val, desc, anchors, view, intern).items():
             groups[prio].append((slot, site, desc.key_label))

@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 51 · Quarantine conditional arguments and returns on the native worklist
+
+Pass `PointerAnalysisOptions(fixpoint=FixpointPlan())` to opt in. The worklist maintains two local frames for eligible functions, joins only active versions for public queries, and reads the caller's own result at a call site. Source-level effects and caller-closure checks remain conservative. A native open-member proposal propagates a bound representative and heuristic arguments. It cannot close a receiver or turn a conditional edge into an exact one.
+
+The paired three-call regression reproduced a string flowing into an independent integer result without splitting. With splitting, the integer was unchanged and the conditional string disappeared after certificate invalidation. The library-entry test distinguishes an independently constructed instance from the additional conditional class representative. Run `python -m pytest -q tests/soundness`. These are mechanism checks. The six-project effect is measured separately.
+
 ## Milestone 50 · Bind descriptor and protocol arguments before propagating results
 
 The fixpoint charter’s native correction uses the declaration, the decorator application and the receiver. A callable property produces separate getter and invocation edges. Static methods consume the original operands. Class methods receive the runtime class, including a derived class. Implicit containment, subscripting, missing-name access, string conversion and iteration bind their protocol arguments independently. Class-body aliases preserve the original function. Inherited protocol hooks on open allocations remain conditional.

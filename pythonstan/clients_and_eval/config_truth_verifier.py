@@ -16,7 +16,7 @@ from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal
 from pythonstan.tcb_core.orchestrator import DemandDrivenOrchestrator, SessionOutput
 
 _Setting: TypeAlias = options.PointerAnalysisOptions | options.AbstractInterpOptions
-_Choice: TypeAlias = Enum | int | bool | tuple[options.MethodContextRule, ...]
+_Choice: TypeAlias = Enum | int | bool | tuple[options.MethodContextRule, ...] | options.FixpointPlan
 _Measured: TypeAlias = tuple[object, ...] | None
 _Observe: TypeAlias = Callable[[SessionOutput], _Measured]
 _FactLabel: TypeAlias = int | str | bytes | tuple[str, str]
@@ -220,6 +220,13 @@ def _fixpoint_probes() -> tuple[OptionDifferentialProbe, ...]:
 
 
 _PROBES = (
+    OptionDifferentialProbe(
+        "fixpoint",
+        "def hub(x): return x\ndef relay(x): return hub(x)\nresult=relay(17)\nother=relay(missing)\n",
+        (options.FixpointPlan(split_provenance=False), options.FixpointPlan()),
+        partial(_module_value, "result"),
+        (_facts(True, 17), _facts(False, 17)),
+    ),
     _context_probe("context_policy", _ECHO, (_POLICY.INSENSITIVE, _POLICY.CALL_1)),
     _context_probe("method_context_rules", _ECHO, ((), (_RULE,)), settings=_NO_CONTEXT),
     _context_probe(

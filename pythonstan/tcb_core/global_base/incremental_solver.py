@@ -28,8 +28,9 @@ from pythonstan.tcb_core.global_base import (
     solver_invalidation,
     solver_worklist,
 )
-from pythonstan.tcb_core.global_base import solver_descriptors
+from pythonstan.tcb_core.global_base import normal_builtins, solver_descriptors
 from pythonstan.tcb_core.global_base.descriptor_plan import DescriptorIndex
+from pythonstan.tcb_core.global_base.provenance_contexts import ProvenanceFrames
 from pythonstan.tcb_core.global_base.call_bind_processor import (
     BindingErrorKind,
     BindingPlan,
@@ -144,6 +145,7 @@ from pythonstan.tcb_core.options import (
     ContextPolicyKind,
     MRODescriptorMode,
     PointerAnalysisOptions,
+    SemanticRole,
 )
 from pythonstan.utils.immutable_map import ImmutableMap
 
@@ -467,6 +469,13 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         self._scopes = {unit.scope_id: unit for unit in all_units}
         self._by_name = {scope.qualname: scope for scope in self._scopes.values()}
         self._descriptors = DescriptorIndex(self._scopes)
+        self._plan = self._options.fixpoint
+        self._frames = ProvenanceFrames()
+        self._stage_one = self._plan is not None and self._plan.stage_one
+        self._scalar_sites: set[StmtId] = set()
+        self._builtin_blocks = (
+            normal_builtins.blocked_names(tuple(self._scopes.values())) if self._stage_one else set()
+        )
         self._implicit_targets: set[ScopeId] = set()
         self._register_context_scopes(opts)
         self._statement_scopes = {
@@ -639,6 +648,23 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
                 self._cert_index.setdefault(cert_id, _Certificate()).facts.append(slot)
             self._join_into(slot, val)
 
+    def add_open_proposal(
+        self, slot: SlotId, hint: _Value, first_formal: SlotId | None = None
+    ) -> bool:
+        """A proposal may only attach to a live open frame of the requested site."""
+        if hint.v_exact or not hint.v_heur:
+            return False
+        destinations = (slot, self._frames.public_peer(slot))
+        placed = False
+        for dst in destinations:
+            if dst is None or not self._slot(dst).omega_open:
+                continue
+            self.add_base_fact(dst, hint)
+            placed = True
+        if placed and first_formal is not None and self._plan is None:
+            self.add_base_fact(first_formal, _Value(omega_open=hint.omega_open))
+        return placed
+
     def add_edge(
         self, src: SlotId, dst: SlotId, kind: EdgeKind, cert_id: CertId | None = None
     ) -> None:
@@ -681,6 +707,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             elif item.kind not in {ConstraintKind.COPY, ConstraintKind.BASE_FACT}:
                 self._install_dynamic_constraint(item)
         self._index_declared_calls()
+        self._frames.install(self)
 
     def _index_declared_calls(self) -> None:
         if self._source_class_calls and self._entry_calls_by_callee:
@@ -834,6 +861,8 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         return _BOTTOM if slot is None else self._vals.get(slot, _BOTTOM)
 
     def _heap(self, item: InclusionConstraint) -> None:
+        if not self._frames.live(item):
+            return
         store = item.kind in {ConstraintKind.STORE_ATTR, ConstraintKind.STORE_SUBSCR}
         recv = item.dst_slot if store else item.src_slot
         known, key = self._slot(recv), item.member_name or "*"
@@ -2370,13 +2399,16 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         final: bool,
         exact: bool,
     ) -> None:
+        if not final and self._defer_frame(scope, plan):
+            return
+        bit = self._frames.route(self, item, scope.scope_id, exact, plan)
         for name, argument in plan.named:
             value = (
                 self._open(item.stmt_id) if final and argument.value == _BOTTOM else argument.value
             )
             self._derive(
-                self._variable(scope, name),
-                _call_provenance(value, exact),
+                self._frames.version(self._variable(scope, name), bit),
+                _call_provenance(value, exact and not item.provenance_bit),
                 item.src_slot,
                 *argument.producers,
                 *plan.shape_producers,
@@ -2384,11 +2416,16 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         for capture in (plan.varargs, plan.kwargs):
             if capture is not None:
                 self._derive(
-                    self._variable(scope, capture[0]),
+                    self._frames.version(self._variable(scope, capture[0]), bit),
                     self._open(item.stmt_id),
                     item.src_slot,
                     *plan.shape_producers,
                 )
+
+    def _defer_frame(self, scope: IRScopeUnit, plan: BindingPlan) -> bool:
+        return scope.scope_id in self._frames.scopes and any(
+            arg.value == _BOTTOM for _, arg in plan.named
+        )
 
     def _bind(
         self,
@@ -2404,9 +2441,13 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         if sig is None:
             return OpenCallBinding("missing_parameter_signature")
         defaults = self._default_arguments(scope, sig)
-        bound_self = (
-            None if receiver is None else BoundArgument(_call_provenance(_EXACT(receiver), exact))
-        )
+        bound_self = None
+        if receiver is not None:
+            value = _call_provenance(_EXACT(receiver), exact)
+            if self._plan is not None and not exact:
+                opened = _Value(omega_open=self._slot(item.src_slot).omega_open)
+                value = value.join(opened, self._norm)
+            bound_self = BoundArgument(value)
         plan = self._binder.bind_constraint_call(
             item, sig, self._slot, defaults, bound_self=bound_self
         )
@@ -2435,8 +2476,10 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             src for src, _ in item.pos_arg_slots
         )
         value = self._open(item.stmt_id, OpenPortKind.OPEN_STAR_KWARG)
+        bit = self._frames.route(self, item, scope.scope_id, False, None)
         for name in self._parameters(sig):
-            self._derive(self._variable(scope, name), value, item.src_slot, *inputs, *producers)
+            param = self._frames.version(self._variable(scope, name), bit)
+            self._derive(param, value, item.src_slot, *inputs, *producers)
 
     def _detached_binding(
         self,
@@ -2460,7 +2503,9 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         line = next(
             (stmt.span.start_line for stmt in caller.stmts if stmt.stmt_id == item.stmt_id), 0
         )
-        tag: Literal["Exact", "HeuristicSeed"] = "Exact" if exact else "HeuristicSeed"
+        tag: Literal["Exact", "HeuristicSeed"] = (
+            "Exact" if exact and not item.provenance_bit else "HeuristicSeed"
+        )
         edge = protocols.RawCallEdgeDTO(caller.module_qualname, caller.qualname, line, name, tag)
         if conditional:
             self._property_calls.setdefault(item.stmt_id, set()).add(edge)
@@ -2486,7 +2531,13 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         factory = self._factory_calls.get(target.scope_id)
         if name is None and factory is None:
             return None
-        if not exact or not self._stable_context_binding(item, target, plan):
+        if name is not None and self._context_selector.role(target) is SemanticRole.WRAPPER:
+            if _CALLABLE_METADATA.isdisjoint(self._attribute_writes) and not self._mro_module_tampered(target.module_qualname):
+                arg = dict(plan.named)[name]
+                if arg.value != _BOTTOM:
+                    self._frames.shortcuts.add(item.stmt_id)
+                    return _CallTransfer(arg.value, (*arg.producers, *plan.shape_producers))
+        if item.provenance_bit or not exact or not self._stable_context_binding(item, target, plan):
             return None
         context = self._module_call_context(item, target, plan, receiver)
         if context == self._context_selector.root_context():
@@ -2503,7 +2554,10 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         caller = self._scopes.get(item.scope_id)
         return (
             caller is not None
-            and caller.kind is ScopeKind.MODULE
+            and (
+                caller.kind is ScopeKind.MODULE or
+                self._context_selector.role(target) in (SemanticRole.BUILDER, SemanticRole.ROUTER)
+            )
             and not plan.has_open_args
             and _CALLABLE_METADATA.isdisjoint(self._attribute_writes)
             and not self._mro_module_tampered(target.module_qualname)
@@ -2519,6 +2573,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         sig = target.param_sig
         if (
             self._options.context_policy is ContextPolicyKind.INSENSITIVE
+            and self._context_selector.role(target) is None
             and not self._options.method_context_rules
             and sig is not None
             and sig.kwarg_name is None
@@ -2619,11 +2674,17 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             )
         ret = self._intern.intern_slot(SlotDescriptor(SlotKind.RET, target.scope_id, "return"))
         if isinstance(plan, BindingPlan):
+            if not final and self._defer_frame(target, plan):
+                return _CallTransfer(_BOTTOM, producers)
             if initializing is not None:
                 self._record_bound_initializer(initializing, target, receiver, plan, exact)
             projected = self._project_call_return(item, target, plan, receiver, exact=exact)
             if projected is not None:
                 return projected
+        bit = self._frames.route(
+            self, item, target.scope_id, exact, plan if isinstance(plan, BindingPlan) else None
+        )
+        ret = self._frames.version(ret, bit)
         value = self._slot(ret)
         opened = isinstance(plan, OpenCallBinding)
         if opened:
@@ -2876,6 +2937,11 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         if desc.qualname in ("builtins.str", "builtins.iter"):
             result = solver_descriptors.builtin(self, item, desc.qualname, pos, exact)
             value = value.join(result, self._norm)
+        if self._stage_one and exact:
+            proven = normal_builtins.scalar_result(self, item, rule)
+            if proven is not None:
+                self._scalar_sites.add(item.stmt_id)
+                value = proven
         return _CallTransfer(value, callee_resolved=known, opaque_effect=True)
 
     def _native_builtin_call(
@@ -3095,7 +3161,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             and (item.scope_id, item.stmt_id) not in self._async_iteration_sites
         ):
             self._record_call(item, desc.qualname, exact)
-        result = _call_provenance(transfer.value, exact)
+        result = _call_provenance(transfer.value, exact and not item.provenance_bit)
         self._derive(item.dst_slot, result, item.src_slot, *transfer.producers, *args)
 
     def _record_external_scope(
@@ -3146,6 +3212,8 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         table[site] = table.get(site, CallSiteEvidence(True, False)).join(evidence)
 
     def _call(self, item: InclusionConstraint, final: bool) -> None:
+        if not self._frames.live(item):
+            return
         if (
             item.generator_body is not None
             and (item.scope_id, item.stmt_id) not in self._async_iteration_sites
@@ -3373,9 +3441,17 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         """Drain newly added additive facts locally when global step budget was already exhausted."""
         return solver_worklist._propagate_incremental_delta(self, max_delta_steps)
 
+    def framed_return(self, stmt_id: StmtId) -> _Value | None:
+        """Use the call's own result where a merged callee summary would leak across callers."""
+        anchor = self._frames.results.get(stmt_id)
+        return None if anchor is None else self.get_slot_val(anchor)
+
     def get_slot_val(self, slot: SlotId) -> lattice.ProductLatticeVal:
         """Return the current value, or bottom for a slot with no producers."""
         value = self._slot(slot)
+        peer = self._frames.public_peer(slot)
+        if peer is not None:
+            value = value.join(self._slot(peer), self._norm)
         if self._budget_exhausted:
             return value.join(
                 self._open(_SOLVER_BUDGET_SITE, OpenPortKind.TRUNCATED_SLICE), self._norm
@@ -3385,6 +3461,9 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
     def incoming_producers(self, slot: SlotId) -> tuple[SlotId, ...]:
         """Return known structural and conditional producer identities."""
         counts = self._incoming_sources.get(slot)
+        peer = self._frames.public_peer(slot)
+        if peer is not None:
+            return tuple(sorted({*(counts or ()), peer}))
         return tuple(sorted(counts)) if counts is not None else ()
 
     def callers_of_scope(self, scope_id: ScopeId) -> tuple[tuple[ScopeId, StmtId], ...]:

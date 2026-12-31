@@ -134,6 +134,81 @@ class MethodContextRule:
             raise ValueError("module and qualname must be nonblank method selectors")
 
 
+class SemanticRole(Enum):
+    """Scheduling advice, with no authority to certify or withdraw a fact."""
+
+    WRAPPER = "WRAPPER_DECORATOR"
+    BUILDER = "BUILDER_INIT"
+    HUB = "PROVENANCE_HUB"
+    ROUTER = "DISPATCH_ROUTER"
+    SINK = "COLD_SINK"
+
+
+class ContractKind(Enum):
+    """The verifier authenticates symbols, reconstructs evidence and checks the frame."""
+
+    MAP = "InterMethodDictMap"
+    FIELD = "AttrTypeEnvelope"
+    ENVELOPE = "ClassEnvelope"
+    PREFIX = "AttrPrefixDispatch"
+    NORMAL = "OnNormalReturn"
+    TUPLE = "TupleElements"
+
+
+def _label(value: str) -> bool:
+    return type(value) is str and 0 < len(value) <= 512 and value.isprintable()
+
+
+@dataclass(frozen=True, slots=True)
+class ContractQuery:
+    """Opaque names only. These are requests to check statements in the current project."""
+
+    scope: str
+    kind: ContractKind
+    subject: str
+    members: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if type(self.kind) is not ContractKind or not _label(self.subject) or not _label(self.scope):
+            raise ValueError("Invalid contract metadata")
+        if type(self.members) is not tuple or len(self.members) > 16 or not all(map(_label, self.members)):
+            raise ValueError("Invalid symbol list")
+        if len(set(self.members)) != len(self.members):
+            raise ValueError("Duplicate symbols")
+
+
+def _validate_roles(roles: tuple[tuple[str, SemanticRole], ...]) -> None:
+    if type(roles) is not tuple or len(roles) > 100_000:
+        raise ValueError("Invalid role table")
+    seen: set[str] = set()
+    for row in roles:
+        if type(row) is not tuple or len(row) != 2:
+            raise ValueError("Invalid role entry")
+        key, role = row
+        if not _label(key) or key in seen or type(role) is not SemanticRole:
+            raise ValueError("Invalid role or scope")
+        seen.add(key)
+
+
+@dataclass(frozen=True, slots=True)
+class FixpointPlan:
+    """Enable deterministic verification with optional semantic requests and routing."""
+
+    roles: tuple[tuple[str, SemanticRole], ...] = ()
+    queries: tuple[ContractQuery, ...] = ()
+    stage_one: bool = True
+    split_provenance: bool = True
+
+    def __post_init__(self) -> None:
+        _validate_roles(self.roles)
+        if type(self.queries) is not tuple or len(self.queries) > 100_000:
+            raise ValueError("Invalid contract queue")
+        if any(type(q) is not ContractQuery for q in self.queries):
+            raise ValueError("Expected immutable contract requests")
+        if type(self.stage_one) is not bool or type(self.split_provenance) is not bool:
+            raise ValueError("Invalid fixpoint policy")
+
+
 @dataclass(frozen=True, slots=True)
 class PointerAnalysisOptions:
     """Analysis-wide pointer sensitivity and resource limits."""
@@ -154,6 +229,7 @@ class PointerAnalysisOptions:
     worklist_schedule_policy: WorklistSchedulePolicy = WorklistSchedulePolicy.LIFO_SCC_PRIORITY
     max_const_quotient_k: int = 16
     max_solver_steps: int = 200_000
+    fixpoint: FixpointPlan | None = None
 
     def __post_init__(self) -> None:
         validate_pointer_options(self)
@@ -211,6 +287,8 @@ def validate_pointer_options(opts: PointerAnalysisOptions) -> None:
     """Reject invalid types or out-of-range pointer analysis settings."""
     _require_type("context_policy", opts.context_policy, ContextPolicyKind)
     _validate_method_rules(opts.method_context_rules)
+    if opts.fixpoint is not None and type(opts.fixpoint) is not FixpointPlan:
+        raise ValueError("Invalid fixpoint plan")
     _require_type("container_sensitivity", opts.container_sensitivity, ContainerSensitivityMode)
     _require_type("enable_dict_identity_keys", opts.enable_dict_identity_keys, bool)
     _require_type("keyword_context_mode", opts.keyword_context_mode, KeywordContextMode)

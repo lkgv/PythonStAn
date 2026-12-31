@@ -401,6 +401,9 @@ def resolve_stmt_refinement(
     if isinstance(stmt, ir.IRCopyVar):
         return _copy_refinement(output, scope, stmt, shared, writers, values, scopes, rets, guards, mro_fn)
     if isinstance(stmt, ir.IRCallStmt) and rets:
+        framed = output.pt_solver.framed_return(stmt.stmt_id)
+        if framed is not None:
+            return framed if framed != _BOTTOM else None
         return _exact_call_return(output, stmt, scopes, rets) or _heuristic_call_return(
             output, scope, stmt, values, scopes, rets
         )

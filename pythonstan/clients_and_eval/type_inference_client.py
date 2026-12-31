@@ -8,6 +8,7 @@ from itertools import chain
 from types import MappingProxyType
 from typing import Final, TypeVar
 
+from pythonstan.tcb_core.global_base.provenance_contexts import SPECULATIVE_VERSION
 from pythonstan.clients_and_eval import exact_type_proj as _etp, local_refinement_proj as _lrp
 from pythonstan.graph.cfg_model import ScopeId, StmtId
 from pythonstan.tcb_core import ir_nodes as ir
@@ -230,9 +231,15 @@ class _TypeLookup:
             for idx in range(output.intern.atom_count())
             if (lit := output.intern.get_atom(AtomId(idx))).kind.name.startswith("CONST_")
         }
+        self._index_slots(output)
+
+    def _index_slots(self, output: SessionOutput) -> None:
         for slot in map(SlotId, range(output.intern.slot_count())):
             desc = output.intern.get_slot(slot)
             if desc.kind in _SCOPED:
+                # The canonical slot already joins every active provenance frame.
+                if desc.version_tag == SPECULATIVE_VERSION:
+                    continue
                 name = "<return>" if desc.kind is SlotKind.RET else desc.key_label
                 self.scoped.setdefault(ScopeId(desc.owner_id), {}).setdefault(name, []).append(slot)
             elif desc.kind is SlotKind.CELL and not (desc.key_label or desc.version_tag):

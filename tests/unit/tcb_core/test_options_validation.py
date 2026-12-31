@@ -172,6 +172,7 @@ def test_pointer_default_schema() -> None:
         "worklist_schedule_policy": WorklistSchedulePolicy.LIFO_SCC_PRIORITY,
         "max_const_quotient_k": 16,
         "max_solver_steps": 200_000,
+        "fixpoint": None,
     }
     validate_pointer_options(_POINTER)
 

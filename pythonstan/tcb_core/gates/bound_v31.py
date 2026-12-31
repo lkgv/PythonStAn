@@ -27,7 +27,9 @@ from pythonstan.tcb_core.protocols import SymbolIndexView, VerifiedSeedReceipt
 
 class _SeedFacts(Protocol):
     def get_slot_val(self, slot: ids.SlotId, /) -> Value: ...
-    def add_base_fact(self, slot: ids.SlotId, val: Value, /) -> None: ...
+    def add_open_proposal(
+        self, slot: ids.SlotId, hint: Value, first_formal: ids.SlotId | None = None
+    ) -> bool: ...
 
 
 class _SeedContext(Protocol):
@@ -184,12 +186,13 @@ class MethodAdmission:
         receiver, mode = self._receiver(scope, load, owner.qualname, req.coarse is True)
         if receiver is None:
             return mode
-        self._inject(req.target_slot, StmtId(slot.owner_id), receiver, fn)
+        if not self._inject(req.target_slot, StmtId(slot.owner_id), receiver, fn):
+            return "closed or missing anchor"
         return mode
 
     def _inject(
         self, target: ids.SlotId, site: StmtId, receiver: ids.AtomId, fn: ir.IRScopeUnit
-    ) -> None:
+    ) -> bool:
         desc = ids.AtomDescriptor(ids.AtomKind.BOUND_METHOD, fn.qualname, receiver_atom=receiver)
         bound = self.intern.intern_atom(desc)
         port = self.intern.intern_port(
@@ -200,8 +203,7 @@ class MethodAdmission:
         param = self.intern.intern_slot(
             ids.SlotDescriptor(ids.SlotKind.PARAM, fn.scope_id, _first(fn))
         )
-        self.solver.add_base_fact(param, opened)
-        self.solver.add_base_fact(target, hint)
+        return self.solver.add_open_proposal(target, hint, param)
 
     def receiver_required(self, req: VerifiedSeedReceipt, atom: ids.AtomId) -> bool:
         """A symbol by itself cannot stand for a bound or decorated method.

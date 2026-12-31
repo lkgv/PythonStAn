@@ -61,6 +61,7 @@ class InclusionConstraint:
     source_passive_class_namespace: bool | None = None
     source_class_calls: tuple[StmtId, ...] | None = None
     generator_body: ScopeId | None = None
+    provenance_bit: int = 0
 
 
 _FlowStmt = (

@@ -446,3 +446,6 @@ M48,Dev-6 scheduled,inheritance control,offers,366,changed choices,22,artifacts/
 M48,Dev-6 multi,model vs inheritance,offers,236,net exact-expression matches,60,artifacts/v31/public/inheritance_panel.csv,"114 vs 54, outside Arrow 105 vs 45"
 M48,Dev-6 full-tree production,model vs inheritance,observed pairs,1412,additional direct hits,14,artifacts/v31/public/inheritance_direct.csv,"774 vs 760, both have 628 exact hits"
 M48,Dev-6 full-tree production,model vs inheritance,five-hop supported destinations,1367,net gain,58,artifacts/v31/public/inheritance_indirect.csv,also 152 more unsupported destinations
+M51,Three-hop caller contamination,joint context,fixtures,1,unrelated_string_returns,1,tests/soundness/test_provenance_contexts.py,"Deliberate ablation, before withdrawal"
+M51,Three-hop caller contamination,one bit,fixtures,1,unrelated_string_returns,0,tests/soundness/test_provenance_contexts.py,Same source and injected conditional target
+M51,Conditional bound-method publication,one bit,sites,1,published_heuristic,1,tests/soundness/test_conditional_methods.py,"Paired with no injection, synthetic library root allowed"
