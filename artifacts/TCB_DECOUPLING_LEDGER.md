@@ -403,3 +403,7 @@ The original S1 engine remains recoverable by digest. Cache revisions track sour
 ## 2026-12-31 · S2R restart
 
 The S2R verifier checks the same 256 modules for every treatment. Negative reachability now inspects actual reads, lexical owners and resolved aliases. Library surfaces protect protocols, public bindings, exported names and reflection. A positive two-hop transfer must check the complete bounded receiver envelope, live identity decorations, family writes and arity. Fresh call support requires a physical dispatch and current dependencies. Membership guesses and role priorities have no proof authority. All phases distinguish candidate rejection, admission, surviving proof and solver CPU. [Conditions and checks](v31/public/SCALE3_ENGINE.md).
+
+## 2026-12-31 · S3 full-build input alignment
+
+The full-build staging adapter reuses the existing ticket restoration and checks masks, complete expression ASTs and the static plan. It never bypasses PlannedSeed identity or changes a trusted module. The public receipt binds its own source hash to the existing S2R request commitment.

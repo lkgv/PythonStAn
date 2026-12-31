@@ -621,3 +621,6 @@ S2R,Synthetic,library inclusive,dead helpers,4,certified unreachable,4,artifacts
 S2R,Synthetic,library convention,dead helpers,4,certified unreachable,4,artifacts/v31/public/scale3_negative_controls.json,private decoy retained
 S2R,Scale-3,preflight,seed offers per build,3937,missing physical statement,20,artifacts/v31/public/scale3_preflight.json,all occur inside generator expressions
 S2R,Dev-9,QA,boundary files,634,failures,0,artifacts/v31/public/scale3_preflight.json,post-QA corrected solver
+S3a,supervisor,full,seed tickets,1155,identical after parse rebinding,1155,artifacts/v31/public/scale3_alignment_adapter.json,"input only, zero additional calls"
+S3a,lektor,full,seed tickets,725,identical after parse rebinding,725,artifacts/v31/public/scale3_alignment_adapter.json,"input only, zero additional calls"
+S3a,celery,full,seed tickets,2057,identical after parse rebinding,2057,artifacts/v31/public/scale3_alignment_adapter.json,"input only, zero additional calls"

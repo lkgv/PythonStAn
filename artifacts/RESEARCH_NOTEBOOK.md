@@ -581,3 +581,7 @@ The user confirmed 96.2% native and 99% event thresholds. [The M85 gate passes](
 ## 2026-12-31 · S2R restart
 
 The [S2R amendment](v31/public/SCALE3_S2R_PREFLIGHT.md) retires the earlier pilot after 1,046 Supervisor requests and 31 completed static solves, 28 already scored. Preserve the charge, prior exposure and retirement hashes. Rebuild the matrix with six deterministic enumeration comparisons and a six-point scheduler sweep in both builds. The 286 configurations and 5,967 screened initial requests use one solver. Preserve the Dev-6 prefix and all 48 blind projects. The declared 18 transcripts remain fixed by digest. The locked micro gate still passes.
+
+## 2026-12-31 · S3 full-build input alignment
+
+Lektor P0 exposed an input identity failure before the solver began. A production ticket belonged to the library parse while the full index came from an independent parse. Verified source-level equivalence for all 3,937 panel tickets, including all 2,057 on Celery. Rebind on the full index with the original offers and retry only unproduced rows. [Timing and reproduction](v31/public/SCALE3_ALIGNMENT.md).

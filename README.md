@@ -4,7 +4,7 @@ This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3)
 
 ## Scale-3 · S2R restart
 
-The [amended preflight](artifacts/v31/public/SCALE3_S2R_PREFLIGHT.md) covers **286 solves, 5,967 initial DeepSeek Flash operations and nine development inputs**. The branch uses one corrected solver. Nested-dead controls recover 4 of 4 in ordinary and library evaluations. [Earlier pilot activity](artifacts/v31/public/scale3_retired.json) is segregated and billed. All 48 blind projects remain reserved.
+The [amended preflight](artifacts/v31/public/SCALE3_S2R_PREFLIGHT.md) covers **286 solves, 5,967 initial DeepSeek Flash operations and nine development inputs**. The branch uses one corrected solver. The [input alignment audit](artifacts/v31/public/SCALE3_ALIGNMENT.md) verifies that all 3,937 full-build seed offers retain the frozen production candidates and weights. Nested-dead controls recover 4 of 4 in ordinary and library evaluations. [Earlier pilot activity](artifacts/v31/public/scale3_retired.json) is segregated and billed. All 48 blind projects remain reserved.
 
 ## Scale-3 · Solver and reference checkpoint
 
