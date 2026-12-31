@@ -38,6 +38,8 @@ class Write:
     inputs: tuple[tuple[SlotId, Value], ...]
     narrow: bool = False
     uses: tuple[Dispatch, ...] = ()
+    # A use-only certificate interprets an existing atom. It may add no base fact.
+    use_only: bool = False
 
     def inputs_current(self, s: Engine) -> bool:
         return all(s.get_slot_val(slot) == val for slot, val in self.inputs)
@@ -62,7 +64,7 @@ class ContractStore:
     def count(self, key: str, n: int = 1) -> None:
         self.counters[key] = self.counters.get(key, 0) + n
 
-    def release(self, cert: CertId) -> None:
+    def release(self, cert: CertId) -> tuple[SlotId, ...]:
         if owner := self.owned.pop(cert, None):
             for use in owner.write.uses:
                 links = self.by_call[use.anchor]
@@ -71,6 +73,8 @@ class ContractStore:
                     del self.by_call[use.anchor]
             self.by_slot.pop(owner.write.slot, None)
             self.count("revoked")
+            return tuple(link.anchor for link in owner.write.uses)
+        return ()
 
     def _live(self, s: Engine, cert: CertId, use: Dispatch) -> bool:
         w = self.owned[cert].write
@@ -93,7 +97,8 @@ class ContractStore:
             if use.implicit:
                 if not values.v_exact.contains(use.source):
                     continue
-                targets = targets.difference(Value.from_exact_atom(use.source).v_exact)
+                if not self.owned[cert].write.use_only:
+                    targets = targets.difference(Value.from_exact_atom(use.source).v_exact)
             targets = targets.union(Value.from_exact_atom(use.target).v_exact)
         return Value(targets, values.v_heur, values.omega_open)
 
@@ -129,7 +134,27 @@ class ContractStore:
             return False
         if not any(v.v_exact for _, v in w.inputs) or not w.inputs_current(s):
             return False
+        if w.use_only:
+            return self._backed_use(s, w)
         return self._can_replace(s, w) if w.narrow else self._adds_support(s, w)
+
+    @staticmethod
+    def _backed_use(s: Engine, w: Write) -> bool:
+        if w.narrow or not w.uses or any(v.v_heur for _, v in w.inputs):
+            return False
+        watched = dict(w.inputs)
+        if w.slot not in watched or w.exact.v_exact != s._slot(w.slot).v_exact:
+            return False
+        if {link.source for link in w.uses} != set(w.exact.v_exact):
+            return False
+        return all(ContractStore._backed_link(link, w.exact, watched) for link in w.uses)
+
+    @staticmethod
+    def _backed_link(link: Dispatch, proposed: Value, watched: dict[SlotId, Value]) -> bool:
+        if not link.implicit:
+            return False
+        return all(k in watched and watched[k].v_exact == proposed.v_exact
+                   for k in (link.operand, link.anchor))
 
     @staticmethod
     def _adds_support(s: Engine, w: Write) -> bool:
@@ -201,4 +226,5 @@ class ContractStore:
                 s._add_dependency(use.operand, use.anchor)
             self.count("dispatch_" + w.family)
         self.count("admitted_" + w.family)
-        s.add_base_fact(w.slot, w.exact, cert)
+        if not w.use_only:
+            s.add_base_fact(w.slot, w.exact, cert)

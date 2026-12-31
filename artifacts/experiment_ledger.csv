@@ -530,3 +530,8 @@ M71,Dev-6,L,static_misses_with_menu_hit,88,recovered_sites,68,artifacts/v31/publ
 M71,Dev-6,L,active_site_targets,419,matched_site_targets,300,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions
 M71,Dev-6,L,nonempty_multichoice,214,agrees_with_display,53,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions
 M71,Dev-6,L,nonempty_multichoice,214,agrees_with_P0,118,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions
+M72,WTForms,requested-L,statements,58,also_exported,58,artifacts/v31/public/callable_evidence.json,"full input, source-only proof and current client"
+M72,WTForms,requested-P0,statements,57,also_exported,57,artifacts/v31/public/callable_evidence.json,"full input, identical ordinary rule"
+M72,WTForms,exhaustive-P0,statements,58,also_exported,58,artifacts/v31/public/callable_evidence.json,"full input, field sweep"
+M72,WTForms,requested-L,observed production pairs,282,net_hit_change,-3,artifacts/v31/public/CALLABLE_EVIDENCE.md,"two gained, five lost against original L"
+M72,WTForms,requested-L,observed all pairs,1161,net_hit_change,30,artifacts/v31/public/CALLABLE_EVIDENCE.md,"35 gained, five lost against original L"

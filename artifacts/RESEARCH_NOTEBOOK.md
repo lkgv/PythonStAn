@@ -511,3 +511,7 @@ The seven strict-policy variants and two controls all settle. One module exclude
 ## 2026-12-31 · M71 Measure DeepSeek selection at 630 original expression spans
 
 Rebuilt the expression coordinates using a current production lens and the signed, extended site IDs. All 630 map under stripped-tree structural equality. The two observers give identical sets. The first displayed candidate differs from P0 on 222 sites, and the model chooses it first in 30 of the 167 nonempty replies on that slice. Three off-menu choices have direct support. Full matched cross-check of every digest and every normalized answer and five tests passed. Frozen full-tree and library matrix trials continue on their original independent snapshots.
+
+## 2026-12-31 · M72 Verify callable instances at native call sites and compare exhaustive matching
+
+The original and requested P0 and L pairs and the exhaustive P0 control visited 200 local queries each. No additional inference was used. In the requested L arm, the WTForms line 405 call is certified at native statement 6618 and survives export. Requested P0 reaches the same client result without a raw edge. Exhaustive P0 obtains the same raw proof. Count the eventual all-files gains separately from the 57 nonproduction uses and from the five production losses in L. These five solves form a capability test. Retain every baseline and keep the broader ablations separate.

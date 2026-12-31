@@ -199,6 +199,8 @@ class FixpointPlan:
     queries: tuple[ContractQuery, ...] = ()
     stage_one: bool = True
     split_provenance: bool = True
+    callable_support: bool = False
+    enumerate_callable_fields: bool = False
 
     def __post_init__(self) -> None:
         _validate_roles(self.roles)
@@ -208,6 +210,10 @@ class FixpointPlan:
             raise ValueError("Expected immutable contract requests")
         if type(self.stage_one) is not bool or type(self.split_provenance) is not bool:
             raise ValueError("Invalid fixpoint policy")
+        if type(self.callable_support) is not bool or type(self.enumerate_callable_fields) is not bool:
+            raise ValueError("Invalid callable policy")
+        if self.enumerate_callable_fields and not self.callable_support:
+            raise ValueError("Field enumeration requires instance-call verification")
 
 
 @dataclass(frozen=True, slots=True)

@@ -5,7 +5,7 @@ import ast
 from collections.abc import Mapping
 
 from pythonstan.graph.cfg_model import ScopeId
-from pythonstan.tcb_core.gates import dispatch_use_v31, prefix_dispatch_v31
+from pythonstan.tcb_core.gates import dispatch_use_v31, prefix_dispatch_v31, callable_use_v31
 from pythonstan.tcb_core.gates import intermethod_v31
 from pythonstan.tcb_core.gates import class_sets_v31, caller_guard_v31, caller_return_v31
 from pythonstan.tcb_core.gates import normal_return_v31
@@ -37,6 +37,9 @@ class AdmittedContracts:
     def _writes(self):
         if self.structural is not None:
             yield from self.structural.writes()
+
+        if self.ctx.s._plan.callable_support:
+            yield from callable_use_v31.writes(self.ctx)
 
         yield from prefix_dispatch_v31.writes(self.ctx)
 

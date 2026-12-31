@@ -189,7 +189,7 @@ def _rederive(self: IncrementalPointsToSolver, seeds: Sequence[SlotId]) -> None:
 
 
 def _remove_certificate(self: IncrementalPointsToSolver, cert_id: CertId) -> None:
-    self.contracts.release(cert_id)
+    links = self.contracts.release(cert_id)
     record = self._cert_index.pop(cert_id, None)
     if record is None:
         return
@@ -205,7 +205,8 @@ def _remove_certificate(self: IncrementalPointsToSolver, cert_id: CertId) -> Non
             self._fallbacked_anchors.add(slot)
             for edge in saved:
                 self.add_edge(edge.src, edge.dst, edge.kind, edge.cert_id)
-    self._rederive(tuple(sorted(affected)))
+    # Dispatch decisions own a transfer at the call, not a suspended value producer.
+    self._rederive(tuple(sorted(affected.union(links))))
 
 
 def _remove_owned_edge(self: IncrementalPointsToSolver, src: SlotId, edge: ActiveEdge) -> None:

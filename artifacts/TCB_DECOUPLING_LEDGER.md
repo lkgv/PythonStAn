@@ -337,3 +337,7 @@ The whole-tree audit identified 35 size, complexity or module-state findings in 
 ## Milestone 71 · Measure DeepSeek selection at 630 original expression spans
 
 The call-site alignment helper can now use the same semantic lens as the original plan. Historical calls still use legacy coordinates. The post-solve client checks receipt IDs, decisions and the declared and displayed orders. No trust boundary changed. The analyzer receives no original line or target references.
+
+## Milestone 72 · Verify callable instances at native call sites and compare exhaustive matching
+
+A use-only write owns a verified transfer at its anchor and carries no base value. The checker requires a real constructor edge, actual operand and target values and a unique ordinary callable binding. Field-call proofs additionally watch the receiver cell and require the matching initializer allocation. A change in the watched values revokes the transfer, including its affected call anchor. The optional control enumerates the same field rule. The experiment is disabled by default and the original coupled snapshot is unchanged. The 66 targeted checks include input mutation and removal for both families.

@@ -153,6 +153,8 @@ def _links(ctx: ProofIndex, w: Write, path) -> tuple[Dispatch, ...]:
 
 
 def link(ctx: ProofIndex, write: Write) -> Write:
+    if write.use_only:
+        return write
     path = _consumer(ctx, write)
     if path is None:
         return write

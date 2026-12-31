@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 72 · Verify callable instances at native call sites and compare exhaustive matching
+
+[Study and losses](artifacts/v31/public/CALLABLE_EVIDENCE.md) · [Plan](artifacts/v31/public/CALLABLE_EXPERIMENT_PLAN.md) · [Statement evidence](artifacts/v31/public/callable_evidence.json)
+
+The new opt-in rule checks the allocation and callable binding at the actual use. It preserves open ports. On WTForms, 58 requested L statements have native and current-client backing across 46 distinct caller–callee pairs. The requested P0 arm obtains 57 statements. Exhaustive P0 matches the 58th, a production validator call. The requested L arm gains 30 all-files hits but loses three production hits against its own original run. No exclusive model benefit follows from this control. Run `python -m scripts.v31.fp_invocation_witness` for the offline evidence check.
+
 ## Milestone 71 · Measure DeepSeek selection at 630 original expression spans
 
 [Selector report](artifacts/v31/public/COUPLED_SELECTOR_REPORT.md) · [Expression records](artifacts/v31/public/coupled_choices.json) · [Counts](artifacts/v31/public/coupled_choices.csv)
