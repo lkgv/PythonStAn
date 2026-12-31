@@ -14,9 +14,18 @@ else:
 
 
 class IdentityCapture(engine.Capture):
+    _frame = None
+
+    def record(self, frame, action, arg):
+        prior, self._frame = self._frame, frame
+        try:
+            return super().record(frame, action, arg)
+        finally:
+            self._frame = prior
+
     def typename(self, obj):
         label = super().typename(obj)
-        record = observe(obj, self.names)
+        record = observe(obj, self.names, frame=self._frame)
         return label, record.is_class, record.class_name, record.resolution, record.file_label
 
 

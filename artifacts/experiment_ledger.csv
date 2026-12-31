@@ -474,3 +474,7 @@ M60,Dev-6 all files,M57 replay,closed,2820,identity_residual,2,artifacts/v31/pub
 M60,Dev-6 production,M57 replay,closed,716,identity_residual,0,artifacts/v31/public/fixpoint_m60.json,"1088 exit checks, 0 dead exits"
 M61,Dev-6,model,initial requests,820,scheduled,820,artifacts/v31/public/fixpoint_requests.json,Includes four initial pyjwt calibration calls
 M61,PyJWT,model,requests,4,calibration_usd,0.002270676,artifacts/api_cost_ledger.csv,"Estimated provider spend, attempts 1501 through 1504"
+M62,Dev-6,M57,closed all,2820,identity residual,0,artifacts/v31/public/lexical_witness.json,All 41 raw flags retained
+M62,Dev-6,M57,closed production,716,identity residual,0,artifacts/v31/public/lexical_witness.json,Original 47 escaped coordinates are allowed to stay open
+M62,Dev-6,M57,exit all,2742,dead,0,artifacts/v31/public/lexical_witness.json,Passing intersection
+M62,Dev-6,model,initial responses,453,estimated USD,0.114868908,artifacts/api_cost_ledger.csv,"Attempts 1501 through 1953, includes M61 calibration"

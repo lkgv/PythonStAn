@@ -40,3 +40,9 @@ C0 and CL are research-only controls. Capture attempted and admitted supports be
 6. The large transfer run needs positive exact-supported lift, superior recall and precision against P0, zero real type, exit and silence violations, and safety separation from both matched collapsed controls. The micro target is at least 99% whole-graph F1 and zero false silences. Report ties, regressions and unavailable evidence even if that leaves the scale-up on hold.
 
 The calibration and all later attempts share the durable ledger. The unavailable earlier balance is covered by a $30 reserve against the user’s $50 total ceiling. A separate new-spend ceiling of $30 and a review at each $3 conservative increment apply. No additional spend follows from replay commands.
+
+## Preflight amendment approved on 31 December before the coupled run
+
+The requester accepted the sound open status of the 47 escaped parameters on the original 60-coordinate panel. Their count is descriptive. Do not force a closure on an escaped input or require a return to 729 as a condition of transfer. Track the original coordinates, missing bindings, raw discrepancies, observed exits and residuals independently. Audit the two test-local classes by file, code and binding identity. Check both direct aliases and the inherited wrapper in the pinned source. Any credited proof must reach native call storage and the current client. Keep speculative-only activation and mixed-frame quarantine independently testable. Inspect production symbol coverage before resuming requests.
+
+At the amendment the provider journal held 453 of the 820 initial requests, with 367 outstanding and no requests in flight. Preserve their original IDs, charges and responses. Policies affecting both arms must be recorded before scoring. The transfer gates above still apply.

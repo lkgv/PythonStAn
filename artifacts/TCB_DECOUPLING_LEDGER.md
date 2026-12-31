@@ -295,3 +295,7 @@ All 12 accepted CPython captures agree with the historical outcome counts. Eleve
 ## Milestone 61 · Lock the integrated comparison and retain the calibration calls
 
 All 820 IDs bind the provider name and canonical job payload. Each nonlocal request includes at least one additional qualified scope. Only the solver can promote a name to a certificate. No reference pairs, outcome masks, fixture bodies or recorded calls enter the payload. The 22 focused tests passed. The journal and 1,503 batch receipts agree, plus one separately recorded smoke response.
+
+## Milestone 62 · Resolve two test-local classes with paired file evidence
+
+Only the independent observer and inclusion identity test change. A local spelling needs the active frame's exact module globals, the pinned file, the identical class binding, a unique class code constant and a method using its actual code. No blanket name-prefix or metaclass exception was added. All six focused tests passed. Both prior and new comparison hashes and the predictions are retained. This changes neither solver closure nor export.

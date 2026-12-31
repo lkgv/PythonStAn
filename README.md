@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 62 · Resolve two test-local classes with paired file evidence
+
+[Two observer receipts](artifacts/v31/public/lexical_witness.json) · [Calibrated gate](artifacts/v31/public/FIXPOINT_COMPARISON_PLAN.md) · [M60 statistical report](artifacts/v31/public/PYXIS_V3_1_FIXPOINT_PROGRESS_M60.md).
+
+A rerun of both Furl observers preserves the full projected event digests. The same 2,820 closed coordinates now have zero residual mismatches across all files. The 41 raw flags remain visible. Production stays at 716 closures with zero verified mismatches. Neither population has an observed dead exit. The 47 escaped parameters can stay open. Run `python -m scripts.v31.fp_file_evidence` to verify the evidence against the public M60 totals.
+
 ## Milestone 61 · Lock the integrated comparison and retain the calibration calls
 
 [Design and promotion criteria](artifacts/v31/public/FIXPOINT_COMPARISON_PLAN.md) · [Initial request schedule](artifacts/v31/public/fixpoint_requests.json) · [M60 statistical report](artifacts/v31/public/PYXIS_V3_1_FIXPOINT_PROGRESS_M60.md).

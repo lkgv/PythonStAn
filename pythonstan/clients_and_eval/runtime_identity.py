@@ -10,10 +10,12 @@ import sys
 import types
 from collections.abc import Mapping
 from dataclasses import dataclass
+from types import CodeType, FrameType, FunctionType
 
 _MRO = type.__dict__["__mro__"]
 _MODULE = type.__dict__["__module__"]
 _QUAL = type.__dict__["__qualname__"]
+_DICT = type.__dict__["__dict__"]
 
 
 def _dotted(cls: type) -> tuple[str, str]:
@@ -47,6 +49,43 @@ def _test_label(cls: type, files: Mapping[str, str]) -> str:
     return target + "." + qual if _supported(target, mod) else ""
 
 
+def _local_body(cls: type, code: CodeType, qual: str) -> bool:
+    """A method must use the actual code constant of this unique lexical class."""
+    bodies = [
+        c for c in code.co_consts if type(c) is CodeType
+        and c.co_qualname == qual and c.co_filename == code.co_filename
+    ]
+    if len(bodies) != 1:
+        return False
+    members = _DICT.__get__(cls, type)
+    for fn in members.values():
+        if type(fn) is FunctionType and any(fn.__code__ is c for c in bodies[0].co_consts):
+            return True
+    return False
+
+
+def _local_label(
+    cls: type, files: Mapping[str, str], frame: FrameType | None, mod: str, qual: str,
+) -> str:
+    """Authenticate a class local to this active frame, including file and module origin."""
+    if type(frame) is not FrameType or "." in mod:
+        return ""
+    module = sys.modules.get(mod)
+    if type(module) is not types.ModuleType or vars(module) is not frame.f_globals:
+        return ""
+    code = frame.f_code
+    path = vars(module).get("__file__")
+    if type(path) is not str or path != code.co_filename:
+        return ""
+    target = files.get(path, "")
+    if not _supported(target, mod):
+        return ""
+    name = qual.removeprefix(code.co_qualname + ".<locals>.")
+    if not name.isidentifier() or frame.f_locals.get(name) is not cls:
+        return ""
+    return target + "." + qual if _local_body(cls, code, qual) else ""
+
+
 @dataclass(frozen=True, slots=True)
 class RuntimeIdentity:
     """One concrete observation of a class object or a test-module class."""
@@ -67,11 +106,24 @@ class RuntimeIdentity:
         lhs = abstract.removeprefix("builtins.type[").removesuffix("]")
         return (
             abstract == "builtins.type[" + lhs + "]"
-            and self.class_name.removeprefix("src.") == lhs.removeprefix("src.")
+            and (self.class_name.removeprefix("src.") == lhs.removeprefix("src.")
+                 or self._local_alias(lhs))
+        )
+
+    def _local_alias(self, name: str) -> bool:
+        if self.resolution != "lexical" or not self.file_label or name != self.file_label:
+            return False
+        mod, _, qual = self.class_name.partition(".")
+        suffix = "." + qual
+        return (
+            ".<locals>." in qual and name.endswith(suffix)
+            and _supported(name.removesuffix(suffix), mod)
         )
 
 
-def observe(value: object, files: Mapping[str, str]) -> RuntimeIdentity:
+def observe(
+    value: object, files: Mapping[str, str], *, frame: FrameType | None = None,
+) -> RuntimeIdentity:
     """Use CPython descriptors directly, bypassing spoofed instance __class__."""
     cls = type(value)
     if not any(ancestor is type for ancestor in _MRO.__get__(cls, type)):
@@ -81,7 +133,9 @@ def observe(value: object, files: Mapping[str, str]) -> RuntimeIdentity:
         return RuntimeIdentity(True)
     module = sys.modules.get(mod)
     if "<locals>" in qual.split("."):
-        level = "lexical"
+        return RuntimeIdentity(
+            True, mod + "." + qual, "lexical", _local_label(value, files, frame, mod, qual),
+        )
     elif type(module) is types.ModuleType and vars(module).get(qual) is value:
         level = "module"
     else:

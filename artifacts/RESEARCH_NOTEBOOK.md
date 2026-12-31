@@ -463,3 +463,7 @@ Read the M60 report for the complete before-and-after tables, ablations, cohort 
 ## 2026-12-31 · M61 Lock the integrated comparison and retain the calibration calls
 
 The first four requests measured prefix sharing across role selection and seed selection. Their IDs are fixed in the plan. We published the rest of the schedule before evaluating their answers. Source tests and the historical cost audit are independent of score access.
+
+## 2026-12-31 · M62 Resolve two test-local classes with paired file evidence
+
+Furl had 74 passing calls and three known upstream failures in both fresh observers. The two affected `tester` bindings are local classes under TestFragmentCompositionInterface and TestQueryCompositionInterface. Matching the archived predictions strictly by name missed both. File-backed active-frame evidence adds two supported matches, from 5,716 to 5,718 out of 6,365 covered all-file coordinates. The other five paired captures are unchanged. The older Mezzanine monitor discrepancy remains disclosed in M60. At the preflight pause, 453 new requests completed with 1,397,837 input tokens, 1,069,568 cached, 8,309 completion tokens, no truncations, $0.114868908 estimated. The 1,953-attempt audit reconciles the journal and the private batch receipts. The $30 earlier reserve plus $0.512824326 conservative charges leave $19.487175674 of the user's cap.
