@@ -549,3 +549,7 @@ The selected scope, position and target route a positive receiver check for ordi
 ## 2026-12-31 · M80 Keep the original function at the decorator application
 
 The two lowerings now share a compiler-private name per stage. Of 172 trees, collisions occurred in two full projects, one library and two micro cases. P0 and L each gain five joint exact Furl library hits. The joined decorator return remains too broad. The precision follow-up is evaluated independently. No new requests.
+
+## 2026-12-31 · M81 Preserve speculative provenance for rebound global functions
+
+A function under an identity decorator was admitted as a module placeholder. The opt-in correction changes the atom under the same decision. Five protected runs record the additional call as heuristic. Two collapsed controls lose the provenance distinction. No confirmed marginal exact lift.

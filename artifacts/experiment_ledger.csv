@@ -573,3 +573,7 @@ M80,Furl,P0,library_reference_pairs,251,joint_hits,84,artifacts/v31/public/lower
 M80,Furl,L,library_reference_pairs,251,joint_hits,84,artifacts/v31/public/lowering_library.json,fixed policy inputs and unified stage lowering
 M80,DynMicro,L,reference_pairs,504,ordinary_hits,472,artifacts/v31/public/body_unified_graphs.csv,fixed policy inputs and unified stage lowering
 M80,DynMicro,L,reference_pairs,504,joint_hits,326,artifacts/v31/public/body_unified_graphs.csv,fixed policy inputs and unified stage lowering
+M81,DynMicro,all,paired_receipts,1496,changed_receipts,7,artifacts/v31/public/decorated_admissions.json,decorated global function proposal
+M81,DynMicro,P0,reference_pairs,504,observed_pairs,473,artifacts/v31/public/body_rebound_graphs.csv,decorated global function proposal
+M81,DynMicro,L,reference_pairs,504,observed_pairs,472,artifacts/v31/public/body_rebound_graphs.csv,decorated global function proposal
+M81,DynMicro,L_decoder,reference_pairs,504,observed_pairs,478,artifacts/v31/public/body_rebound_graphs.csv,decorated global function proposal

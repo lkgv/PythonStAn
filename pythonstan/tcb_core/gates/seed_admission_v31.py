@@ -8,6 +8,7 @@ from typing import Protocol
 from pythonstan.graph.cfg_model import ScopeId, StmtId
 from pythonstan.tcb_core import ir_nodes as ir, protocols, telemetry as tm
 from pythonstan.tcb_core.gates.bound_v31 import MethodAdmission, MethodProposal
+from pythonstan.tcb_core.gates.decorated_seed_v31 import proposed_function
 from pythonstan.tcb_core.global_base.incremental_solver import IncrementalPointsToSolver
 from pythonstan.tcb_core.lattice import intern_table as ids
 from pythonstan.tcb_core.lattice.adaptive_bitset import AdaptiveBitSet
@@ -105,6 +106,25 @@ def _grouped(
     return tuple(result)
 
 
+def _ordinary(session, methods, receipt, atom, scopes):
+    engine, table = session.pt_solver, session.intern
+    slot = receipt.target_slot
+    if engine._plan is not None and engine._plan.decorated_seeds:
+        candidate = proposed_function(methods, table.get_atom(atom), table.get_slot(slot), engine)
+        if candidate is not None:
+            if engine.get_slot_val(slot).effective_tag(candidate) is not None:
+                return 0
+            engine.contracts.count("decorated_proposals")
+            port = table.intern_port(ids.OpenBoundaryPort(
+                ids.OpenPortKind.UNRESOLVED_CONFIG, StmtId(table.get_slot(slot).owner_id)
+            ))
+            unknown = _Val.from_open_port(port)
+            hint = _Val(v_heur=unknown.v_heur.add(candidate), omega_open=unknown.omega_open)
+            return int(engine.add_open_proposal(slot, hint))
+    heuristic = _seed_heuristic_bits(session, atom, slot, scopes)
+    return int(engine.add_open_proposal(slot, _Val(v_heur=heuristic)))
+
+
 def apply_proposals(
     session: _SeedState, receipts: Sequence[protocols.VerifiedSeedReceipt],
     allowed: set[ids.SlotId], metrics: tm.TelemetrySink,
@@ -122,8 +142,6 @@ def apply_proposals(
         if methods.receiver_required(receipt, atom):
             applied += methods.install(receipt, atom)
             continue
-        slot = receipt.target_slot
-        heuristic = _seed_heuristic_bits(session, atom, slot, scopes)
-        applied += int(engine.add_open_proposal(slot, _Val(v_heur=heuristic)))
+        applied += _ordinary(session, methods, receipt, atom, scopes)
     methods.report(metrics)
     return applied

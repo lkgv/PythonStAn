@@ -375,3 +375,7 @@ Use actual constructors, initializer calls, C3 order, read-only getters, field i
 ## Milestone 80 · Keep the original function at the decorator application
 
 The shared lowering only reconciles the pre-application identity. The application is still executed by the analyzer and its real return determines the binding. Replacement functions and stacked decorators are tested. The source alignment utility regenerates IR addresses from fixed spans without changing policy keys or references. Smaller helpers in the preflight and paired-statistics checks preserve their original assertions. The focused regressions passed 125 tests.
+
+## Milestone 81 · Preserve speculative provenance for rebound global functions
+
+Only the existing signed selection can request the underlying stage function. The source must be an actual matching function under a single ordinary decorator with an unchanged first-parameter return. Keep the arity, source binding and open-anchor checks. Never route the proposed target into exact storage in the protected solver. The focused checks passed 42 tests.

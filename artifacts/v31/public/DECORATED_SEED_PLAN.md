@@ -1,0 +1,8 @@
+# Open calls through a rebound global name
+
+The common lowering repair can make multiple function atoms flow through a shared decorator. An untrusted request can refer to a unique module symbol whose registered atom is still a global variable. Even a correct name cannot establish an exact receiver or the value obtained by a configuration-dependent reader.
+
+1. Retain the same selection, group, quota, cap, qualifier, scope and slot eligibility checks. Try a single rehabilitation only for a live unversioned open call anchor and a single ordinary decorated function in a project module. Reject synthetics, methods, return wrappers, unbound forms, incompatible arity, reassignment, duplicate definitions or competing decorator targets.
+2. Independently require the exact original function atom at the first stage, a unique ordinary decorator invocation that returns its unchanged first argument on every normal return and the same function within the effective module binding. Interpret a successful request only as an open speculative function. No inferred endpoint becomes exact. Do not change the symbol table or harden a negative verdict.
+3. Test a second real function passing through the same decorator. It cannot be selected merely because a shared return contains it. Exercise wrong symbols and replacements, activation, duplicate seeds, receiver and contamination controls. Measure ground-truth changes independently of the admission count.
+4. Compare the identical signed selections on both original and decoder policies against M80. Use the original static-policy nomination and the decoded policy as separate controls. No retrospective repair can be counted as a locked model result.

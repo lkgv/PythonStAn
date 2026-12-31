@@ -108,6 +108,8 @@ CHECKS = (
     "fp_decorator_footprint",
     "fp_lowering_library",
     "fp_lowering_tables",
+    "fp_rebound_tables",
+    "fp_rebound_evidence",
 )
 
 

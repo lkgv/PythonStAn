@@ -204,6 +204,7 @@ class FixpointPlan:
     enumerate_callable_fields: bool = False
     package_classes: bool = False
     enumerate_property_calls: bool = False
+    decorated_seeds: bool = False
 
     def __post_init__(self) -> None:
         _validate_roles(self.roles)
@@ -216,6 +217,8 @@ class FixpointPlan:
             raise ValueError("Invalid fixpoint policy")
 
     def _validate_descriptors(self) -> None:
+        if type(self.decorated_seeds) is not bool:
+            raise ValueError("Invalid decorated seed policy")
         if type(self.enumerate_property_calls) is not bool:
             raise ValueError("Invalid property invocation policy")
         if type(self.package_classes) is not bool:
