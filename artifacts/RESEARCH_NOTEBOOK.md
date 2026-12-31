@@ -455,3 +455,7 @@ Charter M45. The matched boundary includes the source choices, policy and query 
 ## 2026-12-31 · M59 Seal 630 source-only review sites and a shared advisory protocol
 
 The six inventories have 4, 103, 116, 97, 47 and 263 sites. There are 292 multi-choice menus, 22 static tie changes, and three sites with additional production alternatives outside the display budget. We kept fixture-only names separate from the production ranking. An apparent retrieval improvement still needs live selection and native publication.
+
+## 2026-12-31 · M60 Report native solver gains and the exact coordinates still open
+
+Read the M60 report for the complete before-and-after tables, ablations, cohort sensitivity, observer protocol, tests and budget. The current 30 global pilot runs settled without budget exhaustion. This report includes no fresh model requests and does not promote the prototype.

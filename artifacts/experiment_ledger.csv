@@ -467,3 +467,8 @@ M58,Same three admitted method hypotheses,protected,sites,1,heuristic_target_ato
 M58,Same three admitted method hypotheses,collapsed,sites,1,heuristic_target_atoms,0,tests/soundness/test_experimental_domain.py,Rebuilt with three known atoms in a single layer
 M59,Dev-6,source,sites,630,menus,630,artifacts/v31/public/fixpoint_directory.json,"Static, 625 production menus and five fixture-only menus"
 M59,Dev-6,source,sites,630,multi_choice_menus,292,artifacts/v31/public/fixpoint_directory.json,Reviewed sites with at least two displayed choices
+M60,Dev-6 production,M57 replay,observed pairs,1412,hits,878,artifacts/v31/public/fixpoint_m60.json,"Earlier source policy, opt-in plan, global solver only"
+M60,Dev-6 production,M57 replay,observed pairs,1412,exact_hits,759,artifacts/v31/public/fixpoint_m60.json,M50 S2 and O2 tie at 759 too
+M60,Dev-6 production,M57 replay,old losses,60,reclosed,10,artifacts/v31/public/fixpoint_m60.json,47 open and 3 absent
+M60,Dev-6 all files,M57 replay,closed,2820,identity_residual,2,artifacts/v31/public/fixpoint_m60.json,Strict lexical Furl test classes
+M60,Dev-6 production,M57 replay,closed,716,identity_residual,0,artifacts/v31/public/fixpoint_m60.json,"1088 exit checks, 0 dead exits"

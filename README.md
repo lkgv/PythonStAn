@@ -2,6 +2,14 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 60 · Report native solver gains and the exact coordinates still open
+
+[Read the statistical report](artifacts/v31/public/PYXIS_V3_1_FIXPOINT_PROGRESS_M60.md) · [Download the aggregate measurements](artifacts/v31/public/fixpoint_m60.json).
+
+On exactly 1,412 observed production pairs, replaying the earlier model choices gives 878 hits and 759 exact-supported hits in the global pilot, compared with 774 and 628 before the solver changes. Five-hop unwitnessed counts fall from 4,559 to 3,648. The matched M50 static and model selectors tie at 759 exact hits. The M57 pilot loses four Furl hits against M50. These are engineering results. The paired live treatments remain pending.
+
+Across 5,698 observed production coordinates there are zero residual closed-type flags and zero dead exits. The separate all-files audit retains two Furl lexical class discrepancies. Ten of the 60 original production losses close again. Promotion is held.
+
 ## Milestone 59 · Seal 630 source-only review sites and a shared advisory protocol
 
 [The new directory](artifacts/v31/public/fixpoint_directory.json) fixes all six source hashes, top-20 lists, overflow names and static tie decisions before any new inference. The menu contains a production option at 625 sites. Five sites have only fixture symbols. Another 41 have fixture names outside a production menu. We disclose these separately. No test body, trace, witness or test default is passed to the provider. A lookup can propose a compatible symbol by name or opaque ID, and each selection still needs independent source and IR admission.
