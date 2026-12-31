@@ -565,3 +565,6 @@ M78,Dev6,L,full,630,nonempty_changed_sets,110,artifacts/v31/public/nomination_ag
 M78,Dev6,L,full,630,initial_changed_address,17,artifacts/v31/public/nomination_counts.csv,source sites before seeding
 M78,Furl,L,full,1,live_package_reads,161,artifacts/v31/public/package_preflight.json,unpaired import preflight
 M78,Furl,L,full,1,exact_class_triples,153,artifacts/v31/public/package_preflight.json,unpaired import preflight
+M79,synthetic,positive,program_settings,8,ordinary_exact_call,8,artifacts/v31/public/property_probes.json,same two programs and two refinement settings
+M79,synthetic,positive,program_settings,8,withdrawn_both_views,8,artifacts/v31/public/property_probes.json,same two programs and two refinement settings
+M79,synthetic,disabled_or_wrong,program_settings,8,ordinary_exact_call,0,artifacts/v31/public/property_probes.json,same two programs and two refinement settings

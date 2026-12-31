@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 79 · Verify and withdraw calls through property receivers
+
+[Property controls](artifacts/v31/public/PROPERTY_PROBE_REPORT.md) test 16 ordinary solver outputs. Eight positive runs export the method and withdraw it on invalidation. Four wrong requests and four disabled controls add no such call. Directed and exhaustive checks agree.
+
 ## Milestone 78 · Measure policy disagreement and locate missing receivers
 
 [M78 · pre-seed evidence and the first package check](artifacts/v31/public/NOMINATION_REPORT.md) compares all 630 production offers per mode. Among 110 changed nonempty choices, only 17 have a located base instance. The first full Furl run retains open ports on 161 proved class reads. Attribution awaits the paired controls.

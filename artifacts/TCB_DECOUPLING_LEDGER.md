@@ -367,3 +367,7 @@ A read-only observer models selected CPython body-entry events independently of 
 ## Milestone 78 · Measure policy disagreement and locate missing receivers
 
 Allow positive class support for a checked package star import with a same-named child module. Require unambiguous symbol export, source-linked class, current receiver and source binding, bounded initializer and ordinary importer. Retain tamper flags and all open ports, reject mixed frames and keep normal dependency invalidation. Disabled by default. Package regression group passed 29 checks.
+
+## Milestone 79 · Verify and withdraw calls through property receivers
+
+Use actual constructors, initializer calls, C3 order, read-only getters, field identity and an arity-compatible terminal method. Reject speculative operands and unmodeled hooks. Preserve specialized use links and bind through the ordinary solver. Eight of eight owners retract the edge in storage and export. The property regression group and related checks passed 126 tests.

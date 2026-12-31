@@ -104,6 +104,7 @@ CHECKS = (
     "fp_body_inference",
     "fp_nominations",
     "fp_package_preflight",
+    "fp_property_probes",
 )
 
 

@@ -6,7 +6,7 @@ from collections.abc import Mapping
 
 from pythonstan.graph.cfg_model import ScopeId
 from pythonstan.tcb_core.gates import dispatch_use_v31, prefix_dispatch_v31, callable_use_v31
-from pythonstan.tcb_core.gates import intermethod_v31, package_class_v31
+from pythonstan.tcb_core.gates import intermethod_v31, package_class_v31, property_call_v31
 from pythonstan.tcb_core.gates import class_sets_v31, caller_guard_v31, caller_return_v31
 from pythonstan.tcb_core.gates import normal_return_v31
 from pythonstan.tcb_core.gates.proof_index_v31 import ProofIndex
@@ -55,18 +55,25 @@ class AdmittedContracts:
 
         yield from caller_return_v31.writes(self.ctx, self.guards)
 
+    def _settle(self, candidates):
+        writes = tuple(
+            dispatch_use_v31.link(self.ctx, w)
+            for w in candidates if w.slot not in self.tried
+        )
+        if not writes:
+            return 0
+        self.tried.update(w.slot for w in writes)
+        return self.ctx.s.contracts.commit(self.ctx.s, writes, self.fp)
+
     def propagate(self) -> int:
         s = self.ctx.s
         count = 0
         while s.settled_publication() is not None:
-            writes = tuple(
-                dispatch_use_v31.link(self.ctx, w)
-                for w in self._writes() if w.slot not in self.tried
-            )
-            if not writes:
-                break
-            self.tried.update(w.slot for w in writes)
-            applied = s.contracts.commit(s, writes, self.fp)
+            # A new class export changes the set of possible receivers. Read
+            # fields after that expansion, before claiming single-use slots.
+            applied = self._settle(self._writes())
+            if not applied and s.settled_publication() is not None:
+                applied = self._settle(property_call_v31.writes(self.ctx))
             if not applied:
                 break
             count += applied

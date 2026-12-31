@@ -541,3 +541,7 @@ The paired configuration check covered 2,880 locked and 112 alternate decoder se
 ## 2026-12-31 · M78 Measure policy disagreement and locate missing receivers
 
 24 pre-seed probes give 2,520 records across 630 paired source keys. P0 and L share 370 singleton sets. In full mode L abstains 150 times, offers alternatives on 92 and adds choices on 18. The initial Furl package treatment has 161 positive writes and 153 common triples. Freeze the counts as an unpaired development observation. No new API usage or scale decision.
+
+## 2026-12-31 · M79 Verify and withdraw calls through property receivers
+
+The selected scope, position and target route a positive receiver check for ordinary read-only properties. Each success has fourteen current dependencies and retains the open port. The controlled evidence is separate from the Furl transfer experiment.

@@ -154,6 +154,7 @@ class ContractKind(Enum):
     NORMAL = "OnNormalReturn"
     TUPLE = "TupleElements"
     SENTINEL = "CallerSentinel"
+    PROPERTY = "PropertyInvocation"
 
 
 def _label(value: str) -> bool:
@@ -202,17 +203,23 @@ class FixpointPlan:
     callable_support: bool = False
     enumerate_callable_fields: bool = False
     package_classes: bool = False
+    enumerate_property_calls: bool = False
 
     def __post_init__(self) -> None:
         _validate_roles(self.roles)
-        if type(self.package_classes) is not bool:
-            raise ValueError("Invalid re-export policy")
+        self._validate_descriptors()
         if type(self.queries) is not tuple or len(self.queries) > 100_000:
             raise ValueError("Invalid contract queue")
         if any(type(q) is not ContractQuery for q in self.queries):
             raise ValueError("Expected immutable contract requests")
         if type(self.stage_one) is not bool or type(self.split_provenance) is not bool:
             raise ValueError("Invalid fixpoint policy")
+
+    def _validate_descriptors(self) -> None:
+        if type(self.enumerate_property_calls) is not bool:
+            raise ValueError("Invalid property invocation policy")
+        if type(self.package_classes) is not bool:
+            raise ValueError("Invalid re-export policy")
         if type(self.callable_support) is not bool or type(self.enumerate_callable_fields) is not bool:
             raise ValueError("Invalid callable policy")
         if self.enumerate_callable_fields and not self.callable_support:
