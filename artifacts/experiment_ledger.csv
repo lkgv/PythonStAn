@@ -499,3 +499,7 @@ M67,Dev-6,VerifyGate,hypotheses,134,requests,61,artifacts/v31/public/fixpoint_de
 M67,Dev-6,VerifyGate,sentinel,8,requests,8,artifacts/v31/public/fixpoint_decisions.json,Frozen advice before native evaluation
 M67,Dev-6,AdaptPolicy,scopes,384,keep,189,artifacts/v31/public/fixpoint_decisions.json,Frozen advice before native evaluation
 M67,Dev-6,initial,requests,820,estimated_usd,0.210824364,artifacts/v31/public/api_accounting.csv,Frozen advice before native evaluation
+M68,DiskCache,caller fallback,guarded calls,8,conditional,7,artifacts/v31/public/caller_guards.json,Conditional source evidence only
+M68,DiskCache,caller fallback,guarded calls,8,with_omitted_flags,4,artifacts/v31/public/caller_guards.json,Conditional source evidence only
+M68,Regression,caller fallback,paired checks,4,live_links_retracted,4,artifacts/v31/public/caller_guards.json,Scalar and tuple examples with refinement on and off
+M68,Regression,caller fallback,paired checks,4,new_export_runs,2,artifacts/v31/public/caller_guards.json,Scalar and tuple examples with refinement on and off

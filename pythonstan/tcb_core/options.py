@@ -153,6 +153,7 @@ class ContractKind(Enum):
     PREFIX = "AttrPrefixDispatch"
     NORMAL = "OnNormalReturn"
     TUPLE = "TupleElements"
+    SENTINEL = "CallerSentinel"
 
 
 def _label(value: str) -> bool:

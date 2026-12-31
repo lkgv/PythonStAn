@@ -319,3 +319,7 @@ Lookup uses an independent ancestry table for nested names and unique static exp
 ## Milestone 67 · Seal the coupled DeepSeek panel
 
 Only the offline experimental adapter reads these decisions. Each normalized row binds to the canonical prompt and the content digest. Schema checks grant no authority to publish supported edges or silence unknown code. The cost and cache audit reconcile the public receipts to the private store. Eight offline tests cover the envelope, token totals, dollar estimate, unique requests and replay. Raw replies, provider secrets and the database stay outside the branch.
+
+## Milestone 68 · Separate guarded fallback proofs from supported calls
+
+The CallerSentinel request contains only a formal, caller, position and sentinel name. Source reconstruction cannot supply native locations. A separate trusted step rebinds the matching IR call, tests local identity stability, verifies both bodies, requires ordinary constructor evidence and delegates the write to the existing provenance and invalidation path. A global variable, wrong tuple position, changed argument, generator, ambiguous target or omitted Boolean assumption cannot discharge this rule. The four edited trusted files passed boundary checks. The paired probes use the usual test runner and no model.

@@ -7,7 +7,7 @@ from collections.abc import Mapping
 from pythonstan.graph.cfg_model import ScopeId
 from pythonstan.tcb_core.gates import dispatch_use_v31, prefix_dispatch_v31
 from pythonstan.tcb_core.gates import intermethod_v31
-from pythonstan.tcb_core.gates import class_sets_v31
+from pythonstan.tcb_core.gates import class_sets_v31, caller_guard_v31, caller_return_v31
 from pythonstan.tcb_core.gates import normal_return_v31
 from pythonstan.tcb_core.gates.proof_index_v31 import ProofIndex
 from pythonstan.tcb_core.gates.structural_returns_v31 import StructuralReturns
@@ -31,6 +31,7 @@ class AdmittedContracts:
             solver._tamper_indexer.current_epoch(), self.ctx.lens.digest,
         )
         self.structural = StructuralReturns(self.ctx) if solver._stage_one else None
+        self.guards = caller_guard_v31.prepare(self.ctx)
         self.tried: set[SlotId] = set()
 
     def _writes(self):
@@ -44,6 +45,8 @@ class AdmittedContracts:
         yield from class_sets_v31.writes(self.ctx)
 
         yield from normal_return_v31.writes(self.ctx)
+
+        yield from caller_return_v31.writes(self.ctx, self.guards)
 
     def propagate(self) -> int:
         s = self.ctx.s
