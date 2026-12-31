@@ -275,3 +275,7 @@ The verifier checks object identity at an actual constructor site, source-level 
 ## Milestone 56 · Close project-class alternatives and propagate checked normal guards
 
 All class members are reconstructed from project definitions and current allocation evidence. A self-supporting cycle cannot invent a value. An ordinary method or function must satisfy Python argument binding before a normal result is admitted. The checker requires a canonical builtin, exact inputs and dominating normal branch for filtering. It never declares a failure exit dead just because no supported value survives.
+
+## Milestone 57 · Prove receiver types separately from whole-project caller closure
+
+A current, settled type projection reconstructs receiver evidence. It cannot authorize a new atom, delete a port, certify a negative, or affect the global caller-closure table. It refuses aliasing, reflective access in the declaration module, class escape, unbound invocation, rebinding, heuristics and matching unaccounted uses. This rule is only active for the explicit fixpoint plan. The older type projection remains available for matched diagnostics.

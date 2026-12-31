@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 57 · Prove receiver types separately from whole-project caller closure
+
+The type client can now certify the first parameter of a directly bound, non-escaping method without turning an unrelated opaque call into a closed call. It requires exact, non-heuristic receiver atoms, matching site coverage, a unique ordinary declaration and immediate uses. Where another callee remains possible, the unbound signature must be impossible. The rule leaves ordinary arguments, call targets and negative reachability unchanged.
+
+A test with a default parameter caught an important distinction. The binder uses the definition-time temporary when resolving defaults. The rule now requires a definite Python binding error to rule out unbound invocation. The focused snapshot passed 655 checks, including all 17 cases in `tests/soundness/test_formal_closure.py`.
+
 ## Milestone 56 · Close project-class alternatives and propagate checked normal guards
 
 The checker starts with proposed class sets and removes alternatives whose return sites lack native constructor evidence or depend on a rejected summary. A recursive component needs a concrete root. The verifier then checks call shape and identity before writing to a caller's normal result. A second pass can use that result to verify a failure-exit guard, a one-hop predicate helper, or an identity check with a caller-supplied singleton sentinel.

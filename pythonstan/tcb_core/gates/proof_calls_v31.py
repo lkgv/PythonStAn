@@ -4,24 +4,32 @@ from __future__ import annotations
 from pythonstan.tcb_core import ir_nodes as ir
 from pythonstan.tcb_core.gates.value_origins_v31 import callable_body
 from pythonstan.tcb_core.global_base.call_bind_processor import (
-    BindingPlan, BoundArgument, CallArguments, CallBindProcessor,
+    BindingPlan, BoundArgument, CallArguments, CallBindProcessor, CallBindingError,
 )
 from pythonstan.tcb_core.lattice import intern_table as ids
 from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
 
 
-def compatible(sig, call, implicit):
+def _bind(sig, call, implicit):
     if sig is None or any(star for _, star in call.pos_args) or any(k is None for k, _ in call.kw_args):
         return False
     unknown = BoundArgument(Value.bottom())
     args = CallArguments(
         tuple(unknown for _ in call.pos_args), tuple((key, unknown) for key, _ in call.kw_args)
     )
-    defaults = {key: unknown for key, _ in sig.default_init_vars}
+    defaults = {src: unknown for _, src in sig.default_init_vars}
     plan = CallBindProcessor().bind_call_arguments(
         sig, args, defaults, bound_self=unknown if implicit else None,
     )
-    return isinstance(plan, BindingPlan)
+    return plan
+
+
+def compatible(sig, call, implicit):
+    return isinstance(_bind(sig, call, implicit), BindingPlan)
+
+
+def needs_receiver(sig, call):
+    return compatible(sig, call, True) and isinstance(_bind(sig, call, False), CallBindingError)
 
 
 def procedure(ctx, st, watch):

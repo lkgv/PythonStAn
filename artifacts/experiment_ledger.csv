@@ -461,3 +461,5 @@ M55,Disjoint fresh builder reads,recency,reads,2,singleton_results,2,tests/sound
 M55,Three-method registry,checked,sites,1,exact_leaf_methods,1,tests/soundness/test_recent_objects.py,"Initializer, helper and getter"
 M56,Factory and validator,normal result,sites,1,factory_classes,2,tests/soundness/test_normal_return.py,Two positive allocation witnesses
 M56,Factory and validator,normal result,sites,1,downstream_methods,1,tests/soundness/test_normal_return.py,"Filter on normal completion, absent after withdrawal"
+M57,Bound receiver with unrelated opaque call,project guard,formals,2,closed,0,tests/soundness/test_formal_closure.py,Guard on receiver and second parameter
+M57,Bound receiver with unrelated opaque call,proved receiver,formals,2,closed,1,tests/soundness/test_formal_closure.py,No change to the caller-closure table

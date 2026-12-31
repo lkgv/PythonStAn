@@ -443,3 +443,7 @@ Charter M43 and M44. Both an initializer calling a helper and a separate registr
 ## 2026-12-31 · M56 Close project-class alternatives and propagate checked normal guards
 
 Joint class-set checks require at most five distinct project classes and a complete finite normal path argument. Missing constructors, malformed arity, bare assumptions, uncovered fallthrough and unproved branches failed closed at admission. The 18 class-set tests and 20 validator tests cover local mode on and off, invalidation, operand changes, shadowed builtins and incorrect labels. A singleton sentinel check is different from proving arbitrary object identity across mutable calls.
+
+## 2026-12-31 · M57 Prove receiver types separately from whole-project caller closure
+
+A four-project diagnostic confirmed that fixing the receiver vectors alone still left 50 historically closed sites open under the caller guard. Removing all caller checks would ignore escape and uncertainty. The projection now looks for complete direct binding evidence specifically at the receiver. The prototype found an optional argument that made an unbound call viable. The new negative witness is a CallBindingError. A missing default, an open binding and a rejected proof are distinct outcomes.

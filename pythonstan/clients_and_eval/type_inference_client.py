@@ -8,6 +8,7 @@ from itertools import chain
 from types import MappingProxyType
 from typing import Final, TypeVar
 
+from pythonstan.tcb_core.gates.formal_closure_v31 import BoundFormals
 from pythonstan.tcb_core.global_base.provenance_contexts import SPECULATIVE_VERSION
 from pythonstan.clients_and_eval import exact_type_proj as _etp, local_refinement_proj as _lrp
 from pythonstan.graph.cfg_model import ScopeId, StmtId
@@ -232,6 +233,7 @@ class _TypeLookup:
             if (lit := output.intern.get_atom(AtomId(idx))).kind.name.startswith("CONST_")
         }
         self._index_slots(output)
+        self.formals = BoundFormals(output.pt_solver)
 
     def _index_slots(self, output: SessionOutput) -> None:
         for slot in map(SlotId, range(output.intern.slot_count())):
@@ -283,6 +285,7 @@ class _TypeLookup:
         # A heuristic argument can arrive without the dispatch site's own open port.
         # A nonempty set of known calls cannot close an escaping formal either.
         needs_callers = not possible or name in _param_names(scope)
+        closed = closed or self.formals.proves(scope, name, value, self.solved)
         opened = incomplete or not value.is_closed_exact() or (needs_callers and not closed)
         return NormalizedTypeRecord(scope.module_qualname, local_scope, name, possible, opened)
 
