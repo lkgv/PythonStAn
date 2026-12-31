@@ -537,3 +537,7 @@ Recorded a [development plan](v31/public/GENERATOR_EVIDENCE_PLAN.md) before test
 ## 2026-12-31 · M77 Native calls, exact evidence and body entry on DynMicro-160
 
 The paired configuration check covered 2,880 locked and 112 alternate decoder sessions on 160 distinct programs. With both transfers active, the model adds five observed pairs, loses five others and removes five extras relative to P0. Nine programs change. The pooled F1 difference is +0.477 percentage points with a paired 95% bootstrap interval of −0.320 to +1.392. Both protected policies retain the same exact support sets. Three type errors and seven false silences remain in CL. All decisions reuse existing receipts. No more tokens were purchased.
+
+## 2026-12-31 · M78 Measure policy disagreement and locate missing receivers
+
+24 pre-seed probes give 2,520 records across 630 paired source keys. P0 and L share 370 singleton sets. In full mode L abstains 150 times, offers alternatives on 92 and adds choices on 18. The initial Furl package treatment has 161 positive writes and 153 common triples. Freeze the counts as an unpaired development observation. No new API usage or scale decision.

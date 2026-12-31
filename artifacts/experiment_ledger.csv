@@ -561,3 +561,7 @@ M77,DynMicro-160,L vs P0,programs,160,native F1 difference pp,0.4772382,artifact
 M77,DynMicro-160,L,native F1 %,160,whole graph,95.16129,artifacts/v31/public/body_graphs.csv,16 extra pairs and 32 missing pairs.
 M77,DynMicro-160,L,observer diagnostic,504,body hits,497,artifacts/v31/public/body_attribution.csv,Zero unmatched pairs in the diagnostic. The primary graph is unchanged.
 M77,DynMicro-160,L,decoys,166,certified unreachable,64,artifacts/v31/public/body_safety.csv,Zero observed false silences. Seven for CL.
+M78,Dev6,L,full,630,nonempty_changed_sets,110,artifacts/v31/public/nomination_agreement.csv,source sites before seeding
+M78,Dev6,L,full,630,initial_changed_address,17,artifacts/v31/public/nomination_counts.csv,source sites before seeding
+M78,Furl,L,full,1,live_package_reads,161,artifacts/v31/public/package_preflight.json,unpaired import preflight
+M78,Furl,L,full,1,exact_class_triples,153,artifacts/v31/public/package_preflight.json,unpaired import preflight

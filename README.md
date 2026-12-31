@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 78 · Measure policy disagreement and locate missing receivers
+
+[M78 · pre-seed evidence and the first package check](artifacts/v31/public/NOMINATION_REPORT.md) compares all 630 production offers per mode. Among 110 changed nonempty choices, only 17 have a located base instance. The first full Furl run retains open ports on 161 proved class reads. Attribution awaits the paired controls.
+
 ## Milestone 77 · Native calls, exact evidence and body entry on DynMicro-160
 
 [Read the paired study](artifacts/v31/public/BODY_OBSERVER_REPORT.md). Across 2,992 solver receipts both protected policies recover 472 of 504 ordinary pairs, 459 exact hits and 325 exact hits shared by native and exported records at the same line. DeepSeek removes five unmatched pairs and ties on hits. Its native F1 is 95.161%, with zero observed safety failures and 64 of 166 decoys retained. The separate body observer reaches 99.301%. That diagnostic leaves the 99% primary gate open.

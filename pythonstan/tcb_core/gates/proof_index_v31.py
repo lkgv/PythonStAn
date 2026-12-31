@@ -55,6 +55,7 @@ class ProofIndex:
         self.class_nodes = {}
         self.module = {}
         self.tampered = set()
+        self.residuals: frozenset[str] = frozenset()
         self.blocked_classes = set()
         self.count = s.contracts.count
         self._index()

@@ -201,9 +201,12 @@ class FixpointPlan:
     split_provenance: bool = True
     callable_support: bool = False
     enumerate_callable_fields: bool = False
+    package_classes: bool = False
 
     def __post_init__(self) -> None:
         _validate_roles(self.roles)
+        if type(self.package_classes) is not bool:
+            raise ValueError("Invalid re-export policy")
         if type(self.queries) is not tuple or len(self.queries) > 100_000:
             raise ValueError("Invalid contract queue")
         if any(type(q) is not ContractQuery for q in self.queries):

@@ -363,3 +363,7 @@ Single-clause generator demand conveys possible ordinary argument elements witho
 ## Milestone 77 · Native calls, exact evidence and body entry on DynMicro-160
 
 A read-only observer models selected CPython body-entry events independently of the complete call graph. It cannot change solver support, inferred types, open ports, proof admissions or negative verdicts. Full source and resource digests accompany both panels. The replayer checks program identity, control fidelity, graph nesting, counts, safety, paired randomization and intervals. The original M70 and the corrected solver comparisons stay separate.
+
+## Milestone 78 · Measure policy disagreement and locate missing receivers
+
+Allow positive class support for a checked package star import with a same-named child module. Require unambiguous symbol export, source-linked class, current receiver and source binding, bounded initializer and ordinary importer. Retain tamper flags and all open ports, reject mixed frames and keep normal dependency invalidation. Disabled by default. Package regression group passed 29 checks.
