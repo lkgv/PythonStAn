@@ -478,3 +478,7 @@ M62,Dev-6,M57,closed all,2820,identity residual,0,artifacts/v31/public/lexical_w
 M62,Dev-6,M57,closed production,716,identity residual,0,artifacts/v31/public/lexical_witness.json,Original 47 escaped coordinates are allowed to stay open
 M62,Dev-6,M57,exit all,2742,dead,0,artifacts/v31/public/lexical_witness.json,Passing intersection
 M62,Dev-6,model,initial responses,453,estimated USD,0.114868908,artifacts/api_cost_ledger.csv,"Attempts 1501 through 1953, includes M61 calibration"
+M63,Furl,fixed 198 split,native accepts,89,production hits,163,artifacts/v31/public/fallback_interventions.json,Same proposals and result with shared frames
+M63,Furl,admission-aware fallback,native accepts,174,production hits,183,artifacts/v31/public/fallback_interventions.json,"146 exact, 265 exported"
+M63,Dev-6,admission-aware fallback,production exports,2721,hits,903,artifacts/v31/public/fallback_interventions.json,"Archived model choices, 759 exact, global only"
+M63,Dev-6,admission-aware fallback,all exports,7019,hits,2999,artifacts/v31/public/fallback_interventions.json,"Archived model choices, 2635 exact, global only"

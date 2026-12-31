@@ -21,8 +21,9 @@ class Selection:
 class PlannedSeed(LinkedSeed):
     """Suppress every reviewed slot during fallback, even when the answer was empty."""
 
-    def __init__(self, lens: Lens, choices, *, limit=200, fallback=True):
+    def __init__(self, lens: Lens, choices, *, limit=200, fallback=True, skip_unbound=False):
         super().__init__(lens, (), limit=limit, binding="coarse")
+        self.skip_unbound = skip_unbound
         self.fallback = fallback
         self.plan = {}
         self.received = []

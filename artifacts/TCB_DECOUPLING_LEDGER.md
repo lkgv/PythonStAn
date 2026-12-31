@@ -299,3 +299,7 @@ All 820 IDs bind the provider name and canonical job payload. Each nonlocal requ
 ## Milestone 62 · Resolve two test-local classes with paired file evidence
 
 Only the independent observer and inclusion identity test change. A local spelling needs the active frame's exact module globals, the pinned file, the identical class binding, a unique class code constant and a method using its actual code. No blanket name-prefix or metaclass exception was added. All six focused tests passed. Both prior and new comparison hashes and the predictions are retained. This changes neither solver closure nor export.
+
+## Milestone 63 · Trace and recover four Furl hits without changing frame quarantine
+
+Skip unbound fallback candidates in the proposal layer before consuming the shared 200-atom budget. No receiver is manufactured. No negative is replaced. Methods with valid source receipts and every surviving nomination must still clear the ordinary trusted gate. The original order and rules remain available for the historical arm. Both changed advisory modules passed boundary checks. The 42 tests cover the cap, binding, abstention, mixed and dormant frames. Pilot production totals are 903 hits, 2,721 exported pairs and 759 exact hits. All-file totals are 2,999 hits, 7,019 exported and 2,635 exact. Mezzanine accounts for all 25 new unmatched production pairs. Furl supplied 24 new witnessed pairs, WTForms one. No production or all-file hits were lost relative to M57.

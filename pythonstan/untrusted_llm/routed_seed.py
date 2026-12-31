@@ -10,7 +10,9 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 
+from pythonstan.tcb_core import ir_nodes as ir
 from pythonstan.tcb_core.gates.symbol_index_gate import SymbolIndexGate
+from pythonstan.tcb_core.lattice.intern_table import AtomKind
 from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal
 from pythonstan.tcb_core.protocols import SeedCandidateDTO
 from pythonstan.untrusted_llm.clue_sanitizer import SanitizedCluePack, validate_qualname_format
@@ -90,10 +92,26 @@ def route_rows(index, ports, clues):
         )
 
 
+def method_names(symbols):
+    """A fallback symbol lacks the mandatory receiver request for any class method."""
+    scopes = [symbols.get_scope_unit(sid) for sid in symbols.scope_ids_in_project()]
+    owners = {s.scope_id for s in scopes if s.kind is ir.ScopeKind.CLASS}
+    return {s.qualname for s in scopes if s.parent_scope_id in owners}
+
+
+def requires_binding(name, methods, symbols, intern):
+    atom = symbols.resolve_qualname(name)
+    if atom is None:
+        return False
+    desc = intern.get_atom(atom)
+    return desc.kind is AtomKind.FUNCTION and desc.qualname in methods
+
+
 class RoutedSeed:
     """Selector with a hard cap. The static arm uses one dispatch-evidenced candidate per call."""
 
-    def __init__(self, choices=None, *, limit=128, clues=None, fallback=False):
+    def __init__(self, choices=None, *, limit=128, clues=None, fallback=False, skip_unbound=False):
+        self.skip_unbound = skip_unbound
         self.choices = choices
         self.limit = limit
         self.clues = clues or SanitizedCluePack((), ())
@@ -114,6 +132,7 @@ class RoutedSeed:
     def propose_verified_seeds(self, ports, symbols, intern, norm):
         out = []
         index = SessionSymbolSearchIndex(symbols, intern)
+        methods = method_names(symbols) if self.skip_unbound else set()
         for route in route_rows(index, ports, self.clues):
             self.stats["routed"] += 1
             if len(out) >= self.limit:
@@ -122,6 +141,9 @@ class RoutedSeed:
             name = self.select(route)
             if not name or not validate_qualname_format(name):
                 self.stats["abstained"] += 1
+                continue
+            if methods and requires_binding(name, methods, symbols, intern):
+                self.stats["unbound fallback skipped"] += 1
                 continue
             cand = SeedCandidateDTO(route.slot, route.stmt, name, "OpenSeed")
             receipt = self.gate.verify_and_prepare_seed(

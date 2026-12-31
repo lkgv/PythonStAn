@@ -2,6 +2,14 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 63 · Trace and recover four Furl hits without changing frame quarantine
+
+[Thirteen Furl controls and six project replays](artifacts/v31/public/fallback_interventions.json) · [Common allocation rule](artifacts/v31/public/FIXPOINT_COMPARISON_PLAN.md).
+
+The historical 386 → 382 accept drop came entirely from Furl. Holding the 198 eligible earlier requests fixed produced 163 production hits in both shared and split modes. Holding the later 200 fixed produced 159 in each. Removing four constructor requests reproduced the loss. Restoring just lines 942 and 950 recovered all four downstream pairs through three speculative calls to `remove`. Neither the dormant-frame guard nor the mixed-frame policy changed.
+
+A general admission-aware fallback now skips bare methods that require a receiver receipt. The archived global pilot gained 25 production hits, 25 unmatched predictions and no exact-supported hits. All six retain zero verified type and exit discrepancies. This is a development control with archived choices. The fully coupled model comparison is separate.
+
 ## Milestone 62 · Resolve two test-local classes with paired file evidence
 
 [Two observer receipts](artifacts/v31/public/lexical_witness.json) · [Calibrated gate](artifacts/v31/public/FIXPOINT_COMPARISON_PLAN.md) · [M60 statistical report](artifacts/v31/public/PYXIS_V3_1_FIXPOINT_PROGRESS_M60.md).
