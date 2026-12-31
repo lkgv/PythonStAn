@@ -153,3 +153,7 @@ Only masked source is available at decision time. Fresh and fixed offers are sep
 ## Milestone 28 · What a library can still say about unreachable methods
 
 Added an opt-in library reachability client and no change to any of the 23 frozen files. A single settled output supplies the original graph, lexical callables and roots. Hypothetical callers are inputs to separate reachability checks only. The output can discharge a negative to unknown, never issue a new negative or promote any verdict to positive. The broadest policy retains earlier withdrawals even if a larger root set changes the provider result. The surface omits local functions and unrecognized owners. Neither it nor a lack of trace evidence certifies completeness.
+
+## Milestone 29 · DeepSeek gains 39 observed pairs on the complete stripped-tree schedule
+
+All comparisons join labels only after sealing the publication. Each reused run has to agree on intervention inventory, accepted calls, graph, types, raw calls, receiver evidence, checks and library tables. The mixed conditions keep all answers inside the recorded admission lists. Fingerprints of the exact tuple multisets agree across all treatments within each project. One closed-type replacement in Arrow survives the per-coordinate check. No solver changes, no new network calls and no unfreeze.

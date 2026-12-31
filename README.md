@@ -2,6 +2,34 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 29 · DeepSeek gains 39 observed pairs on the complete stripped-tree schedule
+
+**The lead over static rank one rose from 31 to 39 production pairs when the 65 additional decisions were available.** These are global solves on six development projects after physical removal of the test files. Observation data still come from the full projects. The comparison uses the same solver, source inventory, receiver policy and per-project limit for both selectors.
+
+| Choice on all 363 tickets | Observed / exported | Unwitnessed | Recall | Witnessed share | Mean targets per caller and line | Exact-supported hits |
+|---|---:|---:|---:|---:|---:|---:|
+| Static rank one | 703 / 2,490 | 1,787 | 49.79% | 28.23% | 1.155 | 535 |
+| DeepSeek | 742 / 2,467 | 1,725 | 52.55% | 30.08% | 1.146 | 535 |
+
+DeepSeek gained 62 observed pairs and lost 23. Its net gains by project were Furl 16, DiskCache 12, WTForms 8, Arrow 2, Mezzanine 1 and PyJWT 0. The same numerators give 14.03% and 14.81% all-files recall against 5,009 observed pairs. Unwitnessed exports may be feasible.
+
+The model selected 291 targets, including 174 agreements with static rank one, and declined 72. These counts precede admission. Static selection supplied 312 accepted source proposals and 665 fallbacks. DeepSeek supplied 247 and 729. Identical candidate budgets can give different fallback populations.
+
+**What did the 65 extra decisions buy?** We swapped their answers while holding the earlier 298 choices fixed. Rows and columns use the same evidence throughout. The cells count production pairs.
+
+| Choice on earlier requests | Extra decisions absent | Extra static | Extra DeepSeek | Effect of switching the extras |
+|---|---:|---:|---:|---:|
+| Static | 662 | 703 | 719 | +16 |
+| DeepSeek | 693 | 739 | 742 | +3 |
+
+DiskCache gained eight on either background. In Furl the switch gained eight on the static background and lost five on the model background. All other projects had zero net effect from this switch. Changing the earlier choices and expanding the schedule in opposite orders attributes an average +9.5 to the extra answers and −1.5 to the relative effect of having extra opportunities. Those are averages over two accounting orders. The observed change in the lead is eight pairs.
+
+In Furl each corrected `load` target contributed one hit. The two `asdict` decisions added four and two on the static background. On the model background, either alone gained one, while correcting both lost seven. We verified all 32 Furl combinations and computed each marginal over all 24 orders. No individual choice has an intrinsic −3.5-hit cost.
+
+**Limits.** Production endpoints supported by observed paths of at most five calls increased from 1,152 to 1,287. Unsupported endpoints also rose from 3,518 to 3,806. All 48 cells retained the exact edge tuples within each project. Both main selectors had 2,923 closed typed records. Only one record changed, from a list to a list of tuples for the captured `timeframes` in Arrow. No dynamic type label verifies that change. The original caller model still made eight negative claims, seven challenged by full-project runs. The M28 library policy withdrew all eight.
+
+[Selection](artifacts/v31/public/complete_panel_arms.csv) · [Admissions and checks](artifacts/v31/public/complete_panel_checks.csv) · [Mixed decision design](artifacts/v31/public/supplement_grid.md) · [Both orders](artifacts/v31/public/extension_grid_paths.csv) · [Furl](artifacts/v31/public/extension_grid_marginals.csv) · [Closed records](artifacts/v31/public/extension_closed_rows.json)
+
 ## Milestone 28 · What a library can still say about unreachable methods
 
 **The library client withdrew all eight negative verdicts per condition.** Seven conflicted with actual calls from the removed test drivers and one, `diskcache.djangocache.DjangoCache.has_key`, lacked a witness. Neither library policy kept a negative verdict. There is no remaining negative coverage to validate on this sample.

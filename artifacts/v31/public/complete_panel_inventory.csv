@@ -1,0 +1,8 @@
+project,tickets,earlier,added,selected,added_selected,added_agreed,added_disagreed,added_declined
+PyJWT,4,4,0,4,0,0,0,0
+DiskCache,80,45,35,72,33,22,11,2
+Arrow,80,73,7,50,7,7,0,0
+WTForms,62,55,7,58,6,6,0,1
+Furl,57,44,13,53,13,9,4,0
+Mezzanine,80,77,3,54,0,0,0,3
+Dev-6,363,298,65,291,59,44,15,6

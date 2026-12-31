@@ -363,3 +363,10 @@ library_entry,Dev-6,closed,negative_verdicts_per_arm,8,challenged,7,artifacts/v3
 library_entry,Dev-6,convention,negative_verdicts_per_arm,8,retained,0,artifacts/v31/public/library_entry.csv,stripped_inputs
 library_entry,Dev-6,inclusive,negative_verdicts_per_arm,8,retained,0,artifacts/v31/public/library_entry.csv,stripped_inputs
 library_entry,Affected projects,typed_client_H,projects,3,repeated,3,artifacts/v31/public/library_client_repeats.json,all_affected
+complete_panel,Dev-6,S2,production_pairs,1412,observed,703,artifacts/v31/public/complete_panel_arms.csv,stripped_global
+complete_panel,Dev-6,O2,production_pairs,1412,observed,742,artifacts/v31/public/complete_panel_arms.csv,stripped_global
+complete_panel,Dev-6,O2-S2,production_pairs,1412,unwitnessed_delta,-62,artifacts/v31/public/complete_panel.csv,stripped_global
+complete_panel,Dev-6,O2-S2,projects,6,unsupported_five_hop_delta,288,artifacts/v31/public/complete_panel.csv,production
+extension_grid,Dev-6,choice,cells,48,lead_change,8,artifacts/v31/public/extension_grid_paths.csv,retrospective
+extension_grid,Furl,O2,cells,16,asdict_interaction,-9,artifacts/v31/public/extension_grid_pairs.csv,fixed_earlier_model
+extension_grid,Dev-6,all,cells,48,exact_edge_inventory_changes,0,artifacts/v31/public/extension_closed_rows.json,within_project

@@ -52,3 +52,6 @@ python -m scripts.v31.replay_isolate
 python -m scripts.v31.replay_library
 python -m scripts.v31.library_replication
 python -m scripts.v31.replay_exposure
+python -m scripts.v31.replay_complete
+python -m scripts.v31.replay_grid
+python -m scripts.v31.extension_rows
