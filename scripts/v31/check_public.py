@@ -6,7 +6,11 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
-from scripts.v31.provider import D, LIMIT, START_ID, START_UPPER
+# This verifier runs under python -ISB, independently of the provider.
+D = 10**9
+START_ID = 2653
+START_UPPER = 665835066
+LIMIT = (30 + 50) * D + START_UPPER
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "artifacts/v31/public"
