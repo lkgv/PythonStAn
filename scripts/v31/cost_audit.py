@@ -20,6 +20,10 @@ from scripts.v31.provider import (
     LIMIT,
     MODEL,
     OLD_RESERVE,
+    NEW_LIMIT,
+    START_ID,
+    START_KEYS,
+    START_UPPER,
     PRIVATE,
     D,
     ask,
@@ -50,6 +54,11 @@ def parse():
         assert r["estimated_usd"] in (money(upper), money(upper // 2))
         total += upper
         assert r["cumulative_upper_usd_incl_prior_reserve"] == money(total) and total <= LIMIT
+    if len(rows) >= START_ID:
+        keys = "".join(r["request_sha256"] for r in rows[:START_ID])
+        assert sha256(keys.encode()).hexdigest() == START_KEYS
+        assert sum(Decimal(r["peak_usd"]) * D for r in rows[:START_ID]) == START_UPPER
+        assert total - OLD_RESERVE - START_UPPER <= NEW_LIMIT
     return rows
 
 

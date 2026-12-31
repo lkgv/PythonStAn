@@ -6,6 +6,8 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
+from scripts.v31.provider import D, LIMIT, START_ID, START_UPPER
+
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "artifacts/v31/public"
 
@@ -20,9 +22,12 @@ def ledger():
         rows = list(csv.DictReader(f))
     total = Decimal(rows[0]["reserved_usd"])
     approved = {}
-    for r in rows[1:]:
+    for n, r in enumerate(rows[1:], start=1):
+        assert int(r["attempt"]) == n
         total += Decimal(r["peak_usd"] or r["reserved_usd"])
-        assert total == Decimal(r["cumulative_upper_usd_incl_prior_reserve"]) <= 50
+        assert total == Decimal(r["cumulative_upper_usd_incl_prior_reserve"]) <= Decimal(LIMIT) / D
+        if n == START_ID:
+            assert total == Decimal(rows[0]["reserved_usd"]) + Decimal(START_UPPER) / D
         if r["status"] == "ok":
             approved[r["request_sha256"]] = r["experiment"]
     print(len(rows) - 1, "attempts. Cumulative upper bound including prior reservation", total)

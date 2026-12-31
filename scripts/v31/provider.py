@@ -13,6 +13,7 @@ import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,8 +24,13 @@ MODEL = "deepseek-flash"
 ENDPOINT = "https://api.deepseek.com"
 D = 10**9
 OLD_RESERVE = 30 * D
-NEW_LIMIT = 30 * D
-LIMIT = 50 * D
+LEGACY_LIMIT = 50 * D
+LEGACY_CAMPAIGN = 30 * D
+START_ID = 2653
+START_UPPER = 665835066
+START_KEYS = "924e2279716f6b9d0d918a117564981dfaabfce245486455bf58748c733303d0"
+NEW_LIMIT = 50 * D
+LIMIT = OLD_RESERVE + START_UPPER + NEW_LIMIT
 REVIEW = 3 * D
 LEDGER = ROOT / "artifacts/api_cost_ledger.csv"
 
@@ -122,24 +128,56 @@ def sync(con):
     con.commit()
 
 
-def reserve(con, job, rid):
-    cap = int(os.getenv("PYXIS_MAX_API_BUDGET_USD", "0")) * D
-    if not 0 < cap <= LIMIT:
-        raise RuntimeError("Missing or invalid budget")
-    con.execute("BEGIN IMMEDIATE")
-    total = con.execute("SELECT coalesce(sum(coalesce(peak,reserved)),0) FROM attempts").fetchone()[
-        0
-    ]
-    reviewed = con.execute("SELECT coalesce(max(bracket),0) FROM reviews").fetchone()[0]
-    if total // REVIEW > reviewed:
+def _amount(name, limit):
+    try:
+        amount = Decimal(os.getenv(name, "0"))
+        if amount.is_finite() and 0 < amount <= Decimal(limit) / D and amount * D == int(amount * D):
+            return int(amount * D)
+    except (ValueError, InvalidOperation):
+        pass
+    raise RuntimeError("Missing or invalid budget")
+
+
+def _new_spend(con):
+    history = con.execute(
+        "SELECT id,req,coalesce(peak,reserved) FROM attempts WHERE id<=? ORDER BY id", (START_ID,)
+    ).fetchall()
+    if len(history) != START_ID or any(r[0] != i for i, r in enumerate(history, 1)):
+        raise RuntimeError("Missing baseline journal")
+    if sum(r[2] for r in history) != START_UPPER or sha("".join(r[1] for r in history).encode()) != START_KEYS:
+        raise RuntimeError("Unexpected baseline journal")
+    return con.execute(
+        "SELECT coalesce(sum(coalesce(peak,reserved)),0) FROM attempts WHERE id>?", (START_ID,)
+    ).fetchone()[0]
+
+
+def _enforce(con, held):
+    new = "PYXIS_SCALE3_NEW_USD" in os.environ
+    cap = _amount("PYXIS_MAX_API_BUDGET_USD", LIMIT if new else LEGACY_LIMIT)
+    if new:
+        bound = _amount("PYXIS_SCALE3_NEW_USD", NEW_LIMIT)
+        spend = _new_spend(con)
+        prior = OLD_RESERVE + START_UPPER
+        con.execute("CREATE TABLE IF NOT EXISTS scale_reviews (bracket INTEGER PRIMARY KEY, reason TEXT)")
+        reviewed = con.execute("SELECT coalesce(max(bracket),0) FROM scale_reviews").fetchone()[0]
+    else:
+        prior, bound = OLD_RESERVE, LEGACY_CAMPAIGN
+        spend = con.execute("SELECT coalesce(sum(coalesce(peak,reserved)),0) FROM attempts").fetchone()[0]
+        reviewed = con.execute("SELECT coalesce(max(bracket),0) FROM reviews").fetchone()[0]
+    if spend + held > bound or prior + spend + held > cap:
+        raise RuntimeError("Hard budget stop")
+    if spend // REVIEW > reviewed:
         raise RuntimeError("The next $3 ROI review is due")
+
+
+def reserve(con, job, rid):
+    con.execute("BEGIN IMMEDIATE")
     n = len(canonical(job["messages"]).encode())
     if n > 48000 or not 1 <= job["max_tokens"] <= 8192 or not 1 <= len(job["messages"]) <= 5:
         raise ValueError("Outside request envelope")
     # Upper bound by uncompressed UTF-8 bytes plus generous framing and hidden prompt allowance.
     held = cost(0, n + 4096, job["max_tokens"])
-    if total + held > NEW_LIMIT or OLD_RESERVE + total + held > cap:
-        raise RuntimeError("Hard budget stop")
+    _enforce(con, held)
     if con.execute(
         "SELECT 1 FROM attempts WHERE req=? AND status IN ('pending','ok','truncated','invalid_json')",
         (rid,),
