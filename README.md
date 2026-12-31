@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 64 · Retain class-body bindings and propagate conditional protocol receivers
+
+[Furl replay and scope evidence](artifacts/v31/public/wrapper_replay.json) · [Regression tests](tests/soundness/test_descriptor_aliases.py).
+
+An ordinary method copy keeps the original code owner and gains an open callable record under the alias. The pinned Furl source instead defines an inherited `__str__` twice under a version guard. Both implementations now pass the actual speculative receiver into `__unicode__`. Its `self` changes from absent to open with the witnessed class. Neither class identity nor a string is invented as the first argument. The global Furl pilot reaches 186/268 witnessed production pairs with the allocation fix, including 146 exact hits. The 65 closed production coordinates are unchanged.
+
 ## Milestone 63 · Trace and recover four Furl hits without changing frame quarantine
 
 [Thirteen Furl controls and six project replays](artifacts/v31/public/fallback_interventions.json) · [Common allocation rule](artifacts/v31/public/FIXPOINT_COMPARISON_PLAN.md).

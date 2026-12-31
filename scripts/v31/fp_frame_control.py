@@ -36,7 +36,7 @@ def historical(uid, tag):
     return menu(json.loads(locked.read_text())[str(uid)][tag])
 
 
-def test(uid, mode):
+def test(uid, mode, *, destination="frame-controls"):
     if uid not in DEV or mode not in (
         "shared",
         "split",
@@ -101,7 +101,7 @@ def test(uid, mode):
         ),
         unplaced=len(seed.choices.keys() - fallbacks.keys()) if seed.choices is not None else 0,
     )
-    write(WORK / f"frame-controls/{mode}/{uid}.json", raw)
+    write(WORK / f"{destination}/{mode}/{uid}.json", raw)
     print(
         uid,
         mode,

@@ -482,3 +482,6 @@ M63,Furl,fixed 198 split,native accepts,89,production hits,163,artifacts/v31/pub
 M63,Furl,admission-aware fallback,native accepts,174,production hits,183,artifacts/v31/public/fallback_interventions.json,"146 exact, 265 exported"
 M63,Dev-6,admission-aware fallback,production exports,2721,hits,903,artifacts/v31/public/fallback_interventions.json,"Archived model choices, 759 exact, global only"
 M63,Dev-6,admission-aware fallback,all exports,7019,hits,2999,artifacts/v31/public/fallback_interventions.json,"Archived model choices, 2635 exact, global only"
+M64,Furl,original allocation,production exports,249,witnessed,167,artifacts/v31/public/wrapper_replay.json,"146 exact, unchanged input suggestions"
+M64,Furl,admission-aware allocation,production exports,268,witnessed,186,artifacts/v31/public/wrapper_replay.json,"146 exact, 65 closed, no verified residuals"
+M64,Furl,admission-aware allocation,all exports,679,witnessed,432,artifacts/v31/public/wrapper_replay.json,"277 exact, 231 closed, no verified residuals"

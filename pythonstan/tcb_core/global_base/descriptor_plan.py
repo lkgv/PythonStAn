@@ -90,6 +90,32 @@ def _aliases(owner: ir.IRScopeUnit, by_id: Mapping[ScopeId, ir.IRScopeUnit],
     return methods, set(writes)
 
 
+def _conditional_choices(owner: ir.IRScopeUnit, by_id: Mapping[ScopeId, ir.IRScopeUnit]):
+    """Possible plain methods in a conditional class suite, never an exclusive binding."""
+    if not any(isinstance(st, ir.IRJumpCond) for st in owner.stmts):
+        return {}
+    result = {}
+    for key, writers in _written(owner).items():
+        if len(writers) < 2 or key in (*_IMPLICIT_CLASS, "__new__"):
+            continue
+        members = [
+            Member(by_id[w.child_scope_id], "method", owner.qualname)
+            for w in writers if isinstance(w, ir.IRFuncDef) and not w.decorator_vars
+            and w.child_scope_id in by_id and w.target_var == key
+        ]
+        if len(members) == len(writers):
+            result[key] = tuple(members)
+    return result
+
+
+def _alias_targets(members: dict[str, Member]) -> dict[str, str]:
+    return {
+        name: member.target.qualname for name, member in members.items()
+        if name != member.target.qualname.rsplit(".", 1)[-1]
+        and member.binding in ("method", "staticmethod", "classmethod")
+    }
+
+
 class DescriptorIndex:
     """Per-session immutable declaration facts. No live receivers are cached."""
 
@@ -97,6 +123,8 @@ class DescriptorIndex:
         modules = {u.module_qualname: _masked(u) for u in by_id.values()
                    if u.kind is ir.ScopeKind.MODULE}
         self.methods: dict[str, dict[str, Member]] = {}
+        self.alternatives: dict[str, dict[str, tuple[Member, ...]]] = {}
+        self.aliases: dict[str, dict[str, str]] = {}
         self.writes: dict[str, set[str]] = {}
         self.functions: dict[ScopeId, Member] = {}
         self.inherited: set[str] = set()
@@ -111,6 +139,9 @@ class DescriptorIndex:
             masked = _masked(unit) | modules.get(unit.module_qualname, _BUILTINS)
             members, writes = _aliases(unit, by_id, masked)
             self.methods[unit.qualname] = members
+            if choices := _conditional_choices(unit, by_id):
+                self.alternatives[unit.qualname] = choices
+            self.aliases[unit.qualname] = _alias_targets(members)
             self.writes[unit.qualname] = writes
             for m in members.values():
                 self.functions[m.target.scope_id] = m

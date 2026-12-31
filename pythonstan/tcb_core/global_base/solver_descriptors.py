@@ -152,11 +152,55 @@ def subscript(s: Engine, item: InclusionConstraint, owner: AtomId, exact: bool) 
     return invoke(s, item, owner, decl, (item.index_slot,), exact=exact)
 
 
+def _alternatives(
+    s: Engine, cls: str, key: str, dst: SlotId | None,
+) -> tuple[Member, ...]:
+    """Find branch definitions even behind an opaque parent. Caller keeps the port open."""
+    index = s._descriptors
+    if s._plan is None or not index.alternatives or key not in index.hooks:
+        return ()
+    if key in index.writes.get(cls, ()):
+        return index.alternatives.get(cls, {}).get(key, ())
+    if not index.may_inherit(cls, key):
+        return ()
+    current = _class(s, cls)
+    bases, sources = s._class_graph(current)
+    if dst is not None:
+        for slot in sources:
+            s._add_dependency(slot, dst)
+    order, opened = compute_c3_mro(current, bases)
+    if opened:
+        return ()
+    for atom in order[1:]:
+        parent = s._intern.get_atom(atom).qualname
+        if key in index.writes.get(parent, ()):
+            return index.alternatives.get(parent, {}).get(key, ())
+    return ()
+
+
+def _conditional_builtin(
+    s: Engine, call: InclusionConstraint, atom: AtomId, cls: str, op: str,
+) -> Value:
+    # Use each actual child scope ID. Equal qualified names do not identify a body.
+    branches = _alternatives(s, cls, op, call.dst_slot)
+    if not branches:
+        return Value.bottom()
+    value = s._open(call.stmt_id)
+    for member in branches:
+        output = invoke(s, call, atom, member, (), exact=False)
+        value = value.join(output, s._norm)
+    return value
+
+
+def _protocol_operand(item: InclusionConstraint, pos: tuple[SlotId, ...]) -> bool:
+    return len(pos) == 1 and not item.kw_arg_slots and not any(star for _, star in item.pos_arg_slots)
+
+
 def builtin(s: Engine, item: InclusionConstraint, func: str, pos: tuple[SlotId, ...], exact: bool) -> Value:
-    if item.kw_arg_slots or any(star for _, star in item.pos_arg_slots):
+    if not _protocol_operand(item, pos):
         return Value.bottom()
     op = {"builtins.str": "__str__", "builtins.iter": "__iter__"}.get(func)
-    if op is None or len(pos) != 1:
+    if op is None:
         return Value.bottom()
     receiver = s._slot(pos[0])
     value = Value.bottom()
@@ -165,9 +209,12 @@ def builtin(s: Engine, item: InclusionConstraint, func: str, pos: tuple[SlotId, 
         if desc.kind is not AtomKind.INSTANCE or not desc.class_qualname:
             continue
         decl = lookup(s, desc.class_qualname, op, item.dst_slot)
-        if decl is None or decl.binding == "property":
-            continue
         call = replace(item, src_slot=pos[0])
-        result = invoke(s, call, atom, decl, (), exact=exact and receiver.v_exact.contains(atom))
+        if decl is None or decl.binding == "unknown":
+            result = _conditional_builtin(s, call, atom, desc.class_qualname, op)
+        elif decl.binding == "property":
+            continue
+        else:
+            result = invoke(s, call, atom, decl, (), exact=exact and receiver.v_exact.contains(atom))
         value = value.join(result, s._norm)
     return value

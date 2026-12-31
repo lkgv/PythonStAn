@@ -142,6 +142,10 @@ class ProvenanceFrames:
             return self.mapping.get(slot)
         return None
 
+    def speculative_only(self, uid: ScopeId) -> bool:
+        """True when no supported entry exists for any active version of this body."""
+        return uid in self.active and uid not in self.clean and uid not in self.supported
+
     def conditional(self, it: InclusionConstraint) -> bool:
         """A speculative frame may also have an independent exact entry with open data.
 

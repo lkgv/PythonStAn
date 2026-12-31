@@ -318,10 +318,10 @@ def _populate_scope_edges(calls: _Calls, scope: ir.IRScopeUnit, s2: bool, live: 
     skip = scope_skip_pep570(scope, loads, _s2_meta(calls)[4]) if s2 else set()
     for stmt in _dispatch_stmts(scope, live):
         if (typed := _typed_protocol(stmt)) is not None:
-            supplemental.update(_protocol_edges(calls, scope, stmt, typed[0]))
+            supplemental.update(calls.with_entry_support(scope, _protocol_edges(calls, scope, stmt, typed[0])))
             continue
         bucket = by_stmt.setdefault(stmt.stmt_id, set())
-        bucket.update(_at_site(calls, scope, stmt, loads, supplemental))
+        bucket.update(calls.with_entry_support(scope, _at_site(calls, scope, stmt, loads, supplemental)))
         if s2 and isinstance(stmt, ir.IRCallStmt) and (_protocol_call(stmt.func_var) is None) and (_refined_callees(calls, stmt.stmt_id) is None): by_stmt[stmt.stmt_id] = _filter_site_pep570(calls, scope, stmt, loads.get(stmt.func_var), stmt.stmt_id in skip, bucket)
 def _extract_edges(calls: _Calls) -> frozenset[NormalizedCallEdge]:
     by_stmt, supplemental, s2 = (dict[StmtId, set[NormalizedCallEdge]](), set[NormalizedCallEdge](), _stage2_active(calls))

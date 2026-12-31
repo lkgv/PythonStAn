@@ -234,6 +234,10 @@ class _TypeLookup:
         }
         self._index_slots(output)
         self.formals = BoundFormals(output.pt_solver)
+        self.aliases = (
+            output.pt_solver._descriptors.aliases if self.formals.active else {}
+        )
+        self.alias_targets = {(key, target) for names in self.aliases.values() for key, target in names.items()}
 
     def _index_slots(self, output: SessionOutput) -> None:
         for slot in map(SlotId, range(output.intern.slot_count())):
@@ -342,12 +346,38 @@ def _scope_values(
     overrides = _etp.compute_local_overrides(lookup.output, scope, shared, writers, values, lookup.scopes_by_name, rets, lookup.combine, mro_fn)
     return values | {name: lookup.combine(parts) for name, parts in observed.items()} | overrides
 
+def _method_alias(
+    lookup: _TypeLookup, key: str, value: ProductLatticeVal, declared: str | None = None,
+) -> bool:
+    """Require a native load of the particular class-body alias, not a name-only match."""
+    for atom in value.all_known_atoms():
+        desc = lookup.output.intern.get_atom(AtomId(atom))
+        if desc.kind not in (AtomKind.FUNCTION, AtomKind.BOUND_METHOD):
+            continue
+        if (key, desc.qualname) in lookup.alias_targets and declared in (None, desc.qualname):
+            return True
+    return False
+
+
+def _alias_records(scope: ir.IRScopeUnit, lookup: _TypeLookup) -> Iterable[NormalizedTypeRecord]:
+    # Retain the declaration's real code owner. An alias has no new lexical function scope.
+    for key, target in lookup.aliases.get(scope.qualname, {}).items():
+        value = lookup.value(lookup.scoped.get(scope.scope_id, {}).get(key, ()))
+        if key.isidentifier() and _method_alias(lookup, key, value, target):
+            yield lookup.record(scope, key, value, incomplete=True)
+
+
 def _collect_attr_stmt(
     stmt: ir.IRLoadAttr | ir.IRStoreAttr, scope: ir.IRScopeUnit, lookup: _TypeLookup,
     values: Mapping[str, ProductLatticeVal], members: dict[tuple[str, str], list[ProductLatticeVal]],
     incomplete: set[tuple[str, str]],
 ) -> None:
     recv, name = values.get(stmt.base_var, _BOTTOM), (stmt.base_var, stmt.attr_name)
+    if isinstance(stmt, ir.IRLoadAttr) and lookup.alias_targets:
+        value = values.get(stmt.target, _BOTTOM)
+        if _method_alias(lookup, stmt.attr_name, value):
+            members.setdefault(name, []).append(value)
+            incomplete.add(name)
     narrowed = _lrp.resolve_refined_field_load(
         lookup.output, scope, stmt, recv, lookup.fields, lookup.combine, lookup.value, lookup.scopes_by_name
     )
@@ -403,6 +433,8 @@ class TypeInferenceClient:
         rets = _build_return_map(units, lookup)
         records: list[NormalizedTypeRecord] = []
         for scope in units:
+            if scope.kind is ir.ScopeKind.CLASS:
+                records.extend(_alias_records(scope, lookup))
             if scope.kind not in (ir.ScopeKind.FUNCTION, ir.ScopeKind.MODULE):
                 continue
             values = _scope_values(scope, lookup, rets)

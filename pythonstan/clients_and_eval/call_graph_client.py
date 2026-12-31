@@ -308,6 +308,15 @@ class _Calls:
         host = self.by_id.get(owner, scope) if owner is not None else scope
         return scope if (host.module_qualname, host.file_path) != (scope.module_qualname, scope.file_path) else host
 
+    def with_entry_support(
+        self, scope: ir.IRScopeUnit, projected: Iterable[NormalizedCallEdge],
+    ) -> Iterable[NormalizedCallEdge]:
+        # A local overlay can rediscover the target without proving the caller reachable.
+        frames = getattr(self.output.pt_solver, "_frames", None)
+        if frames is None or not frames.speculative_only(scope.scope_id):
+            return projected
+        return (replace(edge, provenance="HeuristicSeed") for edge in projected)
+
     def canonical_target(self, target: str) -> str:
         scope = self.names.get(_dot(target))
         if scope is None or scope.kind is ir.ScopeKind.MODULE:
