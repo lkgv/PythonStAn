@@ -18,16 +18,10 @@ _PROBES: Final = (
     "library_entry_roots local_ai_full_precision oop_init_mro_super_descriptors "
     "pep570_wraps_partial_closure pkg_reexport_and_delayed_import"
 )
-_FE_MODS: Final = "cfg_exceptions_finally cfg_loops_jumps cfg_protocols_async cfg_stmt_lowerer"
-_TCB_MODS: Final = (
-    "global_base/incremental_solver ir_nodes ir_ops lattice/adaptive_bitset "
-    "lattice/intern_table lattice/product_lattice local_refine/transfer_engine"
+FROZEN_READONLY_PATHS: Final[tuple[str, ...]] = tuple(
+    f"tests/golden_probes/test_probe_{s}.py" for s in _PROBES.split()
 )
-FROZEN_READONLY_PATHS: Final[tuple[str, ...]] = (
-    *(f"pythonstan/frontend/{m}.py" for m in (*re.findall(r"\S+", _FE_MODS), "ir_cfg_builder")),
-    *(f"pythonstan/tcb_core/{m}.py" for m in re.findall(r"\S+", _TCB_MODS)),
-    *(f"tests/golden_probes/test_probe_{s}.py" for s in re.findall(r"\S+", _PROBES)),
-)
+LAWS: Final = "tests/soundness/test_algebraic_provenance_laws.py"
 _PKGS: Final = (
     r"akshare|celery|cerberus|code2flow|dh[_-]virtualenv|diskcache|elasticsearch[_-]dsl(?:-py)?"
     r"|errbot|flask[_-]api|funcy|furl|geopy|graphene|gunicorn|html2text|lektor|mezzanine|moviepy"
@@ -66,7 +60,7 @@ def _hash_issue(repo_root: Path, rel: str, expected: object) -> LintViolation | 
     target = repo_root / rel
     if not isinstance(expected, str):
         return LintViolation(rel, 1, "FROZEN001", f"Missing hash entry for '{rel}'")
-    if not target.is_file():
+    if not target.is_file() or target.is_symlink():
         return LintViolation(rel, 1, "FROZEN001", f"Missing frozen file '{rel}'")
     if sha256(target.read_bytes()).hexdigest() != expected:
         return LintViolation(rel, 1, "FROZEN001", f"Frozen SHA-256 mismatch for '{rel}'")
@@ -85,8 +79,30 @@ def check_frozen_file_hashes(repo_root: Path, manifest_path: Path) -> list[LintV
     recorded = raw.get("frozen_readonly_sha256") if isinstance(raw, dict) else None
     if not isinstance(recorded, dict):
         return [LintViolation(rel, 1, "FROZEN001", "Invalid frozen_manifest.json")]
-    paths = tuple(dict.fromkeys((*FROZEN_READONLY_PATHS, *map(str, recorded))))
-    return [v for p in paths if (v := _hash_issue(repo_root, p, recorded.get(p)))]
+    bad = [v for p in FROZEN_READONLY_PATHS if (v := _hash_issue(repo_root, p, recorded.get(p)))]
+    if set(recorded) - set(FROZEN_READONLY_PATHS):
+        bad.append(LintViolation(rel, 1, "MANIFEST001", "Only golden probes may be frozen"))
+    return bad
+
+
+def check_provenance_suite(repo_root: Path) -> list[LintViolation]:
+    """Lint is static. The offline replay and pytest run the same executable laws."""
+    manifest = repo_root / FROZEN_MANIFEST_REL
+    if not manifest.is_file() or manifest.is_symlink():
+        return [LintViolation(FROZEN_MANIFEST_REL, 1, "MANIFEST001", "Missing local manifest")]
+    suite = repo_root / LAWS
+    if not suite.is_file() or suite.is_symlink():
+        return [LintViolation(LAWS, 1, "LAW001", "Missing executable provenance suite")]
+    try:
+        module = ast.parse(suite.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, ValueError):
+        return [LintViolation(LAWS, 1, "LAW001", "Unreadable provenance suite")]
+    names = {node.name for node in module.body if isinstance(node, ast.FunctionDef)}
+    required = {
+        "test_join_laws", "test_delta_reconstruction", "test_no_heuristic_promotion",
+        "test_ports_never_close_by_join", "test_independent_quotients", "run_laws",
+    }
+    return [LintViolation(LAWS, 1, "LAW001", f"Missing {n}") for n in sorted(required - names)]
 
 def _is_scale_pair(lhs: ast.expr, rhs: ast.expr) -> bool:
     for a, b in ((lhs, rhs), (rhs, lhs)):

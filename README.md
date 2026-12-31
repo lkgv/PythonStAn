@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 49 · Replace the analyzer freeze with executable provenance checks
+
+The fixpoint charter calls this first stage M42. Existing milestones 42–48 stay in history. This checkpoint covers governance only. The twelve analyzer sources are editable. The eleven golden probes retain their original byte digests. Both monoliths retain only the three size and complexity exemptions. The layer, network, benchmark and heuristic-promotion checks still run.
+
+[Five executable laws](tests/soundness/test_algebraic_provenance_laws.py) run in pytest and public replay. They cover all 32 small product states, 1,024 ordered pairs, 32,768 associativity triples, both join paths, delta reconstruction, open-port persistence and separate widening of 256 constants. These finite checks supplement behavioral and runtime testing. They cannot establish global soundness. No model requests were made for this change.
+
 ## Milestone 48 · How much value remains after breaking static ties by inheritance?
 
 A source-only control counted unambiguous inheritance paths for tied first-rank methods. It changed 22 of 366 choices and reproduced the model's dispatch choices on all 17 Arrow description sites. On 236 ambiguous inputs the first rank, inheritance rule and DeepSeek produced 46, 54 and 114 exact-expression matches. Excluding Arrow gives 45, 45 and 105. The rule was designed after inspecting Arrow.

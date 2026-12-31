@@ -102,12 +102,21 @@ def guard():
 
 
 def hashes():
-    hashes = json.loads((ROOT / "scripts/frozen_manifest.json").read_text())[
-        "frozen_readonly_sha256"
-    ]
-    for rel, digest in hashes.items():
-        assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == digest, rel
-    print("Frozen file hashes matched", len(hashes))
+    """Verify the eleven behavioral probes and execute algebraic provenance laws."""
+    import sys
+
+    sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
+    try:
+        from scripts.lint_surgical_redlines import FROZEN_READONLY_PATHS, check_frozen_file_hashes
+        from soundness.test_algebraic_provenance_laws import run_laws
+    finally:
+        del sys.path[:2]
+    manifest = ROOT / "scripts/frozen_manifest.json"
+    assert manifest.is_file() and not manifest.is_symlink() and len(FROZEN_READONLY_PATHS) == 11
+    issues = check_frozen_file_hashes(ROOT, manifest)
+    assert not issues, issues
+    print("Golden probe files verified", len(FROZEN_READONLY_PATHS))
+    print("Algebraic provenance laws passed", run_laws())
 
 
 def stub_inventory():

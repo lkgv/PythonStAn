@@ -19,6 +19,7 @@ from scripts.lint_surgical_redlines import (
     check_fake_llm_simulator_ast,
     check_frozen_file_hashes,
     check_heur_laundering_ast,
+    check_provenance_suite,
 )
 from scripts.lint_tcb_boundary import (
     TRACER_REL_PATH,
@@ -462,10 +463,17 @@ def test_verifier_init_only_tests(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
 def test_frozen_file_hashes_and_repo_manifest_contract(tmp_path: Path) -> None:
     repo_root = LINT_SCRIPT.parents[1]
     real_manifest = repo_root / FROZEN_MANIFEST_REL
-    assert len(FROZEN_READONLY_PATHS) == 23
+    assert len(FROZEN_READONLY_PATHS) == 11
+    assert {f.relative_to(repo_root).as_posix() for f in
+            (repo_root / "tests/golden_probes").glob("test_probe_*.py")} == set(FROZEN_READONLY_PATHS)
     assert check_frozen_file_hashes(repo_root, real_manifest) == []
     payload = json.loads(real_manifest.read_text(encoding="utf-8"))
+    assert set(payload["frozen_readonly_sha256"]) == set(FROZEN_READONLY_PATHS)
     allowlist = payload["frozen_monolith_loc_allowlist"]
+    for key in ("global_base/incremental_solver", "local_refine/transfer_engine"):
+        spec = allowlist["pythonstan/tcb_core/" + key + ".py"]
+        assert spec["readonly_frozen"] is False
+        assert spec["exempt_codes"] == ["LOC001", "LOC002", "TCB_CC_EXCEEDED"]
     assert set(allowlist) == {
         "pythonstan/tcb_core/local_refine/transfer_engine.py",
         "pythonstan/tcb_core/global_base/incremental_solver.py",
@@ -486,14 +494,17 @@ def test_frozen_file_hashes_and_repo_manifest_contract(tmp_path: Path) -> None:
     manifest.write_text(json.dumps({"frozen_readonly_sha256": hashes}), encoding="utf-8")
     assert check_frozen_file_hashes(tmp_path, manifest) == []
 
-    (tmp_path / "pythonstan/tcb_core/ir_nodes.py").write_text("TAMPERED = 1\n", encoding="utf-8")
+    _write(tmp_path, "pythonstan/tcb_core/ir_nodes.py", "SOURCE_CHANGE = 1\n")
+    assert not check_frozen_file_hashes(tmp_path, manifest)
+    first, second = FROZEN_READONLY_PATHS[:2]
+    (tmp_path / first).write_text("TAMPERED = 1\n", encoding="utf-8")
     (tmp_path / "tests/golden_probes/test_probe_four_stage_closed_loop.py").unlink()
-    del hashes["pythonstan/tcb_core/ir_ops.py"]
+    del hashes[second]
     manifest.write_text(json.dumps({"frozen_readonly_sha256": hashes}), encoding="utf-8")
     issues = check_frozen_file_hashes(tmp_path, manifest)
     assert {(v.file_path, v.code) for v in issues} == {
-        ("pythonstan/tcb_core/ir_nodes.py", "FROZEN001"),
-        ("pythonstan/tcb_core/ir_ops.py", "FROZEN001"),
+        (first, "FROZEN001"),
+        (second, "FROZEN001"),
         ("tests/golden_probes/test_probe_four_stage_closed_loop.py", "FROZEN001"),
     }
 
@@ -701,3 +712,14 @@ def test_b3_fake_llm_simulator_ast(
     tree = ast.parse(dedent(source).lstrip("\n"))
     assert [v.code for v in check_fake_llm_simulator_ast(tree, path)] == expected
     assert [v.code for v in audit_python_file(_write(tmp_path, path, source), tmp_path)] == expected
+
+
+def test_repository_laws_require_local_inputs(tmp_path: Path) -> None:
+    assert [i.code for i in check_provenance_suite(tmp_path)] == ["MANIFEST001"]
+    _write(tmp_path, FROZEN_MANIFEST_REL, "{}")
+    assert [i.code for i in check_provenance_suite(tmp_path)] == ["LAW001"]
+    suite = "tests/soundness/test_algebraic_provenance_laws.py"
+    for source in ("def ?", "pass", "def run_laws(): pass"):
+        _write(tmp_path, suite, source)
+        issues = check_provenance_suite(tmp_path)
+        assert issues and all(i.code == "LAW001" for i in issues)

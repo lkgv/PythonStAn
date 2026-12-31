@@ -395,6 +395,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         *check_clean_repo_root(repo_root),
         *_redlines.check_frozen_file_hashes(repo_root, manifest),
     ]
+    if repo_root.resolve() == Path(__file__).resolve().parents[1]:
+        violations.extend(_redlines.check_provenance_suite(repo_root))
     targets = args.only or args.paths
     if not targets:
         targets = _default_targets(repo_root)
