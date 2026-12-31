@@ -73,6 +73,7 @@ CHECKS = (
     "replay_recursive",
     "replay_runtime",
     "replay_loop",
+    "getter_replication",
 )
 
 

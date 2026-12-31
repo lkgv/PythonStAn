@@ -2,6 +2,31 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 37 · Make the conditional getter view available to clients
+
+**All 36 comparisons reproduced.** We reran the three M34 configurations on six masked libraries without test code. Each of the 18 fresh solves supplied the same two read-only views. The input publication, proposals, types, calls, expression choices and resulting edge sets had to match the earlier experiment. Six additional H controls taken before typing the method adapter matched the H receipts byte for byte.
+
+| Input graph | Public names, new lines / new witnessed pairs | All named getters, new lines / new witnessed pairs |
+|---|---:|---:|
+| H | 65 / 55 | 67 / 57 |
+| S2 | 37 / 32 | 39 / 34 |
+| O2 | 46 / 38 | 48 / 40 |
+
+Here a line edge counts one caller, callee and source line. Multiple lines can refer to one caller–callee pair. The pair counts are the reproduced M34 production effects. They give no independent estimate of generalization and do not establish exact targets.
+
+```python
+from pythonstan.clients_and_eval.conditional_getters_v31 import conditional_getters
+
+view = conditional_getters(output, public_only=True)
+ordinary = view.original
+conditional = view.added
+all_pairs_with_lines = view.edges
+```
+
+Supply a completed `SessionOutput`. Omitting `public_only` enables all eligible named getters. The immutable view retains the original calls and emits only `HeuristicSeed` additions. Inspect `view.reads` for statement, declaration, member and receiver details. A missing publication or an inconsistent revision aborts the comparison. Direct reads require an open `self` parameter without rebinding. A conflicting property declaration or a shadowed name blocks an addition.
+
+[Client](pythonstan/clients_and_eval/conditional_getters_v31.py) · [Replication checks](scripts/v31/getter_replication.py) · [18 receipts](artifacts/v31/public/getter_replication.json) · [Detailed effects](artifacts/v31/public/getter_view_effects.csv)
+
 ## Milestone 36 · Account for scheduled bodies without erasing their direct callers
 
 **The optional event-loop view recovers all five whole-graph misses in the connected projection.** It adds two task owners, a gathered coroutine, a done callback and a possible async-generator shutdown visit. Each event cites a direct `asyncio.run` caller, an async coordinator and a target, with a source position in both callers. Both legs must already exist in the supplied graph. The added link means the outer frame may be an ancestor when the target runs. It gives no authority to delete a call, narrow a type or rule out a path.

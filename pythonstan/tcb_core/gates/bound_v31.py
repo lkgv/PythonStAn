@@ -8,8 +8,11 @@ corresponding first formal explicitly receives an uncertainty port.
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Protocol
 
+from pythonstan.graph.cfg_model import StmtId
 from pythonstan.tcb_core import ir_nodes as ir, telemetry as tm
 from pythonstan.tcb_core.global_base.call_bind_processor import (
     BindingPlan,
@@ -19,7 +22,28 @@ from pythonstan.tcb_core.global_base.call_bind_processor import (
 )
 from pythonstan.tcb_core.lattice import intern_table as ids
 from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
-from pythonstan.tcb_core.protocols import VerifiedSeedReceipt
+from pythonstan.tcb_core.protocols import SymbolIndexView, VerifiedSeedReceipt
+
+
+class _SeedFacts(Protocol):
+    def get_slot_val(self, slot: ids.SlotId, /) -> Value: ...
+    def add_base_fact(self, slot: ids.SlotId, val: Value, /) -> None: ...
+
+
+class _SeedContext(Protocol):
+    """Only the symbol index, interner and fact operations are needed here."""
+
+    @property
+    def sym_index(self) -> SymbolIndexView: ...
+
+    @property
+    def pt_solver(self) -> _SeedFacts: ...
+
+    @property
+    def intern(self) -> ids.SessionInternTable: ...
+
+
+_Method = tuple[ir.IRScopeUnit, ir.IRLoadAttr, ir.IRScopeUnit, ir.IRScopeUnit]
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,25 +53,26 @@ class MethodProposal(VerifiedSeedReceipt):
     coarse: bool = False
 
 
-def request_method(receipt, *, coarse=False):
+def request_method(receipt: VerifiedSeedReceipt, *, coarse: bool = False) -> MethodProposal:
     return MethodProposal(
         receipt.accepted, receipt.target_slot, receipt.verified_atom, None, coarse
     )
 
 
-def shape(call, sig):
+def shape(call: ir.IRCallStmt, sig: ir.ParamSigSpec) -> bool:
     if any(star for _, star in call.pos_args) or any(k is None for k, _ in call.kw_args):
         return False
     unknown = BoundArgument(Value.bottom())
     args = CallArguments(
-        tuple(unknown for _ in call.pos_args), tuple((k, unknown) for k, _ in call.kw_args)
+        tuple(unknown for _ in call.pos_args),
+        tuple((k, unknown) for k, _ in call.kw_args if k is not None),
     )
     defaults = {key: unknown for _, key in sig.default_init_vars}
     plan = CallBindProcessor().bind_call_arguments(sig, args, defaults, bound_self=unknown)
     return isinstance(plan, BindingPlan)
 
 
-def _plain(owner, fn, label):
+def _plain(owner: ir.IRScopeUnit | None, fn: ir.IRScopeUnit, label: str) -> bool:
     if owner is None or owner.kind is not ir.ScopeKind.CLASS or not fn.param_sig:
         return False
     if not (fn.param_sig.posonly_params or fn.param_sig.pos_or_kw_params):
@@ -63,7 +88,7 @@ def _plain(owner, fn, label):
     )
 
 
-def _load(scope, call, label):
+def _load(scope: ir.IRScopeUnit, call: ir.IRCallStmt, label: str) -> ir.IRLoadAttr | None:
     writers = [s for s in scope.stmts if call.func_var in ir.stmt_write_vars(s)]
     if len(writers) != 1 or not isinstance(writers[0], ir.IRLoadAttr):
         return None
@@ -73,13 +98,16 @@ def _load(scope, call, label):
     return src
 
 
-def _first(fn):
-    return (fn.param_sig.posonly_params + fn.param_sig.pos_or_kw_params)[0]
+def _first(fn: ir.IRScopeUnit) -> str:
+    sig = fn.param_sig
+    if sig is None:
+        raise ValueError("Method has no parameter signature")
+    return (sig.posonly_params + sig.pos_or_kw_params)[0]
 
 
 class MethodAdmission:
-    def __init__(self, session, proposals):
-        self.records = []
+    def __init__(self, session: _SeedContext, proposals: Sequence[VerifiedSeedReceipt]) -> None:
+        self.records: list[tuple[str, int]] = []
         if not any(type(r) is MethodProposal for r in proposals):
             return
         self.intern = session.intern
@@ -88,14 +116,14 @@ class MethodAdmission:
             sid: session.sym_index.get_scope_unit(sid)
             for sid in session.sym_index.scope_ids_in_project()
         }
-        self.functions = defaultdict(list)
-        self.calls = {}
+        self.functions: defaultdict[str, list[ir.IRScopeUnit]] = defaultdict(list)
+        self.calls: dict[int, tuple[ir.IRScopeUnit, ir.IRCallStmt]] = {}
         for sc in self.by_id.values():
             self.functions[sc.qualname].append(sc)
             for st in sc.stmts:
                 if isinstance(st, ir.IRCallStmt):
                     self.calls[st.stmt_id] = (sc, st)
-        self.values = {}
+        self.values: dict[ids.SlotDescriptor, Value] = {}
         for slot in map(ids.SlotId, range(self.intern.slot_count())):
             d = self.intern.get_slot(slot)
             if not d.version_tag and d.kind in {
@@ -105,7 +133,9 @@ class MethodAdmission:
             }:
                 self.values[d] = self.solver.get_slot_val(slot)
 
-    def _receiver(self, scope, load, owner, coarse):
+    def _receiver(
+        self, scope: ir.IRScopeUnit, load: ir.IRLoadAttr, owner: str, coarse: bool
+    ) -> tuple[ids.AtomId | None, str]:
         values = [
             self.values.get(ids.SlotDescriptor(k, scope.scope_id, load.base_var), Value.bottom())
             for k in (ids.SlotKind.VAR, ids.SlotKind.PARAM)
@@ -119,19 +149,21 @@ class MethodAdmission:
         rep = ids.AtomDescriptor(ids.AtomKind.CLASS_REP, owner, class_qualname=owner)
         return self.intern.intern_atom(rep), "coarse"
 
-    def _matches(self, atom, owner):
+    def _matches(self, atom: ids.AtomId, owner: str) -> bool:
         d = self.intern.get_atom(atom)
         return d.kind is ids.AtomKind.INSTANCE and d.class_qualname == owner
 
-    def _method(self, slot, atom):
+    def _method(self, slot: ids.SlotDescriptor, atom: ids.AtomId) -> _Method | None:
         desc = self.intern.get_atom(atom)
         target = self.functions.get(desc.qualname, ())
         if desc.kind is not ids.AtomKind.FUNCTION or len(target) != 1:
             return None
         fn = target[0]
+        if fn.parent_scope_id is None or fn.param_sig is None or "." not in fn.qualname:
+            return None
         label = fn.qualname.rsplit(".", 1)[1]
         owner = self.by_id.get(fn.parent_scope_id)
-        if not _plain(owner, fn, label) or slot.owner_id not in self.calls:
+        if owner is None or not _plain(owner, fn, label) or slot.owner_id not in self.calls:
             return None
         scope, call = self.calls[slot.owner_id]
         load = _load(scope, call, label)
@@ -139,7 +171,7 @@ class MethodAdmission:
             return None
         return scope, load, owner, fn
 
-    def _reason(self, req, atom, slot):
+    def _reason(self, req: MethodProposal, atom: ids.AtomId, slot: ids.SlotDescriptor) -> str:
         if slot.kind is not ids.SlotKind.CALL_TARGET_ANCHOR or slot.version_tag:
             return "not call anchor"
         value = self.values.get(slot)
@@ -152,10 +184,12 @@ class MethodAdmission:
         receiver, mode = self._receiver(scope, load, owner.qualname, req.coarse is True)
         if receiver is None:
             return mode
-        self._inject(req.target_slot, slot.owner_id, receiver, fn)
+        self._inject(req.target_slot, StmtId(slot.owner_id), receiver, fn)
         return mode
 
-    def _inject(self, target, site, receiver, fn):
+    def _inject(
+        self, target: ids.SlotId, site: StmtId, receiver: ids.AtomId, fn: ir.IRScopeUnit
+    ) -> None:
         desc = ids.AtomDescriptor(ids.AtomKind.BOUND_METHOD, fn.qualname, receiver_atom=receiver)
         bound = self.intern.intern_atom(desc)
         port = self.intern.intern_port(
@@ -169,13 +203,13 @@ class MethodAdmission:
         self.solver.add_base_fact(param, opened)
         self.solver.add_base_fact(target, hint)
 
-    def install(self, req, atom):
+    def install(self, req: MethodProposal, atom: ids.AtomId) -> int:
         slot = self.intern.get_slot(req.target_slot)
         reason = self._reason(req, atom, slot)
         self.records.append((reason, int(slot.owner_id)))
         return int(reason in ("coarse", "seen"))
 
-    def report(self, metrics):
+    def report(self, metrics: tm.TelemetrySink) -> None:
         if self.records:
             metrics.record(
                 tm.TelemetryEvent(

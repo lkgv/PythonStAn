@@ -185,3 +185,9 @@ Only the optional observation commands execute the bundled public examples. The 
 ## Milestone 36 · Account for scheduled bodies without erasing their direct callers
 
 Only the optional client looks at source and existing pairs. It preserves the original graph and returns proposed ancestors separately. No transfer changes the trusted code, a settled graph, the evaluator or any certificate. Local bindings and incomplete scheduling semantics limit coverage. Conditional edges can still be absent at runtime. Direct calls and task owners are distinct evidence and cannot safely be interchanged for a negative decision.
+
+## Milestone 37 · Make the conditional getter view available to clients
+
+The new client reads a current settled publication. Every additional edge is heuristic. No new slot is written, and an existing line edge cannot be relabeled. A torn or missing publication is refused. Existing consumers retain their imports from the experimental module through a small compatibility layer.
+
+The method adapter now checks its narrow solver and symbol-index interfaces through structural protocols. Unqualified names, absent signatures, missing class owners and ambiguous definitions fail closed. Argument binding still rejects star expansions before building its plan. This work does not promote a heuristic atom, change a frozen file or add an untrusted callback to the solver.

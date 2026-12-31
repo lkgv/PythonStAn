@@ -404,3 +404,8 @@ loop_owners,DynMicro-160,static connected,whole pair,504,discovered,504,artifact
 loop_owners,DynMicro-160,DeepSeek deliberate connected,whole pair,504,discovered,504,artifacts/v31/public/loop_events.csv,"8 unmatched pairs, 0 missing, known cases"
 loop_probes,70 synthetic examples,native,observed outer helper,58,hits,36,artifacts/v31/public/loop_events_summary.csv,"35 patterns in two import styles, per runtime"
 loop_probes,70 synthetic examples,broad,observed outer helper,58,hits,40,artifacts/v31/public/loop_events_summary.csv,"all helper links available to coordinator, per runtime"
+getter_replication,stripped Dev-6,H S2 O2,fresh solve,18,matched original publications,18,artifacts/v31/public/getter_replication.json,same 18 conditions as M34
+getter_replication,stripped Dev-6,H S2 O2,policy comparison,36,matched read and edge sets,36,artifacts/v31/public/getter_replication.json,two views per solve
+getter_replication,stripped Dev-6,H,additional line edge,67,distinct new witnessed pairs,57,artifacts/v31/public/getter_view_effects.csv,"named getters, M34 reproduction"
+getter_replication,stripped Dev-6,S2,additional line edge,39,distinct new witnessed pairs,34,artifacts/v31/public/getter_view_effects.csv,"named getters, M34 reproduction"
+getter_replication,stripped Dev-6,O2,additional line edge,48,distinct new witnessed pairs,40,artifacts/v31/public/getter_view_effects.csv,"named getters, M34 reproduction"
