@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 42 · Six-project statistical progress report
+
+Read the [detailed Markdown report](artifacts/v31/public/PYXIS_V3_1_PROGRESS_2026_12_31.md) for results through M41, the 04:09 UTC replication checkpoint and the 04:16 UTC class identity follow-up. It contains 26 tables, project-level comparisons, uncertainty, budget accounting and the next experiments. The supplemental traces are provisional and the five promotion requirements remain open.
+
 ## Milestone 41 · Check one repair round and audit repeated DeepSeek inputs
 
 **DeepSeek abstained on all four follow-up jobs.** The stronger static rule found two provable alternatives, covering four conditional caller origins. The original first-choice static rule found neither. The checker and search space stayed fixed after the [M40 lock](https://github.com/lkgv/PythonStAn/commit/1b100d0850fdd6c036b8fb25e86781059aff0369).

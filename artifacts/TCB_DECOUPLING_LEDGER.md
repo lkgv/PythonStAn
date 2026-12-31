@@ -211,3 +211,7 @@ The client removes unsupported propositions simultaneously until stable. Every s
 ## Milestone 41 · Check one repair round and audit repeated DeepSeek inputs
 
 No trusted or provider change. The comparison checks structurally validated requests and the exact frozen ledger prefix. For each actual proposal the private scorer independently rederives the disjunctive certificate and matches its digest to the static scan. All four outcomes are explicit abstentions with no admitted proof. Public replay reconciles derived states against numeric controls, content equality against digests, and target equality against previously published selector records. It requires neither SQLite nor provider access. The reporting code never exposes raw prompts, billing credentials, response identifiers or provider reasoning. Treat the 1,456 distinct visible inputs as an audit of repetition, without claiming statistical independence.
+
+## Milestone 42 · Six-project statistical progress report
+
+Documentation only. Provisional runtime checks have no effect on solver decisions, training, selection, certificate validation or release eligibility. No trusted code changed.
