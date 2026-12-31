@@ -503,3 +503,9 @@ M68,DiskCache,caller fallback,guarded calls,8,conditional,7,artifacts/v31/public
 M68,DiskCache,caller fallback,guarded calls,8,with_omitted_flags,4,artifacts/v31/public/caller_guards.json,Conditional source evidence only
 M68,Regression,caller fallback,paired checks,4,live_links_retracted,4,artifacts/v31/public/caller_guards.json,Scalar and tuple examples with refinement on and off
 M68,Regression,caller fallback,paired checks,4,new_export_runs,2,artifacts/v31/public/caller_guards.json,Scalar and tuple examples with refinement on and off
+M69,DynMicro-160,initial,requests,333,successful,333,artifacts/v31/public/micro_decisions.json,Sealed panel before scoring
+M69,DynMicro-160,initial,requests,333,estimated_usd,0.057055284,artifacts/v31/public/api_accounting.csv,Sealed panel before scoring
+M69,DynMicro-160,OpenSeed,expressions,74,compatible,57,artifacts/v31/public/micro_decisions.json,Sealed panel before scoring
+M69,DynMicro-160,OpenSeed,expressions,74,invalid_symbol,14,artifacts/v31/public/micro_decisions.json,Sealed panel before scoring
+M69,DynMicro-160,VerifyGate,nonlocal,99,requests,64,artifacts/v31/public/micro_decisions.json,Sealed panel before scoring
+M69,DynMicro-160,AdaptPolicy,scopes,616,keep,286,artifacts/v31/public/micro_decisions.json,Sealed panel before scoring

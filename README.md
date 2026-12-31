@@ -2,6 +2,16 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 69 · Freeze the nine coupled arms and the micro panel
+
+[Execution protocol](artifacts/v31/public/COUPLED_EXECUTION.md) · [Micro request hashes](artifacts/v31/public/micro_requests.json) · [Normalized decisions](artifacts/v31/public/micro_decisions.json) · [Cost receipts](artifacts/v31/public/api_accounting.csv)
+
+The two panels now contain 1,153 successful initial responses with zero truncations. The model received 333 new micro requests and used 557,487 input tokens, 401,664 cached tokens and 6,582 output tokens. Their estimated cost is $0.057055284. The entire coupled request schedule cost an estimated $0.267879648, with 75.35% input cache reuse. The conservative cumulative ledger stands at $30.665835066 including the unknown-history reserve.
+
+The micro solver will consume 64 of 99 nonlocal proposals for verification and 57 of 74 source selections as compatible offers, including 16 reflective singletons. Fourteen replies copied a signature instead of naming a symbol. We retain all strict rejections. These counts describe the solver inputs. They give no evidence of recall or precision gains.
+
+`python -m scripts.v31.fp_micro_plan` verifies the public decision index offline. Use `python -m scripts.v31.fp_matrix L 15 full` for a staged Dev-6 run, or `python -m scripts.v31.fp_micro B micro` followed by each other arm in its own interpreter on the isolated cases. The paired checker verifies identical inputs and admissions before scoring. Use the experimental collapsed controls only in a dedicated process.
+
 ## Milestone 68 · Separate guarded fallback proofs from supported calls
 
 [Caller-guard receipts](artifacts/v31/public/caller_guards.json) distinguish a successful source check from the stronger obligation to prove a normal return at a particular call. All eight DiskCache hypotheses were examined. Four deque methods need two omitted flags, three scalar callers check identity, and one caller can pass a different fallback. These findings alone confer no return type.

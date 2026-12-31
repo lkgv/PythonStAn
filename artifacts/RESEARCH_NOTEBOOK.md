@@ -495,3 +495,9 @@ Of 630 decisions, 458 were singleton sets, eight pairs and 14 triples. The 46 re
 Four tuple paths in the source reconstruction depend on omitted expire_time and tag defaults. Do not assume that a declared default describes its runtime value. Cache.read, Cache.__getitem__ and FanoutCache.read use a named sentinel. Index.pop can receive an arbitrary fallback and is rejected. These are guard checks only. We will count actual writes using the coupled store, downstream native records and client exports.
 
 Of four paired probe runs, four linked an exact use to a live certificate. The two runs of the same tuple case had a new export. The two scalar runs added none. All four links retracted. Twenty-four dedicated regressions passed. M67's clean checkout passed its offline replay and 4,922 tests, with two skips due to the independently staged DyPyBench PASS fixtures.
+
+## 2026-12-31 · M69 Freeze the nine coupled arms and the micro panel
+
+We froze the intervention maps and built two independent inputs per project. They contain 366 full-tree Python files and 248 library files. Both treatments preserve reviewed negative slots when filtering a foreign target. The role, selection and verifier omission arms retain the other two source plans. A changed eligibility frontier can alter what reaches the native gate.
+
+Of 74 micro questions, 49 came from the ordinary directory and 25 from the reflection or configuration route. DeepSeek produced 41 ordinary and 16 reflective singletons, one explicit abstention, 14 invalid symbols and two sets lacking an override relation. The 616 scheduling votes comprised 286 KEEP, 120 routers, 99 builders, 61 sinks and 50 wrappers. All 160 static and collapsed pairs matched on 76 total admissions. The 160 B and 160 U runs settled with no global exhaustion and 1,887 U slices. Direct edge scoring remains separate from the source panel.

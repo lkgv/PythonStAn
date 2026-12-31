@@ -323,3 +323,7 @@ Only the offline experimental adapter reads these decisions. Each normalized row
 ## Milestone 68 · Separate guarded fallback proofs from supported calls
 
 The CallerSentinel request contains only a formal, caller, position and sentinel name. Source reconstruction cannot supply native locations. A separate trusted step rebinds the matching IR call, tests local identity stability, verifies both bodies, requires ordinary constructor evidence and delegates the write to the existing provenance and invalidation path. A global variable, wrong tuple position, changed argument, generator, ambiguous target or omitted Boolean assumption cannot discharge this rule. The four edited trusted files passed boundary checks. The paired probes use the usual test runner and no model.
+
+## Milestone 69 · Freeze the nine coupled arms and the micro panel
+
+The optional adapter for reflection reuses the existing source-identity, configuration, call-form and arity checks. It can only retry a singleton through that gate. No multi-target exception or certificate is added. Every reviewed negative reserves its original coordinate. The independent real-response audit requires one ledger entry per panel row. No raw provider response, cache, task secret, trace or test oracle enters the solver. Only immutable normalized advice and the program are used.

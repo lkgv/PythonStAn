@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pythonstan.frontend.semantic_index_v31 import Call, Lens
 from pythonstan.tcb_core.gates.bound_v31 import request_method
 from pythonstan.tcb_core.gates.calls_v31 import _binding, admit_set
+from pythonstan.tcb_core.gates.reflect_v31 import check as check_reflection
 from pythonstan.untrusted_llm.native_links_v31 import LinkedSeed, full_span, owners
 from pythonstan.untrusted_llm.routed_seed import RoutedSeed, anchors
 
@@ -21,10 +22,12 @@ class Selection:
 class PlannedSeed(LinkedSeed):
     """Suppress every reviewed slot during fallback, even when the answer was empty."""
 
-    def __init__(self, lens: Lens, choices, *, limit=200, fallback=True, skip_unbound=False):
+    def __init__(self, lens: Lens, choices, *, limit=200, fallback=True, skip_unbound=False,
+                 reflective_cues=None):
         super().__init__(lens, (), limit=limit, binding="coarse")
         self.skip_unbound = skip_unbound
         self.fallback = fallback
+        self._cues = reflective_cues
         self.plan = {}
         self.received = []
         self._blocked_lines = set()
@@ -45,6 +48,14 @@ class PlannedSeed(LinkedSeed):
             self.stats[decision.reason or "abstained"] += 1
             return
         rows, reason = admit_set(call, decision.targets, lens, closed=decision.closed)
+        if not rows and self._cues is not None and len(decision.targets) == 1:
+            # Only the existing bounded configuration / operator verifier can
+            # admit an indirect singleton. Overrides retain the ordinary gate.
+            verdict = check_reflection(call, decision.targets[0], lens, self._cues,
+                                       closed=decision.closed)
+            if verdict.accepted:
+                rows = (verdict,)
+                self.stats["reflective request"] += 1
         if not rows:
             self.stats["rejected " + reason] += 1
             self.rejections.append((where, reason))
