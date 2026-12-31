@@ -20,3 +20,16 @@ Run a local project with `--project PATH`. Both arms use the native Target-1B co
 On all 160 DynMicro cases, the routed control applied 103 seeds and produced the same aggregate target-hop score as the native comparator. Both had 145 TP, 25 FP, 37 FN and 82.3864% F1. Seven false silences under the native reachability client prevent a soundness claim. See [the complete routed output](artifacts/v2/routed.json) and [the paired summary](artifacts/v2/controls.json).
 
 The research branches omit provider credentials, databases, private prompts and third-party project checkouts. No model call is needed to reproduce these controls. Varying host load can change bounded refinement results.
+
+## Reproducing the diagnostic tests
+
+The packaging repair restores the reviewed Python standard-library stub for
+`secrets` and adds a project-specific index for the 1,881 matched PyCG pairs.
+The diagnostic uses the original archive when installed. A public checkout
+validates the locked cohort and the index and can match supplied edge evidence
+without the raw archive. Summary input alone provides no source locations.
+This change preserves the original experiment tables and analysis policies.
+
+```sh
+python -m pytest -q tests/unit/scripts/test_pycg_index.py tests/unit/global_base/test_stdlib_summaries_and_stubs.py tests/unit/clients_and_eval/test_failure_taxonomy_and_exit_gates.py
+```
