@@ -4,7 +4,7 @@ This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3)
 
 ## Milestone 84 · Per-application decorator returns
 
-The [matched experiment](artifacts/v31/public/DECORATOR_RETURN_REPORT.md) keeps all five additional joint Furl library hits and removes 15 unwitnessed exports per arm. Five-hop unsupported counts fall by 99 for P0 and 100 for L. The 1,496 paired micro solves show no change.
+The [matched experiment](artifacts/v31/public/DECORATOR_RETURN_REPORT.md) keeps all five additional joint Furl library hits and removes 15 unwitnessed exports per arm. Five-hop unsupported counts fall by 99 for P0 and 100 for L. The 1,496 paired micro solves show no pair changes. One program changes its state digest.
 
 ## Milestone 83 · Entry-specific native statement storage
 

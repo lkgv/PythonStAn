@@ -134,11 +134,14 @@ def historical(rows, arms=MAIN):
                                    hit=int((u, v) in pairs(r["truth"])), caller=u, callee=v)
 
 
-def emit(name, data, record):
+def emit(name, data, record, *, fields=()):
     data = list(data)
     dest = RESULT.with_name(f"body_{name}.csv")
     buffer = io.StringIO()
-    writer = csv.DictWriter(buffer, list(data[0]), lineterminator="\n")
+    schema = list(data[0]) if data else list(fields)
+    if not schema or (fields and list(fields) != schema):
+        raise ValueError(f"Missing or inconsistent schema in {name}")
+    writer = csv.DictWriter(buffer, schema, lineterminator="\n")
     writer.writeheader()
     writer.writerows(data)
     if record:

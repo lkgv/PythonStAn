@@ -57,8 +57,12 @@ def evidence(before, after, tag, record):
     panel = {tag: after}
     emit(tag + "_graphs", numbers(panel), record)
     emit(tag + "_safety", safe_rows(panel), record)
-    emit(tag + "_audit", audit(before, after), record)
-    emit(tag + "_changes", changed(before, after), record)
+    audit_fields = ("case", "arm", "policy", "raw", "published", "count", "attempted",
+                    "calibrated", "states", "evidence", "types", "negative", "task", "linked",
+                    "rules", *("pairs_" + v for v in VIEWS))
+    edge_fields = ("change", "case", "view", "side", "hit", "caller", "callee")
+    emit(tag + "_audit", audit(before, after), record, fields=audit_fields)
+    emit(tag + "_changes", changed(before, after), record, fields=edge_fields)
     emit(tag + "_inference", uncertainty(before, after), record)
 
 
