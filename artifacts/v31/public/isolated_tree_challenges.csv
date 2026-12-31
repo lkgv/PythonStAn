@@ -1,0 +1,8 @@
+project,symbol,test_module,incoming_retained,incoming_test,outgoing_production,outgoing_test,original_S2,original_O2,H,S2,O2,full,fixed_S2,fixed_O2
+PyJWT,jwt.algorithms.Algorithm.compute_hash_digest,False,0,3,0,0,0,0,1,1,1,1,1,1
+PyJWT,jwt.api_jws.PyJWS.get_algorithms,False,0,4,0,0,0,0,1,1,1,1,1,1
+PyJWT,jwt.jwks_client.PyJWKClient.get_signing_key_from_jwt,False,0,1,2,0,0,0,1,1,1,1,1,1
+DiskCache,diskcache.recipes.Lock.locked,False,0,1,1,0,0,0,1,1,1,1,1,1
+WTForms,wtforms.fields.core.Field.__html__,False,0,1,1,0,0,0,1,1,1,1,1,1
+WTForms,wtforms.fields.core.Label.__html__,False,0,1,1,0,0,0,1,1,1,1,1,1
+WTForms,wtforms.utils.UnsetValue.__nonzero__,False,0,1,0,0,0,0,1,1,1,1,1,1

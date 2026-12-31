@@ -2,6 +2,37 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 27 · Seven library methods lose their only observed callers when tests are removed
+
+**Removing test files cost 93 exact-supported production hits under both selectors.** The original full-tree analysis found 628. With the original source offers held fixed, the stripped trees yielded 535. The 93 losses were in DiskCache (58), Furl (27), WTForms (6) and Arrow (2), with zero offsetting gains. All six stripped configurations still had 2,923 closed production type records. Counting closed type records alone would have missed the call-graph change.
+
+We physically omitted 118 masked Python files classified as tests. We verified the hashes of all 248 retained files before rebuilding each project. The 36 conditions took 33 distinct solves. In PyJWT the three static schedules were identical, as were the two DeepSeek schedules. We kept the same observations and the same two endpoint views. Every exported pair in a stripped run had two non-test endpoints, so the counts coincide. Recall uses 1,412 observed production pairs and 5,009 observed all-files pairs. The latter includes callers that are no longer in the input.
+
+| Stripped input, global analysis | Hits / exports in either view | Production recall | All-files recall | Witnessed share | Unwitnessed |
+|---|---:|---:|---:|---:|---:|
+| H, fallback only | 595 / 2,262 | 42.14% | 11.88% | 26.30% | 1,667 |
+| Static, fixed original offers | 686 / 2,479 | 48.58% | 13.70% | 27.67% | 1,793 |
+| DeepSeek, fixed original offers | 719 / 2,453 | 50.92% | 14.35% | 29.31% | 1,734 |
+| Static, 298 reusable requests | 662 / 2,438 | 46.88% | 13.22% | 27.15% | 1,776 |
+| DeepSeek, 298 reusable requests | 693 / 2,419 | 49.08% | 13.84% | 28.65% | 1,726 |
+| Static, all 363 requests | 703 / 2,490 | 49.79% | 14.03% | 28.23% | 1,787 |
+
+**Which comparison answers which question?** With the full-tree choices fixed, removing the test files cost DeepSeek 75 net production hits, 65 of them in DiskCache. Recomputing the offers and retaining only the 298 original request identities cost a further 26. Static selection lost 87 and then 24. These changes depend on the order of interventions. Even with fixed offers, the native solver, fallback set and entry points may respond to the smaller tree.
+
+On the same 298 requests, DeepSeek gained 53 hits and lost 22 for a net gain of 31 and had 50 fewer unwitnessed exports than static selection. That advantage breaks down as Furl +14, WTForms +10, DiskCache +4, Arrow +2, Mezzanine +1, PyJWT 0. Static selection with all 363 requests exceeded restricted DeepSeek by ten hits. The [locked completion experiment](artifacts/v31/public/complete_design.md) is needed for an equal comparison at that coverage.
+
+**A library needs a caller model.** Every stripped configuration made eight negative reachability claims. Seven contradicted execution on the original tree. All seven also occurred under H. The incoming observed callers for these methods were exclusively tests. The mismatch is material if outside library clients are in scope. The traces cannot establish that these methods ran in the remaining program without outside callers. We retain the contradictions as measured and report them separately from closed-type and normal-exit failures.
+
+| Project | Challenged methods under every stripped condition |
+|---|---|
+| PyJWT | `Algorithm.compute_hash_digest`, `PyJWS.get_algorithms`, `PyJWKClient.get_signing_key_from_jwt` |
+| DiskCache | `Lock.locked` |
+| WTForms | `Field.__html__`, `Label.__html__`, `UnsetValue.__nonzero__` |
+
+The stripped analysis found no contradictions in 487 normal-exit or 339 closed-site checks per condition. Both denominators shrank. With tests included the checks covered 1,212 and 1,284 sites respectively. These runs support neither a general safety guarantee nor a claim of stronger exact support for a particular selector.
+
+[Design](artifacts/v31/public/no_tests.md) · [File and request inventory](artifacts/v31/public/isolated_tree_inventory.csv) · [Per-project measurements](artifacts/v31/public/isolated_tree.csv) · [Changes by cause and view](artifacts/v31/public/isolated_tree_channels.csv) · [Safety coverage](artifacts/v31/public/isolated_tree_checks.csv) · [Every challenged method](artifacts/v31/public/isolated_tree_challenges.csv)
+
 ## Milestone 26 · One test-side proposal recovers four production pairs in Furl
 
 **The four extra production hits all came from Furl.** We kept the 200-admission limit, the original candidate lists and the call guard. Within a window of up to 200 qualified fallback proposals we first considered distinct pairs of caller and top candidate. The solver still received the chosen proposals in their original relative order. We tested both selectors and both guards, for 24 new global runs. The question came from the Furl development results.

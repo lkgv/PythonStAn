@@ -1,0 +1,14 @@
+# Solving the physically filtered tree
+
+Build the masked Python modules of each project in a new directory after omitting paths that meet the same module test predicate as the source lens. Check the hash of every retained file and refuse any applied annotation. This removes obvious test modules only. Documentation examples and unconventional fixture names may remain. Keep the original production and all-files observation denominators, even where an endpoint cannot be emitted. Observations come from executions that can involve tests.
+
+Use six global conditions. The role advisor is inactive without local refinement. Every condition uses the same original fallback ordering, at most 200 verified offers, the same ordinary solver settings and, for source proposals, the same call guard and coarse receiver checks.
+
+* H uses only the native static fallback.
+* S2 and O2 use respectively the recomputed static and recorded DeepSeek choices at the same new sites with an identical original request digest. The old source choices themselves do not enter this lookup. Only canonical, tool-using replies from the original 366-job schedule are eligible. The request includes the model name, job label, all prompt text, generation settings and tool results. Missing payloads contribute no proposal on either side. Real provider abstentions or truncations retain their original status. All source requests and credentials stay private.
+* Full uses the complete static schedule from the filtered graph. Treat it as the stronger data-availability control. If every new request can be replayed, S2 and Full are the same treatment.
+* Fixed S2 and Fixed O2 use the original offers locked on the full-tree topology. These two sensitivity controls intentionally hold the earlier decisions fixed while changing only the source files that reach the native solver. They are separate from the freshly planned comparisons. The non-test AST digest must match exactly.
+
+When a complete offer table and selector match another condition for this project, reuse the same solve explicitly and record the identity. Store the unscored native graph, accepted proposals, method evidence, gate inputs, activation counters and their hashes before reading observations. Run the original graph clients, observed type inclusion and negative reachability checks. For each selector decompose the production hit shift into changing the solver tree with the full-tree decisions fixed, then recomputing the offer schedule with matched receipt availability. The second step includes loss of paired coverage. Report it alongside the full static comparison. The controls do not identify the value of a missing DeepSeek answer. The provider cache remains unchanged.
+
+These global comparisons assess sensitivity to a change in source availability. They are not an additional local treatment in the eight-arm experiment. Do not interpret all-files changes as direct comparisons on equal input sets.

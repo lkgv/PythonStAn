@@ -352,3 +352,10 @@ fallback_diversity,Dev-6,O2_call,all_pairs,5009,observed,2690,artifacts/v31/publ
 fallback_diversity,Dev-6,O2_call,prod_pairs,1412,extra_unwitnessed_vs_original,13,artifacts/v31/public/fallback_order.csv,global_cost
 test_proposals,Furl,O2_call,single_exchanges,6,exchanges_recovering_all_four,1,artifacts/v31/public/test_proposals_effects.csv,test_callers_only
 test_proposals,Furl,S2_call,single_exchanges,7,exchanges_gaining_production_hits,0,artifacts/v31/public/test_proposals_effects.csv,test_callers_only
+stripped_inputs,Dev-6,fixed_O2,prod_exact_hits,628,lost,93,artifacts/v31/public/isolated_tree_channels.csv,remove_test_modules
+stripped_inputs,Dev-6,fixed_S2,prod_exact_hits,628,lost,93,artifacts/v31/public/isolated_tree_channels.csv,remove_test_modules
+stripped_inputs,Dev-6,H,prod_pairs,1412,observed,595,artifacts/v31/public/isolated_tree.csv,global_no_test_modules
+stripped_inputs,Dev-6,S2,prod_pairs,1412,observed,662,artifacts/v31/public/isolated_tree.csv,restricted_298
+stripped_inputs,Dev-6,O2,prod_pairs,1412,observed,693,artifacts/v31/public/isolated_tree.csv,restricted_298
+stripped_inputs,Dev-6,full,prod_pairs,1412,observed,703,artifacts/v31/public/isolated_tree.csv,complete_static_363
+stripped_inputs,Dev-6,all_six,negatives_per_condition,8,challenged,7,artifacts/v31/public/isolated_tree_challenges.csv,full_tree_observations
