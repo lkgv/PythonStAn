@@ -459,3 +459,7 @@ The six inventories have 4, 103, 116, 97, 47 and 263 sites. There are 292 multi-
 ## 2026-12-31 · M60 Report native solver gains and the exact coordinates still open
 
 Read the M60 report for the complete before-and-after tables, ablations, cohort sensitivity, observer protocol, tests and budget. The current 30 global pilot runs settled without budget exhaustion. This report includes no fresh model requests and does not promote the prototype.
+
+## 2026-12-31 · M61 Lock the integrated comparison and retain the calibration calls
+
+The first four requests measured prefix sharing across role selection and seed selection. Their IDs are fixed in the plan. We published the rest of the schedule before evaluating their answers. Source tests and the historical cost audit are independent of score access.

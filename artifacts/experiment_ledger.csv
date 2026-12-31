@@ -472,3 +472,5 @@ M60,Dev-6 production,M57 replay,observed pairs,1412,exact_hits,759,artifacts/v31
 M60,Dev-6 production,M57 replay,old losses,60,reclosed,10,artifacts/v31/public/fixpoint_m60.json,47 open and 3 absent
 M60,Dev-6 all files,M57 replay,closed,2820,identity_residual,2,artifacts/v31/public/fixpoint_m60.json,Strict lexical Furl test classes
 M60,Dev-6 production,M57 replay,closed,716,identity_residual,0,artifacts/v31/public/fixpoint_m60.json,"1088 exit checks, 0 dead exits"
+M61,Dev-6,model,initial requests,820,scheduled,820,artifacts/v31/public/fixpoint_requests.json,Includes four initial pyjwt calibration calls
+M61,PyJWT,model,requests,4,calibration_usd,0.002270676,artifacts/api_cost_ledger.csv,"Estimated provider spend, attempts 1501 through 1504"

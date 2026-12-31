@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 61 · Lock the integrated comparison and retain the calibration calls
+
+[Design and promotion criteria](artifacts/v31/public/FIXPOINT_COMPARISON_PLAN.md) · [Initial request schedule](artifacts/v31/public/fixpoint_requests.json) · [M60 statistical report](artifacts/v31/public/PYXIS_V3_1_FIXPOINT_PROGRESS_M60.md).
+
+The panel contains 630 source sites, 48 role batches, 134 nonlocal checks and eight caller-aware sentinel requests. Four PyJWT calibration calls are already included. The provider returned four complete JSON objects using 14,087 input and 158 output tokens. Cache reuse was 51.79% overall and 71.71% after the first request. The cost estimate was $0.002270676. The benchmark-level model comparison is pending.
+
 ## Milestone 60 · Report native solver gains and the exact coordinates still open
 
 [Read the statistical report](artifacts/v31/public/PYXIS_V3_1_FIXPOINT_PROGRESS_M60.md) · [Download the aggregate measurements](artifacts/v31/public/fixpoint_m60.json).

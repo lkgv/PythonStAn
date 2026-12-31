@@ -291,3 +291,7 @@ Directory receipts only name hypotheses. New prompt tests reject partial, duplic
 ## Milestone 60 · Report native solver gains and the exact coordinates still open
 
 All 12 accepted CPython captures agree with the historical outcome counts. Eleven projected digests match exactly. The Mezzanine monitor digest differs. Both lexical Furl test-class flags survive on the strict rule. The underlying M57 snapshot is unchanged. The measurement script rechecks the historical table and set bounds and publishes aggregate receipts only.
+
+## Milestone 61 · Lock the integrated comparison and retain the calibration calls
+
+All 820 IDs bind the provider name and canonical job payload. Each nonlocal request includes at least one additional qualified scope. Only the solver can promote a name to a certificate. No reference pairs, outcome masks, fixture bodies or recorded calls enter the payload. The 22 focused tests passed. The journal and 1,503 batch receipts agree, plus one separately recorded smoke response.
