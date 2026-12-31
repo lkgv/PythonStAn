@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Scale-3 · S4a protected comparisons
+
+The [paired analysis](artifacts/v31/public/SCALE3_PAIRED_ANCHORS.md) covers all 36 P0 and L anchors. Guided analysis recovered **4,029 of 6,716** observed production pairs, up 187 with 33 fewer exports. Joint hits increased by ten on Dev-6 and stayed level on Scale-3. Both treatments missed the same observed types at 15 production coordinates. The 48 other projects remain blind.
+
 ## Scale-3 · S3 inference
 
 The [inference report](artifacts/v31/public/SCALE3_INFERENCE.md) reconciles **5,967 DeepSeek Flash requests** with the S2R lock and the private journal. The provider recorded 78.68% cached input tokens. The estimated charge for these operations is USD 0.698936910. The [active matrix](artifacts/v31/public/scale3_matrix_plan.json) still determines which proposals improve the solver.

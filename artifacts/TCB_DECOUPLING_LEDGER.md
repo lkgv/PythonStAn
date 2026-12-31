@@ -411,3 +411,7 @@ The full-build staging adapter reuses the existing ticket restoration and checks
 ## 2026-12-31 · S3 inference
 
 The [public inference audit](v31/public/SCALE3_INFERENCE.md) links the registered operations to answer digests, input and output counts, price bands and sealed batch identities. The frozen decoder proposes verification requests. No ballot, seed list or proposed contract can install a fact directly. Eligibility, binding, proof ownership and publication remain native checks.
+
+## 2026-12-31 · S4a protected comparisons
+
+The [P0/L release](v31/public/SCALE3_PAIRED_ANCHORS.md) verifies the two protected treatments against all nine input identities in both builds. It freezes the ordered sets of observed hits and the exact failure records. The S2R solver is unchanged. Matching a proposal to one observed callee cannot establish that every dispatch is safe. Of 184 such matches on Scale-3, 123 reached a directed check and zero passed.

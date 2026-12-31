@@ -589,3 +589,7 @@ Lektor P0 exposed an input identity failure before the solver began. A productio
 ## 2026-12-31 · S3 inference
 
 Settled 5,967 replacement operations on DeepSeek Flash across the nine authorized projects. KV hit share reached 78.68% of 18,422,958 input tokens. The S2R estimate is USD 0.698936910 with an upper bound of USD 1.397873820. The [cost and decision audit](v31/public/SCALE3_INFERENCE.md) keeps the 1,046 retired replies separate. Solver effects require the matched treatments. The other 48 repositories remain reserved.
+
+## 2026-12-31 · S4a protected comparisons
+
+The [36 protected runs](v31/public/SCALE3_PAIRED_ANCHORS.md) cover every P0/L anchor. On production pairs L gains 242 and loses 55, with 33 fewer total exports. The 10 new joint hits all come from Dev-6, nine linked to surviving proof support. Both arms have the same 15 production violations on Scale-3. In library builds both policies retain zero negatives and have zero false silences. The 48-project gate stays closed. Remaining controls and scheduler points are still part of the same 286-run registration.

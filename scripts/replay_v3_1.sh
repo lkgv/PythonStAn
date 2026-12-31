@@ -27,3 +27,7 @@ python -m scripts.s3.launch
 python -m scripts.v31.s3_api
 python -m scripts.s3.inference
 python -m scripts.s3.report_inference
+
+# All protected pairs, including every frozen P0 and L failure
+python -m scripts.s3.anchors
+python -m scripts.s3.report_anchors
