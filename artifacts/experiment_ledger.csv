@@ -491,3 +491,11 @@ M65,controls,global,programs,15,new native exact,13,artifacts/v31/public/certifi
 M66,WTForms,index,package methods,210,source query matches,210,artifacts/v31/public/index_coverage.json,"Only package sources, excludes setup"
 M66,WTForms,index,widget classes,26,callable,26,artifacts/v31/public/index_coverage.json,Direct or inherited
 M66,WTForms,index,observed out of menu,18,discoverable,18,artifacts/v31/public/index_coverage.json,"Position panel, no selection credit"
+M67,Dev-6,initial,requests,820,untruncated,820,artifacts/v31/public/fixpoint_decisions.json,Frozen advice before native evaluation
+M67,Dev-6,OpenSeed,sites,630,compatible_sets,480,artifacts/v31/public/fixpoint_decisions.json,Frozen advice before native evaluation
+M67,Dev-6,OpenSeed,sites,630,explicit_abstention,104,artifacts/v31/public/fixpoint_decisions.json,Frozen advice before native evaluation
+M67,Dev-6,OpenSeed,sites,630,rejected,46,artifacts/v31/public/fixpoint_decisions.json,Frozen advice before native evaluation
+M67,Dev-6,VerifyGate,hypotheses,134,requests,61,artifacts/v31/public/fixpoint_decisions.json,Frozen advice before native evaluation
+M67,Dev-6,VerifyGate,sentinel,8,requests,8,artifacts/v31/public/fixpoint_decisions.json,Frozen advice before native evaluation
+M67,Dev-6,AdaptPolicy,scopes,384,keep,189,artifacts/v31/public/fixpoint_decisions.json,Frozen advice before native evaluation
+M67,Dev-6,initial,requests,820,estimated_usd,0.210824364,artifacts/v31/public/api_accounting.csv,Frozen advice before native evaluation

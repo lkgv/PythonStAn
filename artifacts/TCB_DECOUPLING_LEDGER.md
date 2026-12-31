@@ -315,3 +315,7 @@ Only a checked producer may authorize a consumer. Link one confined use chain in
 ## Milestone 66 · Verify production symbol coverage before resuming the fixed panel
 
 Lookup uses an independent ancestry table for nested names and unique static exports through `__all__`. It never imports the project. Dynamic, conflicting or cyclical re-exports add no targets. The ranking graph and trusted dispatch proof stay separate. The 29 focused tests and both frontend boundary checks passed. The M61 panel re-creation verified byte-identical request IDs and order.
+
+## Milestone 67 · Seal the coupled DeepSeek panel
+
+Only the offline experimental adapter reads these decisions. Each normalized row binds to the canonical prompt and the content digest. Schema checks grant no authority to publish supported edges or silence unknown code. The cost and cache audit reconcile the public receipts to the private store. Eight offline tests cover the envelope, token totals, dollar estimate, unique requests and replay. Raw replies, provider secrets and the database stay outside the branch.

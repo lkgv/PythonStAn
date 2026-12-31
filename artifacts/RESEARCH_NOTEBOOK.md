@@ -483,3 +483,9 @@ Run `python -m scripts.v31.fp_dispatch_audit --replay` with the analysis depende
 ## 2026-12-31 · M66 Verify production symbol coverage before resuming the fixed panel
 
 The 41 count is the number of offers with extra fixture symbols. Including primary fixture names yields 42/97 sites and 19 distinct fixture symbols. The original passing exact-span panel had 77 observed expressions, 59 with a menu witness, 18 outside. All 18 are now discoverable through primary or supplemental choices. Retrieval alone says nothing about whether a selector chose them. Recompute the source counts with `python -m scripts.v31.fp_index_coverage --source`. All 820 original payloads revalidated. The 453 completed receipts remain in the journal. We resumed only the 367 outstanding requests after the M62–66 preflight.
+
+## 2026-12-31 · M67 Seal the coupled DeepSeek panel
+
+We resumed the sealed schedule after all four preflight checks. The 453 earlier replies were retained. The remaining 367 succeeded without a retry. The SQLite audit reconciled 2,320 attempts. The panel's median and p95 provider latencies were 834.510 and 1,165.775 ms. Cache reuse by input tokens was 76.0762%. Estimated visible spend to date is $0.410397093, with a conservative bound of $0.608779782 excluding the prior reserve.
+
+Of 630 decisions, 458 were singleton sets, eight pairs and 14 triples. The 46 rejected decisions comprise 21 invalid sets, 18 unknown symbols, six unsupported override families and one receiver or dispatch mismatch. Abstention remains distinct from rejection. Of 134 nonlocal decisions, 71 abstained and two failed shape or cardinality. We retain 69 total verification requests including the eight sentinel cases. The 384 role votes consist of 189 KEEP, 69 router, 66 builder, 37 sink, 18 wrapper and five hub. This checkpoint precedes end-to-end scoring.

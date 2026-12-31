@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 67 · Seal the coupled DeepSeek panel
+
+[Normalized replies](artifacts/v31/public/fixpoint_decisions.json) now cover all 820 [initial requests](artifacts/v31/public/fixpoint_requests.json). All completed without truncation. DeepSeek named compatible sets for 480/630 sites, declined 104 and failed schema or compatibility checks on 46. The 516 surviving names still require native admission. It offered 61/134 nonlocal hypotheses plus eight caller guards. No extra lookup was requested. The model retained 189 of 384 scheduling votes. No graph or safety outcome follows from these counts.
+
+Run `python -m scripts.v31.fp_decisions` offline. The [cost journal](artifacts/api_cost_ledger.csv) includes the earlier calibration calls. The coupled batch used 2,531,861 input tokens with 1,926,144 cached and 14,627 output tokens at an estimated $0.210824364. The cumulative upper charge including the $30 prior reserve is $30.608779782 of $50.
+
 ## Milestone 66 · Verify production symbol coverage before resuming the fixed panel
 
 [WTForms inventory](artifacts/v31/public/index_coverage.json) · [M61 request schedule](artifacts/v31/public/fixpoint_requests.json).
