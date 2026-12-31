@@ -541,3 +541,11 @@ M73,Furl+WTForms,L,dual-label lines,4,still_heuristic,4,artifacts/v31/public/rec
 M73,Furl+WTForms,P0,production pairs,533,hits,268,artifacts/v31/public/receiver_comparison.json,corrected library inputs
 M73,Furl+WTForms,L,production pairs,533,hits,280,artifacts/v31/public/receiver_comparison.json,corrected library inputs
 M73,Furl+WTForms,L vs P0,production pairs,533,joint_hit_difference,0,artifacts/v31/public/RECEIVER_AUDIT.md,corrected library inputs
+M74,Dev-6,L,Production,1412,observed hits,978,artifacts/v31/public/dev_primary.csv,Full inputs with 2891 exported pairs. Original engine before M73.
+M74,Dev-6,P0,Production,1412,observed hits,948,artifacts/v31/public/dev_primary.csv,Full inputs with 2955 exported pairs.
+M74,Dev-6,L,Library,1412,observed hits,869,artifacts/v31/public/dev_primary.csv,Independent library solves. Eight false negatives.
+M74,Dev-6,L,All,2820,closed residuals,0,artifacts/v31/public/dev_primary.csv,41 raw flags. No dead exits in 2742 checks.
+M74,Dev-6,C0,All,3867,closed residuals,262,artifacts/v31/public/dev_primary.csv,Domain collapse with static decisions.
+M74,Dev-6,CL,All,3872,closed residuals,251,artifacts/v31/public/dev_primary.csv,Domain collapse with model decisions.
+M74,Dev-6,L,Production,6185,five-hop witnessed paths,2588,artifacts/v31/public/dev_primary.csv,Distinct destinations versus 2503 for static.
+M74,Dev-6,L,Library,8,false unreachable verdicts,8,artifacts/v31/public/dev_primary.csv,Ordinary discovery after negative withdrawal.

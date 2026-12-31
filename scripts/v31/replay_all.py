@@ -92,6 +92,11 @@ CHECKS = (
     "fp_paired_intervals",
     "fp_micro_report",
     "fp_dev_menu",
+    "fp_invocation_witness",
+    "fp_receiver_effect",
+    "fp_receiver_summary",
+    "fp_project_contrasts",
+    "fp_dev_tables",
 )
 
 

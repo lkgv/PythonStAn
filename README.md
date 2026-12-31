@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 74 · The six main policy comparisons on Dev-6
+
+[Read the 72-run report](artifacts/v31/public/DEV_PRIMARY_REPORT.md) and [download the project table](artifacts/v31/public/dev_primary.csv). On full input L recovers 978 of 1,412 observed production pairs against 948 for P0, with 64 fewer exports. At five hops it reaches 85 additional destinations through witnessed edges and removes 1,149 unwitnessed destinations. All 24 pre-collapse comparisons match.
+
+The archived model requests produce zero new proof-owned writes. The [M73 audit](artifacts/v31/public/RECEIVER_AUDIT.md) invalidates attribution of the apparent native gain. Neither protected policy makes an observed full-source type, exit or negative error in the classified universe. Both withdraw every negative and misclassify eight executed functions on library-only inputs. This comparison uses the original engine. Corrected runs must stay separate. The transfer gate is closed.
+
 ## Milestone 73 · Require an independent producer before treating a receiver as exact
 
 [Detailed audit](artifacts/v31/public/RECEIVER_AUDIT.md) · [Pair counts](artifacts/v31/public/receiver_comparison.json) · [Controlled interventions](artifacts/v31/public/receiver_provenance.json)
