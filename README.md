@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 54 · Prove bounded reflective dispatch and preserve independent positive support
+
+An unknown argument and a guessed target need different treatment. An independently supported entry with an open operand can still support a literal or a known global in the body. Both use the speculative return frame. A callback that arrived only as a heuristic stays heuristic even when an independently known entry shares that frame.
+
+For a canonical `getattr`, the checker resolves ordinary declarations along a single unambiguous inheritance chain. It recomputes the full requested set. A formatted suffix leaves an open residual. Only a complete, isolated, literal normal lookup may narrow. In the literal regression the checked call gained one exact method and its return became a closed integer. Withdrawing the proof removed that edge.
+
 ## Milestone 53 · Write certified normal results back into the native fixpoint
 
 Stage 1 now checks structural return shapes with joint Houdini, reconstructs the write set of a fresh map, and checks tuple positions from all certified alternatives. The trusted pass runs after native settlement, runs the worklist again for accepted writes, then checks for further proofs. Seed injection is followed by another check. Certificate ownership and input dependencies survive into the local refinement session.

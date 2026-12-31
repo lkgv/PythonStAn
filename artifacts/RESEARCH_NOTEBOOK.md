@@ -431,3 +431,7 @@ Charter M43 and M44. A 20-row display can mask an otherwise valid class member. 
 ## 2026-12-31 · M53 Write certified normal results back into the native fixpoint
 
 Charter M43 and M44. Stage 1 is deterministic. A shape claim can ask for a proof, but only a checked normal value produces a native transfer. The first store supports additive return facts and complete, isolated anchor redirects. Tests cover mutation, escape, unproved keys, monkey patches, changes to source identity, dependency invalidation and rollback. The frozen snapshot passed 559 focused tests. The example shows support retention and precision. No new benchmark recall is inferred from it.
+
+## 2026-12-31 · M54 Prove bounded reflective dispatch and preserve independent positive support
+
+The original one-bit prototype demoted even independent globals at an exact call with open data. The new support bit records why the speculative frame is active. It does not add a third return frame. Tests combine both entry kinds in both source orders and delete the sole exact route. The prefix suite checks literals, static and unknown suffixes, a derived-class override, omitted members, shadowing and explicit monkey patches. The focused snapshot ran 576 tests.

@@ -263,3 +263,7 @@ The analyzer builds the declaration index from the session's AST and source hash
 ## Milestone 53 · Write certified normal results back into the native fixpoint
 
 The trusted gate rebuilds the source index from the compilation. It refuses incomplete, ambiguous or tampered input. A proposal cannot designate an atom, a slot or a certificate. Only independently reconstructed exact atoms may enter the store. Negative information requires a complete frame with no heuristic support, competing owner or pre-existing base fact. The store never removes a heuristic fact to justify a closure. Dependency mismatch or budget exhaustion triggers DRed and rederivation. Source identity is rechecked on current publication.
+
+## Milestone 54 · Prove bounded reflective dispatch and preserve independent positive support
+
+The native solver never promotes an operand based on frame support. Heuristic-only dispatch remains conditional. DRed clears support. Reflective proposals carry qualified names only. The gate checks the receiver atom, actual builtin, declaration identity, search order and known writes. A guessed subset is refused. An additive effect cannot suppress an unknown alternative. No changes to the golden probes.

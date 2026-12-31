@@ -454,3 +454,6 @@ M52,Reviewed singleton,abstention,fixtures,1,static_replacements,0,tests/soundne
 M53,Map component normal postcondition,coarse,sites,1,act_destinations,2,tests/soundness/test_verified_writeback.py,Two project-defined classes
 M53,Map component normal postcondition,checked,sites,1,act_destinations,1,tests/soundness/test_verified_writeback.py,Same source and caller
 M53,Map component normal postcondition,withdrawn,sites,1,act_destinations,2,tests/soundness/test_verified_writeback.py,DRed restores coarse producer and uncertainty
+M54,Literal reflective dispatch,ordinary,sites,1,exact_method_edges,0,tests/soundness/test_prefix_dispatch.py,No reflective query
+M54,Literal reflective dispatch,checked,sites,1,exact_method_edges,1,tests/soundness/test_prefix_dispatch.py,Qualified singleton and isolated construction
+M54,Unknown method suffix,checked,sites,1,exact_method_edges,2,tests/soundness/test_prefix_dispatch.py,Open residual preserved

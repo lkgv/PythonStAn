@@ -100,6 +100,7 @@ def invoke(
         item, kind=ConstraintKind.CALL, pos_arg_slots=tuple((slot, False) for slot in arguments),
         kw_arg_slots=(), member_name=None, index_slot=None, generator_body=None,
     )
+    exact = exact and not s._frames.conditional(item)
     recv = _receiver(s, decl, owner)
     transfer = s._dispatch_function(
         call, decl.target, recv, final=final, exact=exact, producers=arguments

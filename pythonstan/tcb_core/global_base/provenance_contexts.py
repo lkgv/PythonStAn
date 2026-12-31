@@ -65,6 +65,7 @@ class ProvenanceFrames:
         self.scopes: set[ScopeId] = set()
         self.active: set[ScopeId] = set()
         self.clean: set[ScopeId] = set()
+        self.supported: set[ScopeId] = set()
         self.mapping: dict[SlotId, SlotId] = {}
         self.owner: dict[SlotId, ScopeId] = {}
         self.shortcuts: set[StmtId] = set()
@@ -141,6 +142,23 @@ class ProvenanceFrames:
             return self.mapping.get(slot)
         return None
 
+    def conditional(self, it: InclusionConstraint) -> bool:
+        """A speculative frame may also have an independent exact entry with open data.
+
+        That entry supports a body-local global or literal. It never promotes
+        heuristic operands. The sticky bit still selects the speculative return.
+        """
+        return bool(it.provenance_bit and it.scope_id not in self.supported)
+
+    def _activate(self, s, uid: ScopeId, bit: int, supported: bool) -> None:
+        reached = self.active if bit else self.clean
+        if uid not in reached:
+            reached.add(uid)
+            s._context_progress = True
+        if bit and supported and uid not in self.supported:
+            self.supported.add(uid)
+            s._context_progress = True
+
     def route(
         self, s: Engine, it: InclusionConstraint, uid: ScopeId, exact: bool, plan: BindingPlan | None,
     ) -> int:
@@ -151,10 +169,7 @@ class ProvenanceFrames:
             it.provenance_bit, exact, bool(target.v_exact) and target.is_closed_exact(),
             plan is not None and not plan.has_open_args,
         )
-        reached = self.active if bit else self.clean
-        if uid not in reached:
-            reached.add(uid)
-            s._context_progress = True
+        self._activate(s, uid, int(bit), exact and not self.conditional(it))
         self.routes.add((uid, it.stmt_id, int(bit)))
         if it.dst_slot is not None and not it.provenance_bit and not it.synthetic_entry:
             desc = s._intern.get_slot(it.dst_slot)
@@ -165,6 +180,7 @@ class ProvenanceFrames:
     def reset(self) -> None:
         self.active.clear()
         self.clean.clear()
+        self.supported.clear()
         self.shortcuts.clear()
         self.routes.clear()
         self.results.clear()
@@ -174,6 +190,7 @@ class ProvenanceFrames:
             "eligible_frames": len(self.scopes),
             "active_speculative": len(self.active),
             "active_exact": len(self.clean),
+            "supported_open_entries": len(self.supported),
             "mixed_frames": len(self.active & self.clean),
             "provenance_routes": len(self.routes),
             "shortcut_sites": len(self.shortcuts),

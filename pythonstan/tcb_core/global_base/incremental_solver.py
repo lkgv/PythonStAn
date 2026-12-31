@@ -2410,7 +2410,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             )
             self._derive(
                 self._frames.version(self._variable(scope, name), bit),
-                _call_provenance(value, exact and not item.provenance_bit),
+                _call_provenance(value, exact and not self._frames.conditional(item)),
                 item.src_slot,
                 *argument.producers,
                 *plan.shape_producers,
@@ -2506,7 +2506,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             (stmt.span.start_line for stmt in caller.stmts if stmt.stmt_id == item.stmt_id), 0
         )
         tag: Literal["Exact", "HeuristicSeed"] = (
-            "Exact" if exact and not item.provenance_bit else "HeuristicSeed"
+            "Exact" if exact and not self._frames.conditional(item) else "HeuristicSeed"
         )
         edge = protocols.RawCallEdgeDTO(caller.module_qualname, caller.qualname, line, name, tag)
         if conditional:
@@ -3163,7 +3163,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             and (item.scope_id, item.stmt_id) not in self._async_iteration_sites
         ):
             self._record_call(item, desc.qualname, exact)
-        result = _call_provenance(transfer.value, exact and not item.provenance_bit)
+        result = _call_provenance(transfer.value, exact and not self._frames.conditional(item))
         self._derive(item.dst_slot, result, item.src_slot, *transfer.producers, *args)
 
     def _record_external_scope(
@@ -3180,7 +3180,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         exact: bool,
     ) -> None:
         opened = isinstance(plan, OpenCallBinding) or plan.has_open_args
-        closed = exact and self._slot(item.src_slot).is_closed_exact()
+        closed = exact and not self._frames.conditional(item) and self._slot(item.src_slot).is_closed_exact()
         self._caller_closure.record_resolved_call_edge(
             item.scope_id, item.stmt_id, target, opened, callee_closed_exact=closed
         )
@@ -3234,7 +3234,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         may_enter = not closed
         for atom in map(AtomId, values.all_known_atoms()):
             desc = self._intern.get_atom(atom)
-            exact = values.v_exact.contains(atom)
+            exact = values.v_exact.contains(atom) and not self._frames.conditional(item)
             transfer = self._dispatch_call(item, desc, pos, final=final, exact=exact)
             entry_target_known &= transfer.callee_resolved
             errors.update(transfer.binding_errors)
