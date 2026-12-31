@@ -4,6 +4,15 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/../.."
+study=runtime_types
+subjects=(15 28 17 23 41 46)
+packs=(pilot anchor)
+if [[ "${1-}" == "--identity" ]]; then
+    shift
+    study=identity_probe
+    subjects=(46)
+    packs=(anchor)
+fi
 [[ $# == 1 ]] || { echo 'Pass a new destination directory' >&2; exit 2; }
 unset DEEPSEEK_API_KEY DEPESEEK_API_KEY GEMINI_API_KEY PYTHONSTAN_LLM_API_KEY PYTHONSTAN_LLM_ENDPOINT
 export PYTHONPATH="$PWD" PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYXIS_MAX_API_BUDGET_USD=0
@@ -25,7 +34,7 @@ while read -r uid url pin tree; do
     git -C "$repo" archive --format=tar "$pin" > "$stage/$uid.tar"
 done < "$stage/pins"
 python -m scripts.v31.type_fixtures "$stage" artifacts/v31/public/fixture_assets.json
-for group in pilot anchor; do
+for group in "${packs[@]}"; do
     req="scripts/v31/$group"_requirements.txt
     if command -v uv >/dev/null; then
         uv pip install --python "$(command -v python)" --only-binary=:all: --no-deps \
@@ -34,16 +43,19 @@ for group in pilot anchor; do
         python -m pip install --only-binary=:all: --no-deps --target "$stage/$group" -r "$req"
     fi
 done
-for uid in 15 28 17 23 41 46; do
+for uid in "${subjects[@]}"; do
     case "$uid" in
         15|17|28) deps=pilot;;
         *) deps=anchor;;
     esac
     for kind in profile monitor; do
         target="$dest/$uid-$kind"
-        bash scripts/v31/runtime_types.sh "$uid" "$kind" "$stage/$uid" \
-            "$stage/$deps" "$target" "$PWD/scripts/v31/runtime_types.py" >"$target.log" 2>&1
+        bash "scripts/v31/$study.sh" "$uid" "$kind" "$stage/$uid" \
+            "$stage/$deps" "$target" "$PWD/scripts/v31/$study.py" >"$target.log" 2>&1
         tail -n1 "$target.log"
     done
 done
-python -m scripts.v31.replay_type_witness --capture "$dest"
+case "$study" in
+    identity_probe) python -m scripts.v31.replay_identity --capture "$dest";;
+    runtime_types) python -m scripts.v31.replay_type_witness --capture "$dest";;
+esac

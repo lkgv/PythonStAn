@@ -219,3 +219,7 @@ Documentation only. Provisional runtime checks have no effect on solver decision
 ## Milestone 43 · Two independent observations of runtime types across Dev-6
 
 Separate test processes run from verified public sources with temporary dependencies, cleared environment, isolated namespaces, a private output folder and no network. No data is passed to the selector, solver or type publisher. The audit verifies historical type digests before reporting new observations. A new diagnostic score cannot alter a prior result. No trusted solver file changed.
+
+## Milestone 44 · Class identity at every Mezzanine discrepancy
+
+Observational follow-up only. The additional collector reads the actual type MRO using the built-in descriptor and compares by identity. The data cannot be fed back into the solver or used as a blanket exception for a type with a particular name. No change to inclusion logic, publication rules or trusted code.

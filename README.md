@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 44 · Class identity at every Mezzanine discrepancy
+
+Two new test processes reproduced all original lexical type observations and outcomes. At each of the ten flagged sites the value was a class object and the original, unerased `builtins.type[...]` prediction named that class in all nine treatments. Four classes matched their current module bindings by identity. For six local definitions only their outer class-object status and qualified names could be checked. [Results](artifacts/v31/public/class_identity.csv) preserve all 180 original flags over both phase scopes and all treatments. These findings do not certify unobserved executions.
+
+See the [identity protocol](artifacts/v31/public/identity_plan.md). The offline replay checks each retained record against the M43 coordinates. Use `bash scripts/v31/check_runtime_types.sh --identity NEW_DIRECTORY` for a new, isolated observation.
+
 ## Milestone 43 · Two independent observations of runtime types across Dev-6
 
 The [supplemental audit](artifacts/v31/public/runtime_witness.csv) uses profiles and interpreter monitoring on the same six pinned projects. Each observer recorded 2,828 passing, four failing and eight skipped tests. Only passing call phases enter the headline intersection. There are **22 distinct flagged coordinates** across nine treatments. H, static S2 and model O2 have the same 18. The guarded S2 and O2 have the same ten, all also flagged in B. No observed normal return was declared dead among 2,742 checked exits per treatment.
