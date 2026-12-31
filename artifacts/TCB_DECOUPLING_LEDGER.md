@@ -259,3 +259,7 @@ The option inventory grows from 34 to 35. A production differential toggles only
 ## Milestone 52 · Recover repository symbols outside the menu and respect explicit abstention
 
 The analyzer builds the declaration index from the session's AST and source hashes. It repeats membership and compatibility checks on grouped choices. A caller cannot smuggle in a method by manipulating the ranked order, a tool result, an arbitrary label, or the untrusted index. Accepted receipts follow the existing bound dispatch gate. Lack of a compatible target never authorizes a negative proof.
+
+## Milestone 53 · Write certified normal results back into the native fixpoint
+
+The trusted gate rebuilds the source index from the compilation. It refuses incomplete, ambiguous or tampered input. A proposal cannot designate an atom, a slot or a certificate. Only independently reconstructed exact atoms may enter the store. Negative information requires a complete frame with no heuristic support, competing owner or pre-existing base fact. The store never removes a heuristic fact to justify a closure. Dependency mismatch or budget exhaustion triggers DRed and rederivation. Source identity is rechecked on current publication.

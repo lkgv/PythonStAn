@@ -31,6 +31,7 @@ from pythonstan.tcb_core.global_base import (
 from pythonstan.tcb_core.global_base import normal_builtins, solver_descriptors
 from pythonstan.tcb_core.global_base.descriptor_plan import DescriptorIndex
 from pythonstan.tcb_core.global_base.provenance_contexts import ProvenanceFrames
+from pythonstan.tcb_core.global_base.contract_store import ContractStore
 from pythonstan.tcb_core.global_base.call_bind_processor import (
     BindingErrorKind,
     BindingPlan,
@@ -471,6 +472,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         self._descriptors = DescriptorIndex(self._scopes)
         self._plan = self._options.fixpoint
         self._frames = ProvenanceFrames()
+        self.contracts = ContractStore()
         self._stage_one = self._plan is not None and self._plan.stage_one
         self._scalar_sites: set[StmtId] = set()
         self._builtin_blocks = (
@@ -3267,7 +3269,12 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
 
     def solve_to_fixpoint(self) -> int:
         """Drain structural deltas and re-evaluate conditional effects."""
-        return solver_worklist._solve_to_fixpoint(self)
+        steps = solver_worklist._solve_to_fixpoint(self)
+        while stale := self.contracts.expired(self):
+            for cert in stale:
+                self._remove_certificate(cert)
+            steps += solver_worklist._solve_to_fixpoint(self)
+        return steps
 
     def _record_settlement(self, epoch: int) -> None:
         if epoch != self._tamper_indexer.current_epoch():

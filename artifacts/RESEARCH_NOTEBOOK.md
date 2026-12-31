@@ -427,3 +427,7 @@ Roles can schedule an identity shortcut, a one-object or one-call projection, a 
 ## 2026-12-31 · M52 Recover repository symbols outside the menu and respect explicit abstention
 
 Charter M43 and M44. A 20-row display can mask an otherwise valid class member. The selector now supports stable project-wide identifiers, bounded pagination, and a set-level MRO check. It reserves inspected sites even for explicit refusal and for groups exceeding the atomic limit. The original scalar selector remains available for historical replay. The production retrieval ceiling still excludes symbols available only in a test harness. A menu expansion cannot justify admitting those symbols as production targets. The 545-test snapshot includes the focused solver, option, integration and soundness suites.
+
+## 2026-12-31 · M53 Write certified normal results back into the native fixpoint
+
+Charter M43 and M44. Stage 1 is deterministic. A shape claim can ask for a proof, but only a checked normal value produces a native transfer. The first store supports additive return facts and complete, isolated anchor redirects. Tests cover mutation, escape, unproved keys, monkey patches, changes to source identity, dependency invalidation and rollback. The frozen snapshot passed 559 focused tests. The example shows support retention and precision. No new benchmark recall is inferred from it.

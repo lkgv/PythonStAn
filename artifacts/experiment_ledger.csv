@@ -451,3 +451,6 @@ M51,Three-hop caller contamination,one bit,fixtures,1,unrelated_string_returns,0
 M51,Conditional bound-method publication,one bit,sites,1,published_heuristic,1,tests/soundness/test_conditional_methods.py,"Paired with no injection, synthetic library root allowed"
 M52,Open methods,K=3,fixtures,1,heuristic_exports,3,tests/soundness/test_open_seed_sets.py,One base and two overrides with an open receiver
 M52,Reviewed singleton,abstention,fixtures,1,static_replacements,0,tests/soundness/test_open_seed_sets.py,Fallback enabled on uninspected sites
+M53,Map component normal postcondition,coarse,sites,1,act_destinations,2,tests/soundness/test_verified_writeback.py,Two project-defined classes
+M53,Map component normal postcondition,checked,sites,1,act_destinations,1,tests/soundness/test_verified_writeback.py,Same source and caller
+M53,Map component normal postcondition,withdrawn,sites,1,act_destinations,2,tests/soundness/test_verified_writeback.py,DRed restores coarse producer and uncertainty

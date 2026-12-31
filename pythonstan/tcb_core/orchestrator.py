@@ -42,6 +42,7 @@ from pythonstan.tcb_core.backfill import demand_producer_worklist as worklist, p
 from pythonstan.tcb_core.backfill.closed_entry_overlay import collect_closed_entry_refinements
 from pythonstan.tcb_core.backfill.producer_backfill import CallConsumerPublication
 from pythonstan.tcb_core.gates.seed_admission_v31 import apply_proposals
+from pythonstan.tcb_core.gates.fixpoint_v31 import AdmittedContracts
 from pythonstan.tcb_core.local_refine.transfer_stdlib_protocols import make_loop_step_replayer
 from pythonstan.tcb_core.gates.inductive_proof_gate import InductiveProofGate
 from pythonstan.tcb_core.global_base import fast_path as routing, incremental_solver
@@ -166,6 +167,7 @@ class AnalysisSession:
             intern, self.norm, self.sym_index, self.tamper_indexer, options=pointer_opts
         )
         self.owned_redirects: _Redirects = {}
+        self.contract_snapshot: SourceSnapshot | None = None
 
 def _opaque_stmt(node: ast.AST, location: tuple[StmtId, SourceSpan], kind: str) -> ir.IRCallStmt:
     names = {part.id for part in ast.walk(node) if isinstance(part, ast.Name)}
@@ -1436,6 +1438,39 @@ def _refine(
     work._check_publication()
     return refined_values, tuple(work.records), publication
 
+def _contracts(session: AnalysisSession) -> AdmittedContracts | None:
+    solver = session.pt_solver
+    snapshot, trees = session.contract_snapshot, session.module_trees
+    if solver._plan is None or snapshot is None or trees is None:
+        return None
+    if solver.settled_publication() is None or len(snapshot.paths) != len(snapshot.hashes):
+        solver.contracts.count("incomplete_snapshot")
+        return None
+    try:
+        checker = AdmittedContracts(solver, trees, snapshot.hashes, session.residual_ports)
+    except (ValueError, RecursionError):
+        solver.contracts.count("unavailable_frame")
+        return None
+    checker.propagate()
+    return checker
+
+
+def _contract_records(session: AnalysisSession, records, snapshot) -> tuple[backfill.BackfillRecord, ...]:
+    if not session.pt_solver.contracts.owned:
+        return records
+    result = []
+    for cert in session.pt_solver.contracts.owned.values():
+        mode = (backfill.BackfillMode.CERTIFIED_ANCHOR_REDIRECT if cert.write.narrow else
+                backfill.BackfillMode.ADDITIVE_EXPAND)
+        result.append(backfill.BackfillRecord(
+            cert.ident, mode, cert.write.slot, cert.removed, cert.fingerprint,
+            frozenset(dict(cert.fingerprint.ast_hashes)),
+        ))
+    merged = (*result, *records)
+    _revoke_changed_sources(session, snapshot, merged)
+    return merged
+
+
 def _global(
     session: AnalysisSession,
     config: SessionConfiguration,
@@ -1463,6 +1498,7 @@ def _global(
     settled = int(solver.settled_publication() is not None)
     stats = (("steps", steps), ("synthesized_entry_roots", root_count), ("settled", settled))
     tm.emit_metric_safe(metrics, "Stage1_Global", "solve", started, stats)
+    checker = _contracts(session)
     was_exhausted = solver._budget_exhausted
     if config.seed_injector is not None and _seed(session, config.seed_injector, metrics):
         started = perf_counter_ns()
@@ -1471,6 +1507,13 @@ def _global(
         )
         replay = (("steps", steps), ("settled", int(solver.settled_publication() is not None)))
         tm.emit_metric_safe(metrics, "Stage1_Global", "seed_replay", started, replay)
+    if checker is not None:
+        checker.propagate()
+        for redirect in solver.active_anchor_redirects():
+            if redirect.cert_id in solver.contracts.owned:
+                session.owned_redirects[redirect.cert_id] = redirect
+        counts = tuple(sorted(solver.contracts.counters.items()))
+        tm.emit_metric_safe(metrics, "Stage1_Global", "verified_writeback", perf_counter_ns(), counts)
     activation = solver.global_activation_counts()
     tm.emit_metric_safe(metrics, "Stage1_Global", "activation", perf_counter_ns(), activation)
     return solver
@@ -1531,6 +1574,7 @@ def run_demand_driven_session(
     session, bundle, snapshot, residuals = _frontend(
         root, metrics, config.pointer_opts, config.ai_opts
     )
+    session.contract_snapshot = snapshot
     view = _global(session, config, metrics, residuals)
     seeded = config.enable_global_base and config.seed_injector is not None
     if seeded:
@@ -1556,6 +1600,7 @@ def run_demand_driven_session(
         refined = ImmutableMap.empty(), (), CallConsumerPublication()
     ident = (root, session.intern, session.norm, session.sym_index, session.tamper_indexer)
     values, records, calls = refined
+    records = _contract_records(session, records, snapshot)
     ev, pub = (
         (bundle, values, records, recorder.events(), residuals),
         (recorder.build_activation_counters(), calls.targets, calls.overlays),

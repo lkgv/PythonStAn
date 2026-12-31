@@ -1,0 +1,48 @@
+"""A trusted fixpoint pass over the current compilation, before and after open seeding."""
+from __future__ import annotations
+
+import ast
+from collections.abc import Mapping
+
+from pythonstan.graph.cfg_model import ScopeId
+from pythonstan.tcb_core.gates.proof_index_v31 import ProofIndex
+from pythonstan.tcb_core.gates.structural_returns_v31 import StructuralReturns
+from pythonstan.tcb_core.global_base.incremental_solver import (
+    DependencyFingerprint, IncrementalPointsToSolver,
+)
+from pythonstan.tcb_core.lattice.intern_table import SlotId
+
+
+class AdmittedContracts:
+    """No untrusted caller can submit a transfer, write set or certificate through the plan."""
+
+    def __init__(
+        self, solver: IncrementalPointsToSolver,
+        modules: Mapping[ScopeId, ast.Module], hashes: Mapping[str, str], residuals=(),
+    ) -> None:
+        self.ctx = ProofIndex(solver, modules, hashes)
+        self.ctx.tampered.update(residuals)
+        self.fp = DependencyFingerprint(
+            tuple(sorted(hashes.items())), frozenset(hashes),
+            solver._tamper_indexer.current_epoch(), self.ctx.lens.digest,
+        )
+        self.structural = StructuralReturns(self.ctx) if solver._stage_one else None
+        self.tried: set[SlotId] = set()
+
+    def _writes(self):
+        if self.structural is not None:
+            yield from self.structural.writes()
+
+    def propagate(self) -> int:
+        s = self.ctx.s
+        count = 0
+        while s.settled_publication() is not None:
+            writes = tuple(w for w in self._writes() if w.slot not in self.tried)
+            if not writes:
+                break
+            self.tried.update(w.slot for w in writes)
+            applied = s.contracts.commit(s, writes, self.fp)
+            if not applied:
+                break
+            count += applied
+        return count

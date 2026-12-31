@@ -189,6 +189,7 @@ def _rederive(self: IncrementalPointsToSolver, seeds: Sequence[SlotId]) -> None:
 
 
 def _remove_certificate(self: IncrementalPointsToSolver, cert_id: CertId) -> None:
+    self.contracts.release(cert_id)
     record = self._cert_index.pop(cert_id, None)
     if record is None:
         return

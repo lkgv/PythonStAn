@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 53 · Write certified normal results back into the native fixpoint
+
+Stage 1 now checks structural return shapes with joint Houdini, reconstructs the write set of a fresh map, and checks tuple positions from all certified alternatives. The trusted pass runs after native settlement, runs the worklist again for accepted writes, then checks for further proofs. Seed injection is followed by another check. Certificate ownership and input dependencies survive into the local refinement session.
+
+In the paired test, ordinary flow through a fresh dictionary let `build()['A'].act()` reach both classes and left the result open. The proof selected one method and closed the result to 13. The second position of a two-element tuple independently produced 14. Withdrawing the map certificate restored the original two destinations and an open result. Both local settings pass. Run `python -m pytest -q tests/soundness/test_verified_writeback.py`.
+
 ## Milestone 52 · Recover repository symbols outside the menu and respect explicit abstention
 
 A menu is a prompt budget. The selector accepts repository IDs beyond rank 20, supports paged read-only searches for subclasses, writers and MRO prefixes, and can reserve a site for an explicit `NO_VALID_TARGET`. A nonempty group has at most three distinct targets. A group must contain a base declaration that every other selection overrides. The trusted gate reconstructs the declarations, signature, live source site and ownership before any conditional injection.
