@@ -407,3 +407,7 @@ The S2R verifier checks the same 256 modules for every treatment. Negative reach
 ## 2026-12-31 · S3 full-build input alignment
 
 The full-build staging adapter reuses the existing ticket restoration and checks masks, complete expression ASTs and the static plan. It never bypasses PlannedSeed identity or changes a trusted module. The public receipt binds its own source hash to the existing S2R request commitment.
+
+## 2026-12-31 · S3 inference
+
+The [public inference audit](v31/public/SCALE3_INFERENCE.md) links the registered operations to answer digests, input and output counts, price bands and sealed batch identities. The frozen decoder proposes verification requests. No ballot, seed list or proposed contract can install a fact directly. Eligibility, binding, proof ownership and publication remain native checks.

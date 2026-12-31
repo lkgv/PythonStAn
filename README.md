@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Scale-3 · S3 inference
+
+The [inference report](artifacts/v31/public/SCALE3_INFERENCE.md) reconciles **5,967 DeepSeek Flash requests** with the S2R lock and the private journal. The provider recorded 78.68% cached input tokens. The estimated charge for these operations is USD 0.698936910. The [active matrix](artifacts/v31/public/scale3_matrix_plan.json) still determines which proposals improve the solver.
+
 ## Scale-3 · S2R restart
 
 The [amended preflight](artifacts/v31/public/SCALE3_S2R_PREFLIGHT.md) covers **286 solves, 5,967 initial DeepSeek Flash operations and nine development inputs**. The branch uses one corrected solver. The [input alignment audit](artifacts/v31/public/SCALE3_ALIGNMENT.md) verifies that all 3,937 full-build seed offers retain the frozen production candidates and weights. Nested-dead controls recover 4 of 4 in ordinary and library evaluations. [Earlier pilot activity](artifacts/v31/public/scale3_retired.json) is segregated and billed. All 48 blind projects remain reserved.

@@ -585,3 +585,7 @@ The [S2R amendment](v31/public/SCALE3_S2R_PREFLIGHT.md) retires the earlier pilo
 ## 2026-12-31 · S3 full-build input alignment
 
 Lektor P0 exposed an input identity failure before the solver began. A production ticket belonged to the library parse while the full index came from an independent parse. Verified source-level equivalence for all 3,937 panel tickets, including all 2,057 on Celery. Rebind on the full index with the original offers and retry only unproduced rows. [Timing and reproduction](v31/public/SCALE3_ALIGNMENT.md).
+
+## 2026-12-31 · S3 inference
+
+Settled 5,967 replacement operations on DeepSeek Flash across the nine authorized projects. KV hit share reached 78.68% of 18,422,958 input tokens. The S2R estimate is USD 0.698936910 with an upper bound of USD 1.397873820. The [cost and decision audit](v31/public/SCALE3_INFERENCE.md) keeps the 1,046 retired replies separate. Solver effects require the matched treatments. The other 48 repositories remain reserved.

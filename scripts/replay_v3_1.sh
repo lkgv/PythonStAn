@@ -21,3 +21,9 @@ else
         python -m scripts.v31.replay_all --one "$check"
     done <<<"$checks"
 fi
+
+# S2R full-build input adapter and active inference cohort
+python -m scripts.s3.launch
+python -m scripts.v31.s3_api
+python -m scripts.s3.inference
+python -m scripts.s3.report_inference
