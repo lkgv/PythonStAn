@@ -108,7 +108,7 @@ def _first(fn: ir.IRScopeUnit) -> str:
 class MethodAdmission:
     def __init__(self, session: _SeedContext, proposals: Sequence[VerifiedSeedReceipt]) -> None:
         self.records: list[tuple[str, int]] = []
-        if not any(type(r) is MethodProposal for r in proposals):
+        if not proposals:
             return
         self.intern = session.intern
         self.solver = session.pt_solver
@@ -203,9 +203,31 @@ class MethodAdmission:
         self.solver.add_base_fact(param, opened)
         self.solver.add_base_fact(target, hint)
 
-    def install(self, req: MethodProposal, atom: ids.AtomId) -> int:
+    def receiver_required(self, req: VerifiedSeedReceipt, atom: ids.AtomId) -> bool:
+        """A symbol by itself cannot stand for a bound or decorated method.
+
+        Recheck owner even for raw receipts from old callers. A project method
+        cannot consume operands of an unrelated unbound call by coincidence.
+        """
+        if type(req) is MethodProposal:
+            return True
         slot = self.intern.get_slot(req.target_slot)
-        reason = self._reason(req, atom, slot)
+        desc = self.intern.get_atom(atom)
+        if slot.kind is not ids.SlotKind.CALL_TARGET_ANCHOR or desc.kind is not ids.AtomKind.FUNCTION:
+            return False
+        return any(
+            fn.parent_scope_id is not None
+            and (owner := self.by_id.get(fn.parent_scope_id)) is not None
+            and owner.kind is ir.ScopeKind.CLASS
+            for fn in self.functions.get(desc.qualname, ())
+        )
+
+    def install(self, req: VerifiedSeedReceipt, atom: ids.AtomId) -> int:
+        slot = self.intern.get_slot(req.target_slot)
+        reason = (
+            self._reason(req, atom, slot) if type(req) is MethodProposal
+            else "IR requires method binding"
+        )
         self.records.append((reason, int(slot.owner_id)))
         return int(reason in ("coarse", "seen"))
 

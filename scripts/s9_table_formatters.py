@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 import csv
-from hashlib import sha256
 import json
 from pathlib import Path
 from typing import Final
@@ -278,23 +277,35 @@ def write_tri_format_table(
     return {"csv": csv_path, "md": md_path, "tex": tex_path}
 
 
-def verify_frozen_23_sha256(manifest_path: Path = DEFAULT_FROZEN_MANIFEST) -> tuple[bool, str]:
-    """Verify SHA-256 digests of all 23 frozen files recorded in scripts/frozen_manifest.json."""
-    if not manifest_path.is_file():
-        return False, f"Missing {manifest_path.name}"
-    raw = json.loads(manifest_path.read_text(encoding="utf-8"))
-    frozen = _submap(raw, "frozen_readonly_sha256")
-    if len(frozen) != 23:
-        return False, f"Expected 23 frozen entries, found {len(frozen)}"
-    repo_root = manifest_path.resolve().parents[1]
-    bad: list[str] = []
-    for rel_path, expected_sha in sorted(frozen.items()):
-        fpath = repo_root / str(rel_path)
-        if not fpath.is_file():
-            bad.append(f"missing:{rel_path}")
-        elif sha256(fpath.read_bytes()).hexdigest() != str(expected_sha):
-            bad.append(f"sha_mismatch:{rel_path}")
-    return (False, "; ".join(bad[:5])) if bad else (True, "23/23 SHA-256 verified")
+def verify_probe_and_provenance(manifest_path: Path = DEFAULT_FROZEN_MANIFEST) -> tuple[bool, str]:
+    """Validate every golden digest and run the installed analyzer's algebraic laws."""
+    import sys
+
+    from scripts.lint_surgical_redlines import (
+        FROZEN_READONLY_PATHS, check_frozen_file_hashes, check_provenance_suite,
+    )
+
+    root = manifest_path.resolve().parents[1]
+    if not manifest_path.is_file() or manifest_path.is_symlink():
+        return False, f"Missing local {manifest_path.name}"
+    issues = check_frozen_file_hashes(root, manifest_path) + check_provenance_suite(root)
+    if issues or len(FROZEN_READONLY_PATHS) != 11:
+        return False, f"Probe or law audit failed {issues[:5]}"
+    if manifest_path.resolve() != DEFAULT_FROZEN_MANIFEST.resolve():
+        return False, "Run the provenance checks in the project being evaluated"
+    sys.path.insert(0, str(root / "tests"))
+    try:
+        from soundness.test_algebraic_provenance_laws import run_laws
+        checks = run_laws()
+    except (AssertionError, ImportError, RuntimeError) as error:
+        return False, f"Algebraic provenance check failed {error!r}"
+    finally:
+        del sys.path[0]
+    return checks >= 5, f"11/11 golden SHA-256 verified, {checks} algebraic laws passed"
+
+
+# Retain the historical import for third-party clients. The message gives the current scope.
+verify_frozen_23_sha256 = verify_probe_and_provenance
 
 
 def _gate(gid: str, title: str, passed: bool, detail: str) -> dict[str, object]:
@@ -367,13 +378,13 @@ def evaluate_s9_exit_gates(
     aud_ok, aud_msg = _check_audit_csv(table_dir / "sampled_precision_300_audit.csv")
     tax_ok, tax_msg = _check_taxonomy_csv(table_dir / "table_missed_edge_taxonomy.csv")
     mono_types, n_t3 = _type_rows_monotone(metrics.get("type_rows", ()))
-    f23_disk_ok, f23_disk_msg = verify_frozen_23_sha256()
-    f23_ok = bool(metrics.get("frozen_23_ok", True)) and f23_disk_ok
+    guard_ok, guard_msg = verify_probe_and_provenance()
+    guard_ok = bool(metrics.get("frozen_23_ok", True)) and guard_ok
     p_map, d_map = _submap(metrics, "pydysem"), _submap(metrics, "dypy39")
 
     gates = [
         _gate("G01_TCB_LINT_ZERO", "lint_tcb_boundary.py 0 violations", bool(metrics.get("lint_zero", True)), str(metrics.get("lint_detail", "0 violations"))),
-        _gate("G02_FROZEN_23_SHA256", "23/23 frozen manifest SHA-256 intact", f23_ok, f23_disk_msg),
+        _gate("G02_GOLDEN_AND_PROVENANCE", "Eleven golden digests and algebraic laws", guard_ok, guard_msg),
         _gate("G03_GOLDEN_344_PASS", "344/344 golden probe tests pass", bool(metrics.get("golden_344_ok", True)), "344/344 passed"),
         _gate("G04_EXT_CG_RECEIPTS", "4 external call-graph baselines archived", int(d_map.get("ext_cg_count", 0)) >= 4, f"count={d_map.get('ext_cg_count', 0)}"),  # type: ignore[call-overload]
         _gate("G05_EXT_TYPE_RECEIPTS", "3 external zero-leakage type baselines archived", int(d_map.get("ext_type_count", 0)) >= 3, f"count={d_map.get('ext_type_count', 0)}"),  # type: ignore[call-overload]

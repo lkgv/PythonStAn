@@ -294,10 +294,14 @@ def _operation(self: _ScopeConstraints, stmt: ops.IROpStmt) -> None:
             return _iteration_call(self, stmt)
         case ops.IRBinOp(op=ops.BinOpKind.IS | ops.BinOpKind.IS_NOT):
             return _boolean_result(self, stmt.stmt_id, stmt.target)
-        case (
-            ops.IRBinOp(op=ops.BinOpKind.IN | ops.BinOpKind.NOT_IN)
-            | ops.IRUnaryOp(op=ops.UnaryOpKind.NOT | ops.UnaryOpKind.TRUTH)
-        ):
+        case ops.IRBinOp(op=ops.BinOpKind.IN | ops.BinOpKind.NOT_IN):
+            _boolean_result(self, stmt.stmt_id, stmt.target)
+            callee = _protocol_target(self, stmt.stmt_id, stmt.right_var, "__contains__")
+            args = ((self._read(stmt.stmt_id, stmt.left_var), False),)
+            _emit(self, stmt.stmt_id, ConstraintKind.CALL, callee, None,
+                  member_name="__contains__", pos_arg_slots=args)
+            return
+        case ops.IRUnaryOp(op=ops.UnaryOpKind.NOT | ops.UnaryOpKind.TRUTH):
             _boolean_result(self, stmt.stmt_id, stmt.target)
             return _implicit_effect(self, stmt)
         case (

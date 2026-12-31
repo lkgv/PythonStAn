@@ -28,6 +28,8 @@ from pythonstan.tcb_core.global_base import (
     solver_invalidation,
     solver_worklist,
 )
+from pythonstan.tcb_core.global_base import solver_descriptors
+from pythonstan.tcb_core.global_base.descriptor_plan import DescriptorIndex
 from pythonstan.tcb_core.global_base.call_bind_processor import (
     BindingErrorKind,
     BindingPlan,
@@ -464,6 +466,8 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         all_units = map(sym_index.get_scope_unit, sym_index.scope_ids_in_project())
         self._scopes = {unit.scope_id: unit for unit in all_units}
         self._by_name = {scope.qualname: scope for scope in self._scopes.values()}
+        self._descriptors = DescriptorIndex(self._scopes)
+        self._implicit_targets: set[ScopeId] = set()
         self._register_context_scopes(opts)
         self._statement_scopes = {
             stmt.stmt_id: scope.scope_id for scope in self._scopes.values() for stmt in scope.stmts
@@ -888,9 +892,9 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
                 item, atom, key, recv, field, fallback, exact=exact
             )
             value = value.join(attribute, self._norm).join(self._slot(cls_field), self._norm)
-        elif (
-            layout := self._dictionary_layouts.get(atom)
-        ) is not None and layout.defer_initial_fields:
+        elif (layout := self._dictionary_layouts.get(atom)) is None:
+            value = value.join(solver_descriptors.subscript(self, item, atom, exact), self._norm)
+        elif layout.defer_initial_fields:
             dictionary_elements = tuple(element for _, element in layout.entries)
             value = self._read_deferred_dictionary(value, fallback, dictionary_elements)
         value = _call_provenance(value, exact)
@@ -929,7 +933,9 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         *,
         exact: bool,
     ) -> tuple[_Value, SlotId | None]:
-        attribute = self._attribute(atom, key, item.stmt_id, exact=exact)
+        attribute = solver_descriptors.attribute(self, item, atom, key, exact)
+        if attribute is None:
+            attribute = self._attribute(atom, key, item.stmt_id, exact=exact)
         if exact and self._post_suite_property is not None:
             self._read_post_suite_property(item, atom)
         class_field = self._class_value_field(atom, key, recv)
@@ -1602,6 +1608,10 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             is_generator = name in _ITERATOR_HOOKS and owner in self._generator_bodies
             if is_instance or is_generator:
                 exact = known.v_exact.contains(owner)
+                cls = solver_descriptors.runtime_name(self._intern.get_atom(owner))
+                if cls and not known.is_closed_exact() and self._descriptors.may_inherit(cls, name):
+                    # An inherited protocol on an open allocation is a conditional hint.
+                    exact = False
                 hook = self._attribute(owner, name, item.stmt_id, exact=exact)
                 value = value.join(_call_provenance(hook, exact), self._norm)
         self._derive(item.dst_slot, value, receiver)
@@ -1656,6 +1666,10 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
                         anc_desc = self._intern.get_atom(anc)
                         if anc_desc.qualname.startswith("$ext_base:"):
                             return self._open(site)
+                        decl = self._descriptors.direct(anc_desc.qualname, key)
+                        if decl is not None and desc.receiver_atom is not None:
+                            method = solver_descriptors.method(self, decl, desc.receiver_atom, site)
+                            return _call_provenance(method, exact)
                         m_atom = self._sym_index.resolve_qualname(f"{anc_desc.qualname}.{key}")
                         if m_atom is not None:
                             m_desc = self._intern.get_atom(m_atom)
@@ -1665,6 +1679,9 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
                                 )
                             return _call_provenance(_EXACT(m_atom), exact)
             return self._open(site)
+        runtime = solver_descriptors.runtime_name(desc)
+        if runtime and (decl := solver_descriptors.lookup(self, runtime, key)) is not None:
+            return solver_descriptors.method(self, decl, owner, site)
         qualified = f"{desc.class_qualname or desc.qualname}.{key}"
         rule = self._builtins.lookup(qualified)
         if rule.kind is not summaries.BuiltinTransferKind.UNMODELED_NATIVE_EXT or (
@@ -2855,9 +2872,11 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         if rule.kind is summaries.BuiltinTransferKind.CONTEXTMANAGER:
             return self._context_decorator(item, exact)
         known = rule.kind is not summaries.BuiltinTransferKind.UNMODELED_NATIVE_EXT
-        return _CallTransfer(
-            self._builtin(item, rule, pos), callee_resolved=known, opaque_effect=True
-        )
+        value = self._builtin(item, rule, pos)
+        if desc.qualname in ("builtins.str", "builtins.iter"):
+            result = solver_descriptors.builtin(self, item, desc.qualname, pos, exact)
+            value = value.join(result, self._norm)
+        return _CallTransfer(value, callee_resolved=known, opaque_effect=True)
 
     def _native_builtin_call(
         self,
@@ -3401,6 +3420,8 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             return False
         if module_init:
             return True
+        if scope_id in self._implicit_targets:
+            return False
         known_callers = self._caller_closure.is_scope_callers_closed(scope_id)
         return known_callers and self._all_project_call_sites_closed()
 
@@ -3409,7 +3430,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         if self._budget_exhausted or not self._all_project_call_sites_closed():
             return 0
         return sum(
-            self._caller_closure.is_scope_callers_closed(scope_id)
+            scope_id not in self._implicit_targets and self._caller_closure.is_scope_callers_closed(scope_id)
             for scope_id in self._callers
             if (unit := self._scopes.get(scope_id)) is not None and unit.kind is ScopeKind.FUNCTION
         )

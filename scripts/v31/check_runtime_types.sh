@@ -12,6 +12,9 @@ if [[ "${1-}" == "--identity" ]]; then
     study=identity_probe
     subjects=(46)
     packs=(anchor)
+elif [[ "${1-}" == "--identity-all" ]]; then
+    shift
+    study=runtime_identity_probe
 elif [[ "${1-}" == "--positions" ]]; then
     shift
     study=runtime_positions
@@ -67,5 +70,6 @@ case "$study" in
     identity_probe) python -m scripts.v31.replay_identity --capture "$dest";;
     runtime_positions) python -m scripts.v31.replay_positions --capture "$dest" "$stage";;
     locale_probe) python -m scripts.v31.replay_locales --capture "$dest";;
+    runtime_identity_probe) python -m scripts.v31.check_identity_all "$dest";;
     runtime_types) python -m scripts.v31.replay_type_witness --capture "$dest";;
 esac

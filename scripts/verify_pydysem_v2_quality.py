@@ -32,7 +32,7 @@ from benchmark.pydysem.evaluate_pydysem import (
 )
 from scripts import lint_algorithm_wiring, lint_surgical_redlines, lint_tcb_boundary
 from scripts.run_paper39_clean_matrix import compute_analyzer_tree_sha256
-from scripts.s9_table_formatters import verify_frozen_23_sha256
+from scripts.s9_table_formatters import verify_probe_and_provenance
 
 DEFAULT_WIRING_MANIFEST: Final = Path(
     "/working_dir/c_73f3763d68516456/artifacts/file_generation/ttl=63d/output/06_Master_DAG_Config_and_Exit_Gates_Manifest.json"
@@ -84,7 +84,7 @@ def _f(m: Mapping[str, object], k: str, default: float = 0.0) -> float:
 
 
 def _check_gate_01(run_pytest: bool) -> dict[str, object]:
-    f23_ok, f23_msg = verify_frozen_23_sha256(REPO_ROOT / "scripts" / "frozen_manifest.json")
+    guard_ok, guard_msg = verify_probe_and_provenance(REPO_ROOT / "scripts" / "frozen_manifest.json")
     tcb_ok = lint_tcb_boundary.main([]) == 0
     red_ok = not lint_surgical_redlines.check_frozen_file_hashes(
         REPO_ROOT, REPO_ROOT / lint_surgical_redlines.FROZEN_MANIFEST_REL
@@ -94,11 +94,11 @@ def _check_gate_01(run_pytest: bool) -> dict[str, object]:
         w_args = ["--manifest", str(DEFAULT_WIRING_MANIFEST), *w_args]
     wir_ok = lint_algorithm_wiring.main(w_args) == 0
     pyt_ok = (pytest.main(["-q", "tests/golden_probes", "tests/unit"]) == 0) if run_pytest else True
-    ok = all((f23_ok, tcb_ok, red_ok, wir_ok, pyt_ok))
+    ok = all((guard_ok, tcb_ok, red_ok, wir_ok, pyt_ok))
     return {
         "gate_id": "GATE-V2-01",
         "passed": ok,
-        "detail": f"frozen={f23_msg}; tcb={tcb_ok}; redlines={red_ok}; wiring={wir_ok}; pytest={pyt_ok}",
+        "detail": f"frozen={guard_msg}; tcb={tcb_ok}; redlines={red_ok}; wiring={wir_ok}; pytest={pyt_ok}",
     }
 
 

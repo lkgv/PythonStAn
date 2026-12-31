@@ -41,7 +41,7 @@ from pythonstan.tcb_core import (
 from pythonstan.tcb_core.backfill import demand_producer_worklist as worklist, producer_backfill as backfill
 from pythonstan.tcb_core.backfill.closed_entry_overlay import collect_closed_entry_refinements
 from pythonstan.tcb_core.backfill.producer_backfill import CallConsumerPublication
-from pythonstan.tcb_core.gates.bound_v31 import MethodAdmission, MethodProposal
+from pythonstan.tcb_core.gates.bound_v31 import MethodAdmission
 from pythonstan.tcb_core.local_refine.transfer_stdlib_protocols import make_loop_step_replayer
 from pythonstan.tcb_core.gates.inductive_proof_gate import InductiveProofGate
 from pythonstan.tcb_core.global_base import fast_path as routing, incremental_solver
@@ -469,7 +469,7 @@ def _seed(
     for receipt in receipts:
         if (atom := _valid_seed_atom(session, receipt, allowed)) is None:
             continue
-        if type(receipt) is MethodProposal:
+        if methods.receiver_required(receipt, atom):
             applied += methods.install(receipt, atom)
             continue
         slot = receipt.target_slot

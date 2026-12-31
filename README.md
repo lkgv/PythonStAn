@@ -2,6 +2,14 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 50 · Bind descriptor and protocol arguments before propagating results
+
+The fixpoint charter’s native correction uses the declaration, the decorator application and the receiver. A callable property produces separate getter and invocation edges. Static methods consume the original operands. Class methods receive the runtime class, including a derived class. Implicit containment, subscripting, missing-name access, string conversion and iteration bind their protocol arguments independently. Class-body aliases preserve the original function. Inherited protocol hooks on open allocations remain conditional.
+
+The symbol gate also checks raw method proposals. In a diagnostic run the previous fallback passed strings from an unrelated mapping operation into a method’s receiver slot. A bare method symbol can no longer authorize that binding. [Native tests](tests/soundness/test_descriptor_protocols.py) inspect atoms, arguments and call edges. [Identity tests](tests/soundness/test_runtime_identity.py) require live metaclass ancestry or a verified module binding. The legacy suffix check appears only as an audit comparator.
+
+Run `bash scripts/v31/check_runtime_types.sh --identity-all /absolute/new/path` to capture both CPython 3.12 observers in disconnected processes after downloading the pinned public inputs. [The solver](scripts/v31/fp_native.py) and [the observer audit](scripts/v31/fp_inclusion.py) run in separate processes. The production promotion decision requires the completed matched matrix.
+
 ## Milestone 49 · Replace the analyzer freeze with executable provenance checks
 
 The fixpoint charter calls this first stage M42. Existing milestones 42–48 stay in history. This checkpoint covers governance only. The twelve analyzer sources are editable. The eleven golden probes retain their original byte digests. Both monoliths retain only the three size and complexity exemptions. The layer, network, benchmark and heuristic-promotion checks still run.

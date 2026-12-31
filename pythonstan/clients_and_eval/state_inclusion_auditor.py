@@ -11,6 +11,7 @@ from typing import Final
 
 from pythonstan.clients_and_eval.call_graph_client import NormalizedCallEdge, canonical_call_pair
 from pythonstan.clients_and_eval.dypybench_runner import fold_constructor_companions
+from pythonstan.clients_and_eval.runtime_identity import RuntimeIdentity
 from pythonstan.clients_and_eval.type_inference_client import NormalizedTypeRecord, canonical_runtime_type_name
 from pythonstan.graph.cfg_model import ControlFlowGraph, EdgeChannel
 from pythonstan.tcb_core import ir_nodes as ir
@@ -123,7 +124,7 @@ def issubtype_or_concretizes(
     cb, ab = _base_head(concrete_t), _base_head(abstract_t)
     direct = (
         cb == ab or ab in _TRIVIAL or cb in _ABSTRACT_SUPERS.get(ab, frozenset())
-        or ab in mro_map.get(cb, frozenset()) or _builtin_issubclass(cb, ab) or (ab == "builtins.type" and cb.endswith("Meta"))
+        or ab in mro_map.get(cb, frozenset()) or _builtin_issubclass(cb, ab)
     )
     return direct if (direct or not bidirectional_declared) else issubtype_or_concretizes(abstract_t, concrete_t, mro_map, bidirectional_declared=False)
 
@@ -162,19 +163,54 @@ def _audit_normal_exits(output: SessionOutput | None, truth: Mapping[_Coord, fro
             if not _cfg_reaches_normal_exit(output.sym_index.get_cfg(sc.scope_id)) or (not pred and not is_open): dead += 1
     return checked, dead
 
+IdentityIndex = Mapping[tuple[_Coord, str], frozenset[RuntimeIdentity]]
+
+
+def _full_predictions(records: Sequence[NormalizedTypeRecord]) -> dict[_Coord, set[str]]:
+    """Preserve the argument in type[T] until the live identity check."""
+    result: dict[_Coord, set[str]] = {}
+    for r in records:
+        key = r.module, r.lexical_scope, r.var_location
+        result.setdefault(key, set()).update(r.inferred_types)
+    return result
+
+
+def witnessed_inclusion(
+    observed: str, predicted: Iterable[str], mro_map: Mapping[str, frozenset[str]],
+    events: frozenset[RuntimeIdentity] = frozenset(), *, declared: bool = False,
+) -> bool:
+    """Require coverage of all live witnesses, even if two share a label."""
+    types = tuple(predicted)
+    direct = any(issubtype_or_concretizes(
+        observed, p, mro_map, bidirectional_declared=declared
+    ) for p in types if _base_head(p) != "builtins.type" or not events)
+    if not events or direct:
+        return direct
+    return all(
+        any(e.match_class(p) for p in types) if e.is_class else (
+            bool(e.file_label) and any(_base_head(p) == _base_head(e.file_label) for p in types)
+        ) for e in events
+    )
+
+
 def audit_state_inclusion(
     records: Sequence[NormalizedTypeRecord], truth: Mapping[_Coord, frozenset[str]],
     *, source_label: str = "tdyn", output: SessionOutput | None = None, declared_pep484: bool = False,
+    identities: IdentityIndex = MappingProxyType({}),
 ) -> StateInclusionReport:
     """Verify concrete-in-abstract state inclusion T_dyn <= gamma(v_hat) or b_open."""
     mro_map, indexed = build_project_mro_map(output), _index_records(records)
+    full = _full_predictions(records) if identities else {}
     cov = closed = closed_viol = cov_hits = width_sum = 0
     samples: list[str] = []
     for coord, raw_truth in sorted(truth.items()):
         t_clean, (pred, is_open) = _clean_types(raw_truth), indexed.get(coord, ((), True))
         if not (t_clean and pred): continue
         cov, width_sum = cov + 1, width_sum + len(pred)
-        ok = all(any(issubtype_or_concretizes(t, p, mro_map, bidirectional_declared=declared_pep484) for p in pred) for t in t_clean)
+        ok = all(witnessed_inclusion(
+            t, full.get(coord, pred), mro_map, identities.get((coord, t), frozenset()),
+            declared=declared_pep484,
+        ) for t in t_clean)
         cov_hits += int(ok)
         if not is_open:
             closed += 1

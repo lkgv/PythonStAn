@@ -498,12 +498,28 @@ def test_clean_matrix_cell_fields_and_g02_g15_g16_strict_enforcement(tmp_path: P
     assert _est_cost("Target-Full", "deepseek-chat", 1_000_000, 1_000_000) == 0.42
 
     ok_real, msg_real = verify_frozen_23_sha256()
-    assert ok_real is True and "23/23" in msg_real
+    assert ok_real is True and "11/11" in msg_real and "5 algebraic laws" in msg_real
     fake_manifest = tmp_path / "scripts" / "frozen_manifest.json"
     fake_manifest.parent.mkdir(parents=True)
     fake_manifest.write_text(json.dumps({"frozen_readonly_sha256": {"missing.py": "0" * 64}}), encoding="utf-8")
     ok_fake, _ = verify_frozen_23_sha256(fake_manifest)
     assert ok_fake is False
+
+    from shutil import copyfile
+    from scripts.s9_table_formatters import DEFAULT_FROZEN_MANIFEST
+    from scripts.lint_surgical_redlines import LAWS
+
+    src = DEFAULT_FROZEN_MANIFEST.parents[1]
+    copyfile(DEFAULT_FROZEN_MANIFEST, fake_manifest)
+    files = list(json.loads(fake_manifest.read_text())["frozen_readonly_sha256"])
+    assert len(files) == 11
+    for rel in files + [LAWS]:
+        target = tmp_path / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(src / rel, target)
+    (tmp_path / files[0]).write_text("# tampered", encoding="utf-8")
+    ok_corrupt, msg_corrupt = verify_frozen_23_sha256(fake_manifest)
+    assert not ok_corrupt and "mismatch" in msg_corrupt
 
     gem_dir, ds_dir, ext_dir, pydy_json, truth_dir, roots = _write_synthetic_s9_cohort(tmp_path / "strict_g")
     ds_full_path = ds_dir / "cells" / "demo_pkg__Target-Full.json"

@@ -413,3 +413,7 @@ The model advantage over the new control is +60 exact expression matches with or
 ## 2026-12-31 · M49 Replace the analyzer freeze with executable provenance checks
 
 The control for the native corrections is the published M48 revision d2fa51971ecf. Its full clean suite passed 4,660 tests with two skips. Use the same six pinned sources and retain both observation processes. Preserve the former type projection, current guard and new native publication as separate measurements. Attribute any loss of closure to a specific witness or obligation. Gate decisions will use the coupled runs, with the earlier global-only and timed results as diagnostics.
+
+## 2026-12-31 · M50 Bind descriptor and protocol arguments before propagating results
+
+Charter M42, native part. The earlier receiver failures have two mechanisms. The main attribute transfer made every instance method a bound method, even for static and class decorators. Independently, an accepted function atom in an open call anchor could bind unrelated positional arguments as the receiver. The fixes are separate. Adding an implicit protocol transfer alone cannot correct the latter. Initial experiments included unsupported inherited protocols as exact and sent inherited constants to the missing-attribute hook. The three existing consumption tests caught both errors. The revised dispatch keeps open inherited protocol calls conditional and checks the class dictionary along C3 before using the missing-attribute hook. All three tests pass unchanged.

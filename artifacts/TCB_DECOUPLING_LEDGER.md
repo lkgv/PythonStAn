@@ -243,3 +243,9 @@ Tie votes have exactly the existing untrusted source-placement interface and can
 ## Milestone 49 · Replace the analyzer freeze with executable provenance checks
 
 Charter stage M42, part 1. Removed the twelve analyzer digests. Retained every original golden digest, prohibited extra locked paths, set both monoliths to editable, and made a missing manifest or law suite fatal at the repository root. The static scanner checks that the law suite is present. Public replay executes it with assertions enabled. No golden assertion, admission rule, benchmark filter or layer permission changed. The previous 23-file claims describe the revisions on which those claims were measured.
+
+## Milestone 50 · Bind descriptor and protocol arguments before propagating results
+
+Native binding is a language rule. A descriptor must be unambiguously declared and an unshadowed decorator application must agree with the raw definition. An unresolved decorated method stays open. MethodAdmission now rejects a bare method proposal aimed at a call anchor before argument binding. The historical negative control in replay_binding checks this earlier refusal, including an empty heuristic kind, an open anchor and zero activations. The seen and representative controls still exercise distinct paths. No model suggested a closed fact. The class observer uses CPython type descriptors and the actual module binding in a separate process. Local class matches are qualified lexical checks, distinct from direct module object identity. No benchmark names or trace data were added to the solver.
+
+The S9 and PyDySem release gates also referenced the retired source hashes. G02 now verifies the eleven golden digests and runs all five algebraic laws from the installed project. Its legacy Python import remains available. The S9 test checks both counts, a missing manifest entry and a modified copy of a real golden probe. All original golden files are unchanged.

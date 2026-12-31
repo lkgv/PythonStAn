@@ -42,7 +42,11 @@ def verify(root):
         snapshots.append(injector.decisions)
         (spec,) = report["items"]
         if mode == "plain":
-            assert not spec["raw"] and spec["errors"]
+            # The native path now rejects the formerly unbound argument shift
+            # before transfer. The original runner remains available at M48.
+            assert not spec["raw"] and spec["action"] == "IR requires method binding"
+            assert not spec["kind"] and not spec["anchor_closed"]
+            assert out.activation_counters.open_seed_accepted == 0
         if mode == "seen":
             assert not spec["raw"] and spec["action"] == "receiver refused"
         if mode == "coarse":
