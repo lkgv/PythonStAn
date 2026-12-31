@@ -1,0 +1,151 @@
+project,label,producer,production,condition,path,line,column,mode,position,local,expressions,origins
+PyJWT,arity.15.94b03cf1353a1346,PyJWS._load,1,unconditional,jwt/api_jws.py,116,52,unpack,0,payload,1,170.16.170.23
+PyJWT,arity.15.94b03cf1353a1346,PyJWS._load,1,unconditional,jwt/api_jws.py,116,52,unpack,1,signing_input,1,170.25.170.38
+PyJWT,arity.15.94b03cf1353a1346,PyJWS._load,1,unconditional,jwt/api_jws.py,116,52,unpack,2,header,1,170.40.170.46
+PyJWT,arity.15.94b03cf1353a1346,PyJWS._load,1,unconditional,jwt/api_jws.py,116,52,unpack,3,signature,1,170.48.170.57
+PyJWT,arity.15.94b03cf1353a1346,PyJWS._load,1,unconditional,jwt/api_jws.py,138,18,index,2,,1,170.40.170.46
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,68,22,unpack,0,disk_key,3,89.20.89.39 | 91.20.91.23 | 95.20.95.42
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,68,22,unpack,1,_,3,89.41.89.45 | 91.25.91.29 | 95.44.95.49
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,537,22,unpack,0,db_key,3,89.20.89.39 | 91.20.91.23 | 95.20.95.42
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,537,22,unpack,1,raw,3,89.41.89.45 | 91.25.91.29 | 95.44.95.49
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,614,22,unpack,0,db_key,3,89.20.89.39 | 91.20.91.23 | 95.20.95.42
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,614,22,unpack,1,raw,3,89.41.89.45 | 91.25.91.29 | 95.44.95.49
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,651,22,unpack,0,db_key,3,89.20.89.39 | 91.20.91.23 | 95.20.95.42
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,651,22,unpack,1,raw,3,89.41.89.45 | 91.25.91.29 | 95.44.95.49
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,695,22,unpack,0,db_key,3,89.20.89.39 | 91.20.91.23 | 95.20.95.42
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,695,22,unpack,1,raw,3,89.41.89.45 | 91.25.91.29 | 95.44.95.49
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,774,22,unpack,0,db_key,3,89.20.89.39 | 91.20.91.23 | 95.20.95.42
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,774,22,unpack,1,raw,3,89.41.89.45 | 91.25.91.29 | 95.44.95.49
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,860,22,unpack,0,db_key,3,89.20.89.39 | 91.20.91.23 | 95.20.95.42
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,860,22,unpack,1,raw,3,89.41.89.45 | 91.25.91.29 | 95.44.95.49
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,885,22,unpack,0,db_key,3,89.20.89.39 | 91.20.91.23 | 95.20.95.42
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,885,22,unpack,1,raw,3,89.41.89.45 | 91.25.91.29 | 95.44.95.49
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,925,22,unpack,0,db_key,3,89.20.89.39 | 91.20.91.23 | 95.20.95.42
+DiskCache,arity.17.d1d3d1048591c85f,Disk.put,1,unconditional,diskcache/core.py,925,22,unpack,1,raw,3,89.41.89.45 | 91.25.91.29 | 95.44.95.49
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,539,41,unpack,0,size,7,123.20.123.21 | 126.24.126.25 | 130.24.130.34 | 135.20.135.24 | 141.20.141.24 | 145.24.145.25 | 149.24.149.35
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,539,41,unpack,1,mode,7,123.23.123.31 | 126.27.126.35 | 130.36.130.47 | 135.26.135.35 | 141.26.141.37 | 145.27.145.38 | 149.37.149.48
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,539,41,unpack,2,filename,7,123.33.123.37 | 126.37.126.41 | 130.49.130.57 | 135.37.135.45 | 141.39.141.47 | 145.40.145.44 | 149.50.149.58
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,539,41,unpack,3,db_value,7,123.39.123.44 | 126.43.126.64 | 130.59.130.63 | 135.47.135.51 | 141.49.141.53 | 145.46.145.68 | 149.60.149.64
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,653,41,unpack,0,size,7,123.20.123.21 | 126.24.126.25 | 130.24.130.34 | 135.20.135.24 | 141.20.141.24 | 145.24.145.25 | 149.24.149.35
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,653,41,unpack,1,mode,7,123.23.123.31 | 126.27.126.35 | 130.36.130.47 | 135.26.135.35 | 141.26.141.37 | 145.27.145.38 | 149.37.149.48
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,653,41,unpack,2,filename,7,123.33.123.37 | 126.37.126.41 | 130.49.130.57 | 135.37.135.45 | 141.39.141.47 | 145.40.145.44 | 149.50.149.58
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,653,41,unpack,3,db_value,7,123.39.123.44 | 126.43.126.64 | 130.59.130.63 | 135.47.135.51 | 141.49.141.53 | 145.46.145.68 | 149.60.149.64
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,1006,41,unpack,0,size,7,123.20.123.21 | 126.24.126.25 | 130.24.130.34 | 135.20.135.24 | 141.20.141.24 | 145.24.145.25 | 149.24.149.35
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,1006,41,unpack,1,mode,7,123.23.123.31 | 126.27.126.35 | 130.36.130.47 | 135.26.135.35 | 141.26.141.37 | 145.27.145.38 | 149.37.149.48
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,1006,41,unpack,2,filename,7,123.33.123.37 | 126.37.126.41 | 130.49.130.57 | 135.37.135.45 | 141.39.141.47 | 145.40.145.44 | 149.50.149.58
+DiskCache,arity.17.156c0899fe665476,Disk.store,1,unconditional,diskcache/core.py,1006,41,unpack,3,db_value,7,123.39.123.44 | 126.43.126.64 | 130.59.130.63 | 135.47.135.51 | 141.49.141.53 | 145.46.145.68 | 149.60.149.64
+DiskCache,arity.17.cdc1d575b5dd6254,Disk.filename,1,unconditional,diskcache/core.py,128,38,unpack,0,filename,1,223.16.223.24
+DiskCache,arity.17.cdc1d575b5dd6254,Disk.filename,1,unconditional,diskcache/core.py,128,38,unpack,1,full_path,1,223.26.223.35
+DiskCache,arity.17.cdc1d575b5dd6254,Disk.filename,1,unconditional,diskcache/core.py,132,34,unpack,0,filename,1,223.16.223.24
+DiskCache,arity.17.cdc1d575b5dd6254,Disk.filename,1,unconditional,diskcache/core.py,132,34,unpack,1,full_path,1,223.26.223.35
+DiskCache,arity.17.cdc1d575b5dd6254,Disk.filename,1,unconditional,diskcache/core.py,138,34,unpack,0,filename,1,223.16.223.24
+DiskCache,arity.17.cdc1d575b5dd6254,Disk.filename,1,unconditional,diskcache/core.py,138,34,unpack,1,full_path,1,223.26.223.35
+DiskCache,arity.17.cdc1d575b5dd6254,Disk.filename,1,unconditional,diskcache/core.py,147,38,unpack,0,filename,1,223.16.223.24
+DiskCache,arity.17.cdc1d575b5dd6254,Disk.filename,1,unconditional,diskcache/core.py,147,38,unpack,1,full_path,1,223.26.223.35
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_core.py,1004,21,unpack,0,hits1,1,478.16.478.26
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_core.py,1004,21,unpack,1,misses1,1,478.28.478.40
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_core.py,1007,21,unpack,0,hits2,1,478.16.478.26
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_core.py,1007,21,unpack,1,misses2,1,478.28.478.40
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_djangocache.py,833,25,unpack,0,hits1,1,478.16.478.26
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_djangocache.py,833,25,unpack,1,misses1,1,478.28.478.40
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_djangocache.py,836,25,unpack,0,hits2,1,478.16.478.26
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_djangocache.py,836,25,unpack,1,misses2,1,478.28.478.40
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_fanout.py,398,21,unpack,0,hits1,1,478.16.478.26
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_fanout.py,398,21,unpack,1,misses1,1,478.28.478.40
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_fanout.py,401,21,unpack,0,hits2,1,478.16.478.26
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_fanout.py,401,21,unpack,1,misses2,1,478.28.478.40
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_index.py,129,21,unpack,0,hits1,1,478.16.478.26
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_index.py,129,21,unpack,1,misses1,1,478.28.478.40
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_index.py,132,21,unpack,0,hits2,1,478.16.478.26
+DiskCache,arity.17.b0fd486e4331e67f,FanoutCache.stats,0,unconditional,tests/test_index.py,132,21,unpack,1,misses2,1,478.28.478.40
+DiskCache,arity.17.afe9670068a154e5,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,128,38,unpack,0,filename,1,83.16.83.24
+DiskCache,arity.17.afe9670068a154e5,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,128,38,unpack,1,full_path,1,83.26.83.35
+DiskCache,arity.17.afe9670068a154e5,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,132,34,unpack,0,filename,1,83.16.83.24
+DiskCache,arity.17.afe9670068a154e5,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,132,34,unpack,1,full_path,1,83.26.83.35
+DiskCache,arity.17.afe9670068a154e5,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,138,34,unpack,0,filename,1,83.16.83.24
+DiskCache,arity.17.afe9670068a154e5,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,138,34,unpack,1,full_path,1,83.26.83.35
+DiskCache,arity.17.afe9670068a154e5,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,147,38,unpack,0,filename,1,83.16.83.24
+DiskCache,arity.17.afe9670068a154e5,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,147,38,unpack,1,full_path,1,83.26.83.35
+DiskCache,arity.17.1d618d2e29490cc3,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,128,38,unpack,0,filename,1,474.16.474.24
+DiskCache,arity.17.1d618d2e29490cc3,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,128,38,unpack,1,full_path,1,474.26.474.35
+DiskCache,arity.17.1d618d2e29490cc3,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,132,34,unpack,0,filename,1,474.16.474.24
+DiskCache,arity.17.1d618d2e29490cc3,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,132,34,unpack,1,full_path,1,474.26.474.35
+DiskCache,arity.17.1d618d2e29490cc3,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,138,34,unpack,0,filename,1,474.16.474.24
+DiskCache,arity.17.1d618d2e29490cc3,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,138,34,unpack,1,full_path,1,474.26.474.35
+DiskCache,arity.17.1d618d2e29490cc3,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,147,38,unpack,0,filename,1,474.16.474.24
+DiskCache,arity.17.1d618d2e29490cc3,SHA256FilenameDisk.filename,0,unconditional,diskcache/core.py,147,38,unpack,1,full_path,1,474.26.474.35
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,1,unconditional,arrow/arrow.py,384,15,index,0,,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,1,unconditional,arrow/arrow.py,400,15,index,1,,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,1,unconditional,arrow/arrow.py,455,16,index,0,,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,1,unconditional,arrow/arrow.py,462,26,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,1,unconditional,arrow/arrow.py,462,26,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,868,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,868,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,873,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,873,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,878,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,878,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,883,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,883,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,888,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,888,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,897,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,897,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,900,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,900,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,903,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,903,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,906,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,906,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,911,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,911,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,916,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,916,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,921,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,921,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,926,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,926,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,931,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,931,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,936,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,936,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,941,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,941,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,946,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,946,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,951,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,951,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,960,36,unpack,0,result_floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,960,36,unpack,1,result_ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,967,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,967,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,972,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,972,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,977,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,977,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,982,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,982,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,957,26,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,unconditional,tests/test_arrow.py,957,26,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,exact=True,tests/test_arrow.py,960,36,unpack,0,result_floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,exact=True,tests/test_arrow.py,960,36,unpack,1,result_ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,exact=True,tests/test_arrow.py,967,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,exact=True,tests/test_arrow.py,967,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,exact=True,tests/test_arrow.py,972,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,exact=True,tests/test_arrow.py,972,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,exact=True,tests/test_arrow.py,977,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,exact=True,tests/test_arrow.py,977,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,exact=True,tests/test_arrow.py,982,22,unpack,0,floor,1,368.16.368.21
+Arrow,arity.23.dbcfd29b458659d8,Arrow.span,0,exact=True,tests/test_arrow.py,982,22,unpack,1,ceil,1,368.23.368.27
+Arrow,arity.23.35b947cd4764ba4e,Arrow._get_frames,1,unconditional,arrow/arrow.py,279,44,unpack,0,_,4,1330.20.1330.24 | 1332.20.1332.29 | 1334.20.1334.26 | 1336.20.1336.29
+Arrow,arity.23.35b947cd4764ba4e,Arrow._get_frames,1,unconditional,arrow/arrow.py,279,44,unpack,1,frame_relative,4,1330.26.1330.36 | 1332.31.1332.35 | 1334.28.1334.35 | 1336.31.1336.39
+Arrow,arity.23.35b947cd4764ba4e,Arrow._get_frames,1,unconditional,arrow/arrow.py,279,44,unpack,2,relative_steps,4,1330.38.1330.39 | 1332.37.1332.38 | 1334.37.1334.38 | 1336.41.1336.42
+Arrow,arity.23.35b947cd4764ba4e,Arrow._get_frames,1,unconditional,arrow/arrow.py,343,57,unpack,0,frame_absolute,4,1330.20.1330.24 | 1332.20.1332.29 | 1334.20.1334.26 | 1336.20.1336.29
+Arrow,arity.23.35b947cd4764ba4e,Arrow._get_frames,1,unconditional,arrow/arrow.py,343,57,unpack,1,frame_relative,4,1330.26.1330.36 | 1332.31.1332.35 | 1334.28.1334.35 | 1336.31.1336.39
+Arrow,arity.23.35b947cd4764ba4e,Arrow._get_frames,1,unconditional,arrow/arrow.py,343,57,unpack,2,relative_steps,4,1330.38.1330.39 | 1332.37.1332.38 | 1334.37.1334.38 | 1336.41.1336.42
+Arrow,arity.23.6adaeedc2b791c4f,Arrow._get_iteration_params,1,unconditional,arrow/arrow.py,282,21,unpack,0,end,3,1347.20.1347.27 | 1350.24.1350.27 | 1351.20.1351.23
+Arrow,arity.23.6adaeedc2b791c4f,Arrow._get_iteration_params,1,unconditional,arrow/arrow.py,282,21,unpack,1,limit,3,1347.29.1347.34 | 1350.29.1350.40 | 1351.25.1351.30
+Arrow,arity.23.bca71033474dd21a,DateTimeParser._generate_pattern_re,1,unconditional,arrow/parser.py,123,41,unpack,0,fmt_tokens,1,170.16.170.22
+Arrow,arity.23.bca71033474dd21a,DateTimeParser._generate_pattern_re,1,unconditional,arrow/parser.py,123,41,unpack,1,fmt_pattern_re,1,170.24.170.76
+Mezzanine,arity.46.74c6f392ec44fba2,parse_field_path,1,unconditional,mezzanine/boot/__init__.py,53,32,unpack,0,model_key,1,28.12.28.43
+Mezzanine,arity.46.74c6f392ec44fba2,parse_field_path,1,unconditional,mezzanine/boot/__init__.py,53,32,unpack,1,field_name,1,28.45.28.55

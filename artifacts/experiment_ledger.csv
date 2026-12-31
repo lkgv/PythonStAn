@@ -409,3 +409,8 @@ getter_replication,stripped Dev-6,H S2 O2,policy comparison,36,matched read and 
 getter_replication,stripped Dev-6,H,additional line edge,67,distinct new witnessed pairs,57,artifacts/v31/public/getter_view_effects.csv,"named getters, M34 reproduction"
 getter_replication,stripped Dev-6,S2,additional line edge,39,distinct new witnessed pairs,34,artifacts/v31/public/getter_view_effects.csv,"named getters, M34 reproduction"
 getter_replication,stripped Dev-6,O2,additional line edge,48,distinct new witnessed pairs,40,artifacts/v31/public/getter_view_effects.csv,"named getters, M34 reproduction"
+tuple_shape,Dev-6 Production,structural,body,29,unconditional widths,22,artifacts/v31/public/tuple_proofs.csv,27 with a proof under some setting
+tuple_shape,Dev-6 All,structural,body,31,unconditional widths,24,artifacts/v31/public/tuple_proofs.csv,29 with a proof under some setting
+tuple_shape,Dev-6 Production,pair,guard,312,additional widths,14,artifacts/v31/public/tuple_proofs_queries.csv,13 survive the two-Boolean neighbor check
+tuple_shape,DiskCache,two runtimes,normal result per interpreter,36,covered and in agreement,28,artifacts/v31/public/tuple_proofs_profiles.csv,four further calls raised KeyError
+tuple_shape,DiskCache,one static pair,selected Boolean combination,20,width proofs,16,artifacts/v31/public/tuple_proofs_bodies.csv,five requests locked before inference

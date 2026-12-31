@@ -74,6 +74,8 @@ CHECKS = (
     "replay_runtime",
     "replay_loop",
     "getter_replication",
+    "tuple_inventory",
+    "replay_tuple",
 )
 
 

@@ -2,6 +2,55 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 38 · Prove return tuple widths and trace individual positions
+
+**Two switches matter together.** DiskCache requests may ask for an expiration time, a tag, both or neither. Checking both Boolean values proves 14 widths beyond the implemented unconditional and one-flag checks. Thirteen survive a stricter comparison in which the other flag is already known to be Boolean. The distinction matters for `peekitem`. The one-flag interpreter can stop at an unknown truth value. Two different Boolean completions can still prove the same width.
+
+| Source view | Bodies with tuple returns | Earlier tuple-type proofs | Fixed widths without flags | Bodies with a width under some setting | Sites with conditional transfers | Linked positions |
+|---|---:|---:|---:|---:|---:|---:|
+| Production | 29 | 14 | 22 | 27 | 27 | 60 |
+| All files | 31 | 14 | 24 | 29 | 59 | 140 |
+
+The earlier check establishes only the outer type. All 14 production bodies with that fact now also have widths. The 22 unconditional production summaries describe 52 field positions. The other two production bodies without any width are in Mezzanine. One has a possible fallthrough under our check, the other can return a non-display expression. WTForms and Furl have zero matching direct tuple-return bodies under this rule.
+
+**What a caller can learn, given the body identity and a normal return**
+
+- In PyJWT both the `header` target at masked line 116 and index 2 at line 138 come from the third element of the same four-element display at line 170.
+- In `Disk.store`, every one of seven possible returns has four fields. Either the filename or the stored value is literally `None` in every row. Both fields can have a nonliteral source separately. Taking their independent Cartesian product loses the exclusion. Three masked production unpacks consume that layout.
+- Arrow’s `_get_frames` has four width-three displays. Both caller unpacks retain the four possible origins of the third slot.
+
+The caller relation is conditional. A spelling match does not establish dispatch, and a field position is not a new exact type. The 14 extra two-flag proofs have **no qualifying direct unpack or index use** with both explicit keyword premises in the locked source. Folding them into native gains would overstate the result.
+
+### Independent checks and model comparison
+
+Each CPython version ran five DiskCache methods under all four flag settings, with both cache hits and misses. Of 40 distinct calls, four empty `peekitem` calls raised `KeyError`. **All 28 covered normal results had the certified width and matched the required literal-None fields.** Eight normal results were outside the proof. For nine covered returns, `sys.setprofile` reported the enclosing transaction line during cleanup. A separate line trace recovered the executed return. Both 3.12.14 and 3.13.5 agreed on all recorded paths. Repetitions are controls, not additional samples.
+
+A static frequency rule already selects `expire_time` and `tag` on all five eligible methods. It proves 16 of 20 selected settings. The [five-request schedule](artifacts/v31/public/tuple_schedule.json) and [comparison plan](artifacts/v31/public/tuple_plan.md) precede any new DeepSeek request. The maximum new reservation is $0.015012300. The static transfer alone supplies no evidence for a model-specific gain or a promotion.
+
+[Project scores](artifacts/v31/public/tuple_proofs.csv) · [All guard combinations](artifacts/v31/public/tuple_proofs_queries.csv) · [Caller positions](artifacts/v31/public/tuple_proofs_uses.csv) · [Observed return lines](artifacts/v31/public/tuple_proofs_profiles.csv) · [Checker](pythonstan/tcb_core/gates/tuple_results_v31.py) · [Client](pythonstan/clients_and_eval/tuple_origins_v31.py)
+
+Run `python -m scripts.v31.replay_tuple` to check the published evidence. Original source experiments use the masked files listed in `masked_inputs.json`. To collect fresh observations on the exact pinned DiskCache file, use the following optional commands with a private temporary directory, from the project root. Only the observation commands execute the external masked source.
+
+```bash
+out=$(mktemp -d)
+masked=runs/v31/masked
+for repeat in one two; do
+  python -m scripts.v31.tuple_panel record "$masked" "$out/product-static/$repeat.json"
+done
+for py in python3.12 python3.13; do
+  for mode in record trace; do
+    dirs="one verify"
+    if [ "$mode" = trace ]; then dirs="lines trace-verify"; fi
+    for sample in $dirs; do
+      env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 "$(command -v "$py")" -ISB \
+        scripts/v31/tuple_observe.py "$mode" "$masked/17/diskcache/core.py" \
+        "$out/product-dynamic/$sample"
+    done
+  done
+done
+python -m scripts.v31.replay_tuple "$out"
+```
+
 ## Milestone 37 · Make the conditional getter view available to clients
 
 **All 36 comparisons reproduced.** We reran the three M34 configurations on six masked libraries without test code. Each of the 18 fresh solves supplied the same two read-only views. The input publication, proposals, types, calls, expression choices and resulting edge sets had to match the earlier experiment. Six additional H controls taken before typing the method adapter matched the H receipts byte for byte.

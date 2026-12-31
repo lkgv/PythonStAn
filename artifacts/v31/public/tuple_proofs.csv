@@ -1,0 +1,15 @@
+project,view,unconditional_proved,unconditional_positions,unary_asked,unary_proved,unary_extra,pair_asked,pair_proved,pair_extra,pair_isolated,scheduled,exclusions,display_outcomes,bodies,old_outer,proved_somewhere,sites,consumer_pairs,linked_positions,unique_origin_positions
+PyJWT,Production,1,4,2,0,0,0,0,0,0,0,0,1,1,0,1,2,2,5,5
+PyJWT,All,1,4,2,0,0,0,0,0,0,0,0,1,1,0,1,2,2,5,5
+DiskCache,Production,7,19,72,19,1,264,40,14,13,5,1,47,12,4,12,16,16,38,8
+DiskCache,All,9,23,80,27,1,272,48,14,13,5,1,49,14,4,14,24,32,70,40
+Arrow,Production,4,9,18,18,0,44,44,0,0,0,0,9,4,1,4,8,8,15,7
+Arrow,All,4,9,18,18,0,44,44,0,0,0,0,9,4,1,4,32,32,63,55
+WTForms,Production,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+WTForms,All,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Furl,Production,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Furl,All,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Mezzanine,Production,10,20,24,20,0,4,0,0,0,0,0,11,12,9,10,1,1,2,2
+Mezzanine,All,10,20,24,20,0,4,0,0,0,0,0,11,12,9,10,1,1,2,2
+Dev-6,Production,22,52,116,57,1,312,84,14,13,5,1,68,29,14,27,27,27,60,22
+Dev-6,All,24,56,124,65,1,320,92,14,13,5,1,70,31,14,29,59,67,140,102

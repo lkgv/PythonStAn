@@ -57,3 +57,11 @@ An observed call in a function can incorrectly credit a different call in the sa
 - A conditional display can produce a large map with no model help. The new structural baseline receives every admissible case, including the dynamic update path. A tie would favor the cheaper mechanism.
 - Three projects have no qualifying body. Keep these zeros in coverage. Do not infer prevalence from the single updating registry or count each path as a separately sampled function.
 - Time excludes indexing and downstream enumeration. Record both timing scope and the collapse of possible source positions. The position count measures a lookup problem, without a native edge or type gain.
+
+## M38 · Can a pair of Boolean settings establish useful tuple contracts?
+
+- **Abstract interpretation.** A return inside a context manager may run cleanup or raise before the caller sees it. Admit only a conditional normal-result claim. Do not use the last profile line as the return expression.
+- **Verification.** A parameter name can be rebound by an exception handler, import, unpack or private-name transformation. Refuse those bindings. Require a direct tuple display or a unique active assignment on the unconditional outer path. Preserve the row relation across alternatives.
+- **Model interface.** Provide candidate names, truth tests, carrier assignments and tuple sizes only. Keep the two-flag order and all four answers explicit. Do not replace a bad model width with the solver's answer when reporting strict proposals.
+- **Systems.** Bound exhaustive search to pairs among at most twelve parameters. Check all admitted widths independently of provider output. Restrict the comparison to the same five scheduled methods. The cheaper static selector identifies both switches on all five.
+- **Evaluation.** Report the unary comparison, the Boolean-neighbor comparison and the exhaustive pair control separately. A stronger shape under a conditional query does not imply more closed project variables. The additional pair proofs have no verified direct explicit-keyword consumer here. The study supplies no evidence of model exclusivity.
