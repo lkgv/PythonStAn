@@ -31,3 +31,6 @@ python -m scripts.s3.report_inference
 # All protected pairs, including every frozen P0 and L failure
 python -m scripts.s3.anchors
 python -m scripts.s3.report_anchors
+
+# Account for selected descriptors and bounded producer clusters separately
+python -m scripts.s3.cluster_accounting

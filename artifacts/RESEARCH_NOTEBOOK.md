@@ -593,3 +593,7 @@ Settled 5,967 replacement operations on DeepSeek Flash across the nine authorize
 ## 2026-12-31 · S4a protected comparisons
 
 The [36 protected runs](v31/public/SCALE3_PAIRED_ANCHORS.md) cover every P0/L anchor. On production pairs L gains 242 and loses 55, with 33 fewer total exports. The 10 new joint hits all come from Dev-6, nine linked to surviving proof support. Both arms have the same 15 production violations on Scale-3. In library builds both policies retain zero negatives and have zero false silences. The 48-project gate stays closed. Remaining controls and scheduler points are still part of the same 286-run registration.
+
+## 2026-12-31 · S4b worklist accounting
+
+The first Celery K = 512 full L attempt stopped at post-solve validation. The 512-descriptor prefix can contain more than 250 producer groups. The [accounting amendment](v31/public/SCALE3_WORKLIST.md) records the original counter event, cluster omissions and CPU deferrals separately. The failed process cost remains in the ledger. No successful row is replaced.

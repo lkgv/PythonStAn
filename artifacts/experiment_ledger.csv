@@ -775,3 +775,5 @@ S4a,Dev9,L,observed_pairs,6716,residual,13,artifacts/v31/public/scale3_anchor_re
 S4a,Dev9,L,observed_pairs,6716,dead,0,artifacts/v31/public/scale3_anchor_results.csv,library Production K=200
 S4a,Dev9,L,observed_pairs,6716,false_silences,0,artifacts/v31/public/scale3_anchor_results.csv,library Production K=200
 S4a,Dev9,L,observed_pairs,6716,wrong5,16121,artifacts/v31/public/scale3_anchor_results.csv,library Production K=200
+S4b,40,L,attempt,1,aborted_cpu_s,1532.812296,artifacts/v31/public/scale3_cluster_accounting.json,full K=512 failed validation before scoring
+S4b,40,L,attempt,1,aborted_wall_s,8645.212231636047,artifacts/v31/public/scale3_cluster_accounting.json,full K=512 failed validation before scoring

@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Scale-3 · S4b worklist accounting
+
+The [measurement amendment](artifacts/v31/public/SCALE3_WORKLIST.md) separates the native limit of 250 producer groups from the selected K = 512 prefix and the CPU deadline. The solver and all registered comparisons remain unchanged.
+
 ## Scale-3 · S4a protected comparisons
 
 The [paired analysis](artifacts/v31/public/SCALE3_PAIRED_ANCHORS.md) covers all 36 P0 and L anchors. Guided analysis recovered **4,029 of 6,716** observed production pairs, up 187 with 33 fewer exports. Joint hits increased by ten on Dev-6 and stayed level on Scale-3. Both treatments missed the same observed types at 15 production coordinates. The 48 other projects remain blind.
