@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 75 · Recovering Furl calls with speculative lexical support
+
+The [spare-capacity trial](artifacts/v31/public/LEXICAL_OFFER_REPORT.md) restores Furl's set-to-helper call at line 45 in both corrected policies. Eleven additional proposals each recover five P0 and two L graph hits. No direct losses or new unwitnessed direct pairs appear. Five-hop unwitnessed destinations rise by 19 and 13. WTForms has no applicable offers. All exact native and current line sets stay unchanged. The optional rule remains outside the original study.
+
 ## Milestone 74 · The six main policy comparisons on Dev-6
 
 [Read the 72-run report](artifacts/v31/public/DEV_PRIMARY_REPORT.md) and [download the project table](artifacts/v31/public/dev_primary.csv). On full input L recovers 978 of 1,412 observed production pairs against 948 for P0, with 64 fewer exports. At five hops it reaches 85 additional destinations through witnessed edges and removes 1,149 unwitnessed destinations. All 24 pre-collapse comparisons match.

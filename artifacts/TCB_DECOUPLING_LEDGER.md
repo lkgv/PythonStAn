@@ -351,3 +351,7 @@ The historical diagnostic is confined to the evaluation scripts. It selects newl
 ## Milestone 74 · The six main policy comparisons on Dev-6
 
 Added a client projection that withdraws closure only for lexically addressable library parameters. It preserves names, candidates and publication identity. Type joins retain raw and identity-resolved flags. A separate omitted-subclass explanation requires agreement between two runtime chains and the independent full-tree hierarchy, cannot repair an exit and never enters the solver. Counterfactual full-function and entry projections require replay equality for every recorded non-timing field. A matched collapse test checks pre-merge supports. Existing TCB and prompt decisions are unchanged.
+
+## Milestone 75 · Recovering Furl calls with speculative lexical support
+
+The optional lexical proposal adapter resides outside the trusted core. It excludes reserved input expressions, ambiguous plain names, indirect receivers, first-parameter reassignment and decorated methods. The existing method-shape and native receiver gates stay in control. No certificates, heap facts, formal closures or negative exceptions are accepted from this adapter. Tests include a refused proposal, deliberate abstention, absence of spare capacity, fallback order, exception, import and pattern binding cases.

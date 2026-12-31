@@ -97,6 +97,7 @@ CHECKS = (
     "fp_receiver_summary",
     "fp_project_contrasts",
     "fp_dev_tables",
+    "fp_lexical_receipts",
 )
 
 

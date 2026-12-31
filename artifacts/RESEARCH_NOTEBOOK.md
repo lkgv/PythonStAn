@@ -525,3 +525,7 @@ The first candidate suite passed 5,014 tests with two skips and one outdated exp
 ## 2026-12-31 · M74 The six main policy comparisons on Dev-6
 
 Scored all 72 original solves for B, U, P0, L, C0 and CL with three reporting scopes and separate CPython and archived targets. All 12,000 scheduled local visits completed. The 60-coordinate panel retains 47 open public parameters on both full-tree policies. The measured increase is 36 production hits gained against six lost. Library-only analysis gains 53 and loses 27. Full-tree gains in recall and witnessed share survive removing each project. The nominal extra native label depends on WTForms and previously failed the evidence audit. See [the statistical report](v31/public/DEV_PRIMARY_REPORT.md) and [the receipts](v31/public/dev_primary.json). No new inference was needed.
+
+## 2026-12-31 · M75 Recovering Furl calls with speculative lexical support
+
+Recorded the [targeted proposal plan](v31/public/LEXICAL_OFFER_PLAN.md) after diagnosing M73. Compared P0 and L in two standalone libraries against the corrected solver. New offers follow all ordinary requests, preserving earlier decisions, attempts and admissions. Every one of the 22 extra proposals is speculative at both boundaries. A shadow-binding check added after the first trial preserves all 12 development library offer sets. The initial two-project advantage narrows from 12 to nine observed pairs. This trial adds no paid calls.

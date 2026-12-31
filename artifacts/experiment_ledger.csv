@@ -549,3 +549,6 @@ M74,Dev-6,C0,All,3867,closed residuals,262,artifacts/v31/public/dev_primary.csv,
 M74,Dev-6,CL,All,3872,closed residuals,251,artifacts/v31/public/dev_primary.csv,Domain collapse with model decisions.
 M74,Dev-6,L,Production,6185,five-hop witnessed paths,2588,artifacts/v31/public/dev_primary.csv,Distinct destinations versus 2503 for static.
 M74,Dev-6,L,Library,8,false unreachable verdicts,8,artifacts/v31/public/dev_primary.csv,Ordinary discovery after negative withdrawal.
+M75,Furl,P0,Library,251,extra witnessed pairs,5,artifacts/v31/public/lexical_receipts.json,Corrected control 152 to 157. Exact 102 unchanged.
+M75,Furl,L,Library,251,extra witnessed pairs,2,artifacts/v31/public/lexical_receipts.json,Corrected control 156 to 158. Exact 102 unchanged.
+M75,WTForms,P0 and L,Library,2,additional proposals,0,artifacts/v31/public/lexical_receipts.json,No eligible spare offers. No observed change.

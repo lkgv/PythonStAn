@@ -16,7 +16,12 @@ from scripts.v31.input_audit import require_tree
 from scripts.v31.native import DEV, write
 
 
-def config(initial, treatment):
+def config(initial, treatment, root):
+    if treatment == "lexical":
+        from pythonstan.frontend.semantic_index_v31 import Lens
+        from pythonstan.untrusted_llm.lexical_seed_v31 import LexicalTail
+        cfg, seed, advisor, info = initial
+        return cfg, LexicalTail(seed, Lens(root)), advisor, info
     if treatment == "original":
         return initial
     if treatment not in ("requested", "exhaustive"):
@@ -49,7 +54,7 @@ def run(arm, uid, mode, folder, treatment):
     require_tree(uid, root)
     if mode == "library":
         root = library(uid, root)
-    policy = config(dev_config(uid, arm, root, mode), treatment)
+    policy = config(dev_config(uid, arm, root, mode), treatment, root)
     raw = calculate(root, uid, arm, policy, project=project)
     check(raw)
     witnesses = raw["projection"]
