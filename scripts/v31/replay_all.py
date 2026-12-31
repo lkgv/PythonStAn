@@ -85,6 +85,7 @@ CHECKS = (
     "replay_type_witness",
     "replay_identity",
     "replay_positions",
+    "replay_locales",
 )
 
 

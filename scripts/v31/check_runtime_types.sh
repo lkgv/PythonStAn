@@ -15,6 +15,11 @@ if [[ "${1-}" == "--identity" ]]; then
 elif [[ "${1-}" == "--positions" ]]; then
     shift
     study=runtime_positions
+elif [[ "${1-}" == "--locales" ]]; then
+    shift
+    study=locale_probe
+    subjects=(23)
+    packs=(anchor)
 fi
 [[ $# == 1 ]] || { echo 'Pass a new destination directory' >&2; exit 2; }
 unset DEEPSEEK_API_KEY DEPESEEK_API_KEY GEMINI_API_KEY PYTHONSTAN_LLM_API_KEY PYTHONSTAN_LLM_ENDPOINT
@@ -61,5 +66,6 @@ done
 case "$study" in
     identity_probe) python -m scripts.v31.replay_identity --capture "$dest";;
     runtime_positions) python -m scripts.v31.replay_positions --capture "$dest" "$stage";;
+    locale_probe) python -m scripts.v31.replay_locales --capture "$dest";;
     runtime_types) python -m scripts.v31.replay_type_witness --capture "$dest";;
 esac

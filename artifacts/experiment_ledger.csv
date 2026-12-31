@@ -436,3 +436,6 @@ M44,Mezzanine,profile and monitor,arm-site-scope rows,180,unresolved outer label
 M45,Dev-6 multi,model versus first rank,tickets,236,net exact expression matches,68,artifacts/v31/public/position_comparisons.csv,"114 versus 46 in the passed intersection, 69 gains and one loss"
 M45,Dev-6 multi,model,recoverable first-rank misses,90,rescued,69,artifacts/v31/public/position_scores.csv,"both observers, same source bounds"
 M45,Dev-6 multi,model,archived pair hits,107,confirmed exact expression,94,artifacts/v31/public/position_scores.csv,twenty additional matches in DiskCache
+M46,Arrow locale grid,two observers,invocations per observer,6392,normal return,6112,artifacts/v31/public/locale_matrix.json,280 ValueError cases paired across the two observers
+M46,Arrow locale grid,model,equal-class entries,2720,observed target,2494,artifacts/v31/public/locale_summary.csv,"static 34, default-only model 2 of 34"
+M46,Arrow locale grid,all scheduled alternatives,source site and candidate pairs,98,normal witness,98,artifacts/v31/public/locale_dispatch.csv,all eleven missing model site witnesses exercised in the directed workload

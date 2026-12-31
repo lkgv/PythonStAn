@@ -227,3 +227,7 @@ Observational follow-up only. The additional collector reads the actual type MRO
 ## Milestone 45 · Direct runtime checks at all 366 scheduled call expressions
 
 Only the evaluation path changed. Recovered masked coordinates are checked against a pinned source tree and reconstructed annotation-free syntax. Both monitoring and profiling collect direct entries in independent processes without network access. No new use of traces, calls or scores in scheduling or trusted reasoning.
+
+## Milestone 46 · Which locale implementations can an Arrow call reach?
+
+A separate, isolated observer ran the unchanged pinned library and the directed input grid. No benchmark test, source menu, inferred edge or trusted decision changed. No model request.
