@@ -2,6 +2,27 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 26 · One test-side proposal recovers four production pairs in Furl
+
+**The four extra production hits all came from Furl.** We kept the 200-admission limit, the original candidate lists and the call guard. Within a window of up to 200 qualified fallback proposals we first considered distinct pairs of caller and top candidate. The solver still received the chosen proposals in their original relative order. We tested both selectors and both guards, for 24 new global runs. The question came from the Furl development results.
+
+| Selector and order under the call guard | Production hits / exports | Recall | Witnessed share | Unwitnessed | All-files hits / exports |
+|---|---:|---:|---:|---:|---:|
+| Static, original | 773 / 2,617 | 54.75% | 29.54% | 1,844 | 2,641 / 6,552 |
+| DeepSeek, original | 794 / 2,578 | 56.23% | 30.80% | 1,784 | 2,663 / 6,514 |
+| Static, distinct first | 773 / 2,633 | 54.75% | 29.36% | 1,860 | 2,664 / 6,597 |
+| DeepSeek, distinct first | 798 / 2,595 | 56.52% | 30.75% | 1,797 | 2,690 / 6,561 |
+
+**The intervention trades work and extra exports for coverage.** With DeepSeek, 95 accepted fallback proposals changed. The window read 243 more routes and increased the number of distinct fallback pairs from 519 to 614. Five new production pairs appeared and one disappeared. WTForms traded one hit for another. The four Furl gains recover four of the five production losses previously seen when moving from line to call checks. The original Arrow loss remains. Under the line check alone, the same ordering lost one net production pair on both selectors.
+
+**The selector comparison is a separate effect.** At the new order DeepSeek gained 41 production pairs and lost 16 against static, with 63 fewer unwitnessed exports. It added 90 net supported five-hop pairs and 91 more without witnesses. With tests included those counts changed by +166 and −161. Both produced 628 exact-supported hits in production and 2,396 overall. No checked negative, normal-exit or closed-type failures occurred. Coverage of the negative client was zero, so its clean result is vacuous here. The witnessed share measures trace overlap. An unobserved edge may be feasible.
+
+**One exchange suffices on this background.** In 15 more Furl runs we exchanged each test-side proposal separately and then made all exchanges at fixed positions. With DeepSeek, changing only admission 197 from the constructor in `test_unicode` at masked line 891 to the constructor in `test_username_and_password` at 942 recovered all four production pairs. The other five substitutions recovered none individually. The static selector had seven exchanges with zero individual production gains. Applying all exchanges at fixed positions gave the same raw calls, types and exports as the stable order on both selectors.
+
+The new test constructor coincided with three new raw calls to `furl.remove` at 960, 975 and 994. Its 14 new production exports reduce to four observed targets, the path, query and fragment properties and `__setattr__`. Every one carried heuristic provenance. A pair of production endpoints can depend on a test caller. An endpoint filter alone cannot isolate library behavior.
+
+[Window design](artifacts/v31/public/breadth_plan.md) · [All comparisons](artifacts/v31/public/fallback_order.csv) · [Work](artifacts/v31/public/fallback_work.csv) · [Recovery](artifacts/v31/public/fallback_recovery.csv) · [Exchange plan](artifacts/v31/public/test_exchange.md) · [Individual substitutions](artifacts/v31/public/test_proposals_effects.csv) · [Set overlap](artifacts/v31/public/test_proposals_summary.csv)
+
 ## Milestone 25 · VerifyGate accepts both PyJWT paths from DeepSeek and rejects one Mezzanine result
 
 **The stronger zero-token checker covered one more function than DeepSeek.** The 16 requests locked at [M24](https://github.com/lkgv/PythonStAn/commit/045d4f63a24416934bc899d7629d5a740b84db85) included all structural refusals. We used one call per function with thinking disabled, temperature zero and the same 1,024-token output limit. Fifteen calls returned complete JSON. One response for Mezzanine’s `form_processor` reached the token limit. That function has multiple returns and the checker refuses it independently. We kept it in the denominator.

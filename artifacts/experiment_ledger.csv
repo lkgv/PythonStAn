@@ -345,3 +345,10 @@ registry_paths,Dev-6,deepseek-flash,conditional_cases,14,verified,13,artifacts/v
 registry_recheck,Dev-6,DeepSeek plus simplification,conditional_cases,14,verified,14,artifacts/v31/public/registry_recheck.csv,retrospective
 registry_cost,Dev-6,deepseek-flash,attempts,16,estimated_nano_usd,2231634,artifacts/v31/public/api_accounting.csv,one_truncated
 campaign_cache,all,DeepSeek,requests,1491,replayed,1491,artifacts/v31/public/cache_audit.json,after_registry_panel
+fallback_diversity,Dev-6,S2_call,prod_pairs,1412,observed,773,artifacts/v31/public/fallback_order.csv,global_fixed_cap
+fallback_diversity,Dev-6,O2_call,prod_pairs,1412,observed,798,artifacts/v31/public/fallback_order.csv,global_fixed_cap
+fallback_diversity,Dev-6,S2_call,all_pairs,5009,observed,2664,artifacts/v31/public/fallback_order.csv,global_fixed_cap
+fallback_diversity,Dev-6,O2_call,all_pairs,5009,observed,2690,artifacts/v31/public/fallback_order.csv,global_fixed_cap
+fallback_diversity,Dev-6,O2_call,prod_pairs,1412,extra_unwitnessed_vs_original,13,artifacts/v31/public/fallback_order.csv,global_cost
+test_proposals,Furl,O2_call,single_exchanges,6,exchanges_recovering_all_four,1,artifacts/v31/public/test_proposals_effects.csv,test_callers_only
+test_proposals,Furl,S2_call,single_exchanges,7,exchanges_gaining_production_hits,0,artifacts/v31/public/test_proposals_effects.csv,test_callers_only

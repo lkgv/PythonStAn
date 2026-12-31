@@ -1,0 +1,5 @@
+arm,view,positions,restored,restored_individually,largest_restore,individual_restoring_cases,plus_individual_sum,plus_individual_union,plus_group,plus_only_group,plus_only_individual,plus_in_both,minus_individual_sum,minus_individual_union,minus_group,minus_only_group,minus_only_individual,minus_in_both,order_new_hits,order_lost_hits,order_added,order_removed,raw_identical,types_identical
+O2,Production,6,4,4,4,1,4,4,4,0,0,4,0,0,0,0,0,0,0,0,0,0,1,1
+O2,All,6,13,13,10,3,27,26,26,0,0,26,1,1,1,0,0,1,0,0,0,0,1,1
+S2,Production,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+S2,All,7,9,9,6,3,23,22,22,0,0,22,0,0,0,0,0,0,0,0,0,0,1,1

@@ -1,0 +1,31 @@
+arm,view,replacement,verified_position,withdrawn,introduced,restored,added,removed,new_hits,lost_hits,new_unwitnessed,removed_unwitnessed,hits,exports,exact_hits,exact_losses,closed_lost,five_added,five_removed
+O2,Production,0,192,tests.test_furl.TestFurl.test_idna@872 to furl.furl.furl,tests.test_furl.TestFurl.test_unicode@903 to furl.furl.utf8,0,0,0,0,0,0,0,162,252,126,0,0,0,0
+O2,Production,1,193,tests.test_furl.TestFurl.test_idna@874 to furl.furl.furl,tests.test_furl.TestFurl.test_scheme@910 to furl.furl.furl,0,0,0,0,0,0,0,162,252,126,0,0,0,0
+O2,Production,2,195,tests.test_furl.TestFurl.test_idna@877 to furl.furl.furl.set,tests.test_furl.TestFurl.test_scheme@912 to furl.furl.furl.set,0,0,0,0,0,0,0,162,252,126,0,0,0,0
+O2,Production,3,197,tests.test_furl.TestFurl.test_unicode@891 to furl.furl.furl,tests.test_furl.TestFurl.test_username_and_password@942 to furl.furl.furl,4,4,0,4,0,0,0,166,256,126,0,0,3,0
+O2,Production,4,198,tests.test_furl.TestFurl.test_unicode@894 to furl.furl.furl,tests.test_furl.TestFurl.test_basics@1033 to furl.furl.furl,0,0,0,0,0,0,0,162,252,126,0,0,0,0
+O2,Production,5,200,tests.test_furl.TestFurl.test_unicode@898 to furl.furl.furl.set,tests.test_furl.TestFurl.test_basics@1042 to furl.furl.furl.url,0,0,0,0,0,0,0,162,252,126,0,0,0,0
+O2,Production,all,,,,4,4,0,4,0,0,0,166,256,126,0,0,3,0
+O2,All,0,192,tests.test_furl.TestFurl.test_idna@872 to furl.furl.furl,tests.test_furl.TestFurl.test_unicode@903 to furl.furl.utf8,0,0,0,0,0,0,0,312,529,235,0,0,0,0
+O2,All,1,193,tests.test_furl.TestFurl.test_idna@874 to furl.furl.furl,tests.test_furl.TestFurl.test_scheme@910 to furl.furl.furl,2,3,0,2,0,1,0,314,532,235,0,0,35,0
+O2,All,2,195,tests.test_furl.TestFurl.test_idna@877 to furl.furl.furl.set,tests.test_furl.TestFurl.test_scheme@912 to furl.furl.furl.set,2,2,0,2,0,0,0,314,531,235,0,0,27,0
+O2,All,3,197,tests.test_furl.TestFurl.test_unicode@891 to furl.furl.furl,tests.test_furl.TestFurl.test_username_and_password@942 to furl.furl.furl,10,11,0,10,0,1,0,322,540,235,0,0,48,0
+O2,All,4,198,tests.test_furl.TestFurl.test_unicode@894 to furl.furl.furl,tests.test_furl.TestFurl.test_basics@1033 to furl.furl.furl,0,14,0,13,0,1,0,325,543,235,0,0,34,0
+O2,All,5,200,tests.test_furl.TestFurl.test_unicode@898 to furl.furl.furl.set,tests.test_furl.TestFurl.test_basics@1042 to furl.furl.furl.url,0,0,1,0,1,0,0,311,528,235,0,0,0,1
+O2,All,all,,,,13,29,1,26,1,3,0,337,557,235,0,0,118,1
+S2,Production,0,188,tests.test_furl.TestFurl._param@851 to furl.furl.urlsplit,tests.test_furl.TestFurl.test_unicode@903 to furl.furl.utf8,0,0,0,0,0,0,0,157,256,126,0,0,0,0
+S2,Production,1,191,tests.test_furl.TestFurl.test_none@861 to furl.furl.furl,tests.test_furl.TestFurl.test_scheme@910 to furl.furl.furl,0,0,0,0,0,0,0,157,256,126,0,0,0,0
+S2,Production,2,193,tests.test_furl.TestFurl.test_idna@872 to furl.furl.furl,tests.test_furl.TestFurl.test_scheme@912 to furl.furl.furl.set,0,0,0,0,0,0,0,157,256,126,0,0,0,0
+S2,Production,3,194,tests.test_furl.TestFurl.test_idna@874 to furl.furl.furl,tests.test_furl.TestFurl.test_username_and_password@942 to furl.furl.furl,0,0,0,0,0,0,0,157,256,126,0,0,0,0
+S2,Production,4,196,tests.test_furl.TestFurl.test_idna@877 to furl.furl.furl.set,tests.test_furl.TestFurl.test_basics@1033 to furl.furl.furl,0,0,0,0,0,0,0,157,256,126,0,0,0,0
+S2,Production,5,198,tests.test_furl.TestFurl.test_unicode@891 to furl.furl.furl,tests.test_furl.TestFurl.test_basics@1042 to furl.furl.furl.url,0,0,0,0,0,0,0,157,256,126,0,0,0,0
+S2,Production,6,199,tests.test_furl.TestFurl.test_unicode@894 to furl.furl.furl,tests.test_furl.TestFurl.test_basics@1044 to furl.furl.furl.copy,0,0,0,0,0,0,0,157,256,126,0,0,0,0
+S2,Production,all,,,,0,0,0,0,0,0,0,157,256,126,0,0,0,0
+S2,All,0,188,tests.test_furl.TestFurl._param@851 to furl.furl.urlsplit,tests.test_furl.TestFurl.test_unicode@903 to furl.furl.utf8,0,0,0,0,0,0,0,306,532,235,0,0,0,0
+S2,All,1,191,tests.test_furl.TestFurl.test_none@861 to furl.furl.furl,tests.test_furl.TestFurl.test_scheme@910 to furl.furl.furl,2,3,0,2,0,1,0,308,535,235,0,0,35,0
+S2,All,2,193,tests.test_furl.TestFurl.test_idna@872 to furl.furl.furl,tests.test_furl.TestFurl.test_scheme@912 to furl.furl.furl.set,2,2,0,2,0,0,0,308,534,235,0,0,27,0
+S2,All,3,194,tests.test_furl.TestFurl.test_idna@874 to furl.furl.furl,tests.test_furl.TestFurl.test_username_and_password@942 to furl.furl.furl,6,7,0,6,0,1,0,312,539,235,0,0,40,0
+S2,All,4,196,tests.test_furl.TestFurl.test_idna@877 to furl.furl.furl.set,tests.test_furl.TestFurl.test_basics@1033 to furl.furl.furl,0,14,0,13,0,1,0,319,546,235,0,0,34,0
+S2,All,5,198,tests.test_furl.TestFurl.test_unicode@891 to furl.furl.furl,tests.test_furl.TestFurl.test_basics@1042 to furl.furl.furl.url,0,0,0,0,0,0,0,306,532,235,0,0,0,0
+S2,All,6,199,tests.test_furl.TestFurl.test_unicode@894 to furl.furl.furl,tests.test_furl.TestFurl.test_basics@1044 to furl.furl.furl.copy,0,0,0,0,0,0,0,306,532,235,0,0,0,0
+S2,All,all,,,,9,25,0,22,0,3,0,328,557,235,0,0,110,0

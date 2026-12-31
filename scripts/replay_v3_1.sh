@@ -46,3 +46,5 @@ python -m scripts.v31.replay_nested
 python -m scripts.v31.registry_lock
 python -m scripts.v31.replay_registry
 python -m scripts.v31.replay_registry_model
+python -m scripts.v31.replay_breadth
+python -m scripts.v31.replay_exchanges

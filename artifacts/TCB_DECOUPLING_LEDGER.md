@@ -141,3 +141,7 @@ The new trusted module `pythonstan/tcb_core/gates/registry_v31.py` derives path-
 ## Milestone 25 · VerifyGate accepts both PyJWT paths from DeepSeek and rejects one Mezzanine result
 
 No trusted module changed. The post-hoc simplifier can only submit a fresh field map. It cannot discharge coverage or discard a required branch from the structural proof. Both experiments call the same fresh normal-return verifier and read the same sealed source snapshot. The offline public checks independently reconstruct admission from path labels and field digests. Private cache verification happens only on the local research tree.
+
+## Milestone 26 · One test-side proposal recovers four production pairs in Furl
+
+Reordering uses only earlier caller and menu information. It cannot change the native symbol gate, mint a target, install an exact fact, raise the 200 cap or consult measured edges. Every Furl exchange checks both changed endpoints are test callers, replays all unaffected slots and checks source identity. The stable and fixed-position comparisons verify the accepted set. The public ledger distinguishes additional route inspection from additional admissions. Both selectors retained all closed and exact rows. Each reordered call-guard panel checked 1,212 exit and 1,284 closed sites without a flag and emitted zero negatives. The Furl exchanges themselves had zero checked exit and closed sites, so give no incremental evidence on those two properties.
