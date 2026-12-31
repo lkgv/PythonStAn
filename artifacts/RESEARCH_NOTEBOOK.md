@@ -557,3 +557,7 @@ A function under an identity decorator was admitted as a module placeholder. The
 ## 2026-12-31 · M82 Native external callers in separate library analyses
 
 Compared 30 independent library solves across four sources, with nine arms on one and two arms on each of the other three. P0 gained 16 witnessed pairs and L gained 19. Exact hits stayed at 343 and joint hits at 300 for both. No additional model calls.
+
+## 2026-12-31 · M83 Entry-specific native statement storage
+
+Matched 1,496 publications. Source replay resolved 172 statements on 58 inputs, recovering 20 pairs in L and 22 in P0 under restricted invocation semantics. Joint supplemented hits tied at 377. Reconciled raw and evaluator-normalized edge names before calculating differences.

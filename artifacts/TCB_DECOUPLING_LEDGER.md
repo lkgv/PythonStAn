@@ -383,3 +383,7 @@ Only the existing signed selection can request the underlying stage function. Th
 ## Milestone 82 · Native external callers in separate library analyses
 
 An external caller contributes only a port. The library switch marks nameable callers escaped, isolates the speculative frame and rechecks negative reachability. It never grants positive reachability, a target or a type. Preserve open values through rederivation. The collapsed control drops its external marker after taking its pre-collapse receipt.
+
+## Milestone 83 · Entry-specific native statement storage
+
+The entry client reads a new source proof at the current publication. A raw invocation record is never inserted into ambient solver state. Refuse unsupported, stale, uncertain and unresolvable inputs.

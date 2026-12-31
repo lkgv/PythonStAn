@@ -581,3 +581,6 @@ M82,Four libraries,P0,production,4,hits,519,artifacts/v31/public/external_prefli
 M82,Four libraries,L,production,4,hits,543,artifacts/v31/public/external_preflight.csv,Matched external callers
 M82,Four libraries,P0 and L separately,production,4,closed coordinates,439,artifacts/v31/public/external_preflight.csv,Matched external callers
 M82,Four libraries,P0 and L separately,production,4,retained negatives,0,artifacts/v31/public/external_preflight.csv,Matched external callers
+M83,DynMicro,all,Invocation,160,completed proofs,58,artifacts/v31/public/invocation_receipts.json,Separate named-entry semantics
+M83,DynMicro,L,Invocation,160,additional hits,20,artifacts/v31/public/invocation_receipts.json,Separate named-entry semantics
+M83,DynMicro,P0,Invocation,160,additional hits,22,artifacts/v31/public/invocation_receipts.json,Separate named-entry semantics
