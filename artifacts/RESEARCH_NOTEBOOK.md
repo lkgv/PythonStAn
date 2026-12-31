@@ -439,3 +439,7 @@ The original one-bit prototype demoted even independent globals at an exact call
 ## 2026-12-31 · M55 Check fresh initialization, explicit registration and strong reads
 
 Charter M43 and M44. Both an initializer calling a helper and a separate registration call are supported. All operands come from the current source and solver. Tests reject mutation through an alias, a receiver escaping between initialization and the read, unexpected class construction, unknown keys, conditional updates, rebound methods and a decorated consumer. The whole heap was deliberately left weak. The gain comes from proving a specific normal read.
+
+## 2026-12-31 · M56 Close project-class alternatives and propagate checked normal guards
+
+Joint class-set checks require at most five distinct project classes and a complete finite normal path argument. Missing constructors, malformed arity, bare assumptions, uncovered fallthrough and unproved branches failed closed at admission. The 18 class-set tests and 20 validator tests cover local mode on and off, invalidation, operand changes, shadowed builtins and incorrect labels. A singleton sentinel check is different from proving arbitrary object identity across mutable calls.

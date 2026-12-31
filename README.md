@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 56 · Close project-class alternatives and propagate checked normal guards
+
+The checker starts with proposed class sets and removes alternatives whose return sites lack native constructor evidence or depend on a rejected summary. A recursive component needs a concrete root. The verifier then checks call shape and identity before writing to a caller's normal result. A second pass can use that result to verify a failure-exit guard, a one-hop predicate helper, or an identity check with a caller-supplied singleton sentinel.
+
+In a two-class factory test, both implementation types survived at the factory. A validator that raises on the second type retained only the first on normal completion. The worklist required at least two certificate batches. Removing the factory proof also removed the dependent narrowing. See `tests/soundness/test_class_sets.py` and `tests/soundness/test_normal_return.py`.
+
 ## Milestone 55 · Check fresh initialization, explicit registration and strong reads
 
 A builder role now schedules a recency proof in addition to one-object context selection. The checker follows a fresh receiver through direct field writes and straight-line helper calls. It can prove a field or literal-key lookup in a later method. The consumer result gets its own retractable write. The shared heap keeps its full may-set.

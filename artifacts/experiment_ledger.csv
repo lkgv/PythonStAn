@@ -459,3 +459,5 @@ M54,Literal reflective dispatch,checked,sites,1,exact_method_edges,1,tests/sound
 M54,Unknown method suffix,checked,sites,1,exact_method_edges,2,tests/soundness/test_prefix_dispatch.py,Open residual preserved
 M55,Disjoint fresh builder reads,recency,reads,2,singleton_results,2,tests/soundness/test_recent_objects.py,The shared field heap retains alternatives
 M55,Three-method registry,checked,sites,1,exact_leaf_methods,1,tests/soundness/test_recent_objects.py,"Initializer, helper and getter"
+M56,Factory and validator,normal result,sites,1,factory_classes,2,tests/soundness/test_normal_return.py,Two positive allocation witnesses
+M56,Factory and validator,normal result,sites,1,downstream_methods,1,tests/soundness/test_normal_return.py,"Filter on normal completion, absent after withdrawal"

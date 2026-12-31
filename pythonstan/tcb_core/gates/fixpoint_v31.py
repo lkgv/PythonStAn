@@ -7,6 +7,8 @@ from collections.abc import Mapping
 from pythonstan.graph.cfg_model import ScopeId
 from pythonstan.tcb_core.gates import prefix_dispatch_v31
 from pythonstan.tcb_core.gates import intermethod_v31
+from pythonstan.tcb_core.gates import class_sets_v31
+from pythonstan.tcb_core.gates import normal_return_v31
 from pythonstan.tcb_core.gates.proof_index_v31 import ProofIndex
 from pythonstan.tcb_core.gates.structural_returns_v31 import StructuralReturns
 from pythonstan.tcb_core.global_base.incremental_solver import (
@@ -38,6 +40,10 @@ class AdmittedContracts:
         yield from prefix_dispatch_v31.writes(self.ctx)
 
         yield from intermethod_v31.writes(self.ctx)
+
+        yield from class_sets_v31.writes(self.ctx)
+
+        yield from normal_return_v31.writes(self.ctx)
 
     def propagate(self) -> int:
         s = self.ctx.s

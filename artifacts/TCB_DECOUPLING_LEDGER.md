@@ -271,3 +271,7 @@ The native solver never promotes an operand based on frame support. Heuristic-on
 ## Milestone 55 · Check fresh initialization, explicit registration and strong reads
 
 The verifier checks object identity at an actual constructor site, source-level writes, ordinary methods, unambiguous fields, positional argument correspondence, bounded initializer depth and absence of an intervening escape. A role or contract only schedules the check. For a method-internal dispatch the checker may add positive support for a specific receiver without closing unrelated callers. No assumption of global heap uniqueness is made.
+
+## Milestone 56 · Close project-class alternatives and propagate checked normal guards
+
+All class members are reconstructed from project definitions and current allocation evidence. A self-supporting cycle cannot invent a value. An ordinary method or function must satisfy Python argument binding before a normal result is admitted. The checker requires a canonical builtin, exact inputs and dominating normal branch for filtering. It never declares a failure exit dead just because no supported value survives.
