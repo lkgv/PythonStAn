@@ -76,6 +76,7 @@ CHECKS = (
     "getter_replication",
     "tuple_inventory",
     "replay_tuple",
+    "replay_tuple_model",
 )
 
 

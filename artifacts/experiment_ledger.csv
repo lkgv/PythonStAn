@@ -414,3 +414,8 @@ tuple_shape,Dev-6 All,structural,body,31,unconditional widths,24,artifacts/v31/p
 tuple_shape,Dev-6 Production,pair,guard,312,additional widths,14,artifacts/v31/public/tuple_proofs_queries.csv,13 survive the two-Boolean neighbor check
 tuple_shape,DiskCache,two runtimes,normal result per interpreter,36,covered and in agreement,28,artifacts/v31/public/tuple_proofs_profiles.csv,four further calls raised KeyError
 tuple_shape,DiskCache,one static pair,selected Boolean combination,20,width proofs,16,artifacts/v31/public/tuple_proofs_bodies.csv,five requests locked before inference
+M39,DiskCache,DeepSeek Flash vs static,ordered flag pairs,5,agreement,5,artifacts/v31/public/tuple_model.csv,fixed structural sample
+M39,DiskCache,DeepSeek Flash,concrete widths,19,admitted,16,artifacts/v31/public/tuple_votes.csv,"20 settings, one abstention, zero incremental over cheap static pair"
+M39,DiskCache,verified widths,unique explicit-default invocations,80,verified normal returns,60,artifacts/v31/public/tuple_stress.csv,"post hoc, both CPython versions agree, zero verified contradictions"
+M39,DiskCache,unverified widths,testable unverified explicit-default guesses,15,counterexamples,12,artifacts/v31/public/tuple_stress.csv,"post hoc, refutes three out of three rejected claims"
+M39,arity,DeepSeek Flash,requests,5,estimated_usd,0.000702504,artifacts/v31/public/api_accounting.csv,1496 cumulative attempts verified privately

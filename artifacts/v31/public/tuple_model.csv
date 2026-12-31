@@ -1,0 +1,6 @@
+name,request,status,pair,static_pair,agreement,static,recomputed,proposed,accepted,novel,isolated,input_tokens,cached,output_tokens,estimated_usd
+get,eea5adf04deb7fbd19dc7ca8e07d6193a050e88f638b383103ba89d8c7abba17,ok,expire_time tag,expire_time tag,1,3,3,4,3,3,3,511,0,22,0.000179700
+pop,d3e8955007d5b24a2ab58a15dcab573f6e41b7b0810c32991a3c85a44ef74816,ok,expire_time tag,expire_time tag,1,3,3,3,3,3,3,459,0,22,0.000164100
+pull,a4c0bc3d958eabfa794bfbc7ce375c0a0c5a193448f38d0c9fca53ad404dc122,ok,expire_time tag,expire_time tag,1,3,3,4,3,3,3,455,128,22,0.000125268
+peek,036b0e2327cd425637658fb202af8aa82781e4a1699101525b3b76060cbd247e,ok,expire_time tag,expire_time tag,1,3,3,4,3,3,3,455,128,22,0.000125268
+peekitem,3275b9e802209ed13b464ecb46f1acd5c7c50cfa9ba8829297e59ddc3506e0f5,ok,expire_time tag,expire_time tag,1,4,4,4,4,2,1,398,128,22,0.000108168

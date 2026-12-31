@@ -2,6 +2,26 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 39 · Check five DeepSeek proposals against the static rule and caller defaults
+
+**The static rule recovered all 16 verified widths without model calls.** On the [five locked DiskCache jobs](artifacts/v31/public/tuple_plan.md), DeepSeek chose the same ordered pair of flags as the syntax-based selector five times. The checker accepted 16 of 19 concrete proposals. DeepSeek correctly abstained once. Recomputing all widths for the proposed pairs adds nothing.
+
+The order below is neither flag, tag alone, expiration alone and both. A dash denotes no prediction or no proof, as appropriate.
+
+| Method | DeepSeek widths | Verified widths | Counterexamples with an explicit default |
+|---|---|---|---:|
+| get | 1, 2, 2, 3 | —, 2, 2, 3 | 4 |
+| pop | —, 2, 2, 3 | —, 2, 2, 3 | 0 |
+| pull | 2, 2, 2, 3 | —, 2, 2, 3 | 4 |
+| peek | 2, 2, 2, 3 | —, 2, 2, 3 | 4 |
+| peekitem | 2, 2, 2, 3 | 2, 2, 2, 3 | No default argument |
+
+With both flags off, an empty cache can return the caller's default unchanged. Standard hit and miss trials expose the incorrect `get` prediction. In the **post hoc** experiment, supplying a scalar, `None`, or tuples of different lengths refutes all three rejected claims. None of the 60 accepted explicit-default cases disagreed with the proof. CPython 3.12.14 and 3.13.5 repeated the same outcomes. These repetitions test reproducibility. They describe the same five methods.
+
+[Selections](artifacts/v31/public/tuple_model.csv) · [Every proposal](artifacts/v31/public/tuple_votes.csv) · [Every observation](artifacts/v31/public/tuple_stress.csv) · [API accounting](artifacts/v31/public/api_accounting.csv)
+
+Run `python -m scripts.v31.replay_tuple_model` offline. The conditional client remains separate from native closure. The static tie rules out a model advantage on this panel.
+
 ## Milestone 38 · Prove return tuple widths and trace individual positions
 
 **Two switches matter together.** DiskCache requests may ask for an expiration time, a tag, both or neither. Checking both Boolean values proves 14 widths beyond the implemented unconditional and one-flag checks. Thirteen survive a stricter comparison in which the other flag is already known to be Boolean. The distinction matters for `peekitem`. The one-flag interpreter can stop at an unknown truth value. Two different Boolean completions can still prove the same width.

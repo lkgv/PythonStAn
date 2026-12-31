@@ -43,7 +43,7 @@ def populate(cache, name, hit):
             cache.set("item", 23, expire=3600, tag="known")
 
 
-def invoke(cache, name, hit, expire, tag, trace):
+def invoke(cache, name, hit, expire, tag, trace, **options):
     target = getattr(cache, name)
     args = ("item",) if name in ("get", "pop") else ()
     populate(cache, name, hit)
@@ -68,7 +68,7 @@ def invoke(cache, name, hit, expire, tag, trace):
         sys.settrace(record)
     sys.setprofile(profile)
     try:
-        result = target(*args, expire_time=expire, tag=tag)
+        result = target(*args, expire_time=expire, tag=tag, **options)
     except KeyError:
         assert not hit and name == "peekitem"
         return dict(exception="KeyError", normal=False)
@@ -97,7 +97,19 @@ def cases(factory, folder, trace):
             yield dict(name=name, hit=hit, expire_time=expire, tag=tag, **event)
 
 
-def run(path, output, trace):
+DEFAULTS = (None, 7, (1,), (1, 2), (1, 2, 3))
+
+
+def challenges(factory, folder):
+    for name, idx, expire, tag in product(
+        TARGETS[:-1], range(len(DEFAULTS)), (False, True), (False, True)
+    ):
+        with tempfile.TemporaryDirectory(dir=folder) as db, factory(db) as cache:
+            event = invoke(cache, name, False, expire, tag, True, default=DEFAULTS[idx])
+            yield dict(name=name, variant=idx, expire_time=expire, tag=tag, **event)
+
+
+def run(path, output, mode):
     assert sys.implementation.name == "cpython" and sys.flags.isolated and sys.flags.no_site
     version = platform.python_version()
     output.mkdir(exist_ok=True, parents=True)
@@ -106,8 +118,12 @@ def run(path, output, trace):
         raise FileExistsError(destination)
     with tempfile.TemporaryDirectory() as folder:
         factory = load(Path(folder), path)
-        rows = list(cases(factory, folder, trace))
-    assert len(rows) == 40
+        rows = (
+            list(challenges(factory, folder))
+            if mode == "challenge"
+            else list(cases(factory, folder, mode == "trace"))
+        )
+    assert len(rows) == (80 if mode == "challenge" else 40)
     with destination.open("x") as f:
         json.dump(
             dict(version=version, source=SOURCE, rows=rows),
@@ -120,6 +136,8 @@ def run(path, output, trace):
 
 
 if __name__ == "__main__":
-    if not __debug__ or len(sys.argv) != 4 or sys.argv[1] not in ("record", "trace"):
-        raise SystemExit("Use record or trace with pinned masked core.py and new output directory")
-    run(Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[1] == "trace")
+    if not __debug__ or len(sys.argv) != 4 or sys.argv[1] not in ("record", "trace", "challenge"):
+        raise SystemExit(
+            "Use record, trace or challenge with pinned masked core.py and new output directory"
+        )
+    run(Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[1])
