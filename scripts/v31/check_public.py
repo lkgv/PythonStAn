@@ -110,9 +110,22 @@ def hashes():
     print("Frozen file hashes matched", len(hashes))
 
 
+def stub_inventory():
+    base = ROOT / "stubs/stdlib"
+    inventory = {
+        path.relative_to(base).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in base.rglob("*.py")
+    }
+    receipt = hashlib.sha256(json.dumps(inventory, sort_keys=True).encode("ascii")).hexdigest()
+    assert len(inventory) == 46 and "secrets.py" in inventory
+    assert receipt == "cc27d3ca3d42235f47026ad8d2ade75906f0e5f7507570e613c95eeb3a2754f1"
+    print("Standard-library stubs matched", len(inventory))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Please use Python with assertions enabled")
     hashes()
+    stub_inventory()
     guard()
     evaluate(receipts(ledger()))

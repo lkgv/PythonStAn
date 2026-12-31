@@ -370,3 +370,6 @@ complete_panel,Dev-6,O2-S2,projects,6,unsupported_five_hop_delta,288,artifacts/v
 extension_grid,Dev-6,choice,cells,48,lead_change,8,artifacts/v31/public/extension_grid_paths.csv,retrospective
 extension_grid,Furl,O2,cells,16,asdict_interaction,-9,artifacts/v31/public/extension_grid_pairs.csv,fixed_earlier_model
 extension_grid,Dev-6,all,cells,48,exact_edge_inventory_changes,0,artifacts/v31/public/extension_closed_rows.json,within_project
+replay_cpu,M26,separate,runs,3,median_cpu_s,170.539,artifacts/v31/public/replay_cost.csv,43_checks
+replay_cpu,M26,shared,runs,3,median_cpu_s,13.199,artifacts/v31/public/replay_cost.csv,43_checks
+pycg_index,locked cohort,archived,successful_projects,26,matched_pairs,1881,benchmark/dypybench/results/external_baselines/pycg_hit_index.json,normalized_project_local

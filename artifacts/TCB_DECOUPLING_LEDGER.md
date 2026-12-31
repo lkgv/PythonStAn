@@ -157,3 +157,7 @@ Added an opt-in library reachability client and no change to any of the 23 froze
 ## Milestone 29 · DeepSeek gains 39 observed pairs on the complete stripped-tree schedule
 
 All comparisons join labels only after sealing the publication. Each reused run has to agree on intervention inventory, accepted calls, graph, types, raw calls, receiver evidence, checks and library tables. The mixed conditions keep all answers inside the recorded admission lists. Fingerprints of the exact tuple multisets agree across all treatments within each project. One closed-type replacement in Arrow survives the per-coordinate check. No solver changes, no new network calls and no unfreeze.
+
+## Milestone 30 · Restore the standard-library inventory and cut offline replay CPU by 92%
+
+No change to solver rules or the frozen files. The stdlib loader recovered one omitted module from the original reviewed source. Its path and bytes are both checked on export. Before replay, the original frozen manifest and the complete standard-library stub inventory are validated. The PyCG diagnostic fallback is scoped to the packaged archive and receipt paths. It rejects changes to the pinned index, cohort bytes, project population, match counts and membership. It supplies no solver facts and consumes no provider credentials.

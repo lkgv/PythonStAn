@@ -2,6 +2,18 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 30 · Restore the standard-library inventory and cut offline replay CPU by 92%
+
+**Run the offline reproduction with `bash scripts/replay_v3_1.sh`.** Use Python 3.12 and install PyYAML from the checked requirements. The default process now shares dependency imports across a fixed sequence of checks. `bash scripts/replay_v3_1.sh --isolated` gives each check a separate interpreter for diagnosis. Both modes reject unknown arguments, require assertions, unset provider variables and set the API budget to zero. A Python audit hook rejects ordinary socket operations during the checks. Use a separate sandbox for untrusted code.
+
+**Replay cost.** We compared the two runners on the same published M26 snapshot with 43 checks and three trials per mode. All six outputs matched the original 225 lines byte for byte. Median user plus system CPU fell from 170.539 s to 13.199 s, a 12.92× speedup. Median wall time fell from 1,059.008 s to 88.043 s on a busy machine. These figures measure verification only. The new version runs 51 registered checks plus the initial integrity audit.
+
+**Two checkout repairs.** The export filter dropped the stdlib model `stubs/stdlib/secrets.py` along with credentials. The reviewed source contains seven stub functions and a constant. The export now accepts this path only at its original digest. The first offline step verifies the full 46-module inventory in addition to the 23 frozen files. Loading the restored catalog preserved every earlier declaration and all transfer rules. None of the 366 masked development files directly imported the missing module.
+
+The legacy empirical-gap tool expects an archive of raw PyCG runs. The repository now includes 1,881 project-specific fingerprints of the matched pairs for 26 projects. With the bundled archive absent, the tool verifies the index and the locked cohort. For detailed input it recovers names only from supplied observations and requires every expected match. A summary alone yields counts. Installation of the full archive takes precedence, and a missing custom archive still fails. No raw command transcripts or credentials were added. The same checkout repairs are on [Pyxis 2](https://github.com/lkgv/PythonStAn/commit/10da8975536215ceaf5a09a3e0e8c28664aa59f8) and [Pyxis 3](https://github.com/lkgv/PythonStAn/commit/18906c1469c8c6c422a1e66fb8ba529b89b910f4).
+
+[Replay timing and digests](artifacts/v31/public/replay_cost.csv) · [Registry](scripts/v31/replay_all.py) · [PyCG receipt validation](scripts/pycg_evidence.py)
+
 ## Milestone 29 · DeepSeek gains 39 observed pairs on the complete stripped-tree schedule
 
 **The lead over static rank one rose from 31 to 39 production pairs when the 65 additional decisions were available.** These are global solves on six development projects after physical removal of the test files. Observation data still come from the full projects. The comparison uses the same solver, source inventory, receiver policy and per-project limit for both selectors.
