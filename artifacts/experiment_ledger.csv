@@ -428,3 +428,6 @@ M41,DiskCache,DeepSeek Flash single repair,requests,4,estimated_usd,0.000487536,
 M41,recovered journal,provider inputs,attempts,1500,distinct inputs,1456,artifacts/v31/public/repeated_inputs.csv,"44 later attempts retained, 26 repeated groups, 6 differing replies"
 M41,selection,repeated inference,groups,20,different decoded targets,0,artifacts/v31/public/repeated_inputs_groups.csv,two groups have different raw reply text
 M41,recovered journal,DeepSeek Flash,attempts,1500,estimated_usd,0.199572729,artifacts/v31/public/api_accounting.csv,peak 0.397955418 plus 30 reserve against 50
+M43,Dev-6,profile and monitor,tests per observer,2840,passed,2828,artifacts/v31/public/runtime_witness_observers.csv,"four failed, eight skipped each"
+M43,Dev-6 passed intersection,nine treatments,distinct flagged coordinates,22,"native H, S2 or O2 each",18,artifacts/v31/public/runtime_witness_sites.csv,same 18 in the three native arms
+M43,Dev-6 passed intersection,guarded S2 or O2 each,closed sites,2747,raw inclusion flags,10,artifacts/v31/public/runtime_witness.csv,"five of 669 in production, zero dead exits in 2742 checked"

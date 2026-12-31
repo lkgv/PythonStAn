@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 43 · Two independent observations of runtime types across Dev-6
+
+The [supplemental audit](artifacts/v31/public/runtime_witness.csv) uses profiles and interpreter monitoring on the same six pinned projects. Each observer recorded 2,828 passing, four failing and eight skipped tests. Only passing call phases enter the headline intersection. There are **22 distinct flagged coordinates** across nine treatments. H, static S2 and model O2 have the same 18. The guarded S2 and O2 have the same ten, all also flagged in B. No observed normal return was declared dead among 2,742 checked exits per treatment.
+
+See the [site table](artifacts/v31/public/runtime_witness_sites.csv), [suite outcomes](artifacts/v31/public/runtime_witness_observers.csv) and [protocol](artifacts/v31/public/type_plan.md). Each arm column in the site table includes the state, predictions and missed observations. An empty missed list at a missing or open control is **not** evidence of closed coverage. The offline replay checks these records without network access. For a separate collection use `bash scripts/v31/check_runtime_types.sh NEW_DIRECTORY` on Linux with CPython 3.12, bubblewrap and public source and wheel access. The runner reports differences from the saved captures.
+
 ## Milestone 42 · Six-project statistical progress report
 
 Read the [detailed Markdown report](artifacts/v31/public/PYXIS_V3_1_PROGRESS_2026_12_31.md) for results through M41, the 04:09 UTC replication checkpoint and the 04:16 UTC class identity follow-up. It contains 26 tables, project-level comparisons, uncertainty, budget accounting and the next experiments. The supplemental traces are provisional and the five promotion requirements remain open.

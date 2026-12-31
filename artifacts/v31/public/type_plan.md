@@ -1,0 +1,15 @@
+# Additional runtime evidence for the six development projects
+
+## Question and lock
+
+At M41 the independent solver publications were still running. The original scoring input has dynamic types for PyJWT, DiskCache and WTForms. Its Arrow, Furl and Mezzanine traces report call locations only. A zero violation count on the latter three projects cannot testify to runtime type inclusion. Collect a separate witness set after the proposal and analysis schedule was fixed. Do not use it for selection, replace primary test counts, change original trace files, or edit a benchmark test. This is an exploratory soundness stress test.
+
+Apply the same collection protocol to all six masked-source counterparts using their original public code with annotations. Use exactly the corresponding pinned Python sources. Use the recovered trace assets and requirements for the three anchors. Preserve the previously pinned pilot dependencies and translation preparation for the pilots. For each isolated run record CPython version, interpreter settings, suite status and every failed or skipped test by digest. Do not count failures as passed. Run the original suite, with no filtering based on the results. Monitor code under the project root only. Keep the benchmark code, fixtures, credentials and raw observations off the public branch.
+
+## Observations
+
+Use only passed pytest call phases for the headline type audit, excluding collection, fixture setup and teardown. Include all call phases in a separate sensitivity audit. Record real local binding names at entry and exit, including normal return values. Distinguish returns from unwinding and suspension. Compare CPython profiling against the monitoring interface with a fresh process per backend. Document differences and explicitly report the intersection and union. The checks do not require that different test environments produce exactly the old trace. Report changes against the archived call observations. Preserve runtime type evidence from the three original pilot files in the primary study.
+
+## Comparison
+
+Compare only with already-published solver states or fixed treatments. Reconstruct the masked frontend symbol and control-flow tables, entirely separately from observation collection. Apply the project's original concrete-in-abstract test, including its class hierarchy and declared normal exits. Cross-check reconstructed audits against the available historical primary observations before interpreting new results. Count trace coordinates, covered sites, closed sites, violations, checked normal exits, dead exit violations and unresolved open mismatches. Publish every failure with the project and lexical coordinates and compare arms at identical sites. Separate production code from tests. Do not use passing executions to prove general absence of errors. Never infer that a runtime discrepancy was introduced by an arm if its control lacks coverage. Where feasible minimize witnesses and test prospective corrections independently.

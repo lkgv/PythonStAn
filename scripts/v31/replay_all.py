@@ -82,6 +82,7 @@ CHECKS = (
     "sentinel_control",
     "replay_sentinel_model",
     "repeated_inputs",
+    "replay_type_witness",
 )
 
 

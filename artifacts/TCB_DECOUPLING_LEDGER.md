@@ -215,3 +215,7 @@ No trusted or provider change. The comparison checks structurally validated requ
 ## Milestone 42 · Six-project statistical progress report
 
 Documentation only. Provisional runtime checks have no effect on solver decisions, training, selection, certificate validation or release eligibility. No trusted code changed.
+
+## Milestone 43 · Two independent observations of runtime types across Dev-6
+
+Separate test processes run from verified public sources with temporary dependencies, cleared environment, isolated namespaces, a private output folder and no network. No data is passed to the selector, solver or type publisher. The audit verifies historical type digests before reporting new observations. A new diagnostic score cannot alter a prior result. No trusted solver file changed.
