@@ -439,3 +439,6 @@ M45,Dev-6 multi,model,archived pair hits,107,confirmed exact expression,94,artif
 M46,Arrow locale grid,two observers,invocations per observer,6392,normal return,6112,artifacts/v31/public/locale_matrix.json,280 ValueError cases paired across the two observers
 M46,Arrow locale grid,model,equal-class entries,2720,observed target,2494,artifacts/v31/public/locale_summary.csv,"static 34, default-only model 2 of 34"
 M46,Arrow locale grid,all scheduled alternatives,source site and candidate pairs,98,normal witness,98,artifacts/v31/public/locale_dispatch.csv,all eleven missing model site witnesses exercised in the directed workload
+M47,Dev-6 earlier solver,five arms,project treatments,30,final deferrals,0,artifacts/v31/public/queue_completion_runs.csv,"14 already complete, five existing extensions, eleven fresh extensions"
+M47,Dev-6 production,O2,observed source pairs,82,exported after completion,24,artifacts/v31/public/queue_completion.csv,"18 at 60s and 22 at 300s, 58 final misses"
+M47,Arrow production,O2,source pairs recovered after 300s,2,also found by H and A,2,artifacts/v31/public/queue_completion_paths.csv,HebrewLocale.describe_multi on two masked lines

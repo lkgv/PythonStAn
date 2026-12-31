@@ -231,3 +231,7 @@ Only the evaluation path changed. Recovered masked coordinates are checked again
 ## Milestone 46 · Which locale implementations can an Arrow call reach?
 
 A separate, isolated observer ran the unchanged pinned library and the directed input grid. No benchmark test, source menu, inferred edge or trusted decision changed. No model request.
+
+## Milestone 47 · What finishing the selected solver queue actually recovers
+
+Budget-only extension of an existing local CPU diagnostic. Source, selected choices and admission receipts remain fixed. No additional provider work, policy update or trusted solver edit. Earlier defects remain in the measurements. A completed selected queue provides no evidence that all possible statements were scheduled.

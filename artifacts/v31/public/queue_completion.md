@@ -1,0 +1,7 @@
+# Extending the CPU deadline to finish the selected queue
+
+This exploratory extension follows the 60 and 300 second comparison. Its purpose is to identify which source-pair deficits survive visiting the selected statements. No new candidate generation, ticket selection, changed source tree, admitted hint or adaptive rerouting is allowed. The pilot results have already been read.
+
+Use the earlier solver with the two known pre-publication inclusion defects, archived at local tree f78ac44273696dfa9d47d65f6c9ca9488aaa35d0. Do not combine with the later guarded solver for a treatment effect. Use only cached choices. Hold the selected query cap at 200. For the same five arms H, A, S2, O2 and AO2, retain every 300 second row where no work was deferred. For each remaining row require a run allowing 3,600 local CPU seconds. Use all five previously completed DiskCache controls. Run the remaining 11 now. Check receipt equality before interpreting any paired comparison. Report every unresolved deferral or changed selection and enumerate observed source pairs recovered and lost, including overlap with H and A. Report both production and whole-project results and all audit exceptions. Check which gains have a matching site line, and record any ambiguity.
+
+This is a completion-of-queue diagnostic. Neither an exhausted candidate universe nor a bound on total runtime follows from zero deferrals. Separate CPU effects from the independent 200-item scheduling and local state limits.

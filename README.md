@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 47 · What finishing the selected solver queue actually recovers
+
+In the earlier solver the DeepSeek source proposals contained 82 observed production pairs. The 60-second queue recovered 18 of those pairs. At 300 seconds it recovered 22 and the completed queue recovered 24. Both late additions occurred on Arrow and also appeared in H and A. **58 of 82 pairs still lacked an export** with no work deferred. The remaining deficit cannot be attributed to an unfinished local queue. Other limits and binding choices still apply.
+
+[Per-project contrasts](artifacts/v31/public/queue_completion.csv) · [All source-pair paths](artifacts/v31/public/queue_completion_paths.csv) · [Run and audit counts](artifacts/v31/public/queue_completion_runs.csv) · [Protocol](artifacts/v31/public/queue_completion.md). This diagnostic uses the earlier solver and retains both known raw inclusion defects.
+
 ## Milestone 46 · Which locale implementations can an Arrow call reach?
 
 A [directed workload](artifacts/v31/public/locale_plan.md) exercised 17 sites in `Arrow.humanize` in both time directions. Each observer checked 6,392 calls. Across 80 equally weighted receiver classes DeepSeek matched 2,494 of 2,720 direct entries (91.69%), against 34 (1.25%) for first rank. Under the English default it matched only **2 of 34**. Every one of the 98 site and candidate combinations had a normal return somewhere on the grid. The eleven Arrow choices lacking suite corroboration were therefore feasible on other inputs.
