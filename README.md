@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 76 · Recover native calls from a consumed generator and literal methodcaller
+
+The [twelve-run intervention](artifacts/v31/public/GENERATOR_EVIDENCE.md) separates two effects. Consuming a starred generator recovers two methods in the current graph. Adding the literal methodcaller rule records both at statement 66 in the native store. U, P0 and L all move from one to three joint hits out of four. The result is shared. The remaining source caller differs from the profiler's active ancestor. The two new transfers are opt-in and the common frontend extension is reported separately.
+
 ## Milestone 75 · Recovering Furl calls with speculative lexical support
 
 The [spare-capacity trial](artifacts/v31/public/LEXICAL_OFFER_REPORT.md) restores Furl's set-to-helper call at line 45 in both corrected policies. Eleven additional proposals each recover five P0 and two L graph hits. No direct losses or new unwitnessed direct pairs appear. Five-hop unwitnessed destinations rise by 19 and 13. WTForms has no applicable offers. All exact native and current line sets stay unchanged. The optional rule remains outside the original study.

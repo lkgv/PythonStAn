@@ -35,13 +35,15 @@ def test_report_lists_every_authority_field_and_counts_measured_differences(
 ) -> None:
     inventory = (*fields(PointerAnalysisOptions), *fields(AbstractInterpOptions))
     assert [entry.option for entry in config_truth.evidence] == [field.name for field in inventory]
-    assert config_truth.total == 35
+    assert config_truth.total == 37
     live = {entry.option for entry in config_truth.evidence if entry.verified}
     assert config_truth.verified_live == len(live)
     assert live.issuperset(
         {
             "context_policy",
             "fixpoint",
+            "expand_starred_generators",
+            "literal_methodcaller",
             "method_context_rules",
             "heap_context_depth",
             "keyword_context_mode",
@@ -180,10 +182,10 @@ def test_global_dict_identity_option_tracks_the_last_binding(
     assert row.verified
 
 
-def test_all_35_options_have_a_production_differential(
+def test_all_37_options_have_a_production_differential(
     config_truth: verifier.ConfigTruthReport,
 ) -> None:
-    assert config_truth.verified_live == config_truth.total == 35, config_truth.dead_options
+    assert config_truth.verified_live == config_truth.total == 37, config_truth.dead_options
     assert config_truth.dead_options == ()
 
 

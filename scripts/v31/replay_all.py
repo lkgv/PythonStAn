@@ -98,6 +98,7 @@ CHECKS = (
     "fp_project_contrasts",
     "fp_dev_tables",
     "fp_lexical_receipts",
+    "fp_generator_evidence",
 )
 
 

@@ -173,6 +173,8 @@ def test_pointer_default_schema() -> None:
         "max_const_quotient_k": 16,
         "max_solver_steps": 200_000,
         "fixpoint": None,
+        "expand_starred_generators": False,
+        "literal_methodcaller": False,
     }
     validate_pointer_options(_POINTER)
 

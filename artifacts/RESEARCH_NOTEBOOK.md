@@ -529,3 +529,7 @@ Scored all 72 original solves for B, U, P0, L, C0 and CL with three reporting sc
 ## 2026-12-31 · M75 Recovering Furl calls with speculative lexical support
 
 Recorded the [targeted proposal plan](v31/public/LEXICAL_OFFER_PLAN.md) after diagnosing M73. Compared P0 and L in two standalone libraries against the corrected solver. New offers follow all ordinary requests, preserving earlier decisions, attempts and admissions. Every one of the 22 extra proposals is speculative at both boundaries. A shadow-binding check added after the first trial preserves all 12 development library offer sets. The initial two-project advantage narrows from 12 to nine observed pairs. This trial adds no paid calls.
+
+## 2026-12-31 · M76 Recover native calls from a consumed generator and literal methodcaller
+
+Recorded a [development plan](v31/public/GENERATOR_EVIDENCE_PLAN.md) before testing two native switches. Three solver configurations crossed with four rule combinations yield 12 matched cases. Enabling both transfers records the two receiver methods on a single statement, with no new external inference. The M70 run and the new shared frontend control differ by one additional unmatched projection. The [evidence](v31/public/generator_evidence.json) distinguishes the exact current export from the native statement store. Additional static and learned runs use the same locked choices.

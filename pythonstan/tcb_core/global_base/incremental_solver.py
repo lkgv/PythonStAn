@@ -23,6 +23,8 @@ from pythonstan.tcb_core import ir_ops as ops, protocols
 from pythonstan.tcb_core.global_base import (
     builtin_summaries as summaries,
     solver_calls_async,
+    starred_generators_v31,
+    operator_invocation_v31,
     solver_constructors_oop,
     solver_heap_containers,
     solver_invalidation,
@@ -489,6 +491,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
 
     def _initialize_object_inventory(self) -> None:
         self._initialize_generator_expressions()
+        self._operator_sites = operator_invocation_v31.sites(self)
         self._initialize_partial_factories()
         self._super_operations = tuple(
             (scope, stmt)
@@ -3224,6 +3227,10 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             if final:
                 self._record_call_evidence(item, CallSiteEvidence(False, True), False)
             return
+        if self._options.expand_starred_generators and self._deferred_generator_expressions:
+            starred_generators_v31.expand(self, item)
+        if site := self._operator_sites.get(item.stmt_id):
+            operator_invocation_v31.dispatch(self, item, site, final)
         values = self._slot(item.src_slot)
         if item.src_slot in self.contracts.by_call and not self._frames.conditional(item):
             values = self.contracts.dispatch(self, item.src_slot, values)

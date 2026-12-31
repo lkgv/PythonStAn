@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import TypeAlias
 
+from pythonstan.clients_and_eval.config_call_probes_v31 import native_probes
 from pythonstan.tcb_core import ir_nodes as ir, ir_ops as ops, options
 from pythonstan.tcb_core.lattice import intern_table as ids
 from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal
@@ -219,7 +220,7 @@ def _fixpoint_probes() -> tuple[OptionDifferentialProbe, ...]:
     )
 
 
-_PROBES = (
+_PROBES = (*native_probes(OptionDifferentialProbe),
     OptionDifferentialProbe(
         "fixpoint",
         "def hub(x): return x\ndef relay(x): return hub(x)\nresult=relay(17)\nother=relay(missing)\n",

@@ -258,9 +258,20 @@ def _deferred_induction_names(
     return names if len(names) == len(target.elts) else frozenset()
 
 
+def _deferred_member_call(expr: ast.expr, names: frozenset[str]) -> bool:
+    """Keep the sole attribute read and its direct call inside the deferred scope."""
+    match expr:
+        case ast.Call(func=ast.Attribute(value=ast.Name(id=owner), attr=attr),
+                      args=[ast.Name(id=argument)], keywords=[]):
+            return _eager_plain_name(owner) and _eager_plain_name(attr) and argument in names
+    return False
+
+
 def _deferred_child_expression(
     expression: ast.expr, names: frozenset[str], allow_calls: bool,
 ) -> bool:
+    if allow_calls and _deferred_member_call(expression, names):
+        return True
     unsupported = (ast.Await, ast.BoolOp, ast.IfExp, ast.Lambda, ast.NamedExpr, ast.comprehension)
     return not any(
         isinstance(part, unsupported)
