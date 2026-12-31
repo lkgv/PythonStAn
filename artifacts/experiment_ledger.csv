@@ -433,3 +433,6 @@ M43,Dev-6 passed intersection,nine treatments,distinct flagged coordinates,22,"n
 M43,Dev-6 passed intersection,guarded S2 or O2 each,closed sites,2747,raw inclusion flags,10,artifacts/v31/public/runtime_witness.csv,"five of 669 in production, zero dead exits in 2742 checked"
 M44,Mezzanine,nine prior snapshots,unique flagged sites,10,direct module identities,4,artifacts/v31/public/class_identity.csv,"six local class objects match name only, raw flags retained"
 M44,Mezzanine,profile and monitor,arm-site-scope rows,180,unresolved outer labels,0,artifacts/v31/public/class_identity.json,"includes passed-only and all call phases, ten sites repeated in nine arms"
+M45,Dev-6 multi,model versus first rank,tickets,236,net exact expression matches,68,artifacts/v31/public/position_comparisons.csv,"114 versus 46 in the passed intersection, 69 gains and one loss"
+M45,Dev-6 multi,model,recoverable first-rank misses,90,rescued,69,artifacts/v31/public/position_scores.csv,"both observers, same source bounds"
+M45,Dev-6 multi,model,archived pair hits,107,confirmed exact expression,94,artifacts/v31/public/position_scores.csv,twenty additional matches in DiskCache

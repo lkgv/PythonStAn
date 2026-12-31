@@ -84,6 +84,7 @@ CHECKS = (
     "repeated_inputs",
     "replay_type_witness",
     "replay_identity",
+    "replay_positions",
 )
 
 

@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 45 · Direct runtime checks at all 366 scheduled call expressions
+
+Both observers mapped all 366 expression spans. In the 236 ambiguous menus the model selected 195 times, with **114 exact-expression matches** against 46 for static rank one. There were 69 gains and one loss. Of 107 archived model pair matches, 94 were confirmed at their expression. New DiskCache observations supplied another 20 matches. The archived and fresh evidence remain separate.
+
+[Scores by project](artifacts/v31/public/position_scores.csv) · [Paired effects](artifacts/v31/public/position_comparisons.csv) · [Test outcomes](artifacts/v31/public/position_outcomes.csv) · [Protocol](artifacts/v31/public/position_plan.md). To collect again use `bash scripts/v31/check_runtime_types.sh --positions NEW_DIRECTORY`.
+
 ## Milestone 44 · Class identity at every Mezzanine discrepancy
 
 Two new test processes reproduced all original lexical type observations and outcomes. At each of the ten flagged sites the value was a class object and the original, unerased `builtins.type[...]` prediction named that class in all nine treatments. Four classes matched their current module bindings by identity. For six local definitions only their outer class-object status and qualified names could be checked. [Results](artifacts/v31/public/class_identity.csv) preserve all 180 original flags over both phase scopes and all treatments. These findings do not certify unobserved executions.

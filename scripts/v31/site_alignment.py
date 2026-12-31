@@ -25,7 +25,12 @@ STATS = PUB / "line_alignment.csv"
 
 def span_map(uid):
     base = ROOT / f"inputs/projects/{uid}"
-    lens = Lens(ROOT / f"runs/v31/masked/{uid}", legacy_locations=True)
+    return resolve_spans(base, ROOT / f"runs/v31/masked/{uid}")
+
+
+def resolve_spans(base, masked_tree):
+    """Map verified source and masked copies without modifying an existing checkout."""
+    lens = Lens(masked_tree, legacy_locations=True)
     coordinates = {}
     problems = []
     starts = Counter()

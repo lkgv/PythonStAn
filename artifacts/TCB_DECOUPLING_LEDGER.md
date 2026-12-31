@@ -223,3 +223,7 @@ Separate test processes run from verified public sources with temporary dependen
 ## Milestone 44 · Class identity at every Mezzanine discrepancy
 
 Observational follow-up only. The additional collector reads the actual type MRO using the built-in descriptor and compares by identity. The data cannot be fed back into the solver or used as a blanket exception for a type with a particular name. No change to inclusion logic, publication rules or trusted code.
+
+## Milestone 45 · Direct runtime checks at all 366 scheduled call expressions
+
+Only the evaluation path changed. Recovered masked coordinates are checked against a pinned source tree and reconstructed annotation-free syntax. Both monitoring and profiling collect direct entries in independent processes without network access. No new use of traces, calls or scores in scheduling or trusted reasoning.

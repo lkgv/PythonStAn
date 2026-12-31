@@ -12,6 +12,9 @@ if [[ "${1-}" == "--identity" ]]; then
     study=identity_probe
     subjects=(46)
     packs=(anchor)
+elif [[ "${1-}" == "--positions" ]]; then
+    shift
+    study=runtime_positions
 fi
 [[ $# == 1 ]] || { echo 'Pass a new destination directory' >&2; exit 2; }
 unset DEEPSEEK_API_KEY DEPESEEK_API_KEY GEMINI_API_KEY PYTHONSTAN_LLM_API_KEY PYTHONSTAN_LLM_ENDPOINT
@@ -57,5 +60,6 @@ for uid in "${subjects[@]}"; do
 done
 case "$study" in
     identity_probe) python -m scripts.v31.replay_identity --capture "$dest";;
+    runtime_positions) python -m scripts.v31.replay_positions --capture "$dest" "$stage";;
     runtime_types) python -m scripts.v31.replay_type_witness --capture "$dest";;
 esac
