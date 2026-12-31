@@ -25,6 +25,7 @@ from pythonstan.tcb_core.global_base import (
     solver_calls_async,
     starred_generators_v31,
     operator_invocation_v31,
+    decorator_returns_v31,
     solver_constructors_oop,
     solver_heap_containers,
     solver_invalidation,
@@ -494,6 +495,8 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
     def _initialize_object_inventory(self) -> None:
         self._initialize_generator_expressions()
         self._operator_sites = operator_invocation_v31.sites(self)
+        self._return_stages = decorator_returns_v31.discover(self)
+        self._decorator_projections: dict[StmtId, tuple[ScopeId, str, int]] = {}
         self._initialize_partial_factories()
         self._super_operations = tuple(
             (scope, stmt)
@@ -2694,6 +2697,15 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         )
         ret = self._frames.version(ret, bit)
         value = self._slot(ret)
+        if (
+            self._options.separate_decorator_returns and not bit and exact and receiver is None
+            and not item.synthetic_entry and not item.provenance_bit and not wrapped
+            and item.stmt_id in self._return_stages.stages
+            and _CALLABLE_METADATA.isdisjoint(self._attribute_writes)
+        ):
+            value, producers = decorator_returns_v31.narrow(
+                self, item, target, plan, value, producers, final
+            )
         opened = isinstance(plan, OpenCallBinding)
         if opened:
             value = value.join(self._open(item.stmt_id), self._norm)
@@ -3316,6 +3328,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
 
     def _refresh_call_evidence(self, dormant: frozenset[ScopeId]) -> None:
         self._call_evidence.clear()
+        self._decorator_projections.clear()
         self._entry_evidence.clear()
         self._class_init_bindings.clear()
         self._caller_closure = ScopeCallerClosureTable()

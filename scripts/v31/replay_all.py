@@ -112,6 +112,8 @@ CHECKS = (
     "fp_rebound_evidence",
     "fp_exposure_tables",
     "fp_invocation_receipts",
+    "fp_identity_tables",
+    "fp_identity_library",
 )
 
 

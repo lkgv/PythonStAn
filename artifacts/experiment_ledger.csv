@@ -584,3 +584,8 @@ M82,Four libraries,P0 and L separately,production,4,retained negatives,0,artifac
 M83,DynMicro,all,Invocation,160,completed proofs,58,artifacts/v31/public/invocation_receipts.json,Separate named-entry semantics
 M83,DynMicro,L,Invocation,160,additional hits,20,artifacts/v31/public/invocation_receipts.json,Separate named-entry semantics
 M83,DynMicro,P0,Invocation,160,additional hits,22,artifacts/v31/public/invocation_receipts.json,Separate named-entry semantics
+M84,Furl library,P0,production,1,exports,251,artifacts/v31/public/identity_library.json,Decorator application identity
+M84,Furl library,L,production,1,exports,242,artifacts/v31/public/identity_library.json,Decorator application identity
+M84,Furl library,P0 and L separately,production,1,joint hits,84,artifacts/v31/public/identity_library.json,Decorator application identity
+M84,Furl library,P0,production,1,unsupported 5-hop,732,artifacts/v31/public/identity_library.json,Decorator application identity
+M84,Furl library,L,production,1,unsupported 5-hop,457,artifacts/v31/public/identity_library.json,Decorator application identity

@@ -561,3 +561,7 @@ Compared 30 independent library solves across four sources, with nine arms on on
 ## 2026-12-31 · M83 Entry-specific native statement storage
 
 Matched 1,496 publications. Source replay resolved 172 statements on 58 inputs, recovering 20 pairs in L and 22 in P0 under restricted invocation semantics. Joint supplemented hits tied at 377. Reconciled raw and evaluator-normalized edge names before calculating differences.
+
+## 2026-12-31 · M84 Per-application decorator returns
+
+Five decorator applications filter 20 crossed results. Library P0 and L retain 157 and 161 of 251 observed pairs with joint hits tied at 84. Measured CPU increases and shortcut-only endpoints decline. Additional observed edges are shared compiler gains.

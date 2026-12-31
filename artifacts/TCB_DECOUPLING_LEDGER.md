@@ -387,3 +387,7 @@ An external caller contributes only a port. The library switch marks nameable ca
 ## Milestone 83 · Entry-specific native statement storage
 
 The entry client reads a new source proof at the current publication. A raw invocation record is never inserted into ambient solver state. Refuse unsupported, stale, uncertain and unresolvable inputs.
+
+## Milestone 84 · Per-application decorator returns
+
+An opt-in return projection requires an exact implementation and stable, noncaptured positional argument on all normal exits. Preserve call effects, fallback joins and the original provenance. Model roles cannot prove a decorator returns its argument.

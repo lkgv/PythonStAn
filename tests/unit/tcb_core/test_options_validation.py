@@ -175,6 +175,8 @@ def test_pointer_default_schema() -> None:
         "fixpoint": None,
         "expand_starred_generators": False,
         "literal_methodcaller": False,
+        "external_library_callers": False,
+        "separate_decorator_returns": False,
     }
     validate_pointer_options(_POINTER)
 

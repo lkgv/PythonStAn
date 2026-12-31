@@ -1,0 +1,14 @@
+case,arm,policy,raw,published,count,attempted,calibrated,states,evidence,types,negative,task,linked,rules,pairs_native,pairs_raw,pairs_exact,pairs_joint,pairs_entry,pairs_events,pairs_bodies
+d8_05_env_json_decorator_hook_chain,B,locked,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,U,locked,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,P0,locked,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,L,locked,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,L,decoder,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,C0,locked,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,CL,locked,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,CL,decoder,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,-A,locked,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,-A,decoder,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,-V,locked,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,-V,decoder,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+d8_05_env_json_decorator_hook_chain,-O,locked,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0

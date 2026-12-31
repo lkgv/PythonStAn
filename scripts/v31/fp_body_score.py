@@ -73,7 +73,7 @@ def case_score(case, recipe, variants, fixes):
 
 
 def run(recipe, variants=MAIN, folder="body", selected=()):
-    assert recipe in ("both", "corrected", "unified", "rebound")
+    assert recipe in ("both", "corrected", "unified", "rebound", "identity")
     cases = dyn.discover_pydysem_cases()
     fixes = json.loads(FILE.read_text())
     assert len(fixes) == 14
@@ -91,6 +91,6 @@ def run(recipe, variants=MAIN, folder="body", selected=()):
 
 
 if __name__ == "__main__":
-    if not __debug__ or sys.argv[1:] not in (["both"], ["corrected"], ["unified"], ["rebound"]):
-        raise SystemExit("Specify both, corrected, unified or rebound with assertions enabled")
+    if not __debug__ or sys.argv[1:] not in (["both"], ["corrected"], ["unified"], ["rebound"], ["identity"]):
+        raise SystemExit("Specify both, corrected, unified, rebound or identity with assertions enabled")
     run(sys.argv[1])

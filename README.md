@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 84 · Per-application decorator returns
+
+The [matched experiment](artifacts/v31/public/DECORATOR_RETURN_REPORT.md) keeps all five additional joint Furl library hits and removes 15 unwitnessed exports per arm. Five-hop unsupported counts fall by 99 for P0 and 100 for L. The 1,496 paired micro solves show no change.
+
 ## Milestone 83 · Entry-specific native statement storage
 
 The [entry study](artifacts/v31/public/INVOCATION_STORAGE_REPORT.md) adds evidence for 20 of 32 L misses in a separate invocation view. It leaves the ordinary whole-graph gate unchanged.
