@@ -54,6 +54,15 @@ def preflight():
                 linked=row["dispatch"]["supported"], receipt=digest(row))
 
 
+def _coordinates(r, count):
+    raw = {tuple(e) for e in r["raw"]}
+    assert raw == {tuple(e) for e in r["edges"]}
+    assert all(e[1] in r["uses"] and e[3] == "Exact" and e[2] > 0 for e in raw)
+    callers = {(e[0], e[1]) for e in raw}
+    assert 0 < len(callers) <= len(raw) <= count
+    return raw, callers
+
+
 def validate(r):
     assert r["uid"] == 41 and r["arm"] == "L" and r["intervention"] == "package"
     assert r["settled"] and not r["exhausted"] and not r["linked"]
@@ -62,11 +71,7 @@ def validate(r):
                for k, (name, n, opened) in r["claims"].items())
     count = len(r["claims"])
     assert count == r["owned"]["PackageClass"] == sum(r["uses"].values())
-    raw = {tuple(e) for e in r["raw"]}
-    assert raw == {tuple(e) for e in r["edges"]}
-    assert all(e[1] in r["uses"] and e[3] == "Exact" and e[2] > 0 for e in raw)
-    callers = {(e[0], e[1]) for e in raw}
-    assert 0 < len(callers) <= len(raw) <= count
+    raw, callers = _coordinates(r, count)
     print("package", count, len(raw), len(callers), digest(r))
 
 

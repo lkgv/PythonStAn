@@ -371,3 +371,7 @@ Allow positive class support for a checked package star import with a same-named
 ## Milestone 79 · Verify and withdraw calls through property receivers
 
 Use actual constructors, initializer calls, C3 order, read-only getters, field identity and an arity-compatible terminal method. Reject speculative operands and unmodeled hooks. Preserve specialized use links and bind through the ordinary solver. Eight of eight owners retract the edge in storage and export. The property regression group and related checks passed 126 tests.
+
+## Milestone 80 · Keep the original function at the decorator application
+
+The shared lowering only reconciles the pre-application identity. The application is still executed by the analyzer and its real return determines the binding. Replacement functions and stacked decorators are tested. The source alignment utility regenerates IR addresses from fixed spans without changing policy keys or references. Smaller helpers in the preflight and paired-statistics checks preserve their original assertions. The focused regressions passed 125 tests.

@@ -283,6 +283,11 @@ def _matches_decorator_chain(stmts: Sequence[ir.IRStmt], idx: int, fdef: ir.IRFu
     return sc_wc.get(target, 0) == target_writes
 
 
+def decorator_stage(definition: StmtId, index: int) -> str:
+    """One private name per definition and unapplied stage in either lowering pass."""
+    return f"$dec_chain:{definition}:{index}"
+
+
 def _record_one_chain(
     idx: int, fdef: ir.IRFuncDef, sc_wc: Mapping[str, int], ctx: _ChainContext,
     def_slots: dict[StmtId, str], call_slots: dict[StmtId, tuple[str, str | None]],
@@ -293,10 +298,10 @@ def _record_one_chain(
     if not all(_is_verified_returning_decorator(d, ctx) for d in fdef.decorator_vars):
         return
     s0 = fdef.stmt_id
-    def_slots[s0] = f"$dec_chain:{s0}:0"
+    def_slots[s0] = decorator_stage(s0, 0)
     for j in range(1, k + 1):
         call_st = ctx.scope.stmts[idx + j]
-        call_slots[call_st.stmt_id] = (f"$dec_chain:{s0}:{j - 1}", f"$dec_chain:{s0}:{j}" if j < k else None)
+        call_slots[call_st.stmt_id] = (decorator_stage(s0, j - 1), decorator_stage(s0, j) if j < k else None)
 
 
 def plan_scope_decorators(

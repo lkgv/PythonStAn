@@ -17,6 +17,7 @@ from pythonstan.tcb_core.global_base.async_stdlib_hooks import (
     hook_var_slot,
     resolve_hook_tag,
 )
+from pythonstan.tcb_core.global_base.constraints_decorators import decorator_stage
 from pythonstan.tcb_core.global_base.constraints_stmts import (
     ConstraintKind,
     InclusionConstraint,
@@ -87,7 +88,10 @@ def _record_one_dec_chain(
 ) -> None:
     k = len(kinds)
     orig = hook_var_slot(unit, defn.target_var, idx)
-    steps = [idx.intern.intern_slot(ids.make_var_slot_desc(unit.scope_id, f"@dec_raw:{defn.stmt_id}:{j}")) for j in range(k)]
+    # A definition may have already been separated from its decorated binding.
+    # Its consumers may then read that intermediate slot instead of orig.
+    steps = [idx.intern.intern_slot(ids.make_var_slot_desc(unit.scope_id, decorator_stage(defn.stmt_id, j)))
+             for j in range(k)]
     def_slots[defn.stmt_id] = steps[0]
     for j, (c, kind) in enumerate(zip(chain, kinds, strict=True)):
         assert isinstance(c, ir.IRCallStmt)

@@ -545,3 +545,7 @@ The paired configuration check covered 2,880 locked and 112 alternate decoder se
 ## 2026-12-31 · M79 Verify and withdraw calls through property receivers
 
 The selected scope, position and target route a positive receiver check for ordinary read-only properties. Each success has fourteen current dependencies and retains the open port. The controlled evidence is separate from the Furl transfer experiment.
+
+## 2026-12-31 · M80 Keep the original function at the decorator application
+
+The two lowerings now share a compiler-private name per stage. Of 172 trees, collisions occurred in two full projects, one library and two micro cases. P0 and L each gain five joint exact Furl library hits. The joined decorator return remains too broad. The precision follow-up is evaluated independently. No new requests.

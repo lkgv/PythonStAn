@@ -105,6 +105,9 @@ CHECKS = (
     "fp_nominations",
     "fp_package_preflight",
     "fp_property_probes",
+    "fp_decorator_footprint",
+    "fp_lowering_library",
+    "fp_lowering_tables",
 )
 
 

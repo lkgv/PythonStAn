@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 80 · Keep the original function at the decorator application
+
+[M80 transfer report](artifacts/v31/public/DECORATOR_STAGE_REPORT.md) traces 36 conflicting first stages across two full projects. Repairing the operand recovers five observed exact pairs in Furl for each policy, at the cost of 15 unmatched pairs. The 1,496 DynMicro receipts show one additional joint hit, unchanged exported F1 and no protected violations.
+
 ## Milestone 79 · Verify and withdraw calls through property receivers
 
 [Property controls](artifacts/v31/public/PROPERTY_PROBE_REPORT.md) test 16 ordinary solver outputs. Eight positive runs export the method and withdraw it on invalidation. Four wrong requests and four disabled controls add no such call. Directed and exhaustive checks agree.

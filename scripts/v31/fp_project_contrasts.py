@@ -61,6 +61,22 @@ def gap(left, right):
     return tuple(b - a for a, b in zip(metric(left), metric(right), strict=True))
 
 
+def _swaps(names, data, n):
+    flips = []
+    for bits in product((0, 1), repeat=n):
+        x, y = zip(*(data[k][::1 if bit else -1] for k, bit in zip(names, bits, strict=True)), strict=True)
+        flips.append(gap(merge(x, (1,) * n), merge(y, (1,) * n)))
+    return flips
+
+
+def _jackknife(names, a, b):
+    held = {}
+    for k in names:
+        w = tuple(int(name != k) for name in names)
+        held[k] = gap(merge(a, w), merge(b, w))
+    return held
+
+
 def contrast(data):
     names = sorted(data)
     n = len(names)
@@ -68,15 +84,9 @@ def contrast(data):
     assert 2 <= n <= 8
     overall = gap(merge(a, (1,) * n), merge(b, (1,) * n))
     single = [gap(x, y) for x, y in zip(a, b, strict=True)]
-    held = {}
-    for k in names:
-        w = tuple(int(name != k) for name in names)
-        held[k] = gap(merge(a, w), merge(b, w))
+    held = _jackknife(names, a, b)
     sample = [(gap(merge(a, weights), merge(b, weights)), m) for weights, m in empirical(n)]
-    flips = []
-    for bits in product((0, 1), repeat=n):
-        x, y = zip(*(data[k][::1 if bit else -1] for k, bit in zip(names, bits, strict=True)), strict=True)
-        flips.append(gap(merge(x, (1,) * n), merge(y, (1,) * n)))
+    flips = _swaps(names, data, n)
     results = {}
     for j, k in enumerate(METRICS):
         v = [d[j] for d in single]

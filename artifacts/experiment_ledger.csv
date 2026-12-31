@@ -568,3 +568,8 @@ M78,Furl,L,full,1,exact_class_triples,153,artifacts/v31/public/package_preflight
 M79,synthetic,positive,program_settings,8,ordinary_exact_call,8,artifacts/v31/public/property_probes.json,same two programs and two refinement settings
 M79,synthetic,positive,program_settings,8,withdrawn_both_views,8,artifacts/v31/public/property_probes.json,same two programs and two refinement settings
 M79,synthetic,disabled_or_wrong,program_settings,8,ordinary_exact_call,0,artifacts/v31/public/property_probes.json,same two programs and two refinement settings
+M80,Dev6,shared,full_trees,6,conflicting_stages,36,artifacts/v31/public/decorator_slots.json,fixed policy inputs and unified stage lowering
+M80,Furl,P0,library_reference_pairs,251,joint_hits,84,artifacts/v31/public/lowering_library.json,fixed policy inputs and unified stage lowering
+M80,Furl,L,library_reference_pairs,251,joint_hits,84,artifacts/v31/public/lowering_library.json,fixed policy inputs and unified stage lowering
+M80,DynMicro,L,reference_pairs,504,ordinary_hits,472,artifacts/v31/public/body_unified_graphs.csv,fixed policy inputs and unified stage lowering
+M80,DynMicro,L,reference_pairs,504,joint_hits,326,artifacts/v31/public/body_unified_graphs.csv,fixed policy inputs and unified stage lowering
