@@ -155,6 +155,7 @@ class ContractKind(Enum):
     TUPLE = "TupleElements"
     SENTINEL = "CallerSentinel"
     PROPERTY = "PropertyInvocation"
+    FINITE_METHOD = "FiniteMethod"
 
 
 def _label(value: str) -> bool:
@@ -205,16 +206,25 @@ class FixpointPlan:
     package_classes: bool = False
     enumerate_property_calls: bool = False
     decorated_seeds: bool = False
+    finite_root: str | None = None
+    enumerate_finite_methods: bool = False
 
     def __post_init__(self) -> None:
         _validate_roles(self.roles)
         self._validate_descriptors()
+        self._validate_finite()
         if type(self.queries) is not tuple or len(self.queries) > 100_000:
             raise ValueError("Invalid contract queue")
         if any(type(q) is not ContractQuery for q in self.queries):
             raise ValueError("Expected immutable contract requests")
         if type(self.stage_one) is not bool or type(self.split_provenance) is not bool:
             raise ValueError("Invalid fixpoint policy")
+
+    def _validate_finite(self) -> None:
+        if self.finite_root is not None and not _label(self.finite_root):
+            raise ValueError("Invalid finite invocation")
+        if type(self.enumerate_finite_methods) is not bool or (self.enumerate_finite_methods and not self.finite_root):
+            raise ValueError("Invalid finite invocation policy")
 
     def _validate_descriptors(self) -> None:
         if type(self.decorated_seeds) is not bool:

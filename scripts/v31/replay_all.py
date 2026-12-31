@@ -118,6 +118,8 @@ CHECKS = (
     "s3_commitments",
     "s3_dependencies",
     "s3_diagnostic",
+    "fp_bounded_tables",
+    "fp_bounded_evidence",
 )
 
 

@@ -26,6 +26,7 @@ _FACTORY = AtomDescriptor(AtomKind.BUILTIN_FUNC, "operator.methodcaller")
 class Site:
     factory: StmtId
     label: str
+    requires_receipt: bool = False
 
 
 def _matches(op, call):
@@ -63,6 +64,20 @@ def _imports(scope):
     return eligible - excluded
 
 
+def _computed(scope, names):
+    """Defer non-adjacent calls to the finite proof, including the evaluated argument."""
+    stmts = scope.stmts
+    calls = {st.func_var: st for st in stmts if isinstance(st, ir.IRCallStmt)}
+    for text, op in zip(stmts, stmts[1:]):
+        if not isinstance(op, ir.IRCallStmt) or not op.target:
+            continue
+        call = calls.get(op.target)
+        if call is None or call.stmt_id <= op.stmt_id:
+            continue
+        if site := _site(names, text, op, call):
+            yield call.stmt_id, replace(site, requires_receipt=True)
+
+
 def sites(s: IncrementalPointsToSolver) -> dict[StmtId, Site]:
     if not s._options.literal_methodcaller or "operator" in s._sym_index.all_module_qualnames():
         return {}
@@ -76,6 +91,8 @@ def sites(s: IncrementalPointsToSolver) -> dict[StmtId, Site]:
         if not names:
             continue
         stmts = scope.stmts
+        if s._plan is not None and s._plan.finite_root:
+            result.update(_computed(scope, names))
         for text, op, invoke in zip(stmts, stmts[1:], stmts[2:]):
             if plan := _site(names, text, op, invoke):
                 result[invoke.stmt_id] = plan
@@ -125,8 +142,13 @@ def _invoke(s, item, owner, label, inputs, final):
         return
     cls, callee, value = proof
     target = _plain(s, cls, label)
-    if target is None or target.scope_id in s._frames.scopes:
+    if target is None:
         return
+    if (target.scope_id in s._frames.scopes or item.scope_id in s._frames.scopes
+            or s._operator_sites[item.stmt_id].requires_receipt):
+        proved = s.contracts.matched_operator(s, item.src_slot, item.stmt_id, inputs[1], owner)
+        if proved != target.qualname:
+            return
     deps = (*inputs, callee, value)
     call = replace(item, pos_arg_slots=())
     transfer = s._dispatch_function(call, target, owner, final=final, exact=True, producers=deps)
@@ -139,12 +161,17 @@ def _invoke(s, item, owner, label, inputs, final):
 
 
 def dispatch(s: IncrementalPointsToSolver, item: InclusionConstraint, plan: Site, final: bool) -> None:
-    if item.synthetic_entry or item.provenance_bit or item.scope_id in s._frames.scopes:
+    if item.synthetic_entry or s._frames.conditional(item):
+        return
+    if item.scope_id in s._frames.scopes and item.src_slot not in s.contracts.by_call:
         return
     if s._class_namespace_reflection or {plan.label, None, "__class__", "methodcaller"} & s._attribute_writes:
         return
     factory = s._intern._slot_map.get(make_call_target_slot_desc(plan.factory))
-    if factory is None or not s._sole_canonical_builtin(factory, _FACTORY):
+    if factory is None:
+        return
+    factory = s._frames.version(factory, int(item.provenance_bit))
+    if not s._sole_canonical_builtin(factory, _FACTORY):
         return
     if s._mro_module_tampered(s._scopes[item.scope_id].module_qualname):
         return

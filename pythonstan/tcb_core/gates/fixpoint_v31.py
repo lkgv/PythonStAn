@@ -8,7 +8,7 @@ from pythonstan.graph.cfg_model import ScopeId
 from pythonstan.tcb_core.gates import dispatch_use_v31, prefix_dispatch_v31, callable_use_v31
 from pythonstan.tcb_core.gates import intermethod_v31, package_class_v31, property_call_v31
 from pythonstan.tcb_core.gates import class_sets_v31, caller_guard_v31, caller_return_v31
-from pythonstan.tcb_core.gates import normal_return_v31
+from pythonstan.tcb_core.gates import normal_return_v31, finite_receiver_v31, finite_method_v31
 from pythonstan.tcb_core.gates.proof_index_v31 import ProofIndex
 from pythonstan.tcb_core.gates.structural_returns_v31 import StructuralReturns
 from pythonstan.tcb_core.global_base.incremental_solver import (
@@ -34,6 +34,7 @@ class AdmittedContracts:
         self.structural = StructuralReturns(self.ctx) if solver._stage_one else None
         self.guards = caller_guard_v31.prepare(self.ctx)
         self.tried: set[SlotId] = set()
+        self.receiver_proof = finite_receiver_v31.trace(self.ctx)
 
     def _writes(self):
         if self.structural is not None:
@@ -74,6 +75,8 @@ class AdmittedContracts:
             applied = self._settle(self._writes())
             if not applied and s.settled_publication() is not None:
                 applied = self._settle(property_call_v31.writes(self.ctx))
+            if not applied and self.receiver_proof is not None and s.settled_publication() is not None:
+                applied = self._settle(finite_method_v31.writes(self.ctx, self.receiver_proof))
             if not applied:
                 break
             count += applied

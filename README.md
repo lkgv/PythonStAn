@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 85 · Which exact pairs depend on the nomination?
+
+The [finite-method study](artifacts/v31/public/FINITE_METHOD_REPORT.md) compares 2,992 fresh analyses of 160 programs. Directed P0 reaches 330 joint hits, L reaches 331 and exhaustive static enumeration reaches 334. The model supplies one useful direction at a call already present in the exact client graph. Neither protected policy loses a reference pair or adds an extra. The direct graph still misses the 99% target.
+
 ## Milestone 84 · Per-application decorator returns
 
 The [matched experiment](artifacts/v31/public/DECORATOR_RETURN_REPORT.md) keeps all five additional joint Furl library hits and removes 15 unwitnessed exports per arm. Five-hop unsupported counts fall by 99 for P0 and 100 for L. The 1,496 paired micro solves show no pair changes. One program changes its state digest.

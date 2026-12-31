@@ -391,3 +391,7 @@ The entry client reads a new source proof at the current publication. A raw invo
 ## Milestone 84 · Per-application decorator returns
 
 An opt-in return projection requires an exact implementation and stable, noncaptured positional argument on all normal exits. Preserve call effects, fallback joins and the original provenance. Model roles cannot prove a decorator returns its argument.
+
+## Milestone 85 · Which exact pairs depend on the nomination?
+
+The bounded receiver interpreter checks a closed execution and uses an independently resolved source statement, allocation and method. A successful execution justifies a positive value and preserves the open alternative. Quarantine, witness withdrawal and call binding remain native. The untrusted request cannot supply an address, close a type or synthesize a negative. Enumeration bypasses the directions but uses the same checks. The proof is restricted to the supported finite fragment. These controls remain opt-in.

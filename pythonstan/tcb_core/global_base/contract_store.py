@@ -28,6 +28,9 @@ class Dispatch:
     source: AtomId
     target: AtomId
     implicit: bool
+    # This link observes an existing native binding rule with a different
+    # calling convention. It can never add an atom to the call-target slot.
+    observe_only: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,7 +95,7 @@ class ContractStore:
         """
         targets = values.v_exact
         for cert, use in self.by_call[anchor]:
-            if not self._live(s, cert, use):
+            if use.observe_only or not self._live(s, cert, use):
                 continue
             if use.implicit:
                 if not values.v_exact.contains(use.source):
@@ -101,6 +104,15 @@ class ContractStore:
                     targets = targets.difference(Value.from_exact_atom(use.source).v_exact)
             targets = targets.union(Value.from_exact_atom(use.target).v_exact)
         return Value(targets, values.v_heur, values.omega_open)
+
+    def matched_operator(self, s: Engine, anchor: SlotId, site: StmtId, actual: SlotId, atom: AtomId):
+        """Attest an already-supported operand to the operator binder, tied to this frame."""
+        for cert, use in self.by_call.get(anchor, ()):
+            if not use.observe_only or use.site != site or use.operand != actual or use.source != atom:
+                continue
+            if self._live(s, cert, use):
+                return s._intern.get_atom(use.target).qualname
+        return None
 
     def supported_edges(self, s: Engine):
         """List only settled native edges, including their certificate and site."""

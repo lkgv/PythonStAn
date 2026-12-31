@@ -565,3 +565,7 @@ Matched 1,496 publications. Source replay resolved 172 statements on 58 inputs, 
 ## 2026-12-31 · M84 Per-application decorator returns
 
 Five decorator applications filter 20 crossed results. Library P0 and L retain 157 and 161 of 251 observed pairs with joint hits tied at 84. Measured CPU increases and shortcut-only endpoints decline. Additional observed edges are shared compiler gains.
+
+## 2026-12-31 · M85 Which exact pairs depend on the nomination?
+
+Paired 160-program experiments with the verifier directed by the locked decisions and with complete enumeration of the same supported fragment. On the 504-pair graph, L moves from 326 joint hits to 331 directed and 334 enumerated. Replacing the model verification directions by static directions removes the extra proof for MetricSink.flush. The exhaustive static control also proves it. The secondary signature treatment affects ordinary exports and leaves the joint count unchanged. No new provider calls. See [M85](v31/public/FINITE_METHOD_REPORT.md).

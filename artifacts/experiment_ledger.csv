@@ -589,3 +589,8 @@ M84,Furl library,L,production,1,exports,242,artifacts/v31/public/identity_librar
 M84,Furl library,P0 and L separately,production,1,joint hits,84,artifacts/v31/public/identity_library.json,Decorator application identity
 M84,Furl library,P0,production,1,unsupported 5-hop,732,artifacts/v31/public/identity_library.json,Decorator application identity
 M84,Furl library,L,production,1,unsupported 5-hop,457,artifacts/v31/public/identity_library.json,Decorator application identity
+M85,DynMicro-160,Directed P0,programs,160,joint exact hits,330,artifacts/v31/public/body_bounded_graphs.csv,"Finite method, locked decisions, 504 reference pairs"
+M85,DynMicro-160,Directed L,programs,160,joint exact hits,331,artifacts/v31/public/body_bounded_graphs.csv,"Finite method, locked decisions, 504 reference pairs"
+M85,DynMicro-160,Directed -V,programs,160,joint exact hits,330,artifacts/v31/public/body_bounded_graphs.csv,"Finite method, locked decisions, 504 reference pairs"
+M85,DynMicro-160,Enumerated P0,programs,160,joint exact hits,334,artifacts/v31/public/body_scan_graphs.csv,"Finite method, locked decisions, 504 reference pairs"
+M85,DynMicro-160,Enumerated L,programs,160,joint exact hits,334,artifacts/v31/public/body_scan_graphs.csv,"Finite method, locked decisions, 504 reference pairs"
