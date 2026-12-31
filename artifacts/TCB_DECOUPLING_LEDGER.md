@@ -255,3 +255,7 @@ The S9 and PyDySem release gates also referenced the retired source hashes. G02 
 FixpointPlan accepts immutable names and enums. No callback can supply a fact or certificate. The native admission gate derives the bound atom, checks the live open frame, and preserves the unresolved port. Model evidence cannot create a clean result. Versioned storage is lexical. There is no copying of global writes, closure cells, heap stores, or suspension state. The canonical query joins active peers and reports their contribution to dependency tracking. The public type client consults the corresponding result slot before considering merged return summaries. Unsupported frame shapes keep the previous unsplit graph.
 
 The option inventory grows from 34 to 35. A production differential toggles only the provenance split and measures closure of the independent integer result across a relay and a hub. All prior option probes remain in place.
+
+## Milestone 52 · Recover repository symbols outside the menu and respect explicit abstention
+
+The analyzer builds the declaration index from the session's AST and source hashes. It repeats membership and compatibility checks on grouped choices. A caller cannot smuggle in a method by manipulating the ranked order, a tool result, an arbitrary label, or the untrusted index. Accepted receipts follow the existing bound dispatch gate. Lack of a compatible target never authorizes a negative proof.

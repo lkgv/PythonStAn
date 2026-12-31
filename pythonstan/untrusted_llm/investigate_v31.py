@@ -10,7 +10,11 @@ from dataclasses import dataclass
 from hashlib import sha256
 
 from pythonstan.frontend.semantic_index_v31 import Call, Lens, token_id
-from pythonstan.tcb_core.gates.calls_v31 import admit
+from pythonstan.tcb_core.gates.calls_v31 import admit, admit_set
+
+
+def _label(x, cap):
+    return type(x) is str and 0 < len(x) <= cap and x.isprintable()
 
 
 def words(text):
@@ -58,6 +62,7 @@ class Investigator:
             self.known.add((u, v))
             self.topology[v] += 1
         self.tools = {}
+        self._opaque = None
         self.owners = {q: words(fn.owner or fn.module) for q, fn in lens.defs.items()}
 
     def score(self, c, q):
@@ -162,6 +167,43 @@ class Investigator:
         if tool:
             suffix += "\n" + canonical_json({"lookup": self.investigate(ticket)})
         return [dict(role="system", content=SYSTEM), dict(role="user", content=prefix + suffix)]
+
+    def lookup(self, query):
+        """Answer exactly one stateless, finite page request. No filesystem or import API."""
+        if type(query) is not list or len(query) not in {2, 3, 4}:
+            return ()
+        op, first, *rest = query
+        start = rest.pop() if rest and type(rest[-1]) is int else 0
+        if not 0 <= start < 100_000 or len(rest) > 1:
+            return ()
+        if not all(_label(x, 255) for x in (op, first, *rest)):
+            return ()
+        return self._page(op, first, rest, start)
+
+    def _page(self, op, first, rest, start):
+        if op == "find_attr_writers" and not rest:
+            return self.lens.find_attr_writers(first, start=start)
+        if op == "find_subclasses":
+            return self.lens.find_subclasses(first, *rest, start=start)
+        if op == "lookup_mro_prefix" and rest:
+            return self.lens.lookup_mro_prefix(first, rest[0], start=start)
+        return ()
+
+    def choose_set(self, ticket, decision, *, closed=False):
+        """The menu is for ranking. Only repository resolution and gate admission grant eligibility."""
+        if decision == "NO_VALID_TARGET":
+            return (), "active abstention"
+        if type(decision) is not list or not 1 <= len(decision) <= 3:
+            return (), "invalid set"
+        if not all(_label(x, 512) for x in decision):
+            return (), "invalid symbol"
+        if self._opaque is None:
+            self._opaque = {token_id(q): q for q in self.lens.defs}
+            if len(self._opaque) != len(self.lens.defs):
+                raise ValueError("Colliding repository symbol identities")
+        targets = tuple(self._opaque.get(x, x) for x in decision)
+        rows, reason = admit_set(ticket.site, targets, self.lens, closed=closed)
+        return tuple(r.target for r in rows), reason
 
     def choose(self, ticket, answer, tool=True):
         try:

@@ -107,6 +107,11 @@ class Lens:
     """Construct once per masked snapshot. Tested code is parsed, never imported."""
 
     def __init__(self, root: Path, *, non_test=True, legacy_locations=False):
+        self._reset(legacy_locations)
+        self._load(root, non_test)
+        self._index()
+
+    def _reset(self, legacy_locations):
         self.legacy_locations = legacy_locations
         self.defs = {}
         self.classes = {}
@@ -120,8 +125,23 @@ class Lens:
         self.calls = {}
         self.imports = {}
         self.digest = ""
-        self._load(root, non_test)
-        self._index()
+
+    @classmethod
+    def from_trees(cls, trees, hashes):
+        """Build a verifier view from the original parser output in the current session."""
+        obj = cls.__new__(cls)
+        obj._reset(False)
+        digest = sha256()
+        for mod, tree, package in sorted(trees, key=lambda row: row[0]):
+            if mod in obj.modules or mod not in hashes or type(tree) is not ast.Module:
+                raise ValueError("Ambiguous or absent module snapshot")
+            digest.update(mod.encode() + b"\0" + hashes[mod].encode())
+            obj.modules[mod] = tree
+            obj.imports[mod] = cls._imports(mod, tree, package)
+            obj._defs(mod, "", tree.body)
+        obj.digest = digest.hexdigest()
+        obj._index()
+        return obj
 
     def _load(self, root, non_test):
         fp = sha256()
@@ -247,6 +267,34 @@ class Lens:
 
     def find_subclasses_implementing(self, base, method):
         return tuple(self.overrides.get((base, method), ())[:20])
+
+    def find_subclasses(self, base, method="", *, start=0):
+        """A deterministic page of descendant classes or implementations."""
+        if base not in self.classes or base in self.ambiguous or type(start) is not int or start < 0:
+            return ()
+        if method:
+            matches = self.overrides.get((base, method), ())
+        else:
+            matches = [q for q in self.classes if base in self.ancestry(q) and q not in self.ambiguous]
+        return tuple(sorted(set(matches))[start : start + 32])
+
+    def find_attr_writers(self, key, *, start=0):
+        if type(start) is not int or start < 0:
+            return ()
+        return tuple(sorted(set(self.writers.get(key, ())))[start : start + 32])
+
+    def lookup_mro_prefix(self, owner, prefix, *, start=0):
+        """Candidate discovery only. The verifier recomputes effective lookup in native IR."""
+        if owner not in self.classes or owner in self.ambiguous or not prefix:
+            return ()
+        if type(start) is not int or start < 0:
+            return ()
+        owners = self.ancestry(owner) | {owner}
+        names = [
+            q for q, fn in self.defs.items() if fn.owner in owners
+            and fn.short.startswith(prefix) and q not in self.ambiguous and fn.owner not in self.ambiguous
+        ]
+        return tuple(sorted(names)[start : start + 32])
 
     def _call(self, fn, x):
         site = describe(fn, x)

@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 52 · Recover repository symbols outside the menu and respect explicit abstention
+
+A menu is a prompt budget. The selector accepts repository IDs beyond rank 20, supports paged read-only searches for subclasses, writers and MRO prefixes, and can reserve a site for an explicit `NO_VALID_TARGET`. A nonempty group has at most three distinct targets. A group must contain a base declaration that every other selection overrides. The trusted gate reconstructs the declarations, signature, live source site and ownership before any conditional injection.
+
+The off-menu fixture has more than forty concrete overrides. The second results page has fourteen entries and the last out-of-menu choice works by both qualified name and ID. Group sizes 1, 2 and 3 produce exactly that many heuristic edges with an open port. The abstention fixture produces zero even with fallback enabled. These are reproducible mechanism checks in `tests/soundness/test_open_seed_sets.py`.
+
 ## Milestone 51 · Quarantine conditional arguments and returns on the native worklist
 
 Pass `PointerAnalysisOptions(fixpoint=FixpointPlan())` to opt in. The worklist maintains two local frames for eligible functions, joins only active versions for public queries, and reads the caller's own result at a call site. Source-level effects and caller-closure checks remain conservative. A native open-member proposal propagates a bound representative and heuristic arguments. It cannot close a receiver or turn a conditional edge into an exact one.

@@ -449,3 +449,5 @@ M48,Dev-6 full-tree production,model vs inheritance,five-hop supported destinati
 M51,Three-hop caller contamination,joint context,fixtures,1,unrelated_string_returns,1,tests/soundness/test_provenance_contexts.py,"Deliberate ablation, before withdrawal"
 M51,Three-hop caller contamination,one bit,fixtures,1,unrelated_string_returns,0,tests/soundness/test_provenance_contexts.py,Same source and injected conditional target
 M51,Conditional bound-method publication,one bit,sites,1,published_heuristic,1,tests/soundness/test_conditional_methods.py,"Paired with no injection, synthetic library root allowed"
+M52,Open methods,K=3,fixtures,1,heuristic_exports,3,tests/soundness/test_open_seed_sets.py,One base and two overrides with an open receiver
+M52,Reviewed singleton,abstention,fixtures,1,static_replacements,0,tests/soundness/test_open_seed_sets.py,Fallback enabled on uninspected sites

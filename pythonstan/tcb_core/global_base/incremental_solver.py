@@ -3608,6 +3608,22 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             or bool(self._tamper_indexer.get_dyn_attr_write_sites(module))
         )
 
+    def declared_override_family(self, owners: set[AtomId]) -> bool:
+        """Check a common selected declaration before adding heuristic alternatives.
+
+        This is positive compatibility evidence only. No C3 result here closes a port.
+        """
+        if not 2 <= len(owners) <= 3:
+            return False
+        candidates = set(owners)
+        for atom in owners:
+            if self._intern.get_atom(atom).kind is not AtomKind.CLASS:
+                return False
+            bases, _ = self._class_graph(atom)
+            order, _ = compute_c3_mro(atom, bases)
+            candidates.intersection_update(order)
+        return bool(candidates)
+
     def resolve_class_mro(
         self, cls_atom: AtomId, *, guarded_bases: Mapping[AtomId, tuple[AtomId, ...]] | None = None
     ) -> tuple[AtomId, ...]:

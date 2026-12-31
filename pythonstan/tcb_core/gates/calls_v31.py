@@ -135,3 +135,42 @@ def _admit_signature(fn, site, lens, ports):
         "V_H",
         tuple(sorted(set(ports) | {"unresolved dispatch"})),
     )
+
+def override_family(lens: Lens, targets: tuple[str, ...]) -> bool:
+    """Require an actual selected declaration and its overrides, not a common spelling."""
+    if not 2 <= len(targets) <= 3 or len(set(targets)) != len(targets):
+        return False
+    if any(q not in lens.defs or q in lens.ambiguous for q in targets):
+        return False
+    group = [lens.defs[q] for q in targets]
+    if len({fn.short for fn in group}) != 1:
+        return False
+    return _related(lens, group)
+
+
+def _related(lens, group):
+    owners = {fn.owner for fn in group}
+    if len(owners) != len(group) or not owners <= lens.classes.keys():
+        return False
+    if any(owner in lens.ambiguous or owner in lens.ancestry(owner) for owner in owners):
+        return False
+    return any(
+        all(cls == base or base in lens.ancestry(cls) for cls in owners) for base in owners
+    )
+
+
+def admit_set(site: Call, targets: tuple[str, ...], lens: Lens, *, closed=False):
+    """Reject the whole set if any alternative lacks individually admissible evidence."""
+    if type(targets) is not tuple or not 1 <= len(targets) <= 3:
+        return (), "bad cardinality"
+    if any(type(q) is not str for q in targets) or len(set(targets)) != len(targets):
+        return (), "duplicate or malformed symbol"
+    if len(targets) > 1 and (site.kind != "method" or not override_family(lens, targets)):
+        return (), "no override relationship"
+    accepted = []
+    for q in targets:
+        verdict = admit(site, q, lens, closed=closed)
+        if not verdict.accepted:
+            return (), verdict.reason
+        accepted.append(verdict)
+    return tuple(accepted), "compatible only"

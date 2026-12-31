@@ -41,13 +41,12 @@ from pythonstan.tcb_core import (
 from pythonstan.tcb_core.backfill import demand_producer_worklist as worklist, producer_backfill as backfill
 from pythonstan.tcb_core.backfill.closed_entry_overlay import collect_closed_entry_refinements
 from pythonstan.tcb_core.backfill.producer_backfill import CallConsumerPublication
-from pythonstan.tcb_core.gates.bound_v31 import MethodAdmission
+from pythonstan.tcb_core.gates.seed_admission_v31 import apply_proposals
 from pythonstan.tcb_core.local_refine.transfer_stdlib_protocols import make_loop_step_replayer
 from pythonstan.tcb_core.gates.inductive_proof_gate import InductiveProofGate
 from pythonstan.tcb_core.global_base import fast_path as routing, incremental_solver
 from pythonstan.tcb_core.global_base.constraint_builder import ConservativeConstraintBuilder
 from pythonstan.tcb_core.lattice import intern_table as ids, product_lattice as lattice
-from pythonstan.tcb_core.lattice.adaptive_bitset import AdaptiveBitSet
 from pythonstan.tcb_core.local_refine import (
     backward_slicer as slicing,
     interproc_slice_runner,
@@ -414,45 +413,6 @@ def _frontend(
     tm.emit_metric_safe(metrics, "Frontend", "load_and_lower", started, counters)
     return session, bundle, snapshot, residuals
 
-def _valid_seed_atom(
-    session: AnalysisSession, receipt: protocols.VerifiedSeedReceipt, allowed: set[ids.SlotId]
-) -> ids.AtomId | None:
-    atom, intern = receipt.verified_atom, session.intern
-    if not (receipt.accepted and atom is not None and receipt.target_slot in allowed):
-        return None
-    if not 0 <= atom < intern.atom_count():
-        return None
-    if session.sym_index.resolve_qualname(intern.get_atom(atom).qualname) != atom:
-        return None
-    if session.pt_solver.get_slot_val(receipt.target_slot).effective_tag(atom) is not None:
-        return None
-    return atom
-
-def _seed_heuristic_bits(
-    session: AnalysisSession, atom: ids.AtomId, slot: ids.SlotId, scopes: frozenset[ScopeId]
-) -> AdaptiveBitSet:
-    intern = session.intern
-    heuristic = _Val.from_exact_atom(atom).v_exact
-    atom_desc, slot_desc = intern.get_atom(atom), intern.get_slot(slot)
-    if atom_desc.kind is not ids.AtomKind.CLASS or slot_desc.kind not in (
-        ids.SlotKind.VAR,
-        ids.SlotKind.PARAM,
-    ):
-        return heuristic
-    inst_desc = ids.AtomDescriptor(
-        ids.AtomKind.INSTANCE, atom_desc.qualname, StmtId(-1), atom_desc.qualname
-    )
-    inst_atom = intern.intern_atom(inst_desc)
-    session.pt_solver._constructed_instances[inst_atom] = atom
-    owner_id = ScopeId(slot_desc.owner_id)
-    unit = session.sym_index.get_scope_unit(owner_id) if owner_id in scopes else None
-    called = unit is not None and any(
-        isinstance(st, ir.IRCallStmt) and st.func_var == slot_desc.key_label for st in unit.stmts
-    )
-    if not called and not slot_desc.key_label[:1].isupper():
-        return _Val.from_exact_atom(inst_atom).v_exact
-    return heuristic.add(inst_atom)
-
 def _seed(
     session: AnalysisSession, injector: protocols.GatedSeedInjector, metrics: _Telemetry
 ) -> int:
@@ -463,19 +423,7 @@ def _seed(
     allowed = {slot for slot, _, _ in open_slots}
     receipts = tuple(injector.propose_verified_seeds(open_slots, session.sym_index, intern, session.norm))
     _check_compiled_cfgs(session.sym_index, session._compiled_cfgs)
-    scopes = frozenset(session.sym_index.scope_ids_in_project())
-    applied = 0
-    methods = MethodAdmission(session, receipts)
-    for receipt in receipts:
-        if (atom := _valid_seed_atom(session, receipt, allowed)) is None:
-            continue
-        if methods.receiver_required(receipt, atom):
-            applied += methods.install(receipt, atom)
-            continue
-        slot = receipt.target_slot
-        heuristic = _seed_heuristic_bits(session, atom, slot, scopes)
-        applied += int(engine.add_open_proposal(slot, _Val(v_heur=heuristic)))
-    methods.report(metrics)
+    applied = apply_proposals(session, receipts, allowed, metrics)
     tm.emit_metric_safe(
         metrics, "Stage3_LLM", "seed_proposals", start, (("open_seed_accepted", applied),)
     )
