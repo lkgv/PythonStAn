@@ -80,6 +80,8 @@ CHECKS = (
     "sentinel_jobs",
     "replay_sentinel",
     "sentinel_control",
+    "replay_sentinel_model",
+    "repeated_inputs",
 )
 
 

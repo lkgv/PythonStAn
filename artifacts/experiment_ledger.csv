@@ -423,3 +423,8 @@ M40,Dev-6 Production,argument or fixed tuple,refused queries,294,verified condit
 M40,DiskCache,direct return control,refused cells,4,verified conditional alternatives,2,artifacts/v31/public/sentinel_rules.csv,post hoc stronger static control before repairs
 M40,DiskCache,guarded caller,unpacked fields,8,conditional call origins,4,artifacts/v31/public/sentinel_calls.csv,"4 distinct callers, 2 distinct call expressions, 12 support ablations"
 M40,DiskCache,caller probes,unique trials per interpreter,64,normal hits satisfying every premise,4,artifacts/v31/public/sentinel_observations.csv,"4 ordinary misses raise, 56 controls, two Python versions and repeat"
+M41,DiskCache,DeepSeek Flash single repair,locked requests,4,explicit abstentions,4,artifacts/v31/public/sentinel_model.csv,"three distinct input messages, 0 verified vs 2 returned-display static"
+M41,DiskCache,DeepSeek Flash single repair,requests,4,estimated_usd,0.000487536,artifacts/v31/public/api_accounting.csv,no post-hoc retries
+M41,recovered journal,provider inputs,attempts,1500,distinct inputs,1456,artifacts/v31/public/repeated_inputs.csv,"44 later attempts retained, 26 repeated groups, 6 differing replies"
+M41,selection,repeated inference,groups,20,different decoded targets,0,artifacts/v31/public/repeated_inputs_groups.csv,two groups have different raw reply text
+M41,recovered journal,DeepSeek Flash,attempts,1500,estimated_usd,0.199572729,artifacts/v31/public/api_accounting.csv,peak 0.397955418 plus 30 reserve against 50

@@ -2,6 +2,25 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 41 · Check one repair round and audit repeated DeepSeek inputs
+
+**DeepSeek abstained on all four follow-up jobs.** The stronger static rule found two provable alternatives, covering four conditional caller origins. The original first-choice static rule found neither. The checker and search space stayed fixed after the [M40 lock](https://github.com/lkgv/PythonStAn/commit/1b100d0850fdd6c036b8fb25e86781059aff0369).
+
+| Method | First width guess with both flags false | Repair | Static result |
+|---|---|---|---|
+| Cache.get | 1 | Abstain | No disjunction proved |
+| Cache.pop | Abstain | Abstain | No disjunction proved |
+| Cache.pull | 2 | Abstain | Input default or a pair |
+| Cache.peek | 2 | Abstain | Input default or a pair |
+
+The two last methods reduce to identical model inputs. There are three distinct inputs in this round and four in the five-job M39 arity trial. Counting calls as independent examples would overstate the sample.
+
+**Accounting across the recovered journal** compares the actual inference settings and messages after removing local experiment labels. All 1,500 attempts remain in the ledger. There are 1,456 distinct inputs and 26 groups of repeated inputs. Six groups have differing reply text. The 20 repeated selection groups have identical decoded targets, including two where a qualified name and an opaque identifier led to the same target. Four other groups belong to an earlier proof experiment. Three include different completion statuses.
+
+The 44 requests following earlier identical inputs cost an estimated $0.020932212. They include planned comparison conditions. Deduplicating them would change the experiment. The journal totals 1,492 completed and eight truncated calls for an estimated $0.199572729. Keeping the $30 historical reserve and applying peak rates to this journal gives a combined provision of $30.397955418 under the $50 limit.
+
+[Repair decisions](artifacts/v31/public/sentinel_model.csv) · [Repeated inputs](artifacts/v31/public/repeated_inputs.csv) · [Per-group attempt numbers](artifacts/v31/public/repeated_inputs_groups.csv) · [Model costs](artifacts/v31/public/api_accounting.csv)
+
 ## Milestone 40 · Trace four normal returns across two DiskCache modules
 
 **An unknown width can still give a useful conditional proof.** With both metadata flags false, `Cache.peek` and `Cache.pull` either return the supplied default unchanged or build a pair. Four Deque methods pass a pair containing a sentinel and raise if they see that sentinel. When the intended method receives those arguments and the sentinel stays identical, a normal Deque result must come from the second field of the other exit.
