@@ -18,6 +18,8 @@ from typing import TypeAlias, cast
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from scripts.pycg_evidence import IndexedHits, lookup, resolve_hits
+
 from pythonstan.clients_and_eval.call_graph_client import canonical_call_pair
 from pythonstan.clients_and_eval.failure_taxonomy import (
     CallPair,
@@ -145,26 +147,6 @@ def _cohort(manifest: Path, pycg_csv: Path) -> tuple[dict[int, Row], dict[int, R
     return projects, scored
 
 
-def _pycg_hits(path: Path, receipts: dict[int, Row]) -> dict[int, frozenset[CallPair]]:
-    result = {}
-    with tarfile.open(path, mode="r:*") as archive:
-        for pid, row in sorted(receipts.items()):
-            if row["status"] != "OK":
-                continue
-            member = archive.getmember(f"pycg_cohort/project{pid}/matched_observed_pairs.json")
-            if not member.isfile():
-                raise ValueError(f"Missing PyCG data file for project {pid}")
-            data = archive.extractfile(member)
-            if data is None:
-                raise ValueError(f"Unreadable PyCG data for project {pid}")
-            with data:
-                pairs = _pairs(json.load(data))
-            if len(pairs) != _integer(row["observed_matches"]):
-                raise ValueError(f"PyCG observed hit count mismatch for project {pid}")
-            result[pid] = pairs
-    return result
-
-
 def _pythonstan(path: Path, preset: str | None) -> tuple[str, dict[int, Row]]:
     if path.suffix == ".csv":
         name = preset or "Target-Full"
@@ -194,7 +176,13 @@ def _source_locations(record: Row, missed: set[CallPair]) -> list[Row]:
     ]
 
 
-def _project_report(pid: int, pythonstan: Row, pycg: Row, hits: frozenset[CallPair] | None) -> Row:
+def receipt_counts(pycg: dict[int, Row]) -> dict[int, int]:
+    return {i: _integer(r["observed_matches"]) for i, r in pycg.items() if r["status"] == "OK"}
+
+
+def _project_report(
+    pid: int, pythonstan: Row, pycg: Row, hits: frozenset[CallPair] | IndexedHits | None
+) -> Row:
     expected = _integer(pycg["observed_project_local_edges"])
     status = pythonstan.get("status")
     if status is not None and _string(status) not in _STATUS:
@@ -212,12 +200,11 @@ def _project_report(pid: int, pythonstan: Row, pycg: Row, hits: frozenset[CallPa
     if status != "OK" or not {"static_edges", "observed_edges"} <= pythonstan.keys():
         return {**row, "attribution": None, "evidence_status": "missing_edge_detail"}
     observed, static = _pairs(pythonstan["observed_edges"]), _pairs(pythonstan["static_edges"])
-    if len(observed) != expected or (hits is not None and not hits <= observed):
-        raise ValueError(f"Normalized observed evidence disagrees with locked project {pid} truth")
+    resolved = resolve_hits(pid, expected, observed, hits)
     attribution = classify_project_gaps(
         observed,
         static,
-        pycg_observed_hits=hits or (),
+        pycg_observed_hits=resolved,
         edge_evidence=_signals(pythonstan),
         call_sites=_sites(pythonstan),
         residual_callers=map(_string, _array(pythonstan.get("residual_callers", []))),
@@ -378,7 +365,7 @@ def _add_counts(totals: dict[str, list[int]], attribution: Row) -> None:
 def _build(args: argparse.Namespace) -> Row:
     projects, pycg = _cohort(args.cohort_manifest, args.pycg_receipts)
     archive = args.pycg_archive or args.pycg_receipts.with_name("raw_run_receipts.tar.gz")
-    pycg_hits = _pycg_hits(archive, pycg)
+    pycg_hits = lookup(archive, args.pycg_receipts, receipt_counts(pycg), _pairs)
     preset, pythonstan = _pythonstan(args.pythonstan_results, args.preset)
     if pythonstan.keys() - projects.keys():
         raise ValueError("PythonStAn detail includes a project outside the locked cohort")

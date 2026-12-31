@@ -32,3 +32,16 @@ PYTHONHASHSEED=0 python -m scripts.v3.tournament
 ```
 
 For a project, run `python -m scripts.v3.arms PATH --arm H --out runs/graph.json`. The tournament uses isolated workspaces with all ground truth excluded from the solver. Provider caches, private prompts and third-party projects are excluded from this branch.
+
+## Reproducing the diagnostic tests
+
+The packaging repair restores the reviewed Python standard-library stub for
+`secrets` and adds a project-specific index for the 1,881 matched PyCG pairs.
+The diagnostic uses the original archive when installed. A public checkout
+validates the locked cohort and the index and can match supplied edge evidence
+without the raw archive. Summary input alone provides no source locations.
+This change preserves the original experiment tables and analysis policies.
+
+```sh
+python -m pytest -q tests/unit/scripts/test_pycg_index.py tests/unit/global_base/test_stdlib_summaries_and_stubs.py tests/unit/clients_and_eval/test_failure_taxonomy_and_exit_gates.py
+```
