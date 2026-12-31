@@ -535,3 +535,9 @@ M72,WTForms,requested-P0,statements,57,also_exported,57,artifacts/v31/public/cal
 M72,WTForms,exhaustive-P0,statements,58,also_exported,58,artifacts/v31/public/callable_evidence.json,"full input, field sweep"
 M72,WTForms,requested-L,observed production pairs,282,net_hit_change,-3,artifacts/v31/public/CALLABLE_EVIDENCE.md,"two gained, five lost against original L"
 M72,WTForms,requested-L,observed all pairs,1161,net_hit_change,30,artifacts/v31/public/CALLABLE_EVIDENCE.md,"35 gained, five lost against original L"
+M73,Dev-6,P0,observed production pairs,1412,hits,948,artifacts/v31/public/receiver_comparison.json,original full-source matrix
+M73,Dev-6,L,observed production pairs,1412,hits,978,artifacts/v31/public/receiver_comparison.json,original full-source matrix
+M73,Furl+WTForms,L,dual-label lines,4,still_heuristic,4,artifacts/v31/public/receiver_provenance.json,selective removal in original library runs
+M73,Furl+WTForms,P0,production pairs,533,hits,268,artifacts/v31/public/receiver_comparison.json,corrected library inputs
+M73,Furl+WTForms,L,production pairs,533,hits,280,artifacts/v31/public/receiver_comparison.json,corrected library inputs
+M73,Furl+WTForms,L vs P0,production pairs,533,joint_hit_difference,0,artifacts/v31/public/RECEIVER_AUDIT.md,corrected library inputs

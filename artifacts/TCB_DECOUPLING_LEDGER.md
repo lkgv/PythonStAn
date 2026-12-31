@@ -341,3 +341,9 @@ The call-site alignment helper can now use the same semantic lens as the origina
 ## Milestone 72 · Verify callable instances at native call sites and compare exhaustive matching
 
 A use-only write owns a verified transfer at its anchor and carries no base value. The checker requires a real constructor edge, actual operand and target values and a unique ordinary callable binding. Field-call proofs additionally watch the receiver cell and require the matching initializer allocation. A change in the watched values revokes the transfer, including its affected call anchor. The optional control enumerates the same field rule. The experiment is disabled by default and the original coupled snapshot is unchanged. The 66 targeted checks include input mutation and removal for both families.
+
+## Milestone 73 · Require an independent producer before treating a receiver as exact
+
+The protocol bridge used to mint a receiver when a method's first parameter had an open port. Its declaring class and subclasses are insufficient. Remove that branch and the now-unused subclass index. The exact lexical slot, real synthetic entry constraints and exact prefix arguments remain available. A verified straight-line call through the built-in allocator can materialize an instance for a real constructor invocation. This uses its own class, call site and heap context and keeps unresolved alternatives. An unverified binding, shadowed built-in, alternative return or speculative constructor does not qualify.
+
+The historical diagnostic is confined to the evaluation scripts. It selects newly dual-labeled lines by comparing the saved graphs, without consulting execution witnesses. It runs one set of probes on the unchanged historical baseline and a separate targeted ablation. No call names, project identities or outcome data enter the core correction.

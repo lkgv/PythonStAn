@@ -193,11 +193,21 @@ class CustomAlloc:
         return 1
 
 
+class OpaqueAlloc:
+    def __new__(cls):
+        return external(cls)
+
+    def ping(self) -> int:
+        return 2
+
+
 def entry() -> int:
     w = Worker()
     _ = w.label
     c = CustomAlloc()
     c.ping()
+    u = OpaqueAlloc()
+    u.ping()
     return w.run()
 
 
@@ -231,7 +241,16 @@ entry()
                 edge.callee_qualname for edge in edges if edge.caller_scope == "project.entry"
             }
             assert {"project:Worker", "project:Worker.run", "project:Worker.label"} <= callees
-            assert "project:CustomAlloc.ping" not in callees
+            # Only the transparent hook has an authenticated allocation. Require
+            # both the solver and the client to distinguish the two cases.
+            assert "project:CustomAlloc.ping" in callees
+            assert "project:OpaqueAlloc.ping" not in callees
+            raw = {
+                e.callee_qualname for e in output.pt_solver.call_edges()
+                if e.caller_scope == "project.entry" and e.provenance == "Exact"
+            }
+            assert "project.CustomAlloc.ping" in raw
+            assert "project.OpaqueAlloc.ping" not in raw
 
     # Injecting a v_heur seed into the solver re-enables HeuristicSeed export.
     seeded = runner.run_project(str(tmp_path), enable_local_refine=False)
@@ -240,7 +259,7 @@ entry()
         for sid in seeded.sym_index.scope_ids_in_project()
         if (unit := seeded.sym_index.get_scope_unit(sid)).qualname == "project.entry"
     )
-    ping_atom = seeded.sym_index.resolve_qualname("project.CustomAlloc.ping")
+    ping_atom = seeded.sym_index.resolve_qualname("project.OpaqueAlloc.ping")
     assert ping_atom is not None
     seed_slot = seeded.intern.intern_slot(make_var_slot_desc(entry_scope.scope_id, "$heur_probe"))
     heur_bits = ProductLatticeVal.from_exact_atom(ping_atom).v_exact
@@ -248,6 +267,6 @@ entry()
     seeded.pt_solver.solve_to_fixpoint()
     seeded_edges = client.extract_call_graph(seeded)
     assert any(
-        edge.callee_qualname == "project:CustomAlloc.ping" and edge.provenance == "HeuristicSeed"
+        edge.callee_qualname == "project:OpaqueAlloc.ping" and edge.provenance == "HeuristicSeed"
         for edge in seeded_edges
     )

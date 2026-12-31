@@ -32,7 +32,6 @@ from pythonstan.tcb_core.protocols import PointsToGraphView, SymbolIndexView, Ta
 from pythonstan.tcb_core.smt_seal.module_sealer import ModuleSealCertificate, SealStatus
 from pythonstan.utils.immutable_map import ImmutableMap, immutable_map_from_pairs
 _EMPTY_BITS = AdaptiveBitSet()
-_CLS_HOOKS = frozenset(("__new__", "__init_subclass__", "__init_subclass_with_meta__"))
 _IMMUT_BUILTINS = frozenset(("list", "builtins.list", "tuple", "builtins.tuple", "dict", "builtins.dict", "set", "builtins.set", "frozenset", "builtins.frozenset", "str", "builtins.str", "bytes", "builtins.bytes", "bytearray", "builtins.bytearray"))
 _Scope: TypeAlias = ir.IRScopeUnit
 _Val: TypeAlias = ProductLatticeVal
@@ -318,41 +317,6 @@ def mro_super_member_bits(
         if recv is not None and (fn := sym_index.resolve_qualname(f"{intern.get_atom(base).qualname}.{attr}")) is not None:
             return bitset_from_ints((_bind_super_fn(fn, recv, intern),))
     return _EMPTY_BITS
-def _method_header(
-    by_id: Mapping[ScopeId, _Scope], sym_index: SymbolIndexView, scope: _Scope, name: str
-) -> tuple[_Scope, ir.IRFuncDef, AtomId] | None:
-    owner = by_id.get(scope.parent_scope_id) if scope.parent_scope_id is not None else None
-    pos = (*scope.param_sig.posonly_params, *scope.param_sig.pos_or_kw_params) if scope.param_sig else ()
-    if owner is None or owner.kind is not ir.ScopeKind.CLASS or not pos or pos[0] != name:
-        return None
-    fdef = next((s for s in owner.stmts if isinstance(s, ir.IRFuncDef) and s.child_scope_id == scope.scope_id), None)
-    cls_atom = sym_index.resolve_qualname(owner.qualname)
-    return (owner, fdef, cls_atom) if fdef is not None and cls_atom is not None else None
-def _param_is_open(intern: SessionInternTable, pt_view: PointsToGraphView, sid: ScopeId, name: str) -> bool:
-    pslot = intern._slot_map.get(SlotDescriptor(SlotKind.PARAM, sid, name))
-    return pslot is not None and not pt_view.get_slot_val(pslot).omega_open.is_empty()
-def _is_class_hook(owner: _Scope, fdef: ir.IRFuncDef) -> bool:
-    copies = {s.target for s in owner.stmts if isinstance(s, ir.IRCopyVar) and s.source == "classmethod"}
-    return fdef.target_var in _CLS_HOOKS or "classmethod" in fdef.decorator_vars or not copies.isdisjoint(fdef.decorator_vars)
-def method_receiver_bits(
-    by_id: Mapping[ScopeId, _Scope],
-    subclasses: Mapping[AtomId, Sequence[AtomId]],
-    sym_index: SymbolIndexView,
-    intern: SessionInternTable,
-    pt_view: PointsToGraphView,
-    scope: _Scope,
-    name: str,
-) -> AdaptiveBitSet:
-    if not _param_is_open(intern, pt_view, scope.scope_id, name) or (hdr := _method_header(by_id, sym_index, scope, name)) is None:
-        return _EMPTY_BITS
-    owner, fdef, cls_atom = hdr
-    subs = subclasses.get(cls_atom, ())
-    if _is_class_hook(owner, fdef):
-        return bitset_from_ints((cls_atom, *subs) if len(subs) <= 8 else (cls_atom,))
-    if fdef.decorator_vars:
-        return _EMPTY_BITS
-    site, chosen = StmtId(-2 - owner.scope_id), ((cls_atom, *subs) if len(subs) <= 4 else (cls_atom,))
-    return bitset_from_ints(intern.intern_atom(AtomDescriptor(AtomKind.INSTANCE, intern.get_atom(c).qualname, site, intern.get_atom(c).qualname)) for c in chosen)
 def merge_protocol_exact_summary(
     cur: _Val, coarse: _Val, bits: AdaptiveBitSet, strict_closed: bool, summary: SliceRefinementSummary, site: StmtId, intern: SessionInternTable
 ) -> SliceRefinementSummary | None:

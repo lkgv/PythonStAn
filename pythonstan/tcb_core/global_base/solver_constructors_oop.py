@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from pythonstan.graph.cfg_model import EdgeChannel, ScopeId
 from pythonstan.tcb_core.global_base.call_bind_processor import CallBindingError
 from pythonstan.tcb_core.global_base.constraint_builder import InclusionConstraint
+from pythonstan.tcb_core.global_base.constraints_imports import _object_binding_available
 from pythonstan.tcb_core.global_base.context_selector import ContextId
 from pythonstan.tcb_core.global_base.oop_mro_processor import (
     ClassLayout,
@@ -21,6 +22,7 @@ from pythonstan.tcb_core.ir_nodes import (
     IRCallStmt,
     IRClassDef,
     IRFuncDef,
+    IRLoadAttr,
     IRReturnStmt,
     IRScopeUnit,
     IRStmt,
@@ -302,6 +304,43 @@ def _allocate_instance(
     return receiver
 
 
+def _forwards_object_new(self: IncrementalPointsToSolver, target: IRScopeUnit) -> bool:
+    """Authenticate the straight-line class hook returning object.__new__(cls)."""
+    sig = target.param_sig
+    if sig is None or not (args := (*sig.posonly_params, *sig.pos_or_kw_params)):
+        return False
+    match target.stmts:
+        case (
+            IRLoadAttr(target=fn, base_var="object", attr_name="__new__"),
+            IRCallStmt(target=out, func_var=name, pos_args=((actual, False),), kw_args=()),
+            IRReturnStmt(value_var=returned),
+        ) if fn == name and actual == args[0] and out is not None and out == returned:
+            return _authentic_object(self, target)
+    return False
+
+
+def _authentic_object(self: IncrementalPointsToSolver, target: IRScopeUnit) -> bool:
+    mod = self._by_name.get(target.module_qualname)
+    return (
+        mod is not None and "object" in target.global_vars
+        and "object" not in target.local_vars and "object" not in target.free_vars
+        and "object" not in mod.local_vars
+        and not self._mro_module_tampered(mod.qualname)
+        and _object_binding_available(tuple(self._scopes.values()))
+    )
+
+
+def _register_new_layouts(
+    self: IncrementalPointsToSolver, call: _ConstructorCall, value: _Value
+) -> None:
+    for receiver in map(AtomId, value.all_known_atoms()):
+        runtime = self._constructed_instances.get(receiver)
+        if runtime is not None and self._register_constructor_layouts(
+            call.planner, runtime, call.sources
+        ):
+            call.planner.register_receiver(receiver, runtime)
+
+
 def _activate_constructor(
     self: IncrementalPointsToSolver,
     call: _ConstructorCall,
@@ -329,12 +368,11 @@ def _activate_constructor(
     self._record_call(call.item, target.qualname, exact)
     value = transfer.value
     if phase == "__new__":
-        for receiver in map(AtomId, value.all_known_atoms()):
-            runtime = self._constructed_instances.get(receiver)
-            if runtime is not None and self._register_constructor_layouts(
-                call.planner, runtime, call.sources
-            ):
-                call.planner.register_receiver(receiver, runtime)
+        # Keep every unresolved possibility from the ordinary hook transfer.
+        # The allocation belongs to this class call, never a guessed subclass.
+        if exact and not transfer.binding_errors and _forwards_object_new(self, target):
+            value = value.join(_EXACT(_allocate_instance(self, call, owner)), self._norm)
+        _register_new_layouts(self, call, value)
     if self._implicit_return(target):
         value = value.join(_EXACT(NONE_ATOM_ID), self._norm)
     return _call_provenance(value, exact)

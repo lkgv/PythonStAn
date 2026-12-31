@@ -2,6 +2,14 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 73 · Require an independent producer before treating a receiver as exact
+
+[Detailed audit](artifacts/v31/public/RECEIVER_AUDIT.md) · [Pair counts](artifacts/v31/public/receiver_comparison.json) · [Controlled interventions](artifacts/v31/public/receiver_provenance.json)
+
+The original Dev-6 production run with test callers recovers 978 of 1,412 observed pairs in L versus 948 in P0. Exports fall from 2,955 to 2,891. Of two extra exact exports, only one has matching native support. A library-only counterfactual found a declaration-based receiver fallback on four apparent gains. Removing that contribution left all four calls speculative.
+
+The global correction on Furl and WTForms retains a 280 to 268 library hit advantage, with both policies at 142 exact export hits and 103 with matching native lines. These two diagnostic retests use the original policy decisions. The other arms remain separate. The 57-project gate stays closed. Run `python -m scripts.v31.fp_receiver_summary` and `python -m scripts.v31.fp_project_contrasts` to check the numbers.
+
 ## Milestone 72 · Verify callable instances at native call sites and compare exhaustive matching
 
 [Study and losses](artifacts/v31/public/CALLABLE_EVIDENCE.md) · [Plan](artifacts/v31/public/CALLABLE_EXPERIMENT_PLAN.md) · [Statement evidence](artifacts/v31/public/callable_evidence.json)

@@ -7,7 +7,7 @@ from itertools import takewhile
 from pythonstan.graph.cfg_model import ScopeId, StmtId
 from pythonstan.tcb_core import ir_nodes as ir, ir_ops as ops, options
 from pythonstan.tcb_core.backfill.producer_backfill import (
-    lexical_slot_desc as _lex_desc, merge_protocol_exact_summary, method_receiver_bits, module_export_bits, mro_super_member_bits,
+    lexical_slot_desc as _lex_desc, merge_protocol_exact_summary, module_export_bits, mro_super_member_bits,
 )
 from pythonstan.tcb_core.global_base.fast_path import FastPathRouter, QuerySpec, QueryTargetKind
 from pythonstan.tcb_core.lattice.adaptive_bitset import AdaptiveBitSet, bitset_from_ints
@@ -135,7 +135,7 @@ class DeterministicProtocolBridge:
         self.meta_state, self.has_new_tamper = LocalExecState(e, e, e, e, e, e), False
         self.cls_defs: dict[AtomId, tuple[ir.IRScopeUnit, ir.IRClassDef, ir.IRScopeUnit]] = {}
         self.materialized, self.meta_classes, self.mutated_dicts = set[AtomId](), set[AtomId](), set[AtomId]()
-        self.subclasses, self.dict_cache = dict[AtomId, list[AtomId]](), dict[AtomId, tuple[DictMapVal, bool] | None]()
+        self.dict_cache = dict[AtomId, tuple[DictMapVal, bool] | None]()
         self.prefix_args = dict[tuple[ScopeId, int], list[tuple[ScopeId, str]]]()
         for unit in scope_seq:
             self._index_scope(unit, pt_view)
@@ -146,19 +146,16 @@ class DeterministicProtocolBridge:
         msid, looped = self.mod_sid.get(unit.module_qualname, unit.scope_id), any(b.is_loop_header for b in self.sym_index.get_cfg(unit.scope_id).blocks)
         for st in unit.stmts:
             if isinstance(st, ir.IRClassDef) and (child := self.by_id.get(st.child_scope_id)) is not None:
-                self._reg_cls(unit, msid, st, child, pt_view)
+                self._reg_cls(unit, st, child)
             elif isinstance(st, ir.IRCallStmt):
                 self._reg_prefix(unit, st, pt_view)
             else:
                 self._reg_mut(unit, msid, looped, st, pt_view)
-    def _reg_cls(self, unit: ir.IRScopeUnit, msid: ScopeId, st: ir.IRClassDef, child: ir.IRScopeUnit, pt_view: PointsToGraphView) -> None:
+    def _reg_cls(self, unit: ir.IRScopeUnit, st: ir.IRClassDef, child: ir.IRScopeUnit) -> None:
         atom = self.intern.intern_atom(AtomDescriptor(AtomKind.CLASS, child.qualname))
         self.cls_defs[atom] = (unit, st, child)
         if st.metaclass_var is not None:
             self.meta_classes.add(atom)
-        for bvar in st.base_vars:
-            for ba in self._exact(_lex_desc(unit, msid, bvar), pt_view):
-                self.subclasses.setdefault(AtomId(ba), []).append(atom)
     def _reg_mut(self, unit: ir.IRScopeUnit, msid: ScopeId, looped: bool, st: ir.IRStmt, pt_view: PointsToGraphView) -> None:
         if isinstance(st, ir.IRStoreAttr) and st.attr_name == "__new__":
             self.has_new_tamper = True
@@ -239,7 +236,11 @@ class DeterministicProtocolBridge:
             return lval.v_exact
         if scope.kind is ir.ScopeKind.CLASS and (name not in scope.local_vars or name in scope.global_vars):
             bits = bits.union(self._exact(make_var_slot_desc(msid, name), pt_view))
-        bits = bits.union(method_receiver_bits(self.by_id, self.subclasses, self.sym_index, self.intern, pt_view, scope, name)).union(self._prefix_bits(scope, name, pt_view, depth))
+        # A receiver needs a real producer, including a checked synthetic entry.
+        # An open first parameter alone provides no evidence for its owner or
+        # the owner's subclasses. The lexical lookup above already includes
+        # approved entry atoms. Keep independent exact argument flows.
+        bits = bits.union(self._prefix_bits(scope, name, pt_view, depth))
         for st in scope.stmts:
             if name in ir.stmt_write_vars(st):
                 bits = bits.union(self.derive_stmt_exact(sid, st, pt_view, depth - 1)[0])

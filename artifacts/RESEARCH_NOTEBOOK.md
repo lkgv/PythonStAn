@@ -515,3 +515,9 @@ Rebuilt the expression coordinates using a current production lens and the signe
 ## 2026-12-31 · M72 Verify callable instances at native call sites and compare exhaustive matching
 
 The original and requested P0 and L pairs and the exhaustive P0 control visited 200 local queries each. No additional inference was used. In the requested L arm, the WTForms line 405 call is certified at native statement 6618 and survives export. Requested P0 reaches the same client result without a raw edge. Exhaustive P0 obtains the same raw proof. Count the eventual all-files gains separately from the 57 nonproduction uses and from the five production losses in L. These five solves form a capability test. Retain every baseline and keep the broader ablations separate.
+
+## 2026-12-31 · M73 Require an independent producer before treating a receiver as exact
+
+Forty graph readings distinguish current client support, same-line native support, and coexisting heuristic and exact tags. Full-source production gained 36 observed pairs and lost six. The gain of two exact exports carried only one same-line native gain. In library mode, Furl accounted for three and WTForms for one of the four dual-label gains. Replaying the M72 solver with only the owner fallback disabled at those functions preserves all four speculative calls. The general correction on both libraries costs L three observed calls and P0 five. The project sensitivity calculation enumerates all 46,656 ordered draws and 64 within-pair swaps.
+
+The first candidate suite passed 5,014 tests with two skips and one outdated expectation. The call-graph test used a transparent allocator for its negative probe. Retain that example, require joint native and exported exact support, and add an opaque allocator for the negative and separate speculative injection checks. Both allocation cases and the original inherited-method backfill case pass. No golden test was changed.
