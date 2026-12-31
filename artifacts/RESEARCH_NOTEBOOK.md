@@ -553,3 +553,7 @@ The two lowerings now share a compiler-private name per stage. Of 172 trees, col
 ## 2026-12-31 · M81 Preserve speculative provenance for rebound global functions
 
 A function under an identity decorator was admitted as a module placeholder. The opt-in correction changes the atom under the same decision. Five protected runs record the additional call as heuristic. Two collapsed controls lose the provenance distinction. No confirmed marginal exact lift.
+
+## 2026-12-31 · M82 Native external callers in separate library analyses
+
+Compared 30 independent library solves across four sources, with nine arms on one and two arms on each of the other three. P0 gained 16 witnessed pairs and L gained 19. Exact hits stayed at 343 and joint hits at 300 for both. No additional model calls.

@@ -73,6 +73,7 @@ class OpenPortKind(Enum):
 
     EXT_OPEN_TOP = "ExtOpenTop"
     UNRESOLVED_PARAM = "UnresolvedParam"
+    EXTERNAL_CALLER = "ExternalCaller"
     UNRESOLVED_CONFIG = "UnresolvedConfig"
     EXTERNAL_MUT = "ExternalMut"
     DYNAMIC_EVAL = "DynamicEval"

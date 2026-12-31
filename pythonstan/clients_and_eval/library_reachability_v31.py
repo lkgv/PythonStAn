@@ -20,8 +20,8 @@ from pythonstan.clients_and_eval.three_valued_reachability_client import (
     classify_three_valued_reachability,
     discover_unified_entry_roots,
 )
-from pythonstan.graph.cfg_model import ScopeId
 from pythonstan.tcb_core import ir_nodes as ir
+from pythonstan.tcb_core.global_base.library_boundary import exposure
 from pythonstan.tcb_core.orchestrator import SessionOutput
 from pythonstan.tcb_core.protocols import SymbolIndexView
 
@@ -29,23 +29,6 @@ from pythonstan.tcb_core.protocols import SymbolIndexView
 def visible(name: str) -> bool:
     """Public convention for the narrower comparison. Leading underscores are not access control."""
     return not name.startswith("_") or (name.startswith("__") and name.endswith("__"))
-
-
-def exposure(units: Mapping[ScopeId, ir.IRScopeUnit], scope: ir.IRScopeUnit) -> tuple[str, ...]:
-    """Reject nested function-local definitions and uncertain lexical chains."""
-    chain = [scope.qualname.rsplit(".", 1)[-1]]
-    parent = scope.parent_scope_id
-    seen = set()
-    while parent is not None and parent in units and parent not in seen:
-        seen.add(parent)
-        owner = units[parent]
-        if owner.kind is ir.ScopeKind.MODULE:
-            return tuple(reversed(chain)) if all(n.isidentifier() for n in chain) else ()
-        if owner.kind is not ir.ScopeKind.CLASS:
-            break
-        chain.append(owner.qualname.rsplit(".", 1)[-1])
-        parent = owner.parent_scope_id
-    return ()
 
 
 def callable_surfaces(symbols: SymbolIndexView) -> tuple[frozenset[str], frozenset[str]]:

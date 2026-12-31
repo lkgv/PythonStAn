@@ -4,7 +4,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from enum import Enum; from pathlib import PurePosixPath; from typing import Final
 from pythonstan.clients_and_eval import call_graph_client as cgc, call_reachability_proj as crp
-from pythonstan.clients_and_eval.withdraw_v31 import uncertain_targets
+from pythonstan.clients_and_eval.withdraw_v31 import external_callers, uncertain_targets
 from pythonstan.clients_and_eval.call_graph_client import NormalizedCallEdge, canonical_call_pair
 from pythonstan.frontend import entry_discovery as ed, pytest_protocol_discovery as ppd, symbol_index as sym_idx
 from pythonstan.tcb_core import ir_nodes as ir, ir_ops as ops; from pythonstan.tcb_core.options import EntryPointDiscoveryMode
@@ -256,6 +256,15 @@ def _compute_verdicts(universe: frozenset[str], reached: frozenset[str], epairs:
         for fn in cand_set:
             if fn not in may and _fn_in_open_step(fn, st, frozenset(may), facts): may.add(fn); may.update(facts.cls_companions.get(fn, ())); changed = True
     return {fn: _verdict_of(fn, reached, may) for fn in sorted(universe)}
+def _withhold_library(output, negatives, reached, epairs, facts, reasons):
+    # Run the may analysis again. Its enlarged positive set is not a proved root set.
+    if not negatives or not (additional := external_callers(output) - reached):
+        return
+    possible = compute_transitive_reachable(reached | additional, epairs, facts.cls_companions, facts.structural_edges)
+    wider = _compute_verdicts(negatives, possible, epairs, facts)
+    for fn in sorted(negatives):
+        if wider[fn] is not ReachabilityVerdict.CERTIFIED_UNREACHABLE:
+            reasons.setdefault(fn, "external library caller" if fn in additional else "possible library consequence")
 def classify_three_valued_reachability(output: SessionOutput, edges: Iterable[NormalizedCallEdge], entry_roots: frozenset[str], executed_funcs: frozenset[str], *, eval_universe: frozenset[str] | None = None, tool_label: str = "PythonStAn-3Val", verify_negatives: bool = True, withdrawn: dict[str, str] | None = None) -> tuple[ReachabilityEvalReport, Mapping[str, ReachabilityVerdict]]:
     """Classify every target function into REACHABLE, CERTIFIED_UNREACHABLE, or OPEN_GUARDED_UNKNOWN."""
     facts, epairs = _extract_project_facts(output, eval_only_lib=(eval_universe is None)), [canonical_call_pair(e.caller_scope, e.callee_qualname) for e in edges]
@@ -265,6 +274,7 @@ def classify_three_valued_reachability(output: SessionOutput, edges: Iterable[No
     if verify_negatives:
         negatives = frozenset(k for k,v in verdicts.items() if v is ReachabilityVerdict.CERTIFIED_UNREACHABLE)
         reasons = uncertain_targets(output,facts,epairs,negatives)
+        _withhold_library(output, negatives, reached, epairs, facts, reasons)
         if withdrawn is not None: withdrawn.update(reasons)
         for fn in reasons: verdicts[fn] = ReachabilityVerdict.OPEN_GUARDED_UNKNOWN
     return _summarize_verdicts(tool_label, universe, executed_funcs & universe, verdicts), verdicts

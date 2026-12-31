@@ -39,6 +39,21 @@ def inventory(s):
     )
 
 
+def _single_layer_entries(frames):
+    """Keep possible external executions, projected onto the only surviving layer."""
+    external = frames.external
+    if not external:
+        return
+    previous = frames.reset
+    frames.external = frozenset()
+
+    def reset():
+        previous()
+        frames.clean.update(external)
+
+    frames.reset = reset
+
+
 def collapse(s, accepted):
     """Project base assumptions and every subsequent join, then rebuild the worklist."""
     original = s._join_into
@@ -53,6 +68,7 @@ def collapse(s, accepted):
     for slot, hint in accepted:
         if (hint, None) not in s._base_facts.get(slot, ()):
             s.add_base_fact(slot, hint)
+    _single_layer_entries(s._frames)
     s._join_into = one_layer
     s._context_selector.provenance = lambda *unused: 0
     s._open = lambda *unused, **ignored: Value.bottom()

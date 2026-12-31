@@ -577,3 +577,7 @@ M81,DynMicro,all,paired_receipts,1496,changed_receipts,7,artifacts/v31/public/de
 M81,DynMicro,P0,reference_pairs,504,observed_pairs,473,artifacts/v31/public/body_rebound_graphs.csv,decorated global function proposal
 M81,DynMicro,L,reference_pairs,504,observed_pairs,472,artifacts/v31/public/body_rebound_graphs.csv,decorated global function proposal
 M81,DynMicro,L_decoder,reference_pairs,504,observed_pairs,478,artifacts/v31/public/body_rebound_graphs.csv,decorated global function proposal
+M82,Four libraries,P0,production,4,hits,519,artifacts/v31/public/external_preflight.csv,Matched external callers
+M82,Four libraries,L,production,4,hits,543,artifacts/v31/public/external_preflight.csv,Matched external callers
+M82,Four libraries,P0 and L separately,production,4,closed coordinates,439,artifacts/v31/public/external_preflight.csv,Matched external callers
+M82,Four libraries,P0 and L separately,production,4,retained negatives,0,artifacts/v31/public/external_preflight.csv,Matched external callers

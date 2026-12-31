@@ -110,6 +110,7 @@ CHECKS = (
     "fp_lowering_tables",
     "fp_rebound_tables",
     "fp_rebound_evidence",
+    "fp_exposure_tables",
 )
 
 

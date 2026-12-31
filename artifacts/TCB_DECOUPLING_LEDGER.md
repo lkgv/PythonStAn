@@ -379,3 +379,7 @@ The shared lowering only reconciles the pre-application identity. The applicatio
 ## Milestone 81 · Preserve speculative provenance for rebound global functions
 
 Only the existing signed selection can request the underlying stage function. The source must be an actual matching function under a single ordinary decorator with an unchanged first-parameter return. Keep the arity, source binding and open-anchor checks. Never route the proposed target into exact storage in the protected solver. The focused checks passed 42 tests.
+
+## Milestone 82 · Native external callers in separate library analyses
+
+An external caller contributes only a port. The library switch marks nameable callers escaped, isolates the speculative frame and rechecks negative reachability. It never grants positive reachability, a target or a type. Preserve open values through rederivation. The collapsed control drops its external marker after taking its pre-collapse receipt.

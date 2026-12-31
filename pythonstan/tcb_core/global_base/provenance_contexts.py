@@ -64,6 +64,7 @@ class ProvenanceFrames:
     def __init__(self) -> None:
         self.scopes: set[ScopeId] = set()
         self.active: set[ScopeId] = set()
+        self.external: frozenset[ScopeId] = frozenset()
         self.clean: set[ScopeId] = set()
         self.supported: set[ScopeId] = set()
         self.mapping: dict[SlotId, SlotId] = {}
@@ -183,6 +184,7 @@ class ProvenanceFrames:
 
     def reset(self) -> None:
         self.active.clear()
+        self.active.update(self.external)
         self.clean.clear()
         self.supported.clear()
         self.shortcuts.clear()

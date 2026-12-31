@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict, deque
 
+from pythonstan.clients_and_eval.call_graph_client import canonical_call_pair
 from pythonstan.tcb_core import ir_nodes as ir
 
 # Python can enter these through a protocol even when the IR has no call with that spelling.
@@ -65,6 +66,13 @@ def withdraw(universe, hazards, epairs, structural, companions):
                 why[dst] = "possible predecessor " + src
                 todo.append(dst)
     return {q: why[q] for q in sorted(universe) if q in why}
+
+
+def external_callers(output) -> frozenset[str]:
+    """No synthetic entry is published for a possibly callable library member."""
+    scopes = getattr(getattr(output, "pt_solver", None), "open_library_scopes", ())
+    return frozenset(canonical_call_pair("", output.sym_index.get_scope_unit(uid).qualname)[1]
+                     for uid in scopes)
 
 
 def uncertain_targets(output, facts, epairs, negative):

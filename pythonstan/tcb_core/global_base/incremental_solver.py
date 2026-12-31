@@ -144,6 +144,7 @@ from pythonstan.tcb_core.lattice.intern_table import (
     make_anchor_slot_desc,
     make_call_target_slot_desc,
 )
+from pythonstan.tcb_core.global_base import library_boundary
 from pythonstan.tcb_core.options import (
     ContextPolicyKind,
     MRODescriptorMode,
@@ -486,6 +487,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
             stmt.stmt_id: scope.scope_id for scope in self._scopes.values() for stmt in scope.stmts
         }
         self._suspending = _suspending_definitions(self._scopes)
+        self.open_library_scopes = library_boundary.addressable(self._scopes, self._options.external_library_callers)
         self._explicit_calls, self._async_iteration_sites = self._index_protocol_calls()
         self._initialize_object_inventory()
 
@@ -713,6 +715,7 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
                 self._install_dynamic_constraint(item)
         self._index_declared_calls()
         self._frames.install(self)
+        library_boundary.supply(self)
 
     def _index_declared_calls(self) -> None:
         if self._source_class_calls and self._entry_calls_by_callee:
@@ -3319,6 +3322,8 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         self._external_roots.clear()
         self._unresolved_entry_dispatch = False
         for scope in self._deferred_generator_expressions:
+            self._caller_closure.mark_scope_escaped_or_open_callee(scope)
+        for scope in self.open_library_scopes:
             self._caller_closure.mark_scope_escaped_or_open_callee(scope)
         for item in self._dynamic:
             if item.kind is ConstraintKind.CALL and item.scope_id not in dormant:

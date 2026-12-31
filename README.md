@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 82 · Native external callers in separate library analyses
+
+The [paired library preflight](artifacts/v31/public/NATIVE_LIBRARY_REPORT.md) removes eight false negatives and four closed-type violations per policy on the first four projects. Both keep 439 observed coordinates closed. Zero retained negatives leaves negative coverage unproven.
+
 ## Milestone 81 · Preserve speculative provenance for rebound global functions
 
 [M81 admission comparison](artifacts/v31/public/DECORATED_SEED_REPORT.md) examines all 1,496 paired receipts. Seven variants of one program change their admitted atom. The original static arm recovers one observed speculative call. The original model selection is unchanged.

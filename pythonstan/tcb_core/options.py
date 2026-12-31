@@ -252,6 +252,7 @@ class PointerAnalysisOptions:
     fixpoint: FixpointPlan | None = None
     expand_starred_generators: bool = False
     literal_methodcaller: bool = False
+    external_library_callers: bool = False
 
     def __post_init__(self) -> None:
         validate_pointer_options(self)
@@ -311,6 +312,7 @@ def validate_pointer_options(opts: PointerAnalysisOptions) -> None:
     _validate_method_rules(opts.method_context_rules)
     _require_type("expand_starred_generators", opts.expand_starred_generators, bool)
     _require_type("literal_methodcaller", opts.literal_methodcaller, bool)
+    _require_type("external_library_callers", opts.external_library_callers, bool)
     if opts.fixpoint is not None and type(opts.fixpoint) is not FixpointPlan:
         raise ValueError("Invalid fixpoint plan")
     _require_type("container_sensitivity", opts.container_sensitivity, ContainerSensitivityMode)
