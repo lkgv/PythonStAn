@@ -379,3 +379,8 @@ deadline,DiskCache,H A S2 O2 AO2,paired_arms,5,production_hit_changes_300_to_360
 single_query,Arrow,AO2_swap,scheduled,200,new_production_hits,2,artifacts/v31/public/arrow_swap_effects.csv,post_hoc
 single_query,Arrow,AO2_swap,scheduled,200,new_all_hits,29,artifacts/v31/public/arrow_swap_effects.csv,post_hoc
 single_query,Arrow,AO2_drop,scheduled,199,new_all_hits,0,artifacts/v31/public/arrow_swap_effects.csv,omission_control
+test_constructor,Furl,O2,forwarded_conditions,4,production_hit_effect_new,4,artifacts/v31/public/entry_contrast_changes.csv,global_call_guard
+test_constructor,Furl,O2,forwarded_conditions,4,production_hit_effect_old,0,artifacts/v31/public/entry_contrast_changes.csv,global_call_guard
+test_constructor,Furl,O2,exported_call_records,14,raw_production_pairs,0,artifacts/v31/public/entry_contrast_calls.csv,four_challenged_pairs
+furl_dispatch,Furl,S2 O2 AS2 AO2,reversals,4,direct_hits_per_model_choice,1,artifacts/v31/public/furl_local.json,local_coarse
+furl_dispatch,Furl,S2 O2,backgrounds,2,marginal_destination_difference,-1,artifacts/v31/public/furl_local.csv,receiver_on_minus_off

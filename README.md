@@ -2,6 +2,23 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 32 · Trace Furl’s apparent production gains to a test constructor and a redundant route
+
+**A test input accounts for four production hits.** Milestone 26 replaced a constructor in `test_unicode` with one in `test_username_and_password` at masked line 942. We now isolate the added call from the removed one. Every control charged the original 200 verified proposals. Empty slots stayed empty. Five new global solves and two prior controls agree.
+
+| Constructor forwarded in the two reserved slots | Forwarded | Production hits / exports | All-file hits / exports | New raw calls to `furl.remove` | New exact production hits |
+|---|---:|---:|---:|---:|---:|
+| Neither | 198 | 162 / 252 | 312 / 529 | 0 | 0 |
+| Old only | 199 | 162 / 252 | 312 / 529 | 0 | 0 |
+| New only | 199 | 166 / 256 | 322 / 540 | 3 | 0 |
+| Both | 200 | 166 / 256 | 322 / 540 | 3 | 0 |
+
+The new constructor accounts for all four observed production pairs on both backgrounds. Fourteen exported call records describe these pairs, all heuristic. None of the four pairs appears in the raw graph. These witnesses support the final caller–callee pairs, while leaving the inferred call sites unproven. Filtering endpoints to production code still lets a change in a test affect the score.
+
+**One right answer can have zero downstream gain.** In a separate local experiment, choosing DeepSeek's `Fragment.remove` at masked line 1402 adds one direct production hit on each of four fixed backgrounds. Under static choices elsewhere, production hits rise from 145 to 146. Under model choices elsewhere, they rise from 148 to 149. Switching the role policy leaves both differences unchanged. Every run completes its 200 local visits. The alternative route via `Fragment.load` at 997 already reaches the same destination. Suppressing that receiver request makes the choice worth one additional five-hop destination from `furl.remove` on each of the two static-role backgrounds. Restoring the request brings the marginal five-hop gain back to zero. Exact hits and closed-type counts stay fixed within each contrast.
+
+These are selected development cases. [Constructor design](artifacts/v31/public/entry_contrast.md) · [Call evidence](artifacts/v31/public/entry_contrast_calls.csv) · [Graph changes](artifacts/v31/public/entry_contrast_changes.csv) · [Local interaction](artifacts/v31/public/furl_local.csv) · [All four reversals](artifacts/v31/public/furl_local.json)
+
 ## Milestone 31 · Separate the CPU deadline from the choice of 200 local queries
 
 **Longer queues help both selectors.** We held each arm's proposals fixed and increased the local CPU allowance from 60 to 300 seconds per project. Counts below are production caller–callee pairs over six projects. Hits are trace witnesses. A proposal can pass native admission and still fail to appear in the exported graph. Source counts exclude fallback hints. Each row has 1,200 scheduled queries over six projects.

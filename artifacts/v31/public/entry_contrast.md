@@ -1,0 +1,9 @@
+# Does the arriving constructor account for the four production pairs?
+
+In M26 the fourth Furl substitution under the model selector recovered four production pairs. It changed both a removed and an added test candidate. New raw edges from the receiving test to remove coincided with these recoveries. These are retrospective controls restricted to this solver, this test tree and this choice of proposals.
+
+Reuse the full 200 control (old constructor) and isolated replacement (new constructor). As a first additional condition, omit admission number 197 after verification without filling it. Starting at this common set of 199, measure the effect of adding each constructor separately. This comparison does not include the joint effect.
+
+Then reserve two positions, the original position and number 192, the first outgoing test call in the M26 plan. In the remaining 198 keep the exact order of all other verified proposals. Test all four combinations of including the old constructor at 197 and the new one at 192. When the new one is used, exchange that exact route from the existing candidate window before admission. Omit unwanted items only after successful verification. Empty positions stay charged. Preserving the original application order leaves four conditions with 198 to 200 forwarded proposals. Check the complete list against the earlier admissions, with no additional queries and no hint derived from observations.
+
+Measure raw calls by statement to the production remove method, direct and five-hop effects, exact support and normal guard checks. Recompute the overlap with the four M26 production pairs and whether any are also present in raw form. The prediction is that including the new constructor recovers all four pairs on each background and the old constructor has zero marginal effect on those pairs. This prediction does not cover all files. There is no claim that an unobserved call is infeasible.

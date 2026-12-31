@@ -165,3 +165,7 @@ No change to solver rules or the frozen files. The stdlib loader recovered one o
 ## Milestone 31 · Separate the CPU deadline from the choice of 200 local queries
 
 The first experiment reads earlier results from before the type publication guard. Its witnesses are diagnostic and do not certify safe publication. The second controls the membership of one Arrow refinement queue and preserves the target arm's own statements, proofs, revision and proposal receipts. Both follow-up analyses run after publication. No solver implementation or acceptance boundary changes.
+
+## Milestone 32 · Trace Furl’s apparent production gains to a test constructor and a redundant route
+
+The two-slot intervention omits already verified admissions, preserves budget charges and leaves the semantic gates intact. Changes to test entry and to a shared receiver request are experimental controls. Evidence in the final heuristic projection cannot certify a raw solver edge, exact dispatch or independence from test files. No new authority is assigned to any model output.

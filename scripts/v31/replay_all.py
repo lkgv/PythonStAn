@@ -66,6 +66,8 @@ CHECKS = (
     "replay_pycg_index",
     "replay_budget",
     "replay_swap",
+    "replay_entry_contrast",
+    "replay_furl local",
 )
 
 

@@ -1,0 +1,9 @@
+project,arm,old_accepted,old_applied,old_source,old_fallback,old_scheduled,old_visited,old_deferred,old_elapsed_s,old_checked,old_negatives,old_false_silences,old_exit_checked,old_exit_flags,old_closed_sites,old_closed_errors,accepted,applied,source,fallback,scheduled,visited,deferred,elapsed_s,checked,negatives,false_silences,exit_checked,exit_flags,closed_sites,closed_errors,kept_fallback,kept_source,prod_closed_lost,prod_closed_gained,prod_exact_rows_lost,prod_exact_rows_gained,all_closed_lost,all_closed_gained,all_exact_rows_lost,all_exact_rows_gained
+Furl,omit.prior,200,199,42,158,0,0,0,255.083143,108,0,0,0,0,0,0,200,200,42,158,0,0,0,355.411266,108,0,0,0,0,0,0,158,42,0,0,0,0,0,0,0,0
+Furl,omit.changed,200,199,42,158,0,0,0,255.083143,108,0,0,0,0,0,0,200,200,42,158,0,0,0,335.10931,108,0,0,0,0,0,0,157,42,0,0,0,0,0,0,0,0
+Furl,prior.changed,200,200,42,158,0,0,0,355.411266,108,0,0,0,0,0,0,200,200,42,158,0,0,0,335.10931,108,0,0,0,0,0,0,157,42,0,0,0,0,0,0,0,0
+Furl,00.10,200,198,42,158,0,0,0,295.726298,108,0,0,0,0,0,0,200,199,42,158,0,0,0,302.696219,108,0,0,0,0,0,0,158,42,0,0,0,0,0,0,0,0
+Furl,00.01,200,198,42,158,0,0,0,295.726298,108,0,0,0,0,0,0,200,199,42,158,0,0,0,246.203157,108,0,0,0,0,0,0,157,42,0,0,0,0,0,0,0,0
+Furl,10.11,200,199,42,158,0,0,0,302.696219,108,0,0,0,0,0,0,200,200,42,158,0,0,0,248.256825,108,0,0,0,0,0,0,157,42,0,0,0,0,0,0,0,0
+Furl,01.11,200,199,42,158,0,0,0,246.203157,108,0,0,0,0,0,0,200,200,42,158,0,0,0,248.256825,108,0,0,0,0,0,0,158,42,0,0,0,0,0,0,0,0
+Furl,00.11,200,198,42,158,0,0,0,295.726298,108,0,0,0,0,0,0,200,200,42,158,0,0,0,248.256825,108,0,0,0,0,0,0,157,42,0,0,0,0,0,0,0,0
