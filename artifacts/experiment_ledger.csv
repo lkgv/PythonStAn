@@ -359,3 +359,7 @@ stripped_inputs,Dev-6,S2,prod_pairs,1412,observed,662,artifacts/v31/public/isola
 stripped_inputs,Dev-6,O2,prod_pairs,1412,observed,693,artifacts/v31/public/isolated_tree.csv,restricted_298
 stripped_inputs,Dev-6,full,prod_pairs,1412,observed,703,artifacts/v31/public/isolated_tree.csv,complete_static_363
 stripped_inputs,Dev-6,all_six,negatives_per_condition,8,challenged,7,artifacts/v31/public/isolated_tree_challenges.csv,full_tree_observations
+library_entry,Dev-6,closed,negative_verdicts_per_arm,8,challenged,7,artifacts/v31/public/library_entry.csv,stripped_inputs
+library_entry,Dev-6,convention,negative_verdicts_per_arm,8,retained,0,artifacts/v31/public/library_entry.csv,stripped_inputs
+library_entry,Dev-6,inclusive,negative_verdicts_per_arm,8,retained,0,artifacts/v31/public/library_entry.csv,stripped_inputs
+library_entry,Affected projects,typed_client_H,projects,3,repeated,3,artifacts/v31/public/library_client_repeats.json,all_affected

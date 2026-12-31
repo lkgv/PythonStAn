@@ -149,3 +149,7 @@ Reordering uses only earlier caller and menu information. It cannot change the n
 ## Milestone 27 · Seven library methods lose their only observed callers when tests are removed
 
 Only masked source is available at decision time. Fresh and fixed offers are separate controls. Changed request identities cannot claim an earlier reply. Primary scoring rechecks all six file inventories, unscored seals, native outputs, reused solve identities and every pair of compared endpoints. Only the phase after sealing can inspect execution. All seven challenged negatives are retained. The distinct outside-caller sensitivity analysis can withdraw an unsupported negative but is excluded from this study. No production classifier, trusted file or certified status is changed by this comparison.
+
+## Milestone 28 · What a library can still say about unreachable methods
+
+Added an opt-in library reachability client and no change to any of the 23 frozen files. A single settled output supplies the original graph, lexical callables and roots. Hypothetical callers are inputs to separate reachability checks only. The output can discharge a negative to unknown, never issue a new negative or promote any verdict to positive. The broadest policy retains earlier withdrawals even if a larger root set changes the provider result. The surface omits local functions and unrecognized owners. Neither it nor a lack of trace evidence certifies completeness.

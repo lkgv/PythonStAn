@@ -2,6 +2,22 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 28 · What a library can still say about unreachable methods
+
+**The library client withdrew all eight negative verdicts per condition.** Seven conflicted with actual calls from the removed test drivers and one, `diskcache.djangocache.DjangoCache.has_key`, lacked a witness. Neither library policy kept a negative verdict. There is no remaining negative coverage to validate on this sample.
+
+The closed-program analysis on the stripped trees has 270 original roots. Allowing hypothetical calls to public methods and module functions adds 1,203 possible entries. Including names beginning with a single underscore adds 120 more. Both expansions had the same effect on the eight disputed verdicts. No hypothetical call creates a positive, a raw edge, a type fact or a solver entry. The explicit client changes a negative to unknown only when a broader caller model removes its justification.
+
+| Fallback control, six projects | Positive | Unknown | Negative | Conflicts with full-tree observations |
+|---|---:|---:|---:|---:|
+| Closed program | 283 | 1,098 | 8 | 7 |
+| Public names and protocols | 283 | 1,106 | 0 | 0 |
+| All named module functions and methods | 283 | 1,106 | 0 | 0 |
+
+Across all six treatments, 33 distinct reruns reproduced the corresponding M27 publications. The typed client repeated the full results on the three affected projects under H. Use `assess_library(output)` on a settled session when callers may live outside the project. It records the first reason for each withdrawal. Escaped local functions, dynamic names and arbitrary reflection remain outside this model.
+
+[Client](pythonstan/clients_and_eval/library_reachability_v31.py) · [Design](artifacts/v31/public/library_plan.md) · [All arms](artifacts/v31/public/library_entry.csv) · [Independent client checks](artifacts/v31/public/library_client_repeats.json)
+
 ## Milestone 27 · Seven library methods lose their only observed callers when tests are removed
 
 **Removing test files cost 93 exact-supported production hits under both selectors.** The original full-tree analysis found 628. With the original source offers held fixed, the stripped trees yielded 535. The 93 losses were in DiskCache (58), Furl (27), WTForms (6) and Arrow (2), with zero offsetting gains. All six stripped configurations still had 2,923 closed production type records. Counting closed type records alone would have missed the call-graph change.

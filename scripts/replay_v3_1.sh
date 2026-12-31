@@ -49,3 +49,6 @@ python -m scripts.v31.replay_registry_model
 python -m scripts.v31.replay_breadth
 python -m scripts.v31.replay_exchanges
 python -m scripts.v31.replay_isolate
+python -m scripts.v31.replay_library
+python -m scripts.v31.library_replication
+python -m scripts.v31.replay_exposure
