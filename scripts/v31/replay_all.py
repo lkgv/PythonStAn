@@ -91,6 +91,7 @@ CHECKS = (
     "fp_micro_tables",
     "fp_paired_intervals",
     "fp_micro_report",
+    "fp_dev_menu",
 )
 
 

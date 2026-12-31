@@ -521,3 +521,12 @@ M70,DynMicro-160,CL,type_sites,791,violations,3,artifacts/v31/public/coupled_mic
 M70,DynMicro-160,L,cases,160,profiler_f1_pct,98.50449,artifacts/v31/public/coupled_micro_views.csv,entry plus async ancestor
 M70,DynMicro-160,signature,cases,160,profiler_f1_pct,99.00794,artifacts/v31/public/coupled_micro_views.csv,offline exploratory decoder sensitivity only
 M70,DynMicro-160,P0 vs L,programs,160,native_delta_f1_pp,0.476173,artifacts/v31/public/coupled_micro_paired.json,paired bootstrap endpoints -0.328348 and +1.395766
+M71,Dev-6,P0,active_sites,337,matched_sites,229,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions
+M71,Dev-6,L,active_sites,337,matched_sites,288,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions
+M71,Dev-6,L1,active_sites,337,matched_sites,282,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions
+M71,Dev-6,menu,active_sites,337,matched_sites,317,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions
+M71,Dev-6,L,first_misses_with_menu_hit,96,recovered_sites,76,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions
+M71,Dev-6,L,static_misses_with_menu_hit,88,recovered_sites,68,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions
+M71,Dev-6,L,active_site_targets,419,matched_site_targets,300,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions
+M71,Dev-6,L,nonempty_multichoice,214,agrees_with_display,53,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions
+M71,Dev-6,L,nonempty_multichoice,214,agrees_with_P0,118,artifacts/v31/public/coupled_choices.csv,pre-admission expression-level decisions

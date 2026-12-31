@@ -507,3 +507,7 @@ Of 74 micro questions, 49 came from the ordinary directory and 25 from the refle
 P0 versus L has native TP/FP/FN 470/22/34 versus 470/17/34. The 160 programs group 504 reference pairs and 182 target pairs. Four have fewer total errors under L and three more. U and both protected policies with their ablations give no observed residual after withdrawal. The collapsed controls have three closed misses and no dead exit each. Measured negative safety depends on the withdrawal rule. Retained inactive decoys are 63/166 P0 and 64/166 L.
 
 The seven strict-policy variants and two controls all settle. One module excluded by the default scope prompted nine blind repeats with enlarged scope. They preserved all recorded predictions. Signature equality adds eight admissions and five hits at no further charge in a separate comparison. No new live requests. The open promotion gates remain binding.
+
+## 2026-12-31 · M71 Measure DeepSeek selection at 630 original expression spans
+
+Rebuilt the expression coordinates using a current production lens and the signed, extended site IDs. All 630 map under stripped-tree structural equality. The two observers give identical sets. The first displayed candidate differs from P0 on 222 sites, and the model chooses it first in 30 of the 167 nonempty replies on that slice. Three off-menu choices have direct support. Full matched cross-check of every digest and every normalized answer and five tests passed. Frozen full-tree and library matrix trials continue on their original independent snapshots.

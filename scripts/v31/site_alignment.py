@@ -28,9 +28,10 @@ def span_map(uid):
     return resolve_spans(base, ROOT / f"runs/v31/masked/{uid}")
 
 
-def resolve_spans(base, masked_tree):
+def resolve_spans(base, masked_tree, *, lens=None):
     """Map verified source and masked copies without modifying an existing checkout."""
-    lens = Lens(masked_tree, legacy_locations=True)
+    if lens is None:
+        lens = Lens(masked_tree, legacy_locations=True)
     coordinates = {}
     problems = []
     starts = Counter()

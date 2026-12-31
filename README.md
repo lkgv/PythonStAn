@@ -2,6 +2,14 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 71 · Measure DeepSeek selection at 630 original expression spans
+
+[Selector report](artifacts/v31/public/COUPLED_SELECTOR_REPORT.md) · [Expression records](artifacts/v31/public/coupled_choices.json) · [Counts](artifacts/v31/public/coupled_choices.csv)
+
+The two observers agree on 419 site–target pairs at 337 expressions. At least one target appears in the original menu at 317. P0 selects a match at 229, compared with 282 for the model’s first answer and 288 for its whole set. The 70 gains and 11 losses include two off-menu Furl recoveries. DiskCache and Furl account for 53 of the 59 net gains. These are input-policy results. The separate coupled matrix tests which choices produce published edges and independent exact support.
+
+The clean M70 publication passed 4,964 tests with two external-fixture skips. Run `python -m scripts.v31.fp_dev_menu` for the offline choice replay.
+
 ## Milestone 70 · Complete the 1,440 paired micro sessions
 
 [Full report](artifacts/v31/public/COUPLED_MICRO_REPORT.md) · [Native through event views](artifacts/v31/public/coupled_micro_views.csv) · [Safety](artifacts/v31/public/coupled_micro_safety.csv) · [Pair changes](artifacts/v31/public/coupled_micro_changes.csv)
