@@ -2,6 +2,14 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 65 · Carry certified receiver facts through native dispatch to the client
+
+[Certificate-to-edge evidence](artifacts/v31/public/certified_dispatch.json) · [Reproduction](scripts/v31/fp_dispatch_audit.py) · [Integration tests](tests/soundness/test_verified_dispatch.py).
+
+All 14 M57 receiver proofs already had exact incoming support at 27 distinct call coordinates in both native and exported storage. None of the 44 retained structural hypotheses led to a new stored contract write. The 759 plateau cannot be resolved by relabeling these facts.
+
+A separate gap involved calling a verified object directly. The client could infer `__call__` while the native graph omitted it and lost the return flow. The verifier now links the actual consumer to its certificate. With local refinement on and off, the 15 small programs produced a total of 20 distinct certificate-linked calls, 13 newly exact native edges and four newly exact client edges per setting. Three native and six client alternatives were removed per setting. All newly added native support retracted. These are targeted controls. The coupled benchmark claim remains untested.
+
 ## Milestone 64 · Retain class-body bindings and propagate conditional protocol receivers
 
 [Furl replay and scope evidence](artifacts/v31/public/wrapper_replay.json) · [Regression tests](tests/soundness/test_descriptor_aliases.py).

@@ -5,7 +5,7 @@ import ast
 from collections.abc import Mapping
 
 from pythonstan.graph.cfg_model import ScopeId
-from pythonstan.tcb_core.gates import prefix_dispatch_v31
+from pythonstan.tcb_core.gates import dispatch_use_v31, prefix_dispatch_v31
 from pythonstan.tcb_core.gates import intermethod_v31
 from pythonstan.tcb_core.gates import class_sets_v31
 from pythonstan.tcb_core.gates import normal_return_v31
@@ -49,7 +49,10 @@ class AdmittedContracts:
         s = self.ctx.s
         count = 0
         while s.settled_publication() is not None:
-            writes = tuple(w for w in self._writes() if w.slot not in self.tried)
+            writes = tuple(
+                dispatch_use_v31.link(self.ctx, w)
+                for w in self._writes() if w.slot not in self.tried
+            )
             if not writes:
                 break
             self.tried.update(w.slot for w in writes)

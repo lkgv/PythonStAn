@@ -3225,6 +3225,8 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
                 self._record_call_evidence(item, CallSiteEvidence(False, True), False)
             return
         values = self._slot(item.src_slot)
+        if item.src_slot in self.contracts.by_call and not self._frames.conditional(item):
+            values = self.contracts.dispatch(self, item.src_slot, values)
         pos = tuple(slot for slot, _ in item.pos_arg_slots)
         args = pos + tuple(slot for _, slot in item.kw_arg_slots)
         closed = bool(values.v_exact) and values.is_closed_exact()

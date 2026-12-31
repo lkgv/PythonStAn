@@ -8,14 +8,26 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from pythonstan.graph.cfg_model import StmtId
 from pythonstan.tcb_core.global_base.solver_invalidation import (
     ActiveAnchorRedirect, DependencyFingerprint, _Certificate, suspend_coarse_producers_batch,
 )
-from pythonstan.tcb_core.lattice.intern_table import CertId, PortId, SlotId, SlotKind
+from pythonstan.tcb_core.lattice.intern_table import AtomId, CertId, PortId, SlotId, SlotKind
 from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
 
 if TYPE_CHECKING:
     from pythonstan.tcb_core.global_base.incremental_solver import IncrementalPointsToSolver as Engine
+
+
+@dataclass(frozen=True, slots=True)
+class Dispatch:
+    """A verified use of a producer in one specific native call frame."""
+    site: StmtId
+    anchor: SlotId
+    operand: SlotId
+    source: AtomId
+    target: AtomId
+    implicit: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,6 +37,7 @@ class Write:
     exact: Value
     inputs: tuple[tuple[SlotId, Value], ...]
     narrow: bool = False
+    uses: tuple[Dispatch, ...] = ()
 
     def inputs_current(self, s: Engine) -> bool:
         return all(s.get_slot_val(slot) == val for slot, val in self.inputs)
@@ -43,6 +56,7 @@ class ContractStore:
     def __init__(self) -> None:
         self.owned: dict[CertId, OwnedWrite] = {}
         self.by_slot: dict[SlotId, CertId] = {}
+        self.by_call: dict[SlotId, set[tuple[CertId, Dispatch]]] = {}
         self.counters: dict[str, int] = {}
 
     def count(self, key: str, n: int = 1) -> None:
@@ -50,8 +64,53 @@ class ContractStore:
 
     def release(self, cert: CertId) -> None:
         if owner := self.owned.pop(cert, None):
+            for use in owner.write.uses:
+                links = self.by_call[use.anchor]
+                links.discard((cert, use))
+                if not links:
+                    del self.by_call[use.anchor]
             self.by_slot.pop(owner.write.slot, None)
             self.count("revoked")
+
+    def _live(self, s: Engine, cert: CertId, use: Dispatch) -> bool:
+        w = self.owned[cert].write
+        return (
+            s._slot(w.slot).v_exact.contains(use.source)
+            and s._slot(use.operand).v_exact.contains(use.source)
+        )
+
+    def dispatch(self, s: Engine, anchor: SlotId, values: Value) -> Value:
+        """Interpret a callable instance through its verified special method at this use.
+
+        Keep the original storage and every unrelated hypothesis or open port.
+        Other member receipts add positive facts only. A speculative entry cannot
+        use this transfer. The ordinary binder still checks each actual call.
+        """
+        targets = values.v_exact
+        for cert, use in self.by_call[anchor]:
+            if not self._live(s, cert, use):
+                continue
+            if use.implicit:
+                if not values.v_exact.contains(use.source):
+                    continue
+                targets = targets.difference(Value.from_exact_atom(use.source).v_exact)
+            targets = targets.union(Value.from_exact_atom(use.target).v_exact)
+        return Value(targets, values.v_heur, values.omega_open)
+
+    def supported_edges(self, s: Engine):
+        """List only settled native edges, including their certificate and site."""
+        if s.settled_publication() is None or s._budget_exhausted:
+            return
+        for cert, owner in self.owned.items():
+            for use in owner.write.uses:
+                if not self._live(s, cert, use):
+                    continue
+                if use.implicit and not s._slot(use.anchor).v_exact.contains(use.source):
+                    continue
+                target = s._intern.get_atom(use.target).qualname
+                for edge in s._calls_by_stmt.get(use.site, ()):
+                    if edge.callee_qualname == target and edge.provenance == "Exact":
+                        yield cert, use.site, edge
 
     def expired(self, s: Engine) -> tuple[CertId, ...]:
         if not self.owned:
@@ -70,9 +129,13 @@ class ContractStore:
             return False
         if not any(v.v_exact for _, v in w.inputs) or not w.inputs_current(s):
             return False
-        if not w.narrow:
-            return w.exact.join(s._slot(w.slot), s._norm) != s._slot(w.slot)
-        return self._can_replace(s, w)
+        return self._can_replace(s, w) if w.narrow else self._adds_support(s, w)
+
+    @staticmethod
+    def _adds_support(s: Engine, w: Write) -> bool:
+        if w.exact == s._slot(w.slot) and any(link.implicit for link in w.uses):
+            return True
+        return w.exact.join(s._slot(w.slot), s._norm) != s._slot(w.slot)
 
     @staticmethod
     def _can_replace(s: Engine, w: Write) -> bool:
@@ -112,8 +175,10 @@ class ContractStore:
         suspend_coarse_producers_batch(s, batch)
         for w in writes:
             self._add(s, w, fp)
-        if batch:
-            s._rederive(tuple(sorted(batch)))
+        # A new use can alter dispatch even when the producer already had this type.
+        affected = batch | {u.anchor for w in writes for u in w.uses}
+        if affected:
+            s._rederive(tuple(sorted(affected)))
         self.count("batches")
         steps = s.solve_to_fixpoint()
         self.count("propagated_steps", steps)
@@ -129,5 +194,11 @@ class ContractStore:
             removed = tuple(map(PortId, s._slot(w.slot).omega_open))
         self.owned[cert] = OwnedWrite(cert, w, fp, removed)
         self.by_slot[w.slot] = cert
+        for use in w.uses:
+            self.by_call.setdefault(use.anchor, set()).add((cert, use))
+            s._add_dependency(w.slot, use.anchor)
+            if use.operand != use.anchor:
+                s._add_dependency(use.operand, use.anchor)
+            self.count("dispatch_" + w.family)
         self.count("admitted_" + w.family)
         s.add_base_fact(w.slot, w.exact, cert)

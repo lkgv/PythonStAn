@@ -475,3 +475,7 @@ The 13 Furl controls show the causal chain. The historical capped menus differ a
 ## 2026-12-31 · M64 Retain class-body bindings and propagate conditional protocol receivers
 
 The two M64 runs preserve their own M63 proposal hashes. With historical allocation, production hits increased from 159 to 167. With the new allocation they increased from 183 to 186. None was lost. The increments overlap, so their sum is not the combined gain. The new allocation adds six witnessed and one unwitnessed all-file pair versus M63. Both replays report zero residual violations and dead exits in both views. Use `python -m scripts.v31.fp_wrapper_replay` for the compact audit.
+
+## 2026-12-31 · M65 Carry certified receiver facts through native dispatch to the client
+
+Run `python -m scripts.v31.fp_dispatch_audit --replay` with the analysis dependencies. The 30 paired comparisons cover guarded returns, exact finite class envelopes, common inherited dispatch, fresh object and map lookup, tuple and mapping results, bounded prefixes and downstream calls. Each verifies the native statement index and the current client. The masked M57 evidence is factored out for offline replay. The consumer test proves a new downstream method and return value after the certified callable instance binds. The original client already inferred several direct calls, so the native and client gains must be distinguished.

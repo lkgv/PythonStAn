@@ -485,3 +485,6 @@ M63,Dev-6,admission-aware fallback,all exports,7019,hits,2999,artifacts/v31/publ
 M64,Furl,original allocation,production exports,249,witnessed,167,artifacts/v31/public/wrapper_replay.json,"146 exact, unchanged input suggestions"
 M64,Furl,admission-aware allocation,production exports,268,witnessed,186,artifacts/v31/public/wrapper_replay.json,"146 exact, 65 closed, no verified residuals"
 M64,Furl,admission-aware allocation,all exports,679,witnessed,432,artifacts/v31/public/wrapper_replay.json,"277 exact, 231 closed, no verified residuals"
+M65,M57 Dev-6,receiver proofs,proofs,14,existing exact calls,27,artifacts/v31/public/certified_dispatch.json,Duplicate support at the same coordinates gives no additional hits
+M65,controls,with local,programs,15,new native exact,13,artifacts/v31/public/certified_dispatch.json,Four new client edges and six removed alternatives
+M65,controls,global,programs,15,new native exact,13,artifacts/v31/public/certified_dispatch.json,Same program panel as the local treatment
