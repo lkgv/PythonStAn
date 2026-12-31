@@ -77,6 +77,9 @@ CHECKS = (
     "tuple_inventory",
     "replay_tuple",
     "replay_tuple_model",
+    "sentinel_jobs",
+    "replay_sentinel",
+    "sentinel_control",
 )
 
 

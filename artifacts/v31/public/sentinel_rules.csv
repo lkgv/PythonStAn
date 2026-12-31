@@ -1,0 +1,5 @@
+body,request,first_formal,all_width,cheap,direct_width,direct,exhaustive
+Cache.peek,1eca323ee7796085e0e1088a9bc390f72bc0392fb730635eb4a8a6826254d689,default,1,0,2,1,1
+Cache.pull,9e32fa48e25805029f9e83e1b08190e6efb629c4e827a442f1e5f6cae111d001,default,1,0,2,1,1
+Cache.get,9f67bc03542986d5d603bdc256afbc0d18c065d19253dcbd2052d041b6a705fb,default,1,0,2,0,0
+Cache.pop,f4921dcb7a300e1a203894ddb862a8dc33cf87eecb32593bd99fb227b7653a08,default,1,0,2,0,0

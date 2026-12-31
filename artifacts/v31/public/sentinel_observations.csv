@@ -1,0 +1,129 @@
+version,method,producer,call,hit,expire_time,tag,changed_sentinel,premises,width,normal,outcome,fetch
+3.12.14,peek,peek,379,0,0,0,0,1,2,0,guard raised,
+3.12.14,peek,peek,379,0,0,0,1,0,2,1,prior sentinel,
+3.12.14,peek,peek,379,0,0,1,0,0,2,1,metadata,
+3.12.14,peek,peek,379,0,0,1,1,0,2,1,metadata,
+3.12.14,peek,peek,379,0,1,0,0,0,2,1,metadata,
+3.12.14,peek,peek,379,0,1,0,1,0,2,1,metadata,
+3.12.14,peek,peek,379,0,1,1,0,0,3,0,unpack error,
+3.12.14,peek,peek,379,0,1,1,1,0,3,0,unpack error,
+3.12.14,peek,peek,379,1,0,0,0,1,2,1,fetch,1201
+3.12.14,peek,peek,379,1,0,0,1,0,2,1,fetch,1201
+3.12.14,peek,peek,379,1,0,1,0,0,2,1,metadata,1201
+3.12.14,peek,peek,379,1,0,1,1,0,2,1,metadata,1201
+3.12.14,peek,peek,379,1,1,0,0,0,2,1,metadata,1201
+3.12.14,peek,peek,379,1,1,0,1,0,2,1,metadata,1201
+3.12.14,peek,peek,379,1,1,1,0,0,3,0,unpack error,1201
+3.12.14,peek,peek,379,1,1,1,1,0,3,0,unpack error,1201
+3.12.14,peekleft,peek,405,0,0,0,0,1,2,0,guard raised,
+3.12.14,peekleft,peek,405,0,0,0,1,0,2,1,prior sentinel,
+3.12.14,peekleft,peek,405,0,0,1,0,0,2,1,metadata,
+3.12.14,peekleft,peek,405,0,0,1,1,0,2,1,metadata,
+3.12.14,peekleft,peek,405,0,1,0,0,0,2,1,metadata,
+3.12.14,peekleft,peek,405,0,1,0,1,0,2,1,metadata,
+3.12.14,peekleft,peek,405,0,1,1,0,0,3,0,unpack error,
+3.12.14,peekleft,peek,405,0,1,1,1,0,3,0,unpack error,
+3.12.14,peekleft,peek,405,1,0,0,0,1,2,1,fetch,1201
+3.12.14,peekleft,peek,405,1,0,0,1,0,2,1,fetch,1201
+3.12.14,peekleft,peek,405,1,0,1,0,0,2,1,metadata,1201
+3.12.14,peekleft,peek,405,1,0,1,1,0,2,1,metadata,1201
+3.12.14,peekleft,peek,405,1,1,0,0,0,2,1,metadata,1201
+3.12.14,peekleft,peek,405,1,1,0,1,0,2,1,metadata,1201
+3.12.14,peekleft,peek,405,1,1,1,0,0,3,0,unpack error,1201
+3.12.14,peekleft,peek,405,1,1,1,1,0,3,0,unpack error,1201
+3.12.14,pop,pull,431,0,0,0,0,1,2,0,guard raised,
+3.12.14,pop,pull,431,0,0,0,1,0,2,1,prior sentinel,
+3.12.14,pop,pull,431,0,0,1,0,0,2,1,metadata,
+3.12.14,pop,pull,431,0,0,1,1,0,2,1,metadata,
+3.12.14,pop,pull,431,0,1,0,0,0,2,1,metadata,
+3.12.14,pop,pull,431,0,1,0,1,0,2,1,metadata,
+3.12.14,pop,pull,431,0,1,1,0,0,3,0,unpack error,
+3.12.14,pop,pull,431,0,1,1,1,0,3,0,unpack error,
+3.12.14,pop,pull,431,1,0,0,0,1,2,1,fetch,1111
+3.12.14,pop,pull,431,1,0,0,1,0,2,1,fetch,1111
+3.12.14,pop,pull,431,1,0,1,0,0,2,1,metadata,1111
+3.12.14,pop,pull,431,1,0,1,1,0,2,1,metadata,1111
+3.12.14,pop,pull,431,1,1,0,0,0,2,1,metadata,1111
+3.12.14,pop,pull,431,1,1,0,1,0,2,1,metadata,1111
+3.12.14,pop,pull,431,1,1,1,0,0,3,0,unpack error,1111
+3.12.14,pop,pull,431,1,1,1,1,0,3,0,unpack error,1111
+3.12.14,popleft,pull,455,0,0,0,0,1,2,0,guard raised,
+3.12.14,popleft,pull,455,0,0,0,1,0,2,1,prior sentinel,
+3.12.14,popleft,pull,455,0,0,1,0,0,2,1,metadata,
+3.12.14,popleft,pull,455,0,0,1,1,0,2,1,metadata,
+3.12.14,popleft,pull,455,0,1,0,0,0,2,1,metadata,
+3.12.14,popleft,pull,455,0,1,0,1,0,2,1,metadata,
+3.12.14,popleft,pull,455,0,1,1,0,0,3,0,unpack error,
+3.12.14,popleft,pull,455,0,1,1,1,0,3,0,unpack error,
+3.12.14,popleft,pull,455,1,0,0,0,1,2,1,fetch,1111
+3.12.14,popleft,pull,455,1,0,0,1,0,2,1,fetch,1111
+3.12.14,popleft,pull,455,1,0,1,0,0,2,1,metadata,1111
+3.12.14,popleft,pull,455,1,0,1,1,0,2,1,metadata,1111
+3.12.14,popleft,pull,455,1,1,0,0,0,2,1,metadata,1111
+3.12.14,popleft,pull,455,1,1,0,1,0,2,1,metadata,1111
+3.12.14,popleft,pull,455,1,1,1,0,0,3,0,unpack error,1111
+3.12.14,popleft,pull,455,1,1,1,1,0,3,0,unpack error,1111
+3.13.5,peek,peek,379,0,0,0,0,1,2,0,guard raised,
+3.13.5,peek,peek,379,0,0,0,1,0,2,1,prior sentinel,
+3.13.5,peek,peek,379,0,0,1,0,0,2,1,metadata,
+3.13.5,peek,peek,379,0,0,1,1,0,2,1,metadata,
+3.13.5,peek,peek,379,0,1,0,0,0,2,1,metadata,
+3.13.5,peek,peek,379,0,1,0,1,0,2,1,metadata,
+3.13.5,peek,peek,379,0,1,1,0,0,3,0,unpack error,
+3.13.5,peek,peek,379,0,1,1,1,0,3,0,unpack error,
+3.13.5,peek,peek,379,1,0,0,0,1,2,1,fetch,1201
+3.13.5,peek,peek,379,1,0,0,1,0,2,1,fetch,1201
+3.13.5,peek,peek,379,1,0,1,0,0,2,1,metadata,1201
+3.13.5,peek,peek,379,1,0,1,1,0,2,1,metadata,1201
+3.13.5,peek,peek,379,1,1,0,0,0,2,1,metadata,1201
+3.13.5,peek,peek,379,1,1,0,1,0,2,1,metadata,1201
+3.13.5,peek,peek,379,1,1,1,0,0,3,0,unpack error,1201
+3.13.5,peek,peek,379,1,1,1,1,0,3,0,unpack error,1201
+3.13.5,peekleft,peek,405,0,0,0,0,1,2,0,guard raised,
+3.13.5,peekleft,peek,405,0,0,0,1,0,2,1,prior sentinel,
+3.13.5,peekleft,peek,405,0,0,1,0,0,2,1,metadata,
+3.13.5,peekleft,peek,405,0,0,1,1,0,2,1,metadata,
+3.13.5,peekleft,peek,405,0,1,0,0,0,2,1,metadata,
+3.13.5,peekleft,peek,405,0,1,0,1,0,2,1,metadata,
+3.13.5,peekleft,peek,405,0,1,1,0,0,3,0,unpack error,
+3.13.5,peekleft,peek,405,0,1,1,1,0,3,0,unpack error,
+3.13.5,peekleft,peek,405,1,0,0,0,1,2,1,fetch,1201
+3.13.5,peekleft,peek,405,1,0,0,1,0,2,1,fetch,1201
+3.13.5,peekleft,peek,405,1,0,1,0,0,2,1,metadata,1201
+3.13.5,peekleft,peek,405,1,0,1,1,0,2,1,metadata,1201
+3.13.5,peekleft,peek,405,1,1,0,0,0,2,1,metadata,1201
+3.13.5,peekleft,peek,405,1,1,0,1,0,2,1,metadata,1201
+3.13.5,peekleft,peek,405,1,1,1,0,0,3,0,unpack error,1201
+3.13.5,peekleft,peek,405,1,1,1,1,0,3,0,unpack error,1201
+3.13.5,pop,pull,431,0,0,0,0,1,2,0,guard raised,
+3.13.5,pop,pull,431,0,0,0,1,0,2,1,prior sentinel,
+3.13.5,pop,pull,431,0,0,1,0,0,2,1,metadata,
+3.13.5,pop,pull,431,0,0,1,1,0,2,1,metadata,
+3.13.5,pop,pull,431,0,1,0,0,0,2,1,metadata,
+3.13.5,pop,pull,431,0,1,0,1,0,2,1,metadata,
+3.13.5,pop,pull,431,0,1,1,0,0,3,0,unpack error,
+3.13.5,pop,pull,431,0,1,1,1,0,3,0,unpack error,
+3.13.5,pop,pull,431,1,0,0,0,1,2,1,fetch,1111
+3.13.5,pop,pull,431,1,0,0,1,0,2,1,fetch,1111
+3.13.5,pop,pull,431,1,0,1,0,0,2,1,metadata,1111
+3.13.5,pop,pull,431,1,0,1,1,0,2,1,metadata,1111
+3.13.5,pop,pull,431,1,1,0,0,0,2,1,metadata,1111
+3.13.5,pop,pull,431,1,1,0,1,0,2,1,metadata,1111
+3.13.5,pop,pull,431,1,1,1,0,0,3,0,unpack error,1111
+3.13.5,pop,pull,431,1,1,1,1,0,3,0,unpack error,1111
+3.13.5,popleft,pull,455,0,0,0,0,1,2,0,guard raised,
+3.13.5,popleft,pull,455,0,0,0,1,0,2,1,prior sentinel,
+3.13.5,popleft,pull,455,0,0,1,0,0,2,1,metadata,
+3.13.5,popleft,pull,455,0,0,1,1,0,2,1,metadata,
+3.13.5,popleft,pull,455,0,1,0,0,0,2,1,metadata,
+3.13.5,popleft,pull,455,0,1,0,1,0,2,1,metadata,
+3.13.5,popleft,pull,455,0,1,1,0,0,3,0,unpack error,
+3.13.5,popleft,pull,455,0,1,1,1,0,3,0,unpack error,
+3.13.5,popleft,pull,455,1,0,0,0,1,2,1,fetch,1111
+3.13.5,popleft,pull,455,1,0,0,1,0,2,1,fetch,1111
+3.13.5,popleft,pull,455,1,0,1,0,0,2,1,metadata,1111
+3.13.5,popleft,pull,455,1,0,1,1,0,2,1,metadata,1111
+3.13.5,popleft,pull,455,1,1,0,0,0,2,1,metadata,1111
+3.13.5,popleft,pull,455,1,1,0,1,0,2,1,metadata,1111
+3.13.5,popleft,pull,455,1,1,1,0,0,3,0,unpack error,1111
+3.13.5,popleft,pull,455,1,1,1,1,0,3,0,unpack error,1111

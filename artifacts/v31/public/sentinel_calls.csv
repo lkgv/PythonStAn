@@ -1,0 +1,9 @@
+project,producer,label,flags,depth,formal,width,cheap,scheduled,consumer,path,line,column,production,position,unpack,excluded,origin,value,sentinel,calls,omitted,ablations
+DiskCache,Cache.pull,arity.17.5672de2dc715e611,expire_time=False tag=False,2,default,2,0,1,Deque.pop,diskcache/persistent.py,431,19,1,0,1,0,0,,,,,0
+DiskCache,Cache.pull,arity.17.5672de2dc715e611,expire_time=False tag=False,2,default,2,0,1,Deque.pop,diskcache/persistent.py,431,19,1,1,1,1,1,value,ENOVAL,1111,expire_time tag,3
+DiskCache,Cache.pull,arity.17.5672de2dc715e611,expire_time=False tag=False,2,default,2,0,1,Deque.popleft,diskcache/persistent.py,455,19,1,0,1,0,0,,,,,0
+DiskCache,Cache.pull,arity.17.5672de2dc715e611,expire_time=False tag=False,2,default,2,0,1,Deque.popleft,diskcache/persistent.py,455,19,1,1,1,1,1,value,ENOVAL,1111,expire_time tag,3
+DiskCache,Cache.peek,arity.17.919eb6971fd837da,expire_time=False tag=False,2,default,2,0,1,Deque.peek,diskcache/persistent.py,379,19,1,0,1,0,0,,,,,0
+DiskCache,Cache.peek,arity.17.919eb6971fd837da,expire_time=False tag=False,2,default,2,0,1,Deque.peek,diskcache/persistent.py,379,19,1,1,1,1,1,value,ENOVAL,1201,expire_time tag,3
+DiskCache,Cache.peek,arity.17.919eb6971fd837da,expire_time=False tag=False,2,default,2,0,1,Deque.peekleft,diskcache/persistent.py,405,19,1,0,1,0,0,,,,,0
+DiskCache,Cache.peek,arity.17.919eb6971fd837da,expire_time=False tag=False,2,default,2,0,1,Deque.peekleft,diskcache/persistent.py,405,19,1,1,1,1,1,value,ENOVAL,1201,expire_time tag,3

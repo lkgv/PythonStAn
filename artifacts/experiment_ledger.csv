@@ -419,3 +419,7 @@ M39,DiskCache,DeepSeek Flash,concrete widths,19,admitted,16,artifacts/v31/public
 M39,DiskCache,verified widths,unique explicit-default invocations,80,verified normal returns,60,artifacts/v31/public/tuple_stress.csv,"post hoc, both CPython versions agree, zero verified contradictions"
 M39,DiskCache,unverified widths,testable unverified explicit-default guesses,15,counterexamples,12,artifacts/v31/public/tuple_stress.csv,"post hoc, refutes three out of three rejected claims"
 M39,arity,DeepSeek Flash,requests,5,estimated_usd,0.000702504,artifacts/v31/public/api_accounting.csv,1496 cumulative attempts verified privately
+M40,Dev-6 Production,argument or fixed tuple,refused queries,294,verified conditional alternatives,2,artifacts/v31/public/sentinel.csv,774 proposals across 29 bodies
+M40,DiskCache,direct return control,refused cells,4,verified conditional alternatives,2,artifacts/v31/public/sentinel_rules.csv,post hoc stronger static control before repairs
+M40,DiskCache,guarded caller,unpacked fields,8,conditional call origins,4,artifacts/v31/public/sentinel_calls.csv,"4 distinct callers, 2 distinct call expressions, 12 support ablations"
+M40,DiskCache,caller probes,unique trials per interpreter,64,normal hits satisfying every premise,4,artifacts/v31/public/sentinel_observations.csv,"4 ordinary misses raise, 56 controls, two Python versions and repeat"

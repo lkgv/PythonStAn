@@ -2,6 +2,27 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 40 · Trace four normal returns across two DiskCache modules
+
+**An unknown width can still give a useful conditional proof.** With both metadata flags false, `Cache.peek` and `Cache.pull` either return the supplied default unchanged or build a pair. Four Deque methods pass a pair containing a sentinel and raise if they see that sentinel. When the intended method receives those arguments and the sentinel stays identical, a normal Deque result must come from the second field of the other exit.
+
+| Caller | Masked call line in persistent.py | Callee | Value assignment in core.py |
+|---|---:|---|---:|
+| Deque.peek | 379 | Cache.peek | 1201 |
+| Deque.peekleft | 405 | Cache.peek | 1201 |
+| Deque.pop | 431 | Cache.pull | 1111 |
+| Deque.popleft | 455 | Cache.pull | 1111 |
+
+Each assignment calls `self._disk.fetch(...)`. The result identifies a call expression. Resolving the actual method that expression invokes remains a separate obligation.
+
+Across 294 refused width queries on 29 production bodies, 774 structural checks found two such return relations. The four matching callers unpack eight fields. All four selected values have conditional origins. The initial static rule chose an unrelated width-one tuple in each producer. A stronger post hoc rule that scans just the returned displays finds both valid relations, equaling exhaustive search. Both controls precede the [four scheduled DeepSeek repairs](artifacts/v31/public/sentinel_schedule.json).
+
+**Testing the premises** used 64 fresh caches per interpreter and repeated the measurements in a second process. The eight ordinary cases gave four verified reads and four expected guard exceptions. Replacing the sentinel during the inner call makes all four empty-cache wrappers return a stale sentinel. Changing one metadata default can instead return `None` on cache hits. Changing both gives a three-field result and an unpack exception. CPython 3.12.14 and 3.13.5 agree. None of those adversarial outcomes is credited as an ordinary return under the proof.
+
+[Study design](artifacts/v31/public/sentinel_plan.md) · [Callers and premises](artifacts/v31/public/sentinel_calls.csv) · [Static controls](artifacts/v31/public/sentinel_rules.csv) · [Runtime trials](artifacts/v31/public/sentinel_observations.csv)
+
+This is an optional conditional client. It changes no native verdict. Run `python -m scripts.v31.replay_sentinel` offline.
+
 ## Milestone 39 · Check five DeepSeek proposals against the static rule and caller defaults
 
 **The static rule recovered all 16 verified widths without model calls.** On the [five locked DiskCache jobs](artifacts/v31/public/tuple_plan.md), DeepSeek chose the same ordered pair of flags as the syntax-based selector five times. The checker accepted 16 of 19 concrete proposals. DeepSeek correctly abstained once. Recomputing all widths for the proposed pairs adds nothing.
