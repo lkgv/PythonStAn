@@ -1,0 +1,45 @@
+--- a/scripts/v31/s3_probe.py
++++ b/scripts/v31/s3_probe.py
+@@ -45,28 +44,0 @@
+-        self.kind = None
+-        self.lost = set()
+-        self.restored = 0
+-        self.boundaries = Counter()
+-
+-    def active(self):
+-        if self.kind == "profile":
+-            return sys.getprofile() == self.profile
+-        return sys.monitoring.get_events(3) == sum(self.events)
+-
+-    def boundary(self, nodeid, when):
+-        # A signal delivered inside a profile callback can clear the hook.
+-        # Re-arm only an empty slot, never take over another tool's callback.
+-        self.boundaries[when] += 1
+-        if self.active():
+-            return
+-        self.lost.add(token(nodeid))
+-        if self.kind == "profile" and sys.getprofile() is None:
+-            sys.setprofile(self.profile)
+-            self.restored += 1
+-        if when != "setup" or not self.active():
+-            self.excluded.add(token(nodeid))
+-
+-    def pytest_runtest_setup(self, item):
+-        self.boundary(item.nodeid, "setup")
+-
+-    def pytest_runtest_call(self, item):
+-        self.boundary(item.nodeid, "enter")
+@@ -75 +46,0 @@
+-        self.kind = kind
+@@ -140,2 +110,0 @@
+-        if report.when == "call":
+-            self.boundary(report.nodeid, "exit")
+@@ -156,4 +125 @@
+-        health = dict(checks=dict(self.boundaries), interrupted=sorted(self.lost),
+-                      restored=self.restored, type_cases=sum(bool(t) for t, _ in links.values()),
+-                      edge_cases=sum(bool(e) for _, e in links.values()))
+-        return dict(d, health=health, links=links, identities=sorted(self.identities), invalid_names=self.invalid_names,
++        return dict(d, links=links, identities=sorted(self.identities), invalid_names=self.invalid_names,
+@@ -170 +136 @@
+-                 "-p", "pytest_timeout", "--timeout=600"]
++                 "-p", "pytest_timeout", "--timeout=100"]

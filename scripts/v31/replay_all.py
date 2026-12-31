@@ -116,6 +116,8 @@ CHECKS = (
     "fp_identity_library",
     "s3_calibration",
     "s3_commitments",
+    "s3_dependencies",
+    "s3_diagnostic",
 )
 
 

@@ -1,0 +1,22 @@
+--- a/scripts/v31/s3_probe.py
++++ b/scripts/v31/s3_probe.py
+@@ -7 +6,0 @@
+-from collections import Counter
+@@ -41,2 +39,0 @@
+-        self.subtests = Counter()
+-        self.excluded = set()
+@@ -104,7 +100,0 @@
+-        # A subtest is a partial report for its parent, often with the
+-        # same nodeid. Only a complete passing call may contribute events.
+-        if type(report).__name__ == "SubTestReport":
+-            self.subtests[report.outcome] += 1
+-            if not report.passed:
+-                self.excluded.add(token(report.nodeid))
+-            return
+@@ -114,2 +103,0 @@
+-            if key in self.excluded:
+-                return
+@@ -125,2 +113 @@
+-        return dict(d, links=links, identities=sorted(self.identities), invalid_names=self.invalid_names,
+-                    subtests=dict(self.subtests), excluded=sorted(self.excluded))
++        return dict(d, links=links, identities=sorted(self.identities), invalid_names=self.invalid_names)
