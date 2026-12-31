@@ -114,6 +114,7 @@ CHECKS = (
     "fp_invocation_receipts",
     "fp_identity_tables",
     "fp_identity_library",
+    "s3_calibration",
 )
 
 
