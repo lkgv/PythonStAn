@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 58 · Add an isolated single-layer control with exact proposal matching
+
+The evaluation harness records each admission attempt and accepted atom, including its receiver and lexical anchor. Both runs use the same solver through admission. Only the experimental control rebuilds every slot under a union of exact and heuristic atoms, discards open ports and routes into one frame. Subsequent worklist joins use that same domain. This control is intentionally unsafe. It is unavailable through the production options.
+
+The paired regression tests assert identical proposals and accepted supports, an actual change in solver storage, a fresh rederivation on abstention, and the same protected behavior before and after the control. A changed group fails pairing. Run `python -m pytest -q tests/soundness/test_experimental_domain.py`.
+
 ## Milestone 57 · Prove receiver types separately from whole-project caller closure
 
 The type client can now certify the first parameter of a directly bound, non-escaping method without turning an unrelated opaque call into a closed call. It requires exact, non-heuristic receiver atoms, matching site coverage, a unique ordinary declaration and immediate uses. Where another callee remains possible, the unbound signature must be impossible. The rule leaves ordinary arguments, call targets and negative reachability unchanged.

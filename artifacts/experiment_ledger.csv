@@ -463,3 +463,5 @@ M56,Factory and validator,normal result,sites,1,factory_classes,2,tests/soundnes
 M56,Factory and validator,normal result,sites,1,downstream_methods,1,tests/soundness/test_normal_return.py,"Filter on normal completion, absent after withdrawal"
 M57,Bound receiver with unrelated opaque call,project guard,formals,2,closed,0,tests/soundness/test_formal_closure.py,Guard on receiver and second parameter
 M57,Bound receiver with unrelated opaque call,proved receiver,formals,2,closed,1,tests/soundness/test_formal_closure.py,No change to the caller-closure table
+M58,Same three admitted method hypotheses,protected,sites,1,heuristic_target_atoms,3,tests/soundness/test_experimental_domain.py,Unknown port retained
+M58,Same three admitted method hypotheses,collapsed,sites,1,heuristic_target_atoms,0,tests/soundness/test_experimental_domain.py,Rebuilt with three known atoms in a single layer

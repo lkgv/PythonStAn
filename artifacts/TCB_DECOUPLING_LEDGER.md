@@ -279,3 +279,7 @@ All class members are reconstructed from project definitions and current allocat
 ## Milestone 57 · Prove receiver types separately from whole-project caller closure
 
 A current, settled type projection reconstructs receiver evidence. It cannot authorize a new atom, delete a port, certify a negative, or affect the global caller-closure table. It refuses aliasing, reflective access in the declaration module, class escape, unbound invocation, rebinding, heuristics and matching unaccounted uses. This rule is only active for the explicit fixpoint plan. The older type projection remains available for matched diagnostics.
+
+## Milestone 58 · Add an isolated single-layer control with exact proposal matching
+
+The ablation lives under scripts/v31 only. It never gives an untrusted caller mutation rights, a new production option, or a path around the production admission gate. The recorder scopes the experimental hook to a dedicated interpreter and one solve. The altered join and one-frame routing live on that solver instance. The control is unsuitable for deployment or safety claims.

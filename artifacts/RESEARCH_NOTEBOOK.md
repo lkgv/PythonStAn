@@ -447,3 +447,7 @@ Joint class-set checks require at most five distinct project classes and a compl
 ## 2026-12-31 · M57 Prove receiver types separately from whole-project caller closure
 
 A four-project diagnostic confirmed that fixing the receiver vectors alone still left 50 historically closed sites open under the caller guard. Removing all caller checks would ignore escape and uncertainty. The projection now looks for complete direct binding evidence specifically at the receiver. The prototype found an optional argument that made an unbound call viable. The new negative witness is a CallBindingError. A missing default, an open binding and a rejected proof are distinct outcomes.
+
+## 2026-12-31 · M58 Add an isolated single-layer control with exact proposal matching
+
+Charter M45. The matched boundary includes the source choices, policy and query digests, attempted insertions, actual admitted bindings and pre-projection slot totals. It precedes domain collapse, so an oracle cannot benefit from a different menu just because the unknown ports would otherwise be absent. R10 is scored before and after withdrawal by the evaluator. The collapsed control uses the before-withdrawal verdict. Tests confirm that three model-shaped alternatives remained open in the protected run and became a closed three-atom set in the control. This is a mechanism check. The safety claim is reserved for measured trace outcomes.
