@@ -1,0 +1,77 @@
+project,arm,mechanism,accepted,raw,published,witnessed,witnessed_raw,witnessed_exported,export_filter,absent_both,absent_deferred
+PyJWT,S2,all,2,1,1,0,0,0,0,0,0
+PyJWT,S2,plain,1,1,1,0,0,0,0,0,0
+PyJWT,S2,receiver required for arity,1,0,0,0,0,0,0,0,0
+PyJWT,O2,all,2,1,1,0,0,0,0,0,0
+PyJWT,O2,plain,1,1,1,0,0,0,0,0,0
+PyJWT,O2,receiver required for arity,1,0,0,0,0,0,0,0,0
+PyJWT,AO2,all,2,1,1,0,0,0,0,0,0
+PyJWT,AO2,plain,1,1,1,0,0,0,0,0,0
+PyJWT,AO2,receiver required for arity,1,0,0,0,0,0,0,0,0
+DiskCache,S2,all,46,16,16,3,0,0,0,3,0
+DiskCache,S2,receiver flexible arity,15,15,15,0,0,0,0,0,0
+DiskCache,S2,receiver required for arity,31,1,1,3,0,0,0,3,0
+DiskCache,O2,all,40,14,14,7,1,1,0,6,0
+DiskCache,O2,receiver flexible arity,13,13,13,1,1,1,0,0,0
+DiskCache,O2,receiver required for arity,27,1,1,6,0,0,0,6,0
+DiskCache,AO2,all,40,14,14,7,1,1,0,6,0
+DiskCache,AO2,receiver flexible arity,13,13,13,1,1,1,0,0,0
+DiskCache,AO2,receiver required for arity,27,1,1,6,0,0,0,6,0
+Arrow,S2,all,26,9,9,10,3,3,0,7,2
+Arrow,S2,mixed,1,1,1,0,0,0,0,0,0
+Arrow,S2,plain,1,1,1,1,1,1,0,0,0
+Arrow,S2,receiver flexible arity,6,6,6,2,2,2,0,0,0
+Arrow,S2,receiver required for arity,18,1,1,7,0,0,0,7,2
+Arrow,O2,all,16,4,4,14,4,4,0,10,2
+Arrow,O2,mixed,1,1,1,1,1,1,0,0,0
+Arrow,O2,plain,1,1,1,1,1,1,0,0,0
+Arrow,O2,receiver flexible arity,2,2,2,2,2,2,0,0,0
+Arrow,O2,receiver required for arity,12,0,0,10,0,0,0,10,2
+Arrow,AO2,all,16,4,4,14,4,4,0,10,2
+Arrow,AO2,mixed,1,1,1,1,1,1,0,0,0
+Arrow,AO2,plain,1,1,1,1,1,1,0,0,0
+Arrow,AO2,receiver flexible arity,2,2,2,2,2,2,0,0,0
+Arrow,AO2,receiver required for arity,12,0,0,10,0,0,0,10,2
+WTForms,S2,all,55,6,6,35,4,4,0,31,4
+WTForms,S2,receiver flexible arity,4,4,4,2,2,2,0,0,0
+WTForms,S2,receiver required for arity,51,2,2,33,2,2,0,31,4
+WTForms,O2,all,52,11,11,38,11,11,0,27,0
+WTForms,O2,receiver flexible arity,3,3,3,3,3,3,0,0,0
+WTForms,O2,receiver required for arity,49,8,8,35,8,8,0,27,0
+WTForms,AO2,all,52,6,6,38,6,6,0,32,5
+WTForms,AO2,receiver flexible arity,3,3,3,3,3,3,0,0,0
+WTForms,AO2,receiver required for arity,49,3,3,35,3,3,0,32,5
+Furl,S2,all,12,6,6,7,1,1,0,6,1
+Furl,S2,mixed,1,1,1,0,0,0,0,0,0
+Furl,S2,receiver flexible arity,5,5,5,1,1,1,0,0,0
+Furl,S2,receiver required for arity,6,0,0,6,0,0,0,6,1
+Furl,O2,all,13,2,2,13,2,2,0,11,2
+Furl,O2,receiver flexible arity,2,2,2,2,2,2,0,0,0
+Furl,O2,receiver required for arity,11,0,0,11,0,0,0,11,2
+Furl,AO2,all,13,2,2,13,2,2,0,11,2
+Furl,AO2,receiver flexible arity,2,2,2,2,2,2,0,0,0
+Furl,AO2,receiver required for arity,11,0,0,11,0,0,0,11,2
+Mezzanine,S2,all,57,8,8,9,0,0,0,9,0
+Mezzanine,S2,receiver flexible arity,7,7,7,0,0,0,0,0,0
+Mezzanine,S2,receiver required for arity,50,1,1,9,0,0,0,9,0
+Mezzanine,O2,all,40,1,1,10,0,0,0,10,0
+Mezzanine,O2,receiver flexible arity,1,1,1,0,0,0,0,0,0
+Mezzanine,O2,receiver required for arity,39,0,0,10,0,0,0,10,0
+Mezzanine,AO2,all,40,1,1,10,0,0,0,10,0
+Mezzanine,AO2,receiver flexible arity,1,1,1,0,0,0,0,0,0
+Mezzanine,AO2,receiver required for arity,39,0,0,10,0,0,0,10,0
+Dev-6,AO2,all,163,28,28,82,13,13,0,69,9
+Dev-6,AO2,mixed,1,1,1,1,1,1,0,0,0
+Dev-6,AO2,plain,2,2,2,1,1,1,0,0,0
+Dev-6,AO2,receiver flexible arity,21,21,21,8,8,8,0,0,0
+Dev-6,AO2,receiver required for arity,139,4,4,72,3,3,0,69,9
+Dev-6,O2,all,163,33,33,82,18,18,0,64,4
+Dev-6,O2,mixed,1,1,1,1,1,1,0,0,0
+Dev-6,O2,plain,2,2,2,1,1,1,0,0,0
+Dev-6,O2,receiver flexible arity,21,21,21,8,8,8,0,0,0
+Dev-6,O2,receiver required for arity,139,9,9,72,8,8,0,64,4
+Dev-6,S2,all,198,46,46,64,8,8,0,56,7
+Dev-6,S2,mixed,2,2,2,0,0,0,0,0,0
+Dev-6,S2,plain,2,2,2,1,1,1,0,0,0
+Dev-6,S2,receiver flexible arity,37,37,37,5,5,5,0,0,0
+Dev-6,S2,receiver required for arity,157,5,5,58,2,2,0,56,7

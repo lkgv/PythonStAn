@@ -373,3 +373,9 @@ extension_grid,Dev-6,all,cells,48,exact_edge_inventory_changes,0,artifacts/v31/p
 replay_cpu,M26,separate,runs,3,median_cpu_s,170.539,artifacts/v31/public/replay_cost.csv,43_checks
 replay_cpu,M26,shared,runs,3,median_cpu_s,13.199,artifacts/v31/public/replay_cost.csv,43_checks
 pycg_index,locked cohort,archived,successful_projects,26,matched_pairs,1881,benchmark/dypybench/results/external_baselines/pycg_hit_index.json,normalized_project_local
+deadline,Dev-6,AO2,observed_source_pairs,82,production_recoveries_60_to_300,9,artifacts/v31/public/cpu_delta.csv,pre_guard
+deadline,Dev-6,AO2,recovered,9,advancing_proposal_statement,7,artifacts/v31/public/budget_recoveries.json,coordinate_overlap
+deadline,DiskCache,H A S2 O2 AO2,paired_arms,5,production_hit_changes_300_to_3600,0,artifacts/v31/public/disk_queue.csv,pre_guard
+single_query,Arrow,AO2_swap,scheduled,200,new_production_hits,2,artifacts/v31/public/arrow_swap_effects.csv,post_hoc
+single_query,Arrow,AO2_swap,scheduled,200,new_all_hits,29,artifacts/v31/public/arrow_swap_effects.csv,post_hoc
+single_query,Arrow,AO2_drop,scheduled,199,new_all_hits,0,artifacts/v31/public/arrow_swap_effects.csv,omission_control

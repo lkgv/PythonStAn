@@ -2,6 +2,24 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 31 · Separate the CPU deadline from the choice of 200 local queries
+
+**Longer queues help both selectors.** We held each arm's proposals fixed and increased the local CPU allowance from 60 to 300 seconds per project. Counts below are production caller–callee pairs over six projects. Hits are trace witnesses. A proposal can pass native admission and still fail to appear in the exported graph. Source counts exclude fallback hints. Each row has 1,200 scheduled queries over six projects.
+
+| Arm | Visited | Hits / exports at 60 s | Hits / exports at 300 s | Witnessed source pairs exported | Newly exported source pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| H · static | 504 → 1,004 | 707 / 2,421 | 726 / 2,454 | — | — |
+| A · model roles | 522 → 922 | 707 / 2,421 | 726 / 2,454 | — | — |
+| S2 · static choices | 543 → 943 | 707 / 2,426 | 724 / 2,457 | 8 → 15 of 64 | 7 |
+| O2 · DeepSeek choices | 553 → 887 | 716 / 2,423 | 729 / 2,449 | 18 → 22 of 82 | 4 |
+| AO2 · both | 540 → 949 | 711 / 2,418 | 729 / 2,449 | 13 → 22 of 82 | 9 |
+
+Of the nine AO2 recoveries, five are in WTForms, two in Furl and two in Arrow. Seven had a deferred proposal statement that advanced. Eight have confirming line evidence. H and A also export all nine at the longer deadline. Of 60 remaining AO2 misses, only two share a statement with outstanding work, both in Arrow. Finishing the 200 selected DiskCache queries in all five arms leaves production counts unchanged. These runs predate the type publication guard. **Each arm still has the same two known closed-type failures.** Treat these as budget diagnostics only.
+
+**Which query got a slot also matters.** In a separate guarded Arrow experiment we exchanged one of 200 AO2 queries for a constructor call inside `Arrow.fromdatetime`. That raised production hits from 95 to 97 and whole-project hits from 461 to 490. Dropping the displaced call alone changed neither count. Removing the constructor from H cost 4 and 31 hits respectively. The exchange also added 231 production five-hop relations absent from the trace reference. The example was selected after diagnosis and cannot establish that a general constructor policy improves other projects.
+
+Replay the [deadline comparison](artifacts/v31/public/cpu_delta.csv) and [paired Arrow interventions](artifacts/v31/public/arrow_swap_effects.csv) with `bash scripts/replay_v3_1.sh`. See the [single-query plan](artifacts/v31/public/single_queue.md) for the controls.
+
 ## Milestone 30 · Restore the standard-library inventory and cut offline replay CPU by 92%
 
 **Run the offline reproduction with `bash scripts/replay_v3_1.sh`.** Use Python 3.12 and install PyYAML from the checked requirements. The default process now shares dependency imports across a fixed sequence of checks. `bash scripts/replay_v3_1.sh --isolated` gives each check a separate interpreter for diagnosis. Both modes reject unknown arguments, require assertions, unset provider variables and set the API budget to zero. A Python audit hook rejects ordinary socket operations during the checks. Use a separate sandbox for untrusted code.

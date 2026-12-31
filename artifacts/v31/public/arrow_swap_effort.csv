@@ -1,0 +1,6 @@
+arm,pool,scheduled,visited,deferred,direct_calls,other_visits,accepted,amendments,upstream,truncated,watchdog,change_calls,added_rows,removed_rows,local_ms,cpu_s,checked,negatives,false_silences
+H_swap,400,200,200,0,200,0,200,15,6,104,48,7,17,0,387208,593.271245,159,0,0
+H_drop,400,199,199,0,199,0,199,15,6,103,48,7,17,0,369732,562.219178,159,0,0
+AO2_swap,400,200,200,0,200,0,200,20,7,115,51,8,72,0,462875,673.902651,159,0,0
+AO2_drop,400,199,199,0,199,0,199,19,6,111,51,7,17,0,410364,598.845527,159,0,0
+AO2_repeat,400,200,200,0,200,0,200,16,7,101,48,8,72,0,392590,571.456674,159,0,0

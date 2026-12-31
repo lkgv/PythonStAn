@@ -161,3 +161,7 @@ All comparisons join labels only after sealing the publication. Each reused run 
 ## Milestone 30 · Restore the standard-library inventory and cut offline replay CPU by 92%
 
 No change to solver rules or the frozen files. The stdlib loader recovered one omitted module from the original reviewed source. Its path and bytes are both checked on export. Before replay, the original frozen manifest and the complete standard-library stub inventory are validated. The PyCG diagnostic fallback is scoped to the packaged archive and receipt paths. It rejects changes to the pinned index, cohort bytes, project population, match counts and membership. It supplies no solver facts and consumes no provider credentials.
+
+## Milestone 31 · Separate the CPU deadline from the choice of 200 local queries
+
+The first experiment reads earlier results from before the type publication guard. Its witnesses are diagnostic and do not certify safe publication. The second controls the membership of one Arrow refinement queue and preserves the target arm's own statements, proofs, revision and proposal receipts. Both follow-up analyses run after publication. No solver implementation or acceptance boundary changes.

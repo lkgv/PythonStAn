@@ -64,6 +64,8 @@ CHECKS = (
     "replay_grid",
     "extension_rows",
     "replay_pycg_index",
+    "replay_budget",
+    "replay_swap",
 )
 
 
