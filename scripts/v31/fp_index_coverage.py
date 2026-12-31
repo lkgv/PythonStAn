@@ -41,9 +41,7 @@ def pages(d, *query):
     raise ValueError("unbounded result")
 
 
-def coverage():
-    d = read(UID)
-    p = d.prod
+def _check_queries(d, p):
     classes, names = inventory()
     assert classes == {k for k in p.classes if k.startswith("wtforms.")}
     assert names == {k for k in p.defs if k.startswith("wtforms.")}
@@ -52,16 +50,33 @@ def coverage():
     for q in scoped:
         fn = p.defs[q]
         assert q in pages(d, "lookup_mro_prefix", fn.owner, fn.short)
+    return classes, names, scoped
+
+
+def _fixture_names(d, p):
+    fixtures = [set(t.choices + t.extras) - p.defs.keys() for t in d.open.values()]
+    extras = [set(t.extras) - p.defs.keys() for t in d.open.values()]
+    assert all(not production(d.index.defs[q].module) for group in fixtures for q in group)
+    return fixtures, extras
+
+
+def _descendants(d, p, classes):
     descendants = {q for q in pages(d, "find_subclasses", FIELD) if q in classes}
     actual = {q for q in classes if FIELD in p.discover_bases(q)}
     original = {q for q in classes if FIELD in p.ancestry(q)}
     assert actual == descendants
+    return descendants, actual, original
+
+
+def coverage():
+    d = read(UID)
+    p = d.prod
+    classes, names, scoped = _check_queries(d, p)
+    descendants, actual, original = _descendants(d, p, classes)
     widgets = {q: sorted(pages(d, "lookup_mro_prefix", q, "__call__"))
                for q in sorted(classes) if q.startswith("wtforms.widgets.")}
     validators = sorted(q for q in names if p.defs[q].short.startswith("validate_"))
-    fixtures = [set(t.choices + t.extras) - p.defs.keys() for t in d.open.values()]
-    extras = [set(t.extras) - p.defs.keys() for t in d.open.values()]
-    assert all(not production(d.index.defs[q].module) for group in fixtures for q in group)
+    fixtures, extras = _fixture_names(d, p)
     assert not p.ambiguous and len({token_id(q) for q in names}) == len(names)
     return dict(
         production=dict(modules=len(p.modules), definitions=len(p.defs), classes=len(p.classes),
@@ -112,7 +127,7 @@ def check(data):
     print("old", old["observed"], "outside", len(old["missing"]))
 
 
-if __name__ == "__main__":
+def main():
     if not __debug__:
         raise RuntimeError("Enable assertions")
     if sys.argv[1:] == ["--record"]:
@@ -124,3 +139,7 @@ if __name__ == "__main__":
         check(result)
         if sys.argv[1:] == ["--source"]:
             assert coverage() == result["index"]
+
+
+if __name__ == "__main__":
+    main()

@@ -53,6 +53,10 @@ def fidelity(p):
     if not set(MAIN) <= p.keys():
         return
     # Compare plans here. Re-routing can still alter the downstream eligible anchors.
+    check_plans(p)
+
+
+def check_plans(p):
     for arm in p.keys() - {"B", "U"}:
         a = "P0" if arm in ("P0", "C0", "-A", "first") else "L"
         v = "P0" if arm in ("P0", "C0", "-V", "first") else "L"

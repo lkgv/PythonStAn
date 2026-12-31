@@ -2,6 +2,14 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 70 · Complete the 1,440 paired micro sessions
+
+[Full report](artifacts/v31/public/COUPLED_MICRO_REPORT.md) · [Native through event views](artifacts/v31/public/coupled_micro_views.csv) · [Safety](artifacts/v31/public/coupled_micro_safety.csv) · [Pair changes](artifacts/v31/public/coupled_micro_changes.csv)
+
+P0 and L tie on 470 of 504 native hits and 457 exact-supported hits. L removes five false positives. Its native F1 gain of 0.476 points has a paired 95% interval of −0.328 to +1.396. L scores 98.50449% with the shared entry and event clients. A post hoc decoder sensitivity reaches 99.00794% in that view with no increase in exact support. The primary 99% target remains open.
+
+No type, exit or reachability failure is observed for either protected treatment. Both collapsed controls lose three observed types. They silence eight and seven executed functions respectively. These results concern measured functions and sites. All 320 pairs pass admission equality. The report gives offline checks, per-case losses and decoder replay.
+
 ## Milestone 69 · Freeze the nine coupled arms and the micro panel
 
 [Execution protocol](artifacts/v31/public/COUPLED_EXECUTION.md) · [Micro request hashes](artifacts/v31/public/micro_requests.json) · [Normalized decisions](artifacts/v31/public/micro_decisions.json) · [Cost receipts](artifacts/v31/public/api_accounting.csv)

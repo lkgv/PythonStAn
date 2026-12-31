@@ -27,16 +27,16 @@ BUDGET = 3_600_000
 LIMIT = 200
 
 
-def verdicts(out, edges, roots):
+def verdicts(out, edges, roots, *, scope=None):
     """Classify every project definition, with an empty observation set."""
     if roots is None:
         roots = discover_unified_entry_roots(out)
     reasons = {}
     _, old = classify_three_valued_reachability(
-        out, edges, roots, frozenset(), verify_negatives=False
+        out, edges, roots, frozenset(), eval_universe=scope, verify_negatives=False
     )
     _, new = classify_three_valued_reachability(
-        out, edges, roots, frozenset(), verify_negatives=True, withdrawn=reasons
+        out, edges, roots, frozenset(), eval_universe=scope, verify_negatives=True, withdrawn=reasons
     )
     assert old.keys() == new.keys()
     assert {k for k in old if old[k] != new[k]} == reasons.keys()
@@ -44,6 +44,15 @@ def verdicts(out, edges, roots):
                new[k].name == "OPEN_GUARDED_UNKNOWN" for k in reasons)
     return dict(roots=sorted(roots), before={q: v.name for q, v in old.items()},
                 after={q: v.name for q, v in new.items()}, withdrawn=reasons)
+
+
+def _treatment_metrics(seed, advisor):
+    return dict(
+        accepted=seed.decisions if seed else [], received=seed.received if seed else [],
+        stats=seed.stats if seed else {}, rejected=seed.rejections if seed else [],
+        advisor=advisor.calls if advisor else {}, changed=sorted(advisor.changed) if advisor else [],
+        advice=advisor.counts if advisor else {},
+    )
 
 
 def measure(raw, out, edges, records, roots, seed, advisor, experiment):
@@ -61,12 +70,9 @@ def measure(raw, out, edges, records, roots, seed, advisor, experiment):
         methods=[(a, b) for ev in out.telemetry_events if ev.event_name == "method_binding"
                  for a, b in ev.counters],
         events=Counter(ev.event_name for ev in out.telemetry_events),
-        accepted=seed.decisions if seed else [], received=seed.received if seed else [],
-        stats=seed.stats if seed else {}, rejected=seed.rejections if seed else [],
-        advisor=advisor.calls if advisor else {}, changed=sorted(advisor.changed) if advisor else [],
+        **_treatment_metrics(seed, advisor),
         receiver=evidence(out, seed, "coarse"),
         attempts=experiment.attempts, admissions=experiment.admitted,
-        advice=advisor.counts if advisor else {},
         routing=[(s._scopes[sid].qualname, stmt, ver)
                  for sid, stmt, ver in sorted(s._frames.routes)],
         role_scopes=sorted((unit.qualname, role.value, uid in s._frames.scopes)

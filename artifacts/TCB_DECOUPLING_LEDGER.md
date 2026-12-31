@@ -327,3 +327,9 @@ The CallerSentinel request contains only a formal, caller, position and sentinel
 ## Milestone 69 · Freeze the nine coupled arms and the micro panel
 
 The optional adapter for reflection reuses the existing source-identity, configuration, call-form and arity checks. It can only retry a singleton through that gate. No multi-target exception or certificate is added. Every reviewed negative reserves its original coordinate. The independent real-response audit requires one ledger entry per panel row. No raw provider response, cache, task secret, trace or test oracle enters the solver. Only immutable normalized advice and the program are used.
+
+## Milestone 70 · Complete the 1,440 paired micro sessions
+
+Added a scope argument to the research verdict recorder, isolated the unchanged instrumentation for treatment inputs and implemented post-solve reporting. No change to the trusted core or evidence accepted for exact support. Type, withdrawal and assumption checks remain separate. Eleven focused tests exercise omission, pair corruption, collapsed-state pollution, invisible churn, denominators and reachability. The offline suite checks the published records, paired resamples and generated report.
+
+The whole-tree audit identified 35 size, complexity or module-state findings in earlier measurement scripts. I separated the question formatters, inventory predicates, verification checks and M60 report sections. The redlines, exemptions and thresholds are unchanged. The default audit now passes 503 files and the combined soundness and golden suite passes 647 tests. The immutable batch guard verified requests and normalized decisions on 820 Dev and 333 micro inputs. The 30 native dispatch comparisons, file witnesses, fallback controls and WTForms coverage replayed. The M60 Markdown output is byte-identical.

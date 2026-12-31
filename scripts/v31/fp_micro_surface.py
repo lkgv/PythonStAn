@@ -47,17 +47,7 @@ def add_offers(d, engine):
 
 
 class MicroDirectory(Directory):
-    def __init__(self, root, baseline):
-        assert baseline["arm"] == "B" and not baseline["accepted"] and baseline["settled"]
-        assert baseline["source_sha256"] == stable_hash(files(root))
-        super().__init__(root, baseline["edges"])
-        self.cues = cues(root.iterdir())
-        self.engine = engine = Dynamics(
-            self.index, self.cues, baseline["edges"], baseline["projection"]["anchors"]
-        )
-        self.ordinary = len(self.open)
-        add_offers(self, engine)
-        self.entry = ".".join(baseline["entry"])
+    def _mask_symbols(self, engine):
         # Redact strips docstrings, unused module constants and leaf results.
         # Keep import and reflection spellings consistent in every evidence fragment.
         self.names = mapping(engine)
@@ -69,6 +59,20 @@ class MicroDirectory(Directory):
         assert not set(self.names.values()).intersection(re.findall(r"\b\w+\b", texts))
         self.reverse = {v: k for k, v in self.names.items()}
         assert len(self.reverse) == len(self.names)
+
+
+    def __init__(self, root, baseline):
+        assert baseline["arm"] == "B" and not baseline["accepted"] and baseline["settled"]
+        assert baseline["source_sha256"] == stable_hash(files(root))
+        super().__init__(root, baseline["edges"])
+        self.cues = cues(root.iterdir())
+        self.engine = engine = Dynamics(
+            self.index, self.cues, baseline["edges"], baseline["projection"]["anchors"]
+        )
+        self.ordinary = len(self.open)
+        add_offers(self, engine)
+        self.entry = ".".join(baseline["entry"])
+        self._mask_symbols(engine)
         code = {anonymize(k, self.names): anonymize(v, self.names) for k, v in engine.code.items()}
         self.book = Book.build(dict(
             sources=code,

@@ -25,6 +25,10 @@ def role_vote(row, envelope):
     return dict(reason="roles", votes=votes)
 
 
+def _name_or_empty(s):
+    return type(s) is str and (not s or (s.isidentifier() and len(s) <= 256))
+
+
 def sentinel_vote(envelope):
     values = decode(envelope, ["formal", "index", "sentinel", "excluded"])
     if values is None or type(values["excluded"]) is not bool:
@@ -33,7 +37,7 @@ def sentinel_vote(envelope):
         return dict(reason="schema")
     for key in ("formal", "sentinel"):
         s = values[key]
-        if type(s) is not str or s and (not s.isidentifier() or len(s) > 256):
+        if not _name_or_empty(s):
             return dict(reason="schema")
     if not (values["excluded"] and values["formal"] and values["sentinel"]):
         return dict(reason="abstain")

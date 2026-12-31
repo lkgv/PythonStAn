@@ -36,25 +36,7 @@ def historical(uid, tag):
     return menu(json.loads(locked.read_text())[str(uid)][tag])
 
 
-def test(uid, mode, *, destination="frame-controls"):
-    if uid not in DEV or mode not in (
-        "shared",
-        "split",
-        "shared_old",
-        "split_old",
-        "split_last",
-        "shared_last",
-        "split_ready",
-        "shared_ready",
-        "split_added",
-        "shared_added",
-        "split_removed",
-        "split_first",
-        "split_second",
-    ):
-        raise ValueError("Outside this control")
-    path = MASK / str(uid)
-    require_tree(uid, path)
+def _make_seed(uid, path, mode):
     seed = build(uid, path, "O2", "coarse")
     if mode.endswith("_ready"):
         seed.skip_unbound = True
@@ -74,6 +56,29 @@ def test(uid, mode, *, destination="frame-controls"):
         prior = "native-b" if mode.endswith("old") else "p57"
         seed.choices = historical(uid, prior)
         seed.fallback = False
+    return seed
+
+
+def test(uid, mode, *, destination="frame-controls"):
+    if uid not in DEV or mode not in (
+        "shared",
+        "split",
+        "shared_old",
+        "split_old",
+        "split_last",
+        "shared_last",
+        "split_ready",
+        "shared_ready",
+        "split_added",
+        "shared_added",
+        "split_removed",
+        "split_first",
+        "split_second",
+    ):
+        raise ValueError("Outside this control")
+    path = MASK / str(uid)
+    require_tree(uid, path)
+    seed = _make_seed(uid, path, mode)
     cfg = configuration("H", 200)
     cfg = replace(
         cfg,

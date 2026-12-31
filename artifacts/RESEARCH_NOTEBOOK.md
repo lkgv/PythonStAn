@@ -501,3 +501,9 @@ Of four paired probe runs, four linked an exact use to a live certificate. The t
 We froze the intervention maps and built two independent inputs per project. They contain 366 full-tree Python files and 248 library files. Both treatments preserve reviewed negative slots when filtering a foreign target. The role, selection and verifier omission arms retain the other two source plans. A changed eligibility frontier can alter what reaches the native gate.
 
 Of 74 micro questions, 49 came from the ordinary directory and 25 from the reflection or configuration route. DeepSeek produced 41 ordinary and 16 reflective singletons, one explicit abstention, 14 invalid symbols and two sets lacking an override relation. The 616 scheduling votes comprised 286 KEEP, 120 routers, 99 builders, 61 sinks and 50 wrappers. All 160 static and collapsed pairs matched on 76 total admissions. The 160 B and 160 U runs settled with no global exhaustion and 1,887 U slices. Direct edge scoring remains separate from the source panel.
+
+## 2026-12-31 · M70 Complete the 1,440 paired micro sessions
+
+P0 versus L has native TP/FP/FN 470/22/34 versus 470/17/34. The 160 programs group 504 reference pairs and 182 target pairs. Four have fewer total errors under L and three more. U and both protected policies with their ablations give no observed residual after withdrawal. The collapsed controls have three closed misses and no dead exit each. Measured negative safety depends on the withdrawal rule. Retained inactive decoys are 63/166 P0 and 64/166 L.
+
+The seven strict-policy variants and two controls all settle. One module excluded by the default scope prompted nine blind repeats with enlarged scope. They preserved all recorded predictions. Signature equality adds eight admissions and five hits at no further charge in a separate comparison. No new live requests. The open promotion gates remain binding.

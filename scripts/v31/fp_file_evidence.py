@@ -58,6 +58,20 @@ def collect(before_dir, after_dir):
     return reports
 
 
+def _class_events(new, proof):
+    seen = set()
+    for module, scope, line, var, info, action in new["events"]:
+        key = module, scope, var
+        row = proof[key]
+        assert line > 0 and action == "return" and not row["production"]
+        assert row["raw"] == [info[0]] and row["state"] == "closed"
+        claim, = row["predicted"]
+        assert RuntimeIdentity(*info[1:]).match_class(claim)
+        assert not RuntimeIdentity(*info[1:-1]).match_class(claim)
+        seen.add(key)
+    assert seen == proof.keys()
+
+
 def verify(reports):
     prev, now = reports
     assert prev["predictions"] == now["predictions"]
@@ -68,21 +82,15 @@ def verify(reports):
         assert kind == old["kind"] == new["kind"]
         assert old["digest"] == new["digest"] == new["old_digest"] == old["old_digest"]
         assert old["trace"] != new["trace"] and not old["events"]
-        seen = set()
-        for module, scope, line, var, info, action in new["events"]:
-            key = module, scope, var
-            row = proof[key]
-            assert line > 0 and action == "return" and not row["production"]
-            assert row["raw"] == [info[0]] and row["state"] == "closed"
-            claim, = row["predicted"]
-            assert RuntimeIdentity(*info[1:]).match_class(claim)
-            assert not RuntimeIdentity(*info[1:-1]).match_class(claim)
-            seen.add(key)
-        assert seen == proof.keys()
+        _class_events(new, proof)
     for old in prev["sites"]:
         new = proof[tuple(old["site"])]
         assert old["missed"] and not new["missed"] and old["raw"] == old["missed"]
         assert dict(old, missed=[]) == new
+    _pilot_counts(prev, now, proof)
+
+
+def _pilot_counts(prev, now, proof):
     pilot = load(PUB / "fixpoint_m60.json")["audit"]
     fixed = []
     for row in pilot:

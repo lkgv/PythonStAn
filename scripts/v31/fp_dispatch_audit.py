@@ -91,6 +91,10 @@ def inspect(obj):
     assert sum(len(r["exact_both"]) for r in history) == 27
     assert sum(r["stage_one"]["houdini_kept"] for r in history) == 44
     assert not any(k.startswith("admitted_") for r in history for k in r["stage_one"])
+    inspect_cases(obj)
+
+
+def inspect_cases(obj):
     for local in (False, True):
         bucket = [r for r in obj["cases"] if r["local"] is local]
         assert len(bucket) == 15
@@ -103,7 +107,7 @@ def inspect(obj):
         assert any(r["program"] == "pipeline" and r["new_both"] for r in bucket)
 
 
-if __name__ == "__main__":
+def main():
     if not __debug__:
         raise RuntimeError("Enable assertions")
     if sys.argv[1:] == ["--record"]:
@@ -116,3 +120,7 @@ if __name__ == "__main__":
         if sys.argv[1:] == ["--replay"]:
             assert result["cases"] == json.loads(json.dumps(probes()))
             print("Verified 30 treatment/control comparisons")
+
+
+if __name__ == "__main__":
+    main()

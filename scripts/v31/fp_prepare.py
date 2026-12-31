@@ -124,6 +124,10 @@ def freeze():
             Counter(r["task"]["kind"] for r in record["rows"] if "task" in r),
             flush=True,
         )
+    seal(panel, warm, batch)
+
+
+def seal(panel, warm, batch):
     jobs = [*pilot(read(15)), *warm, *batch]
     assert len({rid(j) for j in jobs}) == len(jobs)
     budget = sum(validate(j) for j in jobs)

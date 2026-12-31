@@ -47,6 +47,18 @@ def score(r, truth, base):
     return row
 
 
+def _witness_rows(early, late, data, dropped):
+    recovered = []
+    for edge in sorted(dropped):
+        def witness(r):
+            return [x[2:] for x in r["edges"] if edge in pairs([x])]
+        recovered.append(dict(
+            pair=edge, before=witness(early), after=witness(late),
+            restored=witness(data["split_second"]), ready=witness(data["split_ready"]),
+        ))
+    return recovered
+
+
 def cases(early, late, truth):
     group = ("shared", "split", "shared_last", "split_last", "shared_old", "split_old",
              "shared_added", "split_removed", "split_added", "split_first", "split_second",
@@ -58,14 +70,7 @@ def cases(early, late, truth):
     original = production(truth & pairs(early["edges"]))
     dropped = original - pairs(late["edges"])
     assert len(dropped) == len(direct) == 4
-    recovered = []
-    for edge in sorted(dropped):
-        def witness(r):
-            return [x[2:] for x in r["edges"] if edge in pairs([x])]
-        recovered.append(dict(
-            pair=edge, before=witness(early), after=witness(late),
-            restored=witness(data["split_second"]), ready=witness(data["split_ready"]),
-        ))
+    recovered = _witness_rows(early, late, data, dropped)
     starts = {}
     for tag in ("split_removed", "split_first", "split_second", "split_added"):
         r = data[tag]
@@ -104,16 +109,30 @@ def collect(folder):
     return report
 
 
+def _check_inclusion(data):
+    for view in ("production", "all"):
+        tests = [data[str(uid)]["ready"]["inclusion"][view] for uid in DEV]
+        assert not any(r["closed_violations"] or r["dead"] for r in tests)
+        print(view, {k: sum(r[k] for r in tests) for k in sorted(tests[0])})
+
+
 def verify(data):
     for tag in ("M50", "M57", "ready"):
         rows = [data[str(uid)][tag] for uid in DEV]
         total = sum(r["accepted"] for r in rows)
         for view in ("production", "all"):
             print(tag, view, total, {k: sum(r[view][k] for r in rows) for k in sorted(rows[0][view])})
-    for view in ("production", "all"):
-        tests = [data[str(uid)]["ready"]["inclusion"][view] for uid in DEV]
-        assert not any(r["closed_violations"] or r["dead"] for r in tests)
-        print(view, {k: sum(r[k] for r in tests) for k in sorted(tests[0])})
+    _check_inclusion(data)
+    _compare_cases(data)
+
+
+def _recovered(data):
+    for r in data["furl"]["recovered"]:
+        assert not r["after"] and r["before"] and r["ready"] and r["restored"]
+        assert all(x[1] == "HeuristicSeed" for k in ("before", "ready", "restored") for x in r[k])
+
+
+def _compare_cases(data):
     ctrl = data["furl"]["results"]
     for key, row in sorted(ctrl.items()):
         assert row["frames"]["mixed_frames"] == 0
@@ -131,9 +150,7 @@ def verify(data):
     ):
         assert ctrl[first]["production"] == ctrl[second]["production"]
     assert ctrl["split_added"]["accepted"] - ctrl["split_removed"]["accepted"] == 4
-    for r in data["furl"]["recovered"]:
-        assert not r["after"] and r["before"] and r["ready"] and r["restored"]
-        assert all(x[1] == "HeuristicSeed" for k in ("before", "ready", "restored") for x in r[k])
+    _recovered(data)
 
 
 if __name__ == "__main__":

@@ -509,3 +509,15 @@ M69,DynMicro-160,OpenSeed,expressions,74,compatible,57,artifacts/v31/public/micr
 M69,DynMicro-160,OpenSeed,expressions,74,invalid_symbol,14,artifacts/v31/public/micro_decisions.json,Sealed panel before scoring
 M69,DynMicro-160,VerifyGate,nonlocal,99,requests,64,artifacts/v31/public/micro_decisions.json,Sealed panel before scoring
 M69,DynMicro-160,AdaptPolicy,scopes,616,keep,286,artifacts/v31/public/micro_decisions.json,Sealed panel before scoring
+M70,DynMicro-160,P0,pairs,504,native_hits,470,artifacts/v31/public/coupled_micro_views.csv,protected static
+M70,DynMicro-160,L,pairs,504,native_hits,470,artifacts/v31/public/coupled_micro_views.csv,protected model
+M70,DynMicro-160,L,cases,160,native_fp,17,artifacts/v31/public/coupled_micro_views.csv,five fewer than P0
+M70,DynMicro-160,L,pairs,504,exact_supported_hits,457,artifacts/v31/public/coupled_micro_safety.csv,same as P0
+M70,DynMicro-160,L,observed_functions,647,false_silences,0,artifacts/v31/public/coupled_micro_safety.csv,post-withdrawal
+M70,DynMicro-160,C0,observed_functions,647,false_silences,8,artifacts/v31/public/coupled_micro_safety.csv,collapsed static
+M70,DynMicro-160,CL,observed_functions,647,false_silences,7,artifacts/v31/public/coupled_micro_safety.csv,collapsed model
+M70,DynMicro-160,C0,type_sites,791,violations,3,artifacts/v31/public/coupled_micro_safety.csv,current projection
+M70,DynMicro-160,CL,type_sites,791,violations,3,artifacts/v31/public/coupled_micro_safety.csv,current projection
+M70,DynMicro-160,L,cases,160,profiler_f1_pct,98.50449,artifacts/v31/public/coupled_micro_views.csv,entry plus async ancestor
+M70,DynMicro-160,signature,cases,160,profiler_f1_pct,99.00794,artifacts/v31/public/coupled_micro_views.csv,offline exploratory decoder sensitivity only
+M70,DynMicro-160,P0 vs L,programs,160,native_delta_f1_pp,0.476173,artifacts/v31/public/coupled_micro_paired.json,paired bootstrap endpoints -0.328348 and +1.395766

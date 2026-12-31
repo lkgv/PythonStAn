@@ -103,13 +103,7 @@ def timing(uid, arm, raw):
     )
 
 
-def audit_rows(uid, data):
-    mode = "identity"
-    old = get(WORK / f"native-b/analysis-{mode}-{uid}.json")
-    new = get(WORK / f"p57/analysis-{mode}-{uid}.json")
-    assert old["captures"] == new["captures"]
-    assert old["structure"] == new["structure"]
-    assert new["predictions"]["Native.O2"] == fingerprint(data["split"]["types"])
+def _cases(old, new, mode):
     wanted = ("Earlier.O2", "Guarded.O2", "Native.O2", "Counterfactual.O2")
     cases = []
     for label, source in [(k, new) for k in wanted] + [("Native.O2", old)]:
@@ -117,22 +111,10 @@ def audit_rows(uid, data):
             if r["label"] == label and r["phase"] == "passed" and r["observers"] == "both":
                 arm = label if source is new else "Native50.O2"
                 cases.append(dict(r, label=arm, mode=mode))
-    bridge = []
-    for v in VIEWS:
-        filtered = [r for r in new["withdrawn"] if v == "All" or r["production"]]
-        cnt = Counter(r["states"]["Native.O2"][0] for r in filtered)
-        bridge.append(
-            dict(
-                uid=uid,
-                view=v,
-                withdrawn=len(filtered),
-                closed=cnt["closed"],
-                absent=cnt["absent"],
-                open=cnt["open"],
-            )
-        )
-    prior = new["failed"]["passed.both.Earlier.O2"]
-    errors = new["failed"]["passed.both.Native.O2"]
+    return cases
+
+
+def _examples(uid, data, prior):
     index = inventory(data["split"])
     examples = []
     for r in prior:
@@ -150,6 +132,34 @@ def audit_rows(uid, data):
                 seen=r["seen"],
             )
         )
+    return examples
+
+
+def audit_rows(uid, data):
+    mode = "identity"
+    old = get(WORK / f"native-b/analysis-{mode}-{uid}.json")
+    new = get(WORK / f"p57/analysis-{mode}-{uid}.json")
+    assert old["captures"] == new["captures"]
+    assert old["structure"] == new["structure"]
+    assert new["predictions"]["Native.O2"] == fingerprint(data["split"]["types"])
+    cases = _cases(old, new, mode)
+    bridge = []
+    for v in VIEWS:
+        filtered = [r for r in new["withdrawn"] if v == "All" or r["production"]]
+        cnt = Counter(r["states"]["Native.O2"][0] for r in filtered)
+        bridge.append(
+            dict(
+                uid=uid,
+                view=v,
+                withdrawn=len(filtered),
+                closed=cnt["closed"],
+                absent=cnt["absent"],
+                open=cnt["open"],
+            )
+        )
+    prior = new["failed"]["passed.both.Earlier.O2"]
+    errors = new["failed"]["passed.both.Native.O2"]
+    examples = _examples(uid, data, prior)
     c1, c2 = new["captures"]
     assert c1["outcomes"] == c2["outcomes"] and c1["collected"] == c2["collected"]
     cap = dict(
@@ -223,6 +233,10 @@ def check(result):
     assert len(result["audit"]) == 60 and len(result["work"]) == 30
     assert sum(r["withdrawn"] for r in result["bridge"] if r["view"] == "Production") == 60
     assert sum(len(d["directory"]["rows"]) for d in get(LOCK).values()) == 630
+    _compare_previous(result)
+
+
+def _compare_previous(result):
     with (PUB / "inheritance_direct.csv").open(newline="") as fp:
         old = {(r["project"], r["view"]): r for r in csv.DictReader(fp) if r["arm"] == "O2"}
     for r in result["direct"]:

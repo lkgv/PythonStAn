@@ -88,6 +88,9 @@ CHECKS = (
     "replay_locales",
     "replay_completion",
     "replay_inheritance",
+    "fp_micro_tables",
+    "fp_paired_intervals",
+    "fp_micro_report",
 )
 
 

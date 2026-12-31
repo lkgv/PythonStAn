@@ -224,11 +224,11 @@ def valid_lookup(query):
         return False
     if type(query[-1]) is int and not 0 <= query[-1] < 100_000:
         return False
-    return (
-        (query[0] == "find_attr_writers" and stop == 2)
-        or (query[0] == "find_subclasses" and stop in (2, 3))
-        or (query[0] == "lookup_mro_prefix" and stop == 3)
-    )
+    return stop in {
+        "find_attr_writers": (2,),
+        "find_subclasses": (2, 3),
+        "lookup_mro_prefix": (3,),
+    }.get(query[0], ())
 
 
 def collect(uid, source=MASK, base=BASE):

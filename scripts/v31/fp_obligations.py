@@ -7,46 +7,12 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 
 from pythonstan.frontend.semantic_index_v31 import dotted, members
-from pythonstan.tcb_core.options import ContractKind as K, ContractQuery
-from pythonstan.untrusted_llm.fixpoint_prompts import body, clip, compact, decode, digest, take
+from pythonstan.tcb_core.options import ContractKind as K
+from pythonstan.untrusted_llm.fixpoint_prompts import clip, compact, digest
 
-INSTRUCTIONS = {
-    K.MAP: (
-        "Which finite set of literal string keys is established across these different"
-        " methods? Return complete keys up to 16. If key space is external but the "
-        "values are bounded by project classes, give that complete class set instead."
-    ),
-    K.FIELD: (
-        "Which concrete project classes can this object field hold across the writes "
-        "and the read? Give the complete set of qualified project classes."
-    ),
-    K.PREFIX: (
-        "Which qualified repository method declarations can be reached by this "
-        "reflective dispatch? Cover the requested prefix under the actual receiver and"
-        " inherited alternatives. Include only reachable implementations."
-    ),
-    K.NORMAL: (
-        "Which single project class contains the returned argument on normal return? "
-        "For a guard against an identity sentinel instead give the compared formal's "
-        "name or the string None for null. Refuse Boolean-only checks."
-    ),
-    K.ENVELOPE: (
-        "Which one to five concrete project classes cover all normal return values "
-        "across this factory and its helpers? Include all actual alternatives. Give "
-        "qualified names only."
-    ),
-}
-LIMITS = {K.ENVELOPE: 12, K.NORMAL: 10, K.MAP: 10, K.FIELD: 10, K.PREFIX: 10}
-SENTINEL = (
-    "Cross-function OnNormalReturn. The producer may return one of its formal "
-    "arguments unchanged on a miss. Follow this actual caller, omitted Boolean "
-    "defaults, tuple construction or unpack and the identity guard. Which formal "
-    "is the fallback? Is its object excluded by the caller on every normal return "
-    "of the caller? Return "
-    '{"formal":"name","index":1,"sentinel":"symbol","excluded":true} where index '
-    "is the tested zero-based tuple position, or -1 if the entire value is tested."
-    " Use an empty sentinel and false if no such check. If unknown, return "
-    '{"formal":"","index":-1,"sentinel":"","excluded":false}.'
+from scripts.v31.fp_questions import (
+    INSTRUCTIONS as INSTRUCTIONS, LIMITS, SENTINEL as SENTINEL,
+    answer as answer, job as job,
 )
 
 
@@ -157,6 +123,9 @@ class ScopeBook:
             field = declared_field(f, n.func.value)
             if field:
                 self.writers[f.owner, field].append((f.name, True, n))
+        self._reads(f, n)
+
+    def _reads(self, f, n):
         if isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Load):
             field = declared_field(f, n.value)
             if field:
@@ -184,28 +153,76 @@ class ScopeBook:
             for (reader, k), uses in self.readers.items():
                 if k != key or (reader != owner and owner not in self.lens.ancestry(reader)):
                     continue
-                for q, sub, n in uses:
-                    sites = [w for w in writers if w[0] != q]
-                    if not sites:
-                        continue
-                    ismap = any(d for _, d, _ in sites)
-                    if sub and not ismap:
-                        continue
-                    supports = tuple(dict.fromkeys(w for w, _, _ in sites))
-                    if not ismap and not any(
-                        isinstance(node, ast.Assign)
-                        and isinstance(node.value, (ast.Call, ast.Name, ast.IfExp))
-                        for _, _, node in sites
-                    ):
-                        continue
-                    kind = K.MAP if ismap else K.FIELD
-                    rank = 10 * int(sub) + 3 * len(supports) + 2 * int(isinstance(n, ast.Return))
-                    yield Task(kind.value, q, key, supports[:5], clip(ast.unparse(n), 210), rank)
+                yield from self._slot_requests(key, writers, uses)
+
+    @staticmethod
+    def _is_candidate(node):
+        return isinstance(node, ast.Assign) and isinstance(node.value, (ast.Call, ast.Name, ast.IfExp))
+
+    @staticmethod
+    def _supports(sites):
+        return tuple(dict.fromkeys(w for w, _, _ in sites))
+
+    def _slot_requests(self, key, writers, uses):
+        for q, sub, n in uses:
+            sites = [w for w in writers if w[0] != q]
+            if not sites:
+                continue
+            ismap = any(d for _, d, _ in sites)
+            if sub and not ismap:
+                continue
+            supports = self._supports(sites)
+            if not ismap and not any(self._is_candidate(node) for _, _, node in sites):
+                continue
+            kind = K.MAP if ismap else K.FIELD
+            rank = 10 * int(sub) + 3 * len(supports) + 2 * int(isinstance(n, ast.Return))
+            yield Task(kind.value, q, key, supports[:5], clip(ast.unparse(n), 210), rank)
 
     def named_helpers(self, q, fs):
         relevant = sorted(fs, key=lambda s: (s not in self.callees[q], s))
         usage = sorted({u for u, _ in self.callers[q]})
         return tuple(dict.fromkeys([*relevant[:2], *usage[:2]]))
+
+    def _references(self, q, f, nodes):
+        refs = {
+            self.lens.resolve(f.module, dotted(n.func), self.lens.classes)
+            for n in nodes
+            if isinstance(n, ast.Call)
+        } - {None}
+        if self.callees.get(q):
+            for other in self.callees[q]:
+                o = self.lens.defs[other]
+                refs.update(
+                    x
+                    for t in self.nodes.get(other, ())
+                    if isinstance(t, ast.Call)
+                    and (x := self.lens.resolve(o.module, dotted(t.func), self.lens.classes))
+                )
+        return refs
+
+    def _returned_families(self, q, f, returns):
+        direct = {
+            self.lens.resolve(f.module, dotted(v.func), self.lens.classes)
+            for v in returns
+            if isinstance(v, ast.Call)
+        } - {None}
+        helper = {
+            h
+            for h in self.callees[q]
+            if any(
+                isinstance(v, ast.Call)
+                and dotted(v.func).split(".")[-1] == self.lens.defs[h].short
+                for v in returns
+            )
+        }
+        return direct, helper
+
+    @staticmethod
+    def _family_candidate(helper, direct, related, returns, refs):
+        if not related or (not helper and not direct and len(refs) < 2):
+            return False
+        # Skip a local one-constructor wrapper with no other return possibility.
+        return bool(helper) or not len(returns) == len(direct) == 1
 
     def families(self):
         for q, nodes in self.nodes.items():
@@ -214,46 +231,25 @@ class ScopeBook:
             # A locally constructed literal or primitive is handled by the structural pass.
             if not returns or all(local_shape(expr, nodes) for expr in returns):
                 continue
-            refs = {
-                self.lens.resolve(f.module, dotted(n.func), self.lens.classes)
-                for n in nodes
-                if isinstance(n, ast.Call)
-            } - {None}
-            if self.callees.get(q):
-                for other in self.callees[q]:
-                    o = self.lens.defs[other]
-                    refs.update(
-                        x
-                        for t in self.nodes.get(other, ())
-                        if isinstance(t, ast.Call)
-                        and (x := self.lens.resolve(o.module, dotted(t.func), self.lens.classes))
-                    )
+            refs = self._references(q, f, nodes)
             if not refs:
                 continue
             if not any(isinstance(v, (ast.Call, ast.IfExp, ast.Name)) for v in returns):
                 continue
-            direct = {
-                self.lens.resolve(f.module, dotted(v.func), self.lens.classes)
-                for v in returns
-                if isinstance(v, ast.Call)
-            } - {None}
-            helper = {
-                h
-                for h in self.callees[q]
-                if any(
-                    isinstance(v, ast.Call)
-                    and dotted(v.func).split(".")[-1] == self.lens.defs[h].short
-                    for v in returns
-                )
-            }
+            direct, helper = self._returned_families(q, f, returns)
             related = self.named_helpers(q, helper)
-            if not related or (not helper and not direct and len(refs) < 2):
-                continue
-            # Skip a local one-constructor wrapper with no other return possibility.
-            if not helper and len(returns) == len(direct) == 1:
+            if not self._family_candidate(helper, direct, related, returns, refs):
                 continue
             rank = 4 * int(bool(direct)) + 3 * int(len(returns) > 1) + min(len(refs), 5)
             yield Task(K.ENVELOPE.value, q, "return", related, compact(sorted(refs)[:12]), rank)
+
+    @staticmethod
+    def _returned_names(nodes):
+        return {
+            n.value.id
+            for n in nodes
+            if isinstance(n, ast.Return) and isinstance(n.value, ast.Name)
+        }
 
     def normal(self):
         for q, nodes in self.nodes.items():
@@ -261,11 +257,7 @@ class ScopeBook:
                 continue
             fn = self.lens.defs[q]
             formals = set(params(fn.node))
-            returns = {
-                n.value.id
-                for n in nodes
-                if isinstance(n, ast.Return) and isinstance(n.value, ast.Name)
-            }
+            returns = self._returned_names(nodes)
             for x in nodes:
                 subject = test_subjects(x)
                 if not subject or subject not in formals:
@@ -287,45 +279,60 @@ class ScopeBook:
     def reflective(self):
         for q, nodes in self.nodes.items():
             f = self.lens.defs[q]
-            for n in nodes:
-                if not isinstance(n, ast.Call) or dotted(n.func) != "getattr" or len(n.args) < 2:
-                    continue
-                pattern = prefix(n.args[1])
-                if not pattern or not pattern.isidentifier():
-                    continue
-                names = [s for s, fn in self.lens.defs.items() if fn.short.startswith(pattern)]
-                others = self.named_helpers(q, names) or tuple(self.lens.by_short[f.short][:2])
-                others = tuple(s for s in others if s != q)
-                # Static structural family can have no implementation inside the closed snapshot.
-                if not others and f.owner:
-                    others = (f.owner,)
-                if not others:
-                    continue
-                yield Task(
-                    K.PREFIX.value, q, pattern, others, clip(ast.unparse(n), 230), len(names)
-                )
+            yield from self._reflections(f, q, nodes)
+
+    @staticmethod
+    def _getattr_pattern(n):
+        if not isinstance(n, ast.Call) or dotted(n.func) != "getattr" or len(n.args) < 2:
+            return None
+        return prefix(n.args[1])
+
+    def _reflections(self, f, q, nodes):
+        for n in nodes:
+            pattern = self._getattr_pattern(n)
+            if not pattern or not pattern.isidentifier():
+                continue
+            names = [s for s, fn in self.lens.defs.items() if fn.short.startswith(pattern)]
+            others = self.named_helpers(q, names) or tuple(self.lens.by_short[f.short][:2])
+            others = tuple(s for s in others if s != q)
+            # Static structural family can have no implementation inside the closed snapshot.
+            if not others and f.owner:
+                others = (f.owner,)
+            if not others:
+                continue
+            yield Task(
+                K.PREFIX.value, q, pattern, others, clip(ast.unparse(n), 230), len(names)
+            )
+
+    def _fallback_formals(self, fn, nodes):
+        flags = [
+            x
+            for x in fn.node.args.defaults
+            if isinstance(x, ast.Constant) and type(x.value) is bool
+        ]
+        if len(flags) < 2:
+            return set()
+        formals = set(params(fn.node)) - {first(fn.node)}
+        possible = self._returned_names(nodes) & formals
+        if not possible or not any(isinstance(n, ast.Tuple) for n in nodes):
+            return set()
+        return possible
+
+    def _identity_checks(self, caller):
+        return [
+            n
+            for n in self.nodes[caller]
+            if isinstance(n, ast.Compare)
+            and any(isinstance(o, (ast.Is, ast.IsNot)) for o in n.ops)
+        ]
 
     def sentinel(self):
         for q, nodes in self.nodes.items():
             fn = self.lens.defs[q]
             if not fn.owner:
                 continue
-            flags = [
-                x
-                for x in fn.node.args.defaults
-                if isinstance(x, ast.Constant) and type(x.value) is bool
-            ]
-            if len(flags) < 2:
-                continue
-            formals = set(params(fn.node)) - {first(fn.node)}
-            possible = {
-                n.value.id
-                for n in nodes
-                if isinstance(n, ast.Return) and isinstance(n.value, ast.Name)
-            } & formals
-            if not possible or not any(isinstance(n, ast.Return) for n in nodes):
-                continue
-            if not any(isinstance(n, ast.Tuple) for n in nodes):
+            possible = self._fallback_formals(fn, nodes)
+            if not possible:
                 continue
             seen = set()
             for caller, call in self.callers[q]:
@@ -333,12 +340,7 @@ class ScopeBook:
                     continue
                 if not any(k.arg in possible for k in call.keywords):
                     continue
-                guards = [
-                    n
-                    for n in self.nodes[caller]
-                    if isinstance(n, ast.Compare)
-                    and any(isinstance(o, (ast.Is, ast.IsNot)) for o in n.ops)
-                ]
+                guards = self._identity_checks(caller)
                 if not guards:
                     continue
                 seen.add(caller)
@@ -415,97 +417,3 @@ def self_match(n, host):
     ):
         return False
     return all(k.arg in params(host.node) for k in n.keywords) or host.node.args.kwarg is not None
-
-
-def skeleton(lens, symbol):
-    cls = lens.classes[symbol]
-    lines = []
-    for s in cls.body:
-        if isinstance(s, ast.Assign):
-            lines.append(clip(ast.unparse(s), 175))
-        elif isinstance(s, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            lines.append(s.name + "(" + ast.unparse(s.args) + ")")
-    return [symbol, list(lens.parents.get(symbol, ())), take(lines, 520)]
-
-
-def region(fn, needle, limit):
-    src = body(fn, 150000)
-    if len(src) <= limit:
-        return src
-    lines = src.splitlines()
-    chosen = [lines[0]]
-    keep = set()
-    for index, line in enumerate(lines[1:], 1):
-        if needle in line or any(k in line for k in ("return ", "raise ", " is ", ".register(")):
-            keep.update(range(max(1, index - 1), index + 1))
-    selected = sorted(keep)
-    if sum(len(lines[i]) for i in selected) < limit // 2:
-        return clip(src, limit)
-    last = 0
-    for i in selected:
-        if last + 1 != i:
-            chosen.append("    ...")
-        chosen.append(lines[i])
-        last = i
-    return clip("\n".join(chosen), limit)
-
-
-def job(d, t):
-    lens = d.prod
-    f = lens.defs[t.scope]
-    related = []
-    sentinel = t.kind == "sentinel"
-    for q in t.related:
-        if q in lens.classes:
-            related.append(skeleton(lens, q))
-        else:
-            related.append(
-                [
-                    q,
-                    region(
-                        lens.defs[q],
-                        t.subject if t.kind in (K.MAP.value, K.FIELD.value) else f.short,
-                        1350 if sentinel else 800,
-                    ),
-                ]
-            )
-    if not related:
-        raise ValueError("Requires a second scope")
-    evidence = dict(
-        scope=t.scope,
-        focus=t.focus,
-        program=region(f, t.subject, 3100 if sentinel else 1850),
-        related=take(related, 1700 if sentinel else 2150),
-        enclosing=skeleton(lens, f.owner) if f.owner else [],
-    )
-    if not evidence["related"]:
-        raise ValueError("Context outside envelope")
-    if sentinel:
-        return d.book.job("sentinel", dict(task=SENTINEL, **evidence), tokens=192)
-    kind = K(t.kind)
-    instruction = (
-        INSTRUCTIONS[kind]
-        + ' Use {"members":["symbol1","symbol2"]} or {"members":[]} to abstain. No other keys.'
-    )
-    evidence.update(task=instruction, family=kind.value, subject=t.subject)
-    if kind in (K.MAP, K.FIELD):
-        evidence["writes"] = take(
-            lens.find_attr_writers(t.subject), max(0, 5750 - len(compact(evidence)))
-        )[:8]
-    return d.book.job("contracts", evidence, tokens=512)
-
-
-def answer(t, envelope):
-    task = K(t.kind)
-    data = decode(envelope, ["members"])
-    if data is None or type(data["members"]) is not list:
-        return None, "schema"
-    if not data["members"]:
-        return None, "abstain"
-    try:
-        q = ContractQuery(t.scope, task, t.subject, tuple(data["members"]))
-    except (TypeError, ValueError):
-        return None, "schema"
-    if (task is K.ENVELOPE and len(q.members) > 5) or (task is K.NORMAL and len(q.members) != 1):
-        return None, "cardinality"
-    return q, "request"
