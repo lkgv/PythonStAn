@@ -69,6 +69,8 @@ CHECKS = (
     "replay_entry_contrast",
     "replay_furl local",
     "descriptor_trials",
+    "replay_property",
+    "replay_recursive",
 )
 
 

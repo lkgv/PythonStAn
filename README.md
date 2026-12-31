@@ -2,6 +2,28 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 34 · Recover property reads that depend on a spurious recursive call
+
+**A correct proposal can lower a pair score.** At three `asdict` calls in Furl the static ranker chose the enclosing method. DeepSeek selected the respective Path, Query and Fragment methods. We crossed these three choices on two fixed backgrounds. Removing the last self-call removed nine observed getter pairs in each of the six transitions. In every case the solver gained the correct raw dispatch. The graph lost between five and eight observed production pairs overall.
+
+**A separate view can recover those reads without relying on the recursion.** We inspect direct reads from the original, open `self` parameter of a plain method. We require one visible property definition and refuse conflicting bindings. The optional view adds only heuristic alternatives. Applying the same rule to all sixteen Furl conditions made each of the six final switches worth exactly one additional production hit. The underlying points-to solution, exact graph and type records stayed unchanged by the view.
+
+### Six libraries with the tests removed
+
+We repeated the global solves and checked original publication and proposal identities before joining observations. S2 and O2 use the complete 363-request schedule. Production recall uses 1,412 observed pairs. Hits and exports below are distinct caller–callee pairs. A trace can confirm that a pair occurred without proving the particular inference that produced it.
+
+| Arm | Original hits / exports | With getters | Recall before → after | Witnessed share | Mean targets per site | Extra supported / unwitnessed five-hop pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| H · static | 595 / 2,262 | 652 / 2,319 | 42.14% → 46.18% | 28.12% | 1.139 → 1.147 | 37 / 15 |
+| S2 · static selection | 703 / 2,490 | 737 / 2,524 | 49.79% → 52.20% | 29.20% | 1.155 → 1.160 | 34 / 6 |
+| O2 · DeepSeek | 742 / 2,467 | 782 / 2,507 | 52.55% → 55.38% | 31.19% | 1.146 → 1.158 | 38 / 10 |
+
+DeepSeek with getters gained 52 and lost 7 against equally treated static selection. Its 45 net additional hits came with 62 fewer unwitnessed direct exports, slightly lower site width and 292 more unwitnessed five-hop pairs. Both retained 535 exact hits and 2,923 closed type records. Neither arm gained a new certificate.
+
+All 40 new O2 production pairs had a line witness. Furl supplied 30, DiskCache 8, WTForms 1 and Mezzanine 1. PyJWT and Arrow supplied none. Expression-level evidence was available for nine of the 40 and matched all nine. Restricting the client to public names by convention preserved 38 of the 40. The strong concentration in Furl and the extra indirect relations limit the conclusion to a development finding.
+
+[Projection design](artifacts/v31/public/open_properties.md) · [Effects](artifacts/v31/public/getter_view_effects.csv) · [Fair selector comparisons](artifacts/v31/public/getter_view_pairs.csv) · [Three-choice design](artifacts/v31/public/recursive_seed.md) · [All sixteen cells](artifacts/v31/public/recursive_seed_cells.csv) · [Contrasts](artifacts/v31/public/recursive_seed_effects.csv)
+
 ## Milestone 33 · Recover two implicit property calls on DynMicro-160
 
 **Whole-case F1 increased from 98.51% to 98.71%.** We added an opt-in source interpreter for built-in properties. It proved two additional invocations. The 59 successful invocations now account for 171 in-project pairs and 59 scalar returns. Every one matched the recorded execution. No observed function was classified as absent in those invocations. The other 101 cases keep the earlier predictions.

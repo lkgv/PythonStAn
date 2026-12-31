@@ -173,3 +173,7 @@ The two-slot intervention omits already verified admissions, preserves budget ch
 ## Milestone 33 · Recover two implicit property calls on DynMicro-160
 
 Descriptor specialization is opt-in and entry-specific. The earlier base interpreter now types the frame, call, state, callback and result interfaces. The control class inherits the same machine explicitly. Refusal preserves caller-provided edges. The new checker requires an unshadowed property, an ordinary body and a unique registered accessor. It rejects unknown effects, metaclass resolution hooks, inheritance outside the stated fragment, class mutation and partial invocations. It rechecks the source digest before publishing. The client provides no project-wide negatives or additional solver authority. Proof obligations are in descriptor_design.md. No changes to the original 23 frozen files.
+
+## Milestone 34 · Recover property reads that depend on a spurious recursive call
+
+The conditional view reads a settled publication and emits only heuristic alternatives. Directly observing a pair does not prove its receiver, target expression, class identity or descriptor behavior. The view supplies no facts to the solver and cannot close an input, infer an entry point or justify a negative. All 24 recursive comparisons report zero observed false silences, normal-exit flags or closed-type violations. These are finite checks. No trusted implementation changed.

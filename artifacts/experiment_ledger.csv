@@ -389,3 +389,10 @@ descriptor_entry,DynMicro-160,shared,new_calls,6,observed_call_mismatches,0,arti
 descriptor_entry,DynMicro-160,connected,cases,160,whole_f1_pct,98.71414,artifacts/v31/public/descriptor_entry.csv,function_only
 descriptor_entry,DynMicro-160,deliberate_connected,cases,160,whole_f1_pct,98.71414,artifacts/v31/public/descriptor_entry.csv,function_only
 descriptor_entry,DynMicro-160,connected,cases,160,missing_whole_pairs,5,artifacts/v31/public/descriptor_entry_residuals.csv,primary_still_tied
+getter_view,Dev-6 stripped,O2,witnessed_sources,40,production_gain,40,artifacts/v31/public/getter_view_effects.csv,heuristic_postprocessing
+getter_view,Dev-6 stripped,S2,witnessed_sources,34,production_gain,34,artifacts/v31/public/getter_view_effects.csv,heuristic_postprocessing
+getter_view,Dev-6 stripped,H,witnessed_sources,57,production_gain,57,artifacts/v31/public/getter_view_effects.csv,heuristic_postprocessing
+getter_view,Dev-6 stripped,S2.O2,production_pairs,1412,net_observed_advantage,45,artifacts/v31/public/getter_view_pairs.csv,equal_client
+getter_view,Dev-6 stripped,S2.O2,production_pairs,1412,unwitnessed_export_change,-62,artifacts/v31/public/getter_view_pairs.csv,equal_client
+recursive_seed,Furl,S2 O2,final_switches,6,lost_getter_pairs_per_switch,9,artifacts/v31/public/recursive_seed_cells.csv,unmodified_projection
+recursive_seed,Furl,S2 O2,final_switches,6,conditional_gain_per_switch,1,artifacts/v31/public/recursive_seed_effects.csv,conditional_projection
