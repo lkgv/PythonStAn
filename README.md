@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 66 · Verify production symbol coverage before resuming the fixed panel
+
+[WTForms inventory](artifacts/v31/public/index_coverage.json) · [M61 request schedule](artifacts/v31/public/fixpoint_requests.json).
+
+The production input has 21 modules, 92 classes, 218 functions or methods and 595 call expressions. Inside the package, independent AST enumeration and the index agree on 89 classes and 216 functions or methods. All 210 method queries round-trip through the public lookup API, including all 26 widget classes with a callable implementation and both named `validate_*` methods. Discovery now reaches 32 `Field` descendants, up from 30. It handles a nested imported base and a package re-export. Initial requests and ranks are unchanged.
+
 ## Milestone 65 · Carry certified receiver facts through native dispatch to the client
 
 [Certificate-to-edge evidence](artifacts/v31/public/certified_dispatch.json) · [Reproduction](scripts/v31/fp_dispatch_audit.py) · [Integration tests](tests/soundness/test_verified_dispatch.py).

@@ -311,3 +311,7 @@ The calling convention of a class-body copy is attached to its underlying declar
 ## Milestone 65 · Carry certified receiver facts through native dispatch to the client
 
 Only a checked producer may authorize a consumer. Link one confined use chain in the matching version through unambiguous copies or a single member lookup. Recheck allocation, ordinary class lineage, method ownership and argument binding. Treat an instance as callable only at the checked site. Preserve unrelated hypotheses and all uncertainty ports. Structural dependencies schedule rederivation and withdrawal removes the use index with the certificate. Direct support does not authorize pruning in a conditional frame. All four analyzer files passed boundary checks. Tests include late invalidation, dynamic mutation, bad call shapes, alias replacement and decorated methods. All 589 soundness and golden probes passed.
+
+## Milestone 66 · Verify production symbol coverage before resuming the fixed panel
+
+Lookup uses an independent ancestry table for nested names and unique static exports through `__all__`. It never imports the project. Dynamic, conflicting or cyclical re-exports add no targets. The ranking graph and trusted dispatch proof stay separate. The 29 focused tests and both frontend boundary checks passed. The M61 panel re-creation verified byte-identical request IDs and order.

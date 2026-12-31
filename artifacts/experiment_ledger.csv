@@ -488,3 +488,6 @@ M64,Furl,admission-aware allocation,all exports,679,witnessed,432,artifacts/v31/
 M65,M57 Dev-6,receiver proofs,proofs,14,existing exact calls,27,artifacts/v31/public/certified_dispatch.json,Duplicate support at the same coordinates gives no additional hits
 M65,controls,with local,programs,15,new native exact,13,artifacts/v31/public/certified_dispatch.json,Four new client edges and six removed alternatives
 M65,controls,global,programs,15,new native exact,13,artifacts/v31/public/certified_dispatch.json,Same program panel as the local treatment
+M66,WTForms,index,package methods,210,source query matches,210,artifacts/v31/public/index_coverage.json,"Only package sources, excludes setup"
+M66,WTForms,index,widget classes,26,callable,26,artifacts/v31/public/index_coverage.json,Direct or inherited
+M66,WTForms,index,observed out of menu,18,discoverable,18,artifacts/v31/public/index_coverage.json,"Position panel, no selection credit"

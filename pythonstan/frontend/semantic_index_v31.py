@@ -9,6 +9,8 @@ from dataclasses import dataclass, replace
 from hashlib import sha256
 from pathlib import Path
 
+from pythonstan.frontend import source_discovery_v31
+
 Fn = ast.FunctionDef | ast.AsyncFunctionDef
 
 
@@ -115,6 +117,9 @@ class Lens:
         self.legacy_locations = legacy_locations
         self.defs = {}
         self.classes = {}
+        self.class_modules = {}
+        self.packages = set()
+        self._query_edges = None
         self.modules = {}
         self.ambiguous = set()
         self.writers = defaultdict(list)
@@ -137,6 +142,8 @@ class Lens:
                 raise ValueError("Ambiguous or absent module snapshot")
             digest.update(mod.encode() + b"\0" + hashes[mod].encode())
             obj.modules[mod] = tree
+            if package:
+                obj.packages.add(mod)
             obj.imports[mod] = cls._imports(mod, tree, package)
             obj._defs(mod, "", tree.body)
         obj.digest = digest.hexdigest()
@@ -165,6 +172,8 @@ class Lens:
             if mod in self.modules:
                 raise ValueError("Colliding module name " + mod)
             self.modules[mod] = tree
+            if file.name == "__init__.py":
+                self.packages.add(mod)
             self.imports[mod] = self._imports(mod, tree, file.name == "__init__.py")
             self._defs(mod, "", tree.body)
         self.digest = fp.hexdigest()
@@ -196,6 +205,7 @@ class Lens:
                 if cls in self.classes:
                     self.ambiguous.add(cls)
                 self.classes[cls] = n
+                self.class_modules[cls] = mod
                 self._defs(mod, cls, n.body)
             if isinstance(n, Fn):
                 q = (owner or mod) + "." + n.name
@@ -268,14 +278,28 @@ class Lens:
     def find_subclasses_implementing(self, base, method):
         return tuple(self.overrides.get((base, method), ())[:20])
 
+    def discover_bases(self, cls):
+        """Lazy lookup only. The initial ranking graph and trusted resolver stay independent."""
+        if self._query_edges is None:
+            self._query_edges = source_discovery_v31.edges(self)
+        todo = list(self._query_edges.get(cls, ()))
+        result = set()
+        while todo:
+            owner = todo.pop()
+            if owner != cls and owner not in result:
+                result.add(owner)
+                todo.extend(self._query_edges.get(owner, ()))
+        return frozenset(result)
+
     def find_subclasses(self, base, method="", *, start=0):
         """A deterministic page of descendant classes or implementations."""
         if base not in self.classes or base in self.ambiguous or type(start) is not int or start < 0:
             return ()
+        owners = {q for q in self.classes if q not in self.ambiguous and base in self.discover_bases(q)}
         if method:
-            matches = self.overrides.get((base, method), ())
+            matches = [q for q in self.by_short.get(method, ()) if self.defs[q].owner in owners]
         else:
-            matches = [q for q in self.classes if base in self.ancestry(q) and q not in self.ambiguous]
+            matches = list(owners)
         return tuple(sorted(set(matches))[start : start + 32])
 
     def find_attr_writers(self, key, *, start=0):
@@ -289,7 +313,7 @@ class Lens:
             return ()
         if type(start) is not int or start < 0:
             return ()
-        owners = self.ancestry(owner) | {owner}
+        owners = self.discover_bases(owner) | {owner}
         names = [
             q for q, fn in self.defs.items() if fn.owner in owners
             and fn.short.startswith(prefix) and q not in self.ambiguous and fn.owner not in self.ambiguous

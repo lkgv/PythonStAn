@@ -479,3 +479,7 @@ The two M64 runs preserve their own M63 proposal hashes. With historical allocat
 ## 2026-12-31 · M65 Carry certified receiver facts through native dispatch to the client
 
 Run `python -m scripts.v31.fp_dispatch_audit --replay` with the analysis dependencies. The 30 paired comparisons cover guarded returns, exact finite class envelopes, common inherited dispatch, fresh object and map lookup, tuple and mapping results, bounded prefixes and downstream calls. Each verifies the native statement index and the current client. The masked M57 evidence is factored out for offline replay. The consumer test proves a new downstream method and return value after the certified callable instance binds. The original client already inferred several direct calls, so the native and client gains must be distinguished.
+
+## 2026-12-31 · M66 Verify production symbol coverage before resuming the fixed panel
+
+The 41 count is the number of offers with extra fixture symbols. Including primary fixture names yields 42/97 sites and 19 distinct fixture symbols. The original passing exact-span panel had 77 observed expressions, 59 with a menu witness, 18 outside. All 18 are now discoverable through primary or supplemental choices. Retrieval alone says nothing about whether a selector chose them. Recompute the source counts with `python -m scripts.v31.fp_index_coverage --source`. All 820 original payloads revalidated. The 453 completed receipts remain in the journal. We resumed only the 367 outstanding requests after the M62–66 preflight.
