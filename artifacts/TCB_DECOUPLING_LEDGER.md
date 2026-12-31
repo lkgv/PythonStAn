@@ -235,3 +235,7 @@ A separate, isolated observer ran the unchanged pinned library and the directed 
 ## Milestone 47 · What finishing the selected solver queue actually recovers
 
 Budget-only extension of an existing local CPU diagnostic. Source, selected choices and admission receipts remain fixed. No additional provider work, policy update or trusted solver edit. Earlier defects remain in the measurements. A completed selected queue provides no evidence that all possible statements were scheduled.
+
+## Milestone 48 · How much value remains after breaking static ties by inheritance?
+
+Tie votes have exactly the existing untrusted source-placement interface and cannot certify a receiver, reject a feasible target or add an exact fact. The selector reads candidate names, scores, shield flags and source, with no runtime records or provider output. Both existing rules and the new one are compared after the solves. Fresh solves and observations reused from S2 are explicitly distinguished. No trusted code or model requests.

@@ -87,6 +87,7 @@ CHECKS = (
     "replay_positions",
     "replay_locales",
     "replay_completion",
+    "replay_inheritance",
 )
 
 

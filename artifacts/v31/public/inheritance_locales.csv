@@ -1,0 +1,10 @@
+view,arm,trials,normal,selected_started,selected_normal,completed,locations
+class,static,2720,2620,34,34,17,17
+class,inheritance,2720,2620,2494,2394,17,17
+class,model,2720,2620,2494,2394,17,17
+alias,static,6358,6078,68,68,17,17
+alias,inheritance,6358,6078,5746,5466,17,17
+alias,model,6358,6078,5746,5466,17,17
+default,static,34,34,0,0,0,17
+default,inheritance,34,34,2,2,1,17
+default,model,34,34,2,2,1,17

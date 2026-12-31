@@ -2,6 +2,14 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 48 · How much value remains after breaking static ties by inheritance?
+
+A source-only control counted unambiguous inheritance paths for tied first-rank methods. It changed 22 of 366 choices and reproduced the model's dispatch choices on all 17 Arrow description sites. On 236 ambiguous inputs the first rank, inheritance rule and DeepSeek produced 46, 54 and 114 exact-expression matches. Excluding Arrow gives 45, 45 and 105. The rule was designed after inspecting Arrow.
+
+In the full-tree global solver the corresponding production hits were **756, 760 and 774** among 1,412 observations. All three had 628 exact-supported hits. Relative to the inheritance rule the model left 27 fewer unwitnessed direct exports, 58 more supported five-hop destinations and 152 more unsupported five-hop destinations. The +14 direct hit difference comes from three of six projects. Its descriptive signed-rank p-value is 0.25, 1.0 after Holm adjustment across 20 contrasts.
+
+[Changed selections](artifacts/v31/public/inheritance_changed.csv) · [Subsets](artifacts/v31/public/inheritance_panel.csv) · [Direct](artifacts/v31/public/inheritance_direct.csv) · [Reachability](artifacts/v31/public/inheritance_indirect.csv) · [Type audit](artifacts/v31/public/inheritance_audits.csv) · [Design](artifacts/v31/public/inheritance_plan.md). Optional source rerun in a fresh checkout with `bash scripts/v31/rebuild_inheritance.sh`.
+
 ## Milestone 47 · What finishing the selected solver queue actually recovers
 
 In the earlier solver the DeepSeek source proposals contained 82 observed production pairs. The 60-second queue recovered 18 of those pairs. At 300 seconds it recovered 22 and the completed queue recovered 24. Both late additions occurred on Arrow and also appeared in H and A. **58 of 82 pairs still lacked an export** with no work deferred. The remaining deficit cannot be attributed to an unfinished local queue. Other limits and binding choices still apply.

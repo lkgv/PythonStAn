@@ -442,3 +442,7 @@ M46,Arrow locale grid,all scheduled alternatives,source site and candidate pairs
 M47,Dev-6 earlier solver,five arms,project treatments,30,final deferrals,0,artifacts/v31/public/queue_completion_runs.csv,"14 already complete, five existing extensions, eleven fresh extensions"
 M47,Dev-6 production,O2,observed source pairs,82,exported after completion,24,artifacts/v31/public/queue_completion.csv,"18 at 60s and 22 at 300s, 58 final misses"
 M47,Arrow production,O2,source pairs recovered after 300s,2,also found by H and A,2,artifacts/v31/public/queue_completion_paths.csv,HebrewLocale.describe_multi on two masked lines
+M48,Dev-6 scheduled,inheritance control,offers,366,changed choices,22,artifacts/v31/public/inheritance_changed.csv,"19 Arrow, three Mezzanine, only equal top scores"
+M48,Dev-6 multi,model vs inheritance,offers,236,net exact-expression matches,60,artifacts/v31/public/inheritance_panel.csv,"114 vs 54, outside Arrow 105 vs 45"
+M48,Dev-6 full-tree production,model vs inheritance,observed pairs,1412,additional direct hits,14,artifacts/v31/public/inheritance_direct.csv,"774 vs 760, both have 628 exact hits"
+M48,Dev-6 full-tree production,model vs inheritance,five-hop supported destinations,1367,net gain,58,artifacts/v31/public/inheritance_indirect.csv,also 152 more unsupported destinations
