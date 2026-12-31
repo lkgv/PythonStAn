@@ -99,6 +99,9 @@ CHECKS = (
     "fp_dev_tables",
     "fp_lexical_receipts",
     "fp_generator_evidence",
+    "fp_body_inputs",
+    "fp_body_tables",
+    "fp_body_inference",
 )
 
 

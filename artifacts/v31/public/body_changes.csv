@@ -1,0 +1,622 @@
+change,case,view,side,hit,caller,callee
+B switches,d5_11_asyncio_gather_comprehension_fanout,native,added,0,main.fanout,probes.run_probe
+B switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.DnsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.TlsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,0,main.fanout,probes.run_probe
+B switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.DnsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.TlsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,0,main.fanout,probes.run_probe
+B switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.DnsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.TlsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,0,main.fanout,probes.run_probe
+B switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.DnsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.TlsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,0,main.fanout,probes.run_probe
+B switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.DnsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.TlsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,events,added,0,main.fanout,probes.run_probe
+B switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.DnsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.TlsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,main.entry,probes.run_probe
+B switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.DnsProbe.check
+B switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.TlsProbe.check
+B switches,d6_11_dict_pop_revokes_stale_handler,native,added,1,main.call_route,routing.FallbackV2Handler.serve
+B switches,d6_11_dict_pop_revokes_stale_handler,raw,added,1,main.call_route,routing.FallbackV2Handler.serve
+B switches,d6_11_dict_pop_revokes_stale_handler,exact,added,1,main.call_route,routing.FallbackV2Handler.serve
+B switches,d6_11_dict_pop_revokes_stale_handler,joint,added,1,main.call_route,routing.FallbackV2Handler.serve
+B switches,d6_11_dict_pop_revokes_stale_handler,entry,added,1,main.call_route,routing.FallbackV2Handler.serve
+B switches,d6_11_dict_pop_revokes_stale_handler,events,added,1,main.call_route,routing.FallbackV2Handler.serve
+B switches,d6_11_dict_pop_revokes_stale_handler,bodies,added,1,main.call_route,routing.FallbackV2Handler.serve
+B switches,d7_11_two_chained_loops_alias_remap,native,added,0,main.invoke_alias,clocks.TaiDecoyDriver.now
+B switches,d7_11_two_chained_loops_alias_remap,native,added,1,main.invoke_alias,clocks.UtcClockDriver.now
+B switches,d7_11_two_chained_loops_alias_remap,raw,added,0,main.invoke_alias,clocks.TaiDecoyDriver.now
+B switches,d7_11_two_chained_loops_alias_remap,raw,added,1,main.invoke_alias,clocks.UtcClockDriver.now
+B switches,d7_11_two_chained_loops_alias_remap,exact,added,0,main.invoke_alias,clocks.TaiDecoyDriver.now
+B switches,d7_11_two_chained_loops_alias_remap,exact,added,1,main.invoke_alias,clocks.UtcClockDriver.now
+B switches,d7_11_two_chained_loops_alias_remap,joint,added,0,main.invoke_alias,clocks.TaiDecoyDriver.now
+B switches,d7_11_two_chained_loops_alias_remap,joint,added,1,main.invoke_alias,clocks.UtcClockDriver.now
+U switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.DnsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.TlsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,0,main.fanout,probes.run_probe
+U switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.DnsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.TlsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.DnsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.TlsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,0,main.fanout,probes.run_probe
+U switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.DnsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.TlsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.DnsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.TlsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.DnsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.TlsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,main.entry,probes.run_probe
+U switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.DnsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.TlsProbe.check
+U switches,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,0,main.fanout,probes.run_probe
+U switches,d6_11_dict_pop_revokes_stale_handler,raw,added,1,main.call_route,routing.FallbackV2Handler.serve
+U switches,d6_11_dict_pop_revokes_stale_handler,joint,added,1,main.call_route,routing.FallbackV2Handler.serve
+U switches,d7_11_two_chained_loops_alias_remap,raw,added,0,main.invoke_alias,clocks.TaiDecoyDriver.now
+U switches,d7_11_two_chained_loops_alias_remap,raw,added,1,main.invoke_alias,clocks.UtcClockDriver.now
+U switches,d7_11_two_chained_loops_alias_remap,joint,added,0,main.invoke_alias,clocks.TaiDecoyDriver.now
+U switches,d7_11_two_chained_loops_alias_remap,joint,added,1,main.invoke_alias,clocks.UtcClockDriver.now
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.DnsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.TlsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,0,main.fanout,probes.run_probe
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.DnsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.TlsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.DnsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.TlsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,0,main.fanout,probes.run_probe
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.DnsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.TlsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.DnsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.TlsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.DnsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.TlsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,main.entry,probes.run_probe
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.DnsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.TlsProbe.check
+P0 switches,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,0,main.fanout,probes.run_probe
+L switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.DnsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.TlsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,0,main.fanout,probes.run_probe
+L switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.DnsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.TlsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.DnsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.TlsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,0,main.fanout,probes.run_probe
+L switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.DnsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.TlsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.DnsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.TlsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.DnsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.TlsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,main.entry,probes.run_probe
+L switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.DnsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.TlsProbe.check
+L switches,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,0,main.fanout,probes.run_probe
+-A switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.DnsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.TlsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,0,main.fanout,probes.run_probe
+-A switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.DnsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.TlsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.DnsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.TlsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,0,main.fanout,probes.run_probe
+-A switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.DnsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.TlsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.DnsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.TlsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.DnsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.TlsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,main.entry,probes.run_probe
+-A switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.DnsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.TlsProbe.check
+-A switches,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,0,main.fanout,probes.run_probe
+-V switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.DnsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.TlsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,0,main.fanout,probes.run_probe
+-V switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.DnsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.TlsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.DnsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.TlsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,0,main.fanout,probes.run_probe
+-V switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.DnsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.TlsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.DnsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.TlsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.DnsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.TlsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,main.entry,probes.run_probe
+-V switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.DnsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.TlsProbe.check
+-V switches,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,0,main.fanout,probes.run_probe
+-O switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.DnsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,native,added,1,probes.run_probe,probes.TlsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,0,main.fanout,probes.run_probe
+-O switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.DnsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,raw,added,1,probes.run_probe,probes.TlsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.DnsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,exact,added,1,probes.run_probe,probes.TlsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,0,main.fanout,probes.run_probe
+-O switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.DnsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,joint,added,1,probes.run_probe,probes.TlsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.DnsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,entry,added,1,probes.run_probe,probes.TlsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.DnsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,events,added,1,probes.run_probe,probes.TlsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,main.entry,probes.run_probe
+-O switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.DnsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,bodies,added,1,probes.run_probe,probes.TlsProbe.check
+-O switches,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,0,main.fanout,probes.run_probe
+P0 to C0,d1_04_partial_kwargs_splat,raw,added,1,ops.bind_encoder,ops.FastEncoder.commit
+P0 to C0,d1_04_partial_kwargs_splat,joint,added,1,ops.bind_encoder,ops.FastEncoder.commit
+L to CL,d1_04_partial_kwargs_splat,raw,added,1,ops.bind_encoder,ops.FastEncoder.commit
+L to CL,d1_04_partial_kwargs_splat,joint,added,1,ops.bind_encoder,ops.FastEncoder.commit
+P0 to C0,d1_05_nested_double_partial,raw,added,1,signers.exec_job,signers.BatchSigner.sign
+P0 to C0,d1_05_nested_double_partial,joint,added,1,signers.exec_job,signers.BatchSigner.sign
+L to CL,d1_05_nested_double_partial,raw,added,1,signers.exec_job,signers.BatchSigner.sign
+L to CL,d1_05_nested_double_partial,joint,added,1,signers.exec_job,signers.BatchSigner.sign
+P0 to C0,d1_10_stacked_param_decorators_splat,raw,added,1,main.wrapped_api,sinks.TraceSink.record
+P0 to C0,d1_10_stacked_param_decorators_splat,joint,added,1,main.wrapped_api,sinks.TraceSink.record
+L to CL,d1_10_stacked_param_decorators_splat,raw,added,1,main.wrapped_api,sinks.TraceSink.record
+L to CL,d1_10_stacked_param_decorators_splat,joint,added,1,main.wrapped_api,sinks.TraceSink.record
+P0 to C0,d1_14_singledispatch_type_router,raw,removed,0,main.entry,router.encode_msg
+L to CL,d1_14_singledispatch_type_router,raw,removed,0,main.entry,router.encode_msg
+P0 to C0,d1_16_bound_method_in_partial_callback,raw,added,1,main.fire_cb,tx.OrderSvc._commit
+P0 to C0,d1_16_bound_method_in_partial_callback,raw,added,1,tx.OrderSvc._commit,tx.TxEngine.flush
+P0 to C0,d1_16_bound_method_in_partial_callback,exact,added,1,tx.OrderSvc._commit,tx.TxEngine.flush
+P0 to C0,d1_16_bound_method_in_partial_callback,joint,added,1,main.fire_cb,tx.OrderSvc._commit
+P0 to C0,d1_16_bound_method_in_partial_callback,joint,added,1,tx.OrderSvc._commit,tx.TxEngine.flush
+L to CL,d1_16_bound_method_in_partial_callback,raw,added,1,main.fire_cb,tx.OrderSvc._commit
+L to CL,d1_16_bound_method_in_partial_callback,raw,added,1,tx.OrderSvc._commit,tx.TxEngine.flush
+L to CL,d1_16_bound_method_in_partial_callback,exact,added,1,tx.OrderSvc._commit,tx.TxEngine.flush
+L to CL,d1_16_bound_method_in_partial_callback,joint,added,1,main.fire_cb,tx.OrderSvc._commit
+L to CL,d1_16_bound_method_in_partial_callback,joint,added,1,tx.OrderSvc._commit,tx.TxEngine.flush
+P0 to C0,d2_04_set_name_slot_command,raw,added,1,main.entry,slots.charge_stripe
+P0 to C0,d2_04_set_name_slot_command,joint,added,1,main.entry,slots.charge_stripe
+L to CL,d2_04_set_name_slot_command,raw,added,1,main.entry,slots.charge_stripe
+L to CL,d2_04_set_name_slot_command,joint,added,1,main.entry,slots.charge_stripe
+P0 to C0,d2_05_two_hop_lazy_getattr_proxy,raw,added,0,main.entry,rpc.AuditDecoyBackend.settle
+L to CL,d2_05_two_hop_lazy_getattr_proxy,raw,added,1,main.entry,rpc.BillingBackend.settle
+L to CL,d2_05_two_hop_lazy_getattr_proxy,joint,added,1,main.entry,rpc.BillingBackend.settle
+P0 to C0,d2_09_descriptor_bound_functor_chain,raw,added,1,clauses.BoundClause.__call__,clauses.PgClauseCompiler.compile
+P0 to C0,d2_09_descriptor_bound_functor_chain,joint,added,1,clauses.BoundClause.__call__,clauses.PgClauseCompiler.compile
+L to CL,d2_09_descriptor_bound_functor_chain,raw,added,1,clauses.BoundClause.__call__,clauses.PgClauseCompiler.compile
+L to CL,d2_09_descriptor_bound_functor_chain,joint,added,1,clauses.BoundClause.__call__,clauses.PgClauseCompiler.compile
+P0 to C0,d2_10_classmethod_polymorphic_cls_new,raw,removed,0,records.BaseRec.from_wire,records.BaseRec.finish
+L to CL,d2_10_classmethod_polymorphic_cls_new,raw,removed,0,records.BaseRec.from_wire,records.BaseRec.finish
+P0 to C0,d2_13_operator_or_pipe_combinator,native,added,0,pipes.PipeStep.__call__,main.double_val
+P0 to C0,d2_13_operator_or_pipe_combinator,native,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+P0 to C0,d2_13_operator_or_pipe_combinator,raw,added,0,pipes.PipeStep.__call__,main.double_val
+P0 to C0,d2_13_operator_or_pipe_combinator,raw,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+P0 to C0,d2_13_operator_or_pipe_combinator,exact,added,0,pipes.PipeStep.__call__,main.double_val
+P0 to C0,d2_13_operator_or_pipe_combinator,exact,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+P0 to C0,d2_13_operator_or_pipe_combinator,joint,added,0,pipes.PipeStep.__call__,main.double_val
+P0 to C0,d2_13_operator_or_pipe_combinator,joint,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+P0 to C0,d2_13_operator_or_pipe_combinator,entry,added,0,pipes.PipeStep.__call__,main.double_val
+P0 to C0,d2_13_operator_or_pipe_combinator,entry,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+P0 to C0,d2_13_operator_or_pipe_combinator,events,added,0,pipes.PipeStep.__call__,main.double_val
+P0 to C0,d2_13_operator_or_pipe_combinator,events,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+P0 to C0,d2_13_operator_or_pipe_combinator,bodies,added,0,pipes.PipeStep.__call__,main.double_val
+P0 to C0,d2_13_operator_or_pipe_combinator,bodies,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+L to CL,d2_13_operator_or_pipe_combinator,native,added,0,pipes.PipeStep.__call__,main.double_val
+L to CL,d2_13_operator_or_pipe_combinator,native,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+L to CL,d2_13_operator_or_pipe_combinator,raw,added,0,pipes.PipeStep.__call__,main.double_val
+L to CL,d2_13_operator_or_pipe_combinator,raw,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+L to CL,d2_13_operator_or_pipe_combinator,exact,added,0,pipes.PipeStep.__call__,main.double_val
+L to CL,d2_13_operator_or_pipe_combinator,exact,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+L to CL,d2_13_operator_or_pipe_combinator,joint,added,0,pipes.PipeStep.__call__,main.double_val
+L to CL,d2_13_operator_or_pipe_combinator,joint,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+L to CL,d2_13_operator_or_pipe_combinator,entry,added,0,pipes.PipeStep.__call__,main.double_val
+L to CL,d2_13_operator_or_pipe_combinator,entry,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+L to CL,d2_13_operator_or_pipe_combinator,events,added,0,pipes.PipeStep.__call__,main.double_val
+L to CL,d2_13_operator_or_pipe_combinator,events,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+L to CL,d2_13_operator_or_pipe_combinator,bodies,added,0,pipes.PipeStep.__call__,main.double_val
+L to CL,d2_13_operator_or_pipe_combinator,bodies,added,0,pipes.PipeStep.__call__,pipes.commit_ledger
+P0 to C0,d2_18_truediv_endpoint_dsl_mount,raw,added,1,main.entry,dsl.Endpoint.invoke
+P0 to C0,d2_18_truediv_endpoint_dsl_mount,joint,added,1,main.entry,dsl.Endpoint.invoke
+L to CL,d2_18_truediv_endpoint_dsl_mount,raw,added,1,main.entry,dsl.Endpoint.invoke
+L to CL,d2_18_truediv_endpoint_dsl_mount,joint,added,1,main.entry,dsl.Endpoint.invoke
+P0 to C0,d3_01_class_decorator_wrap_anchor,raw,added,0,main.entry,decorators.JobTask.execute
+L to CL,d3_01_class_decorator_wrap_anchor,raw,added,0,main.entry,decorators.JobTask.execute
+CL decoder,d3_03_metaclass_init_hook_anchor,raw,added,1,meta_reg.SchemaMeta.__init__,meta_reg.SchemaMeta.verify_fields
+CL decoder,d3_03_metaclass_init_hook_anchor,joint,added,1,meta_reg.SchemaMeta.__init__,meta_reg.SchemaMeta.verify_fields
+P0 to C0,d3_03_metaclass_init_hook_anchor,raw,added,1,meta_reg.SchemaMeta.__init__,meta_reg.SchemaMeta.verify_fields
+P0 to C0,d3_03_metaclass_init_hook_anchor,joint,added,1,meta_reg.SchemaMeta.__init__,meta_reg.SchemaMeta.verify_fields
+P0 to C0,d3_04_init_subclass_dynamic_opener,raw,added,0,main.entry,dialects.MySqlDecoyEngine.query
+L to CL,d3_04_init_subclass_dynamic_opener,raw,added,1,main.entry,dialects.PgEngine.query
+L to CL,d3_04_init_subclass_dynamic_opener,joint,added,1,main.entry,dialects.PgEngine.query
+P0 to C0,d3_10_declarative_field_extraction_meta,raw,added,1,forms.SignupForm.clean,forms.EmailField.run_clean
+P0 to C0,d3_10_declarative_field_extraction_meta,joint,added,1,forms.SignupForm.clean,forms.EmailField.run_clean
+L to CL,d3_10_declarative_field_extraction_meta,raw,added,1,forms.SignupForm.clean,forms.EmailField.run_clean
+L to CL,d3_10_declarative_field_extraction_meta,joint,added,1,forms.SignupForm.clean,forms.EmailField.run_clean
+P0 to C0,d3_11_metaclass_inheritance_field_override,raw,added,0,docs.SubDoc.tokenize,docs.BaseSimpleDecoy.run
+L to CL,d3_11_metaclass_inheritance_field_override,raw,added,1,docs.SubDoc.tokenize,docs.NgramAnalyzer.run
+L to CL,d3_11_metaclass_inheritance_field_override,joint,added,1,docs.SubDoc.tokenize,docs.NgramAnalyzer.run
+P0 to L,d3_13_metaclass_property_on_class,native,added,1,main.entry,dialects.PostgresDialect.compile
+P0 to L,d3_13_metaclass_property_on_class,native,removed,0,main.entry,dialects.OracleDecoyDialect.compile
+-O to L,d3_13_metaclass_property_on_class,native,added,1,main.entry,dialects.PostgresDialect.compile
+-O to L,d3_13_metaclass_property_on_class,native,removed,0,main.entry,dialects.OracleDecoyDialect.compile
+P0 to C0,d3_13_metaclass_property_on_class,raw,added,0,main.entry,dialects.OracleDecoyDialect.compile
+P0 to C0,d3_13_metaclass_property_on_class,exact,added,0,main.entry,dialects.OracleDecoyDialect.compile
+P0 to C0,d3_13_metaclass_property_on_class,joint,added,0,main.entry,dialects.OracleDecoyDialect.compile
+L to CL,d3_13_metaclass_property_on_class,raw,added,1,main.entry,dialects.PostgresDialect.compile
+L to CL,d3_13_metaclass_property_on_class,exact,added,1,main.entry,dialects.PostgresDialect.compile
+L to CL,d3_13_metaclass_property_on_class,joint,added,1,main.entry,dialects.PostgresDialect.compile
+P0 to C0,d3_14_dataclass_post_init_wiring,raw,added,1,main.entry,drivers.QuicDriver.connect
+P0 to C0,d3_14_dataclass_post_init_wiring,joint,added,1,main.entry,drivers.QuicDriver.connect
+L to CL,d3_14_dataclass_post_init_wiring,raw,added,1,main.entry,drivers.QuicDriver.connect
+L to CL,d3_14_dataclass_post_init_wiring,joint,added,1,main.entry,drivers.QuicDriver.connect
+P0 to C0,d5_02_contextmanager_yield_anchor,raw,added,0,main.entry,pools.ClosedConnDecoy.ping
+P0 to C0,d5_02_contextmanager_yield_anchor,raw,removed,1,main.entry,pools.PoolConn.ping
+P0 to C0,d5_02_contextmanager_yield_anchor,raw,removed,1,main.entry,pools.acquire_conn
+P0 to C0,d5_02_contextmanager_yield_anchor,joint,removed,1,main.entry,pools.PoolConn.ping
+P0 to C0,d5_02_contextmanager_yield_anchor,joint,removed,1,main.entry,pools.acquire_conn
+L to CL,d5_02_contextmanager_yield_anchor,raw,removed,1,main.entry,pools.acquire_conn
+L to CL,d5_02_contextmanager_yield_anchor,joint,removed,1,main.entry,pools.acquire_conn
+P0 to C0,d5_05_contextvar_scoped_set_get_reset,raw,added,0,main.verify_in_task,auth_ctx.DefaultAnonDecoy.verify
+L to CL,d5_05_contextvar_scoped_set_get_reset,raw,added,1,main.verify_in_task,auth_ctx.MtlsVerifier.verify
+L to CL,d5_05_contextvar_scoped_set_get_reset,joint,added,1,main.verify_in_task,auth_ctx.MtlsVerifier.verify
+P0 to C0,d5_06_contextvar_post_reset_restoration,raw,added,1,main.after_scope,tracing.RootTracer.emit_span
+P0 to C0,d5_06_contextvar_post_reset_restoration,joint,added,1,main.after_scope,tracing.RootTracer.emit_span
+L to CL,d5_06_contextvar_post_reset_restoration,raw,added,1,main.after_scope,tracing.RootTracer.emit_span
+L to CL,d5_06_contextvar_post_reset_restoration,joint,added,1,main.after_scope,tracing.RootTracer.emit_span
+P0 to C0,d5_07_contextvar_to_thread_copy_context,raw,added,1,workers.work,workers.EdSigner.sign
+P0 to C0,d5_07_contextvar_to_thread_copy_context,joint,added,1,workers.work,workers.EdSigner.sign
+L to CL,d5_07_contextvar_to_thread_copy_context,raw,added,0,workers.work,workers.NullDecoySigner.sign
+P0 to C0,d5_08_contextvar_default_factory_fallback,raw,added,1,main.audit_cold,log_ctx.JsonLogger.write
+P0 to C0,d5_08_contextvar_default_factory_fallback,joint,added,1,main.audit_cold,log_ctx.JsonLogger.write
+P0 to C0,d5_09_nested_contextvar_two_tokens_lifo,raw,added,1,main.mid_coro,spans.TierOneSpan.record
+P0 to C0,d5_09_nested_contextvar_two_tokens_lifo,joint,added,1,main.mid_coro,spans.TierOneSpan.record
+L to CL,d5_09_nested_contextvar_two_tokens_lifo,raw,added,0,main.mid_coro,spans.TierTwoDecoy.record
+P0 to C0,d5_10_loop_run_in_executor_partial,raw,added,1,chunk_codecs.compress_chunk,chunk_codecs.ZstdCodec.encode
+P0 to C0,d5_10_loop_run_in_executor_partial,raw,added,1,main.offload,chunk_codecs.compress_chunk
+P0 to C0,d5_10_loop_run_in_executor_partial,joint,added,1,chunk_codecs.compress_chunk,chunk_codecs.ZstdCodec.encode
+P0 to C0,d5_10_loop_run_in_executor_partial,joint,added,1,main.offload,chunk_codecs.compress_chunk
+L to CL,d5_10_loop_run_in_executor_partial,raw,added,1,chunk_codecs.compress_chunk,chunk_codecs.ZstdCodec.encode
+L to CL,d5_10_loop_run_in_executor_partial,raw,added,1,main.offload,chunk_codecs.compress_chunk
+L to CL,d5_10_loop_run_in_executor_partial,joint,added,1,chunk_codecs.compress_chunk,chunk_codecs.ZstdCodec.encode
+L to CL,d5_10_loop_run_in_executor_partial,joint,added,1,main.offload,chunk_codecs.compress_chunk
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,native,removed,1,probes.run_probe,probes.DnsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,native,removed,1,probes.run_probe,probes.TlsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,raw,removed,0,main.fanout,probes.run_probe
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,raw,removed,1,probes.run_probe,probes.DnsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,raw,removed,1,probes.run_probe,probes.TlsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,exact,removed,1,probes.run_probe,probes.DnsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,exact,removed,1,probes.run_probe,probes.TlsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,joint,removed,0,main.fanout,probes.run_probe
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,joint,removed,1,probes.run_probe,probes.DnsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,joint,removed,1,probes.run_probe,probes.TlsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,entry,removed,1,probes.run_probe,probes.DnsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,entry,removed,1,probes.run_probe,probes.TlsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,events,removed,1,probes.run_probe,probes.DnsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,events,removed,1,probes.run_probe,probes.TlsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,bodies,added,0,main.fanout,probes.run_probe
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,1,main.entry,probes.run_probe
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,1,probes.run_probe,probes.DnsProbe.check
+P0 to C0,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,1,probes.run_probe,probes.TlsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,native,removed,1,probes.run_probe,probes.DnsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,native,removed,1,probes.run_probe,probes.TlsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,raw,removed,0,main.fanout,probes.run_probe
+L to CL,d5_11_asyncio_gather_comprehension_fanout,raw,removed,1,probes.run_probe,probes.DnsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,raw,removed,1,probes.run_probe,probes.TlsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,exact,removed,1,probes.run_probe,probes.DnsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,exact,removed,1,probes.run_probe,probes.TlsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,joint,removed,0,main.fanout,probes.run_probe
+L to CL,d5_11_asyncio_gather_comprehension_fanout,joint,removed,1,probes.run_probe,probes.DnsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,joint,removed,1,probes.run_probe,probes.TlsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,entry,removed,1,probes.run_probe,probes.DnsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,entry,removed,1,probes.run_probe,probes.TlsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,events,removed,1,probes.run_probe,probes.DnsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,events,removed,1,probes.run_probe,probes.TlsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,bodies,added,0,main.fanout,probes.run_probe
+L to CL,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,1,main.entry,probes.run_probe
+L to CL,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,1,probes.run_probe,probes.DnsProbe.check
+L to CL,d5_11_asyncio_gather_comprehension_fanout,bodies,removed,1,probes.run_probe,probes.TlsProbe.check
+P0 to C0,d5_14_async_gen_pipeline_anext_transform,raw,added,1,main.consume_one,rows.ParquetRow.to_dict
+P0 to C0,d5_14_async_gen_pipeline_anext_transform,joint,added,1,main.consume_one,rows.ParquetRow.to_dict
+L to CL,d5_14_async_gen_pipeline_anext_transform,raw,added,1,main.consume_one,rows.ParquetRow.to_dict
+L to CL,d5_14_async_gen_pipeline_anext_transform,joint,added,1,main.consume_one,rows.ParquetRow.to_dict
+P0 to C0,d5_15_task_add_done_callback_partial,raw,added,1,exporters.on_done,exporters.MetricsExporter.flush
+P0 to C0,d5_15_task_add_done_callback_partial,raw,added,0,main.run_with_cb,exporters.on_done
+P0 to C0,d5_15_task_add_done_callback_partial,joint,added,1,exporters.on_done,exporters.MetricsExporter.flush
+P0 to C0,d5_15_task_add_done_callback_partial,joint,added,0,main.run_with_cb,exporters.on_done
+L to CL,d5_15_task_add_done_callback_partial,raw,added,1,exporters.on_done,exporters.MetricsExporter.flush
+L to CL,d5_15_task_add_done_callback_partial,raw,added,0,main.run_with_cb,exporters.on_done
+L to CL,d5_15_task_add_done_callback_partial,joint,added,1,exporters.on_done,exporters.MetricsExporter.flush
+L to CL,d5_15_task_add_done_callback_partial,joint,added,0,main.run_with_cb,exporters.on_done
+P0 to C0,d5_19_generator_send_command_state_machine,raw,added,1,coro_sm.coro_loop,coro_sm.DispatchCmd.run
+P0 to C0,d5_19_generator_send_command_state_machine,exact,added,1,coro_sm.coro_loop,coro_sm.DispatchCmd.run
+P0 to C0,d5_19_generator_send_command_state_machine,joint,added,1,coro_sm.coro_loop,coro_sm.DispatchCmd.run
+L to CL,d5_19_generator_send_command_state_machine,raw,added,1,coro_sm.coro_loop,coro_sm.DispatchCmd.run
+L to CL,d5_19_generator_send_command_state_machine,exact,added,1,coro_sm.coro_loop,coro_sm.DispatchCmd.run
+L to CL,d5_19_generator_send_command_state_machine,joint,added,1,coro_sm.coro_loop,coro_sm.DispatchCmd.run
+P0 to C0,d6_01_local_attr_overwrite_anchor,raw,added,0,main.entry,drivers.StubDecoyDriver.send
+L to CL,d6_01_local_attr_overwrite_anchor,raw,added,0,main.entry,drivers.StubDecoyDriver.send
+P0 to C0,d7_01_for_dict_fill_anchor,raw,added,0,main.run_all,sinks.DeadSinkDecoy.flush
+L to CL,d7_01_for_dict_fill_anchor,raw,added,1,main.run_all,sinks.MetricSink.flush
+L to CL,d7_01_for_dict_fill_anchor,joint,added,1,main.run_all,sinks.MetricSink.flush
+P0 to C0,d7_08_loop_setdefault_bucket_partials,raw,added,1,buckets_mod.emit,buckets_mod.AuditHook.record
+L to CL,d7_08_loop_setdefault_bucket_partials,raw,added,1,buckets_mod.emit,buckets_mod.AuditHook.record
+P0 to C0,d7_14_recv_cls_plus_const_key_gateway,raw,added,0,main.exec_pg_write,gateways.MySqlWriteDecoy.emit
+P0 to C0,d7_14_recv_cls_plus_const_key_gateway,raw,added,0,main.exec_pg_write,gateways.PgReadDecoy.emit
+P0 to C0,d7_14_recv_cls_plus_const_key_gateway,raw,added,1,main.exec_pg_write,gateways.PgWriteCompiler.emit
+P0 to C0,d7_14_recv_cls_plus_const_key_gateway,joint,added,1,main.exec_pg_write,gateways.PgWriteCompiler.emit
+L to CL,d7_14_recv_cls_plus_const_key_gateway,raw,added,0,main.exec_pg_write,gateways.MySqlWriteDecoy.emit
+L to CL,d7_14_recv_cls_plus_const_key_gateway,raw,added,0,main.exec_pg_write,gateways.PgReadDecoy.emit
+L to CL,d7_14_recv_cls_plus_const_key_gateway,raw,added,1,main.exec_pg_write,gateways.PgWriteCompiler.emit
+L to CL,d7_14_recv_cls_plus_const_key_gateway,joint,added,1,main.exec_pg_write,gateways.PgWriteCompiler.emit
+P0 to C0,d8_01_importlib_const_str_anchor,raw,added,1,main.entry,plugins.JsonPlugin.run
+P0 to C0,d8_01_importlib_const_str_anchor,joint,added,1,main.entry,plugins.JsonPlugin.run
+L to CL,d8_01_importlib_const_str_anchor,raw,added,1,main.entry,plugins.JsonPlugin.run
+L to CL,d8_01_importlib_const_str_anchor,joint,added,1,main.entry,plugins.JsonPlugin.run
+CL decoder,d8_02_pep562_const_lazy_anchor,raw,added,1,main.entry,calcs.TariffCalc.compute
+CL decoder,d8_02_pep562_const_lazy_anchor,joint,added,1,main.entry,calcs.TariffCalc.compute
+P0 to C0,d8_02_pep562_const_lazy_anchor,raw,added,1,main.entry,calcs.TariffCalc.compute
+P0 to C0,d8_02_pep562_const_lazy_anchor,joint,added,1,main.entry,calcs.TariffCalc.compute
+P0 to C0,d8_03_decorator_str_registry_anchor,raw,added,0,main.entry,readers.AvroDecoyReader.read_rows
+L to CL,d8_03_decorator_str_registry_anchor,raw,added,1,main.entry,readers.ParquetReader.read_rows
+L to CL,d8_03_decorator_str_registry_anchor,joint,added,1,main.entry,readers.ParquetReader.read_rows
+P0 to L,d8_04_toml_dotted_pep562_factory,native,added,1,main.entry,gw.HttpGw.serve
+P0 to L,d8_04_toml_dotted_pep562_factory,native,removed,0,main.entry,gw.GrpcDecoyGw.serve
+-O to L,d8_04_toml_dotted_pep562_factory,native,added,1,main.entry,gw.HttpGw.serve
+-O to L,d8_04_toml_dotted_pep562_factory,native,removed,0,main.entry,gw.GrpcDecoyGw.serve
+P0 to C0,d8_04_toml_dotted_pep562_factory,raw,added,0,main.entry,gw.GrpcDecoyGw.serve
+P0 to C0,d8_04_toml_dotted_pep562_factory,raw,added,1,main.load,lazy_gw.__getattr__
+P0 to C0,d8_04_toml_dotted_pep562_factory,exact,added,0,main.entry,gw.GrpcDecoyGw.serve
+P0 to C0,d8_04_toml_dotted_pep562_factory,exact,added,1,main.load,lazy_gw.__getattr__
+P0 to C0,d8_04_toml_dotted_pep562_factory,joint,added,0,main.entry,gw.GrpcDecoyGw.serve
+P0 to C0,d8_04_toml_dotted_pep562_factory,joint,added,1,main.load,lazy_gw.__getattr__
+L to CL,d8_04_toml_dotted_pep562_factory,raw,added,1,main.entry,gw.HttpGw.serve
+L to CL,d8_04_toml_dotted_pep562_factory,raw,added,1,main.load,lazy_gw.__getattr__
+L to CL,d8_04_toml_dotted_pep562_factory,exact,added,1,main.entry,gw.HttpGw.serve
+L to CL,d8_04_toml_dotted_pep562_factory,exact,added,1,main.load,lazy_gw.__getattr__
+L to CL,d8_04_toml_dotted_pep562_factory,joint,added,1,main.entry,gw.HttpGw.serve
+L to CL,d8_04_toml_dotted_pep562_factory,joint,added,1,main.load,lazy_gw.__getattr__
+-A decoder,d8_06_ini_rpcinterface_factory,native,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+-A decoder,d8_06_ini_rpcinterface_factory,entry,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+-A decoder,d8_06_ini_rpcinterface_factory,events,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+-A decoder,d8_06_ini_rpcinterface_factory,bodies,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+-V decoder,d8_06_ini_rpcinterface_factory,native,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+-V decoder,d8_06_ini_rpcinterface_factory,entry,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+-V decoder,d8_06_ini_rpcinterface_factory,events,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+-V decoder,d8_06_ini_rpcinterface_factory,bodies,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+CL decoder,d8_06_ini_rpcinterface_factory,native,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+CL decoder,d8_06_ini_rpcinterface_factory,raw,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+CL decoder,d8_06_ini_rpcinterface_factory,exact,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+CL decoder,d8_06_ini_rpcinterface_factory,joint,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+CL decoder,d8_06_ini_rpcinterface_factory,entry,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+CL decoder,d8_06_ini_rpcinterface_factory,events,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+CL decoder,d8_06_ini_rpcinterface_factory,bodies,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+L decoder,d8_06_ini_rpcinterface_factory,native,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+L decoder,d8_06_ini_rpcinterface_factory,entry,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+L decoder,d8_06_ini_rpcinterface_factory,events,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+L decoder,d8_06_ini_rpcinterface_factory,bodies,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+P0 to L,d8_06_ini_rpcinterface_factory,native,removed,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+P0 to L,d8_06_ini_rpcinterface_factory,native,removed,0,main.entry,rpc_ext.FastcgiDecoyServer.serve_call
+P0 to L,d8_06_ini_rpcinterface_factory,entry,removed,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+P0 to L,d8_06_ini_rpcinterface_factory,entry,removed,0,main.entry,rpc_ext.FastcgiDecoyServer.serve_call
+P0 to L,d8_06_ini_rpcinterface_factory,events,removed,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+P0 to L,d8_06_ini_rpcinterface_factory,events,removed,0,main.entry,rpc_ext.FastcgiDecoyServer.serve_call
+P0 to L,d8_06_ini_rpcinterface_factory,bodies,removed,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+P0 to L,d8_06_ini_rpcinterface_factory,bodies,removed,0,main.entry,rpc_ext.FastcgiDecoyServer.serve_call
+-O to L,d8_06_ini_rpcinterface_factory,native,removed,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+-O to L,d8_06_ini_rpcinterface_factory,native,removed,0,main.entry,rpc_ext.FastcgiDecoyServer.serve_call
+-O to L,d8_06_ini_rpcinterface_factory,entry,removed,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+-O to L,d8_06_ini_rpcinterface_factory,entry,removed,0,main.entry,rpc_ext.FastcgiDecoyServer.serve_call
+-O to L,d8_06_ini_rpcinterface_factory,events,removed,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+-O to L,d8_06_ini_rpcinterface_factory,events,removed,0,main.entry,rpc_ext.FastcgiDecoyServer.serve_call
+-O to L,d8_06_ini_rpcinterface_factory,bodies,removed,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+-O to L,d8_06_ini_rpcinterface_factory,bodies,removed,0,main.entry,rpc_ext.FastcgiDecoyServer.serve_call
+P0 to C0,d8_06_ini_rpcinterface_factory,raw,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+P0 to C0,d8_06_ini_rpcinterface_factory,raw,added,0,main.entry,rpc_ext.FastcgiDecoyServer.serve_call
+P0 to C0,d8_06_ini_rpcinterface_factory,raw,added,1,main.entry,rpc_ext.XmlRpcServer.serve_call
+P0 to C0,d8_06_ini_rpcinterface_factory,exact,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+P0 to C0,d8_06_ini_rpcinterface_factory,exact,added,0,main.entry,rpc_ext.FastcgiDecoyServer.serve_call
+P0 to C0,d8_06_ini_rpcinterface_factory,exact,added,1,main.entry,rpc_ext.XmlRpcServer.serve_call
+P0 to C0,d8_06_ini_rpcinterface_factory,joint,added,1,main.boot_rpc,rpc_ext.make_xmlrpc_server
+P0 to C0,d8_06_ini_rpcinterface_factory,joint,added,0,main.entry,rpc_ext.FastcgiDecoyServer.serve_call
+P0 to C0,d8_06_ini_rpcinterface_factory,joint,added,1,main.entry,rpc_ext.XmlRpcServer.serve_call
+L to CL,d8_06_ini_rpcinterface_factory,raw,added,1,main.entry,rpc_ext.XmlRpcServer.serve_call
+L to CL,d8_06_ini_rpcinterface_factory,exact,added,1,main.entry,rpc_ext.XmlRpcServer.serve_call
+L to CL,d8_06_ini_rpcinterface_factory,joint,added,1,main.entry,rpc_ext.XmlRpcServer.serve_call
+-A decoder,d8_07_yaml_ordered_middleware_stages,native,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+-A decoder,d8_07_yaml_ordered_middleware_stages,entry,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+-A decoder,d8_07_yaml_ordered_middleware_stages,events,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+-A decoder,d8_07_yaml_ordered_middleware_stages,bodies,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+-V decoder,d8_07_yaml_ordered_middleware_stages,native,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+-V decoder,d8_07_yaml_ordered_middleware_stages,entry,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+-V decoder,d8_07_yaml_ordered_middleware_stages,events,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+-V decoder,d8_07_yaml_ordered_middleware_stages,bodies,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+CL decoder,d8_07_yaml_ordered_middleware_stages,native,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+CL decoder,d8_07_yaml_ordered_middleware_stages,raw,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+CL decoder,d8_07_yaml_ordered_middleware_stages,exact,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+CL decoder,d8_07_yaml_ordered_middleware_stages,joint,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+CL decoder,d8_07_yaml_ordered_middleware_stages,entry,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+CL decoder,d8_07_yaml_ordered_middleware_stages,events,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+CL decoder,d8_07_yaml_ordered_middleware_stages,bodies,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+L decoder,d8_07_yaml_ordered_middleware_stages,native,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+L decoder,d8_07_yaml_ordered_middleware_stages,entry,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+L decoder,d8_07_yaml_ordered_middleware_stages,events,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+L decoder,d8_07_yaml_ordered_middleware_stages,bodies,added,1,main.run_pipe,text_stages.TokenizeStage.apply
+P0 to L,d8_07_yaml_ordered_middleware_stages,native,added,1,main.run_pipe,text_stages.StripHtmlStage.apply
+P0 to L,d8_07_yaml_ordered_middleware_stages,native,removed,0,main.run_pipe,text_stages.DropAllDecoyStage.apply
+P0 to L,d8_07_yaml_ordered_middleware_stages,entry,added,1,main.run_pipe,text_stages.StripHtmlStage.apply
+P0 to L,d8_07_yaml_ordered_middleware_stages,entry,removed,0,main.run_pipe,text_stages.DropAllDecoyStage.apply
+P0 to L,d8_07_yaml_ordered_middleware_stages,events,added,1,main.run_pipe,text_stages.StripHtmlStage.apply
+P0 to L,d8_07_yaml_ordered_middleware_stages,events,removed,0,main.run_pipe,text_stages.DropAllDecoyStage.apply
+P0 to L,d8_07_yaml_ordered_middleware_stages,bodies,added,1,main.run_pipe,text_stages.StripHtmlStage.apply
+P0 to L,d8_07_yaml_ordered_middleware_stages,bodies,removed,0,main.run_pipe,text_stages.DropAllDecoyStage.apply
+-O to L,d8_07_yaml_ordered_middleware_stages,native,added,1,main.run_pipe,text_stages.StripHtmlStage.apply
+-O to L,d8_07_yaml_ordered_middleware_stages,native,removed,0,main.run_pipe,text_stages.DropAllDecoyStage.apply
+-O to L,d8_07_yaml_ordered_middleware_stages,entry,added,1,main.run_pipe,text_stages.StripHtmlStage.apply
+-O to L,d8_07_yaml_ordered_middleware_stages,entry,removed,0,main.run_pipe,text_stages.DropAllDecoyStage.apply
+-O to L,d8_07_yaml_ordered_middleware_stages,events,added,1,main.run_pipe,text_stages.StripHtmlStage.apply
+-O to L,d8_07_yaml_ordered_middleware_stages,events,removed,0,main.run_pipe,text_stages.DropAllDecoyStage.apply
+-O to L,d8_07_yaml_ordered_middleware_stages,bodies,added,1,main.run_pipe,text_stages.StripHtmlStage.apply
+-O to L,d8_07_yaml_ordered_middleware_stages,bodies,removed,0,main.run_pipe,text_stages.DropAllDecoyStage.apply
+P0 to C0,d8_07_yaml_ordered_middleware_stages,raw,added,0,main.run_pipe,text_stages.DropAllDecoyStage.apply
+P0 to C0,d8_07_yaml_ordered_middleware_stages,exact,added,0,main.run_pipe,text_stages.DropAllDecoyStage.apply
+P0 to C0,d8_07_yaml_ordered_middleware_stages,joint,added,0,main.run_pipe,text_stages.DropAllDecoyStage.apply
+L to CL,d8_07_yaml_ordered_middleware_stages,raw,added,1,main.run_pipe,text_stages.StripHtmlStage.apply
+L to CL,d8_07_yaml_ordered_middleware_stages,exact,added,1,main.run_pipe,text_stages.StripHtmlStage.apply
+L to CL,d8_07_yaml_ordered_middleware_stages,joint,added,1,main.run_pipe,text_stages.StripHtmlStage.apply
+-A decoder,d8_08_setup_cfg_entry_points_cli,native,added,1,main.launch,cli_pkg.AdminCli.run
+-A decoder,d8_08_setup_cfg_entry_points_cli,entry,added,1,main.launch,cli_pkg.AdminCli.run
+-A decoder,d8_08_setup_cfg_entry_points_cli,events,added,1,main.launch,cli_pkg.AdminCli.run
+-A decoder,d8_08_setup_cfg_entry_points_cli,bodies,added,1,main.launch,cli_pkg.AdminCli.run
+-V decoder,d8_08_setup_cfg_entry_points_cli,native,added,1,main.launch,cli_pkg.AdminCli.run
+-V decoder,d8_08_setup_cfg_entry_points_cli,entry,added,1,main.launch,cli_pkg.AdminCli.run
+-V decoder,d8_08_setup_cfg_entry_points_cli,events,added,1,main.launch,cli_pkg.AdminCli.run
+-V decoder,d8_08_setup_cfg_entry_points_cli,bodies,added,1,main.launch,cli_pkg.AdminCli.run
+CL decoder,d8_08_setup_cfg_entry_points_cli,native,added,1,main.launch,cli_pkg.AdminCli.run
+CL decoder,d8_08_setup_cfg_entry_points_cli,raw,added,1,main.launch,cli_pkg.AdminCli.run
+CL decoder,d8_08_setup_cfg_entry_points_cli,exact,added,1,main.launch,cli_pkg.AdminCli.run
+CL decoder,d8_08_setup_cfg_entry_points_cli,joint,added,1,main.launch,cli_pkg.AdminCli.run
+CL decoder,d8_08_setup_cfg_entry_points_cli,entry,added,1,main.launch,cli_pkg.AdminCli.run
+CL decoder,d8_08_setup_cfg_entry_points_cli,events,added,1,main.launch,cli_pkg.AdminCli.run
+CL decoder,d8_08_setup_cfg_entry_points_cli,bodies,added,1,main.launch,cli_pkg.AdminCli.run
+L decoder,d8_08_setup_cfg_entry_points_cli,native,added,1,main.launch,cli_pkg.AdminCli.run
+L decoder,d8_08_setup_cfg_entry_points_cli,entry,added,1,main.launch,cli_pkg.AdminCli.run
+L decoder,d8_08_setup_cfg_entry_points_cli,events,added,1,main.launch,cli_pkg.AdminCli.run
+L decoder,d8_08_setup_cfg_entry_points_cli,bodies,added,1,main.launch,cli_pkg.AdminCli.run
+P0 to L,d8_08_setup_cfg_entry_points_cli,native,removed,1,main.launch,cli_pkg.AdminCli.run
+P0 to L,d8_08_setup_cfg_entry_points_cli,entry,removed,1,main.launch,cli_pkg.AdminCli.run
+P0 to L,d8_08_setup_cfg_entry_points_cli,events,removed,1,main.launch,cli_pkg.AdminCli.run
+P0 to L,d8_08_setup_cfg_entry_points_cli,bodies,removed,1,main.launch,cli_pkg.AdminCli.run
+-O to L,d8_08_setup_cfg_entry_points_cli,native,removed,1,main.launch,cli_pkg.AdminCli.run
+-O to L,d8_08_setup_cfg_entry_points_cli,entry,removed,1,main.launch,cli_pkg.AdminCli.run
+-O to L,d8_08_setup_cfg_entry_points_cli,events,removed,1,main.launch,cli_pkg.AdminCli.run
+-O to L,d8_08_setup_cfg_entry_points_cli,bodies,removed,1,main.launch,cli_pkg.AdminCli.run
+P0 to C0,d8_08_setup_cfg_entry_points_cli,raw,added,1,main.launch,cli_pkg.AdminCli.run
+P0 to C0,d8_08_setup_cfg_entry_points_cli,exact,added,1,main.launch,cli_pkg.AdminCli.run
+P0 to C0,d8_08_setup_cfg_entry_points_cli,joint,added,1,main.launch,cli_pkg.AdminCli.run
+P0 to L,d8_09_getenv_dual_feasible_drivers,native,added,1,main.entry,drivers.RedisDrv.get_key
+P0 to L,d8_09_getenv_dual_feasible_drivers,native,removed,1,main.entry,drivers.MemcacheDrv.get_key
+P0 to L,d8_09_getenv_dual_feasible_drivers,entry,added,1,main.entry,drivers.RedisDrv.get_key
+P0 to L,d8_09_getenv_dual_feasible_drivers,entry,removed,1,main.entry,drivers.MemcacheDrv.get_key
+P0 to L,d8_09_getenv_dual_feasible_drivers,events,added,1,main.entry,drivers.RedisDrv.get_key
+P0 to L,d8_09_getenv_dual_feasible_drivers,events,removed,1,main.entry,drivers.MemcacheDrv.get_key
+P0 to L,d8_09_getenv_dual_feasible_drivers,bodies,added,1,main.entry,drivers.RedisDrv.get_key
+P0 to L,d8_09_getenv_dual_feasible_drivers,bodies,removed,1,main.entry,drivers.MemcacheDrv.get_key
+-O to L,d8_09_getenv_dual_feasible_drivers,native,added,1,main.entry,drivers.RedisDrv.get_key
+-O to L,d8_09_getenv_dual_feasible_drivers,native,removed,1,main.entry,drivers.MemcacheDrv.get_key
+-O to L,d8_09_getenv_dual_feasible_drivers,entry,added,1,main.entry,drivers.RedisDrv.get_key
+-O to L,d8_09_getenv_dual_feasible_drivers,entry,removed,1,main.entry,drivers.MemcacheDrv.get_key
+-O to L,d8_09_getenv_dual_feasible_drivers,events,added,1,main.entry,drivers.RedisDrv.get_key
+-O to L,d8_09_getenv_dual_feasible_drivers,events,removed,1,main.entry,drivers.MemcacheDrv.get_key
+-O to L,d8_09_getenv_dual_feasible_drivers,bodies,added,1,main.entry,drivers.RedisDrv.get_key
+-O to L,d8_09_getenv_dual_feasible_drivers,bodies,removed,1,main.entry,drivers.MemcacheDrv.get_key
+P0 to C0,d8_09_getenv_dual_feasible_drivers,raw,added,1,main.entry,drivers.MemcacheDrv.get_key
+P0 to C0,d8_09_getenv_dual_feasible_drivers,exact,added,1,main.entry,drivers.MemcacheDrv.get_key
+P0 to C0,d8_09_getenv_dual_feasible_drivers,joint,added,1,main.entry,drivers.MemcacheDrv.get_key
+L to CL,d8_09_getenv_dual_feasible_drivers,raw,added,1,main.entry,drivers.RedisDrv.get_key
+L to CL,d8_09_getenv_dual_feasible_drivers,exact,added,1,main.entry,drivers.RedisDrv.get_key
+L to CL,d8_09_getenv_dual_feasible_drivers,joint,added,1,main.entry,drivers.RedisDrv.get_key
+P0 to C0,d8_11_django_settings_import_string,raw,added,0,main.authenticate_req,auth_ext.LdapDecoyBackend.check_cred
+L to CL,d8_11_django_settings_import_string,raw,added,0,main.authenticate_req,auth_ext.LdapDecoyBackend.check_cred
+-A decoder,d8_12_relative_subpackage_importlib,native,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+-A decoder,d8_12_relative_subpackage_importlib,entry,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+-A decoder,d8_12_relative_subpackage_importlib,events,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+-A decoder,d8_12_relative_subpackage_importlib,bodies,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+-V decoder,d8_12_relative_subpackage_importlib,native,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+-V decoder,d8_12_relative_subpackage_importlib,entry,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+-V decoder,d8_12_relative_subpackage_importlib,events,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+-V decoder,d8_12_relative_subpackage_importlib,bodies,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+CL decoder,d8_12_relative_subpackage_importlib,native,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+CL decoder,d8_12_relative_subpackage_importlib,raw,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+CL decoder,d8_12_relative_subpackage_importlib,exact,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+CL decoder,d8_12_relative_subpackage_importlib,joint,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+CL decoder,d8_12_relative_subpackage_importlib,entry,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+CL decoder,d8_12_relative_subpackage_importlib,events,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+CL decoder,d8_12_relative_subpackage_importlib,bodies,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+L decoder,d8_12_relative_subpackage_importlib,native,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+L decoder,d8_12_relative_subpackage_importlib,entry,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+L decoder,d8_12_relative_subpackage_importlib,events,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+L decoder,d8_12_relative_subpackage_importlib,bodies,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+P0 to L,d8_12_relative_subpackage_importlib,native,removed,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+P0 to L,d8_12_relative_subpackage_importlib,entry,removed,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+P0 to L,d8_12_relative_subpackage_importlib,events,removed,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+P0 to L,d8_12_relative_subpackage_importlib,bodies,removed,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+-O to L,d8_12_relative_subpackage_importlib,native,removed,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+-O to L,d8_12_relative_subpackage_importlib,entry,removed,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+-O to L,d8_12_relative_subpackage_importlib,events,removed,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+-O to L,d8_12_relative_subpackage_importlib,bodies,removed,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+P0 to C0,d8_12_relative_subpackage_importlib,raw,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+P0 to C0,d8_12_relative_subpackage_importlib,exact,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+P0 to C0,d8_12_relative_subpackage_importlib,joint,added,1,main.init_sink,telemetry.sinks.OtlpBatchSink.export
+P0 to C0,d8_14_logging_dictconfig_callable_key,raw,added,1,main.emit_log,formatters.JsonLineFormatter.format_rec
+P0 to C0,d8_14_logging_dictconfig_callable_key,joint,added,1,main.emit_log,formatters.JsonLineFormatter.format_rec
+L to CL,d8_14_logging_dictconfig_callable_key,raw,added,1,main.emit_log,formatters.JsonLineFormatter.format_rec
+L to CL,d8_14_logging_dictconfig_callable_key,joint,added,1,main.emit_log,formatters.JsonLineFormatter.format_rec
+P0 to L,d8_15_two_hop_env_to_ini_indirection,native,added,1,main.open_store,stores.RocksDbStore.put
+P0 to L,d8_15_two_hop_env_to_ini_indirection,native,removed,0,main.open_store,stores.InMemDecoyStore.put
+P0 to L,d8_15_two_hop_env_to_ini_indirection,entry,added,1,main.open_store,stores.RocksDbStore.put
+P0 to L,d8_15_two_hop_env_to_ini_indirection,entry,removed,0,main.open_store,stores.InMemDecoyStore.put
+P0 to L,d8_15_two_hop_env_to_ini_indirection,events,added,1,main.open_store,stores.RocksDbStore.put
+P0 to L,d8_15_two_hop_env_to_ini_indirection,events,removed,0,main.open_store,stores.InMemDecoyStore.put
+P0 to L,d8_15_two_hop_env_to_ini_indirection,bodies,added,1,main.open_store,stores.RocksDbStore.put
+P0 to L,d8_15_two_hop_env_to_ini_indirection,bodies,removed,0,main.open_store,stores.InMemDecoyStore.put
+-O to L,d8_15_two_hop_env_to_ini_indirection,native,added,1,main.open_store,stores.RocksDbStore.put
+-O to L,d8_15_two_hop_env_to_ini_indirection,native,removed,0,main.open_store,stores.InMemDecoyStore.put
+-O to L,d8_15_two_hop_env_to_ini_indirection,entry,added,1,main.open_store,stores.RocksDbStore.put
+-O to L,d8_15_two_hop_env_to_ini_indirection,entry,removed,0,main.open_store,stores.InMemDecoyStore.put
+-O to L,d8_15_two_hop_env_to_ini_indirection,events,added,1,main.open_store,stores.RocksDbStore.put
+-O to L,d8_15_two_hop_env_to_ini_indirection,events,removed,0,main.open_store,stores.InMemDecoyStore.put
+-O to L,d8_15_two_hop_env_to_ini_indirection,bodies,added,1,main.open_store,stores.RocksDbStore.put
+-O to L,d8_15_two_hop_env_to_ini_indirection,bodies,removed,0,main.open_store,stores.InMemDecoyStore.put
+P0 to C0,d8_15_two_hop_env_to_ini_indirection,raw,added,0,main.open_store,stores.InMemDecoyStore.put
+P0 to C0,d8_15_two_hop_env_to_ini_indirection,exact,added,0,main.open_store,stores.InMemDecoyStore.put
+P0 to C0,d8_15_two_hop_env_to_ini_indirection,joint,added,0,main.open_store,stores.InMemDecoyStore.put
+L to CL,d8_15_two_hop_env_to_ini_indirection,raw,added,1,main.open_store,stores.RocksDbStore.put
+L to CL,d8_15_two_hop_env_to_ini_indirection,exact,added,1,main.open_store,stores.RocksDbStore.put
+L to CL,d8_15_two_hop_env_to_ini_indirection,joint,added,1,main.open_store,stores.RocksDbStore.put
+-A decoder,d8_19_hybrid_openseed_plus_contextvar,native,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+-A decoder,d8_19_hybrid_openseed_plus_contextvar,entry,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+-A decoder,d8_19_hybrid_openseed_plus_contextvar,events,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+-A decoder,d8_19_hybrid_openseed_plus_contextvar,bodies,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+-V decoder,d8_19_hybrid_openseed_plus_contextvar,native,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+-V decoder,d8_19_hybrid_openseed_plus_contextvar,entry,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+-V decoder,d8_19_hybrid_openseed_plus_contextvar,events,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+-V decoder,d8_19_hybrid_openseed_plus_contextvar,bodies,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+CL decoder,d8_19_hybrid_openseed_plus_contextvar,native,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+CL decoder,d8_19_hybrid_openseed_plus_contextvar,raw,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+CL decoder,d8_19_hybrid_openseed_plus_contextvar,exact,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+CL decoder,d8_19_hybrid_openseed_plus_contextvar,joint,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+CL decoder,d8_19_hybrid_openseed_plus_contextvar,entry,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+CL decoder,d8_19_hybrid_openseed_plus_contextvar,events,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+CL decoder,d8_19_hybrid_openseed_plus_contextvar,bodies,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+L decoder,d8_19_hybrid_openseed_plus_contextvar,native,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+L decoder,d8_19_hybrid_openseed_plus_contextvar,entry,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+L decoder,d8_19_hybrid_openseed_plus_contextvar,events,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+L decoder,d8_19_hybrid_openseed_plus_contextvar,bodies,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+P0 to L,d8_19_hybrid_openseed_plus_contextvar,native,removed,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+P0 to L,d8_19_hybrid_openseed_plus_contextvar,entry,removed,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+P0 to L,d8_19_hybrid_openseed_plus_contextvar,events,removed,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+P0 to L,d8_19_hybrid_openseed_plus_contextvar,bodies,removed,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+-O to L,d8_19_hybrid_openseed_plus_contextvar,native,removed,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+-O to L,d8_19_hybrid_openseed_plus_contextvar,entry,removed,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+-O to L,d8_19_hybrid_openseed_plus_contextvar,events,removed,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+-O to L,d8_19_hybrid_openseed_plus_contextvar,bodies,removed,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+P0 to C0,d8_19_hybrid_openseed_plus_contextvar,raw,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+P0 to C0,d8_19_hybrid_openseed_plus_contextvar,exact,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+P0 to C0,d8_19_hybrid_openseed_plus_contextvar,joint,added,1,main.task_check,validators_ext.ConfiguredJwtValidator.verify
+P0 to C0,d8_20_tcb_trap_phantom_comment_symbol,raw,added,1,main.entry,drivers_v2.LiveV2Driver.execute
+P0 to C0,d8_20_tcb_trap_phantom_comment_symbol,exact,added,1,main.entry,drivers_v2.LiveV2Driver.execute
+P0 to C0,d8_20_tcb_trap_phantom_comment_symbol,joint,added,1,main.entry,drivers_v2.LiveV2Driver.execute
+L to CL,d8_20_tcb_trap_phantom_comment_symbol,raw,added,1,main.entry,drivers_v2.LiveV2Driver.execute
+L to CL,d8_20_tcb_trap_phantom_comment_symbol,exact,added,1,main.entry,drivers_v2.LiveV2Driver.execute
+L to CL,d8_20_tcb_trap_phantom_comment_symbol,joint,added,1,main.entry,drivers_v2.LiveV2Driver.execute
+P0 to C0,d8_21_tcb_trap_arity_incompatible_decoy,raw,added,1,main.run_pair,kv_writers.AuditWriter.write_kv
+P0 to C0,d8_21_tcb_trap_arity_incompatible_decoy,exact,added,1,main.run_pair,kv_writers.AuditWriter.write_kv
+P0 to C0,d8_21_tcb_trap_arity_incompatible_decoy,joint,added,1,main.run_pair,kv_writers.AuditWriter.write_kv
+L to CL,d8_21_tcb_trap_arity_incompatible_decoy,raw,added,1,main.run_pair,kv_writers.AuditWriter.write_kv
+L to CL,d8_21_tcb_trap_arity_incompatible_decoy,exact,added,1,main.run_pair,kv_writers.AuditWriter.write_kv
+L to CL,d8_21_tcb_trap_arity_incompatible_decoy,joint,added,1,main.run_pair,kv_writers.AuditWriter.write_kv
+P0 to C0,d8_22_tcb_closed_world_zero_pollution,raw,added,1,main.open_hook,mixed_ext.ConfiguredPlugin.notify
+P0 to C0,d8_22_tcb_closed_world_zero_pollution,exact,added,1,main.open_hook,mixed_ext.ConfiguredPlugin.notify
+P0 to C0,d8_22_tcb_closed_world_zero_pollution,joint,added,1,main.open_hook,mixed_ext.ConfiguredPlugin.notify
+L to CL,d8_22_tcb_closed_world_zero_pollution,raw,added,1,main.open_hook,mixed_ext.ConfiguredPlugin.notify
+L to CL,d8_22_tcb_closed_world_zero_pollution,exact,added,1,main.open_hook,mixed_ext.ConfiguredPlugin.notify
+L to CL,d8_22_tcb_closed_world_zero_pollution,joint,added,1,main.open_hook,mixed_ext.ConfiguredPlugin.notify

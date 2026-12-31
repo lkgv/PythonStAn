@@ -533,3 +533,7 @@ Recorded the [targeted proposal plan](v31/public/LEXICAL_OFFER_PLAN.md) after di
 ## 2026-12-31 · M76 Recover native calls from a consumed generator and literal methodcaller
 
 Recorded a [development plan](v31/public/GENERATOR_EVIDENCE_PLAN.md) before testing two native switches. Three solver configurations crossed with four rule combinations yield 12 matched cases. Enabling both transfers records the two receiver methods on a single statement, with no new external inference. The M70 run and the new shared frontend control differ by one additional unmatched projection. The [evidence](v31/public/generator_evidence.json) distinguishes the exact current export from the native statement store. Additional static and learned runs use the same locked choices.
+
+## 2026-12-31 · M77 Native calls, exact evidence and body entry on DynMicro-160
+
+The paired configuration check covered 2,880 locked and 112 alternate decoder sessions on 160 distinct programs. With both transfers active, the model adds five observed pairs, loses five others and removes five extras relative to P0. Nine programs change. The pooled F1 difference is +0.477 percentage points with a paired 95% bootstrap interval of −0.320 to +1.392. Both protected policies retain the same exact support sets. Three type errors and seven false silences remain in CL. All decisions reuse existing receipts. No more tokens were purchased.

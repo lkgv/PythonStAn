@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Milestone 77 · Native calls, exact evidence and body entry on DynMicro-160
+
+[Read the paired study](artifacts/v31/public/BODY_OBSERVER_REPORT.md). Across 2,992 solver receipts both protected policies recover 472 of 504 ordinary pairs, 459 exact hits and 325 exact hits shared by native and exported records at the same line. DeepSeek removes five unmatched pairs and ties on hits. Its native F1 is 95.161%, with zero observed safety failures and 64 of 166 decoys retained. The separate body observer reaches 99.301%. That diagnostic leaves the 99% primary gate open.
+
 ## Milestone 76 · Recover native calls from a consumed generator and literal methodcaller
 
 The [twelve-run intervention](artifacts/v31/public/GENERATOR_EVIDENCE.md) separates two effects. Consuming a starred generator recovers two methods in the current graph. Adding the literal methodcaller rule records both at statement 66 in the native store. U, P0 and L all move from one to three joint hits out of four. The result is shared. The remaining source caller differs from the profiler's active ancestor. The two new transfers are opt-in and the common frontend extension is reported separately.

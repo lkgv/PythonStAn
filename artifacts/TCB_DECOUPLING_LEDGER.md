@@ -359,3 +359,7 @@ The optional lexical proposal adapter resides outside the trusted core. It exclu
 ## Milestone 76 · Recover native calls from a consumed generator and literal methodcaller
 
 Single-clause generator demand conveys possible ordinary argument elements without discharging iterator openness. Literal methodcaller dispatch checks an unshadowed factory, an ordinary class, a supported allocation and a native argument. Neither rule writes negative knowledge. An initially failing reassignment test required restricting the original packed names to stable local bindings. Both switches default to false. Registered real differential probes and explicit boolean validation for the two new switches, bringing the inventory to 37 fields. Checks include the unchanged provenance boundaries, native and current edges, and evidence removal.
+
+## Milestone 77 · Native calls, exact evidence and body entry on DynMicro-160
+
+A read-only observer models selected CPython body-entry events independently of the complete call graph. It cannot change solver support, inferred types, open ports, proof admissions or negative verdicts. Full source and resource digests accompany both panels. The replayer checks program identity, control fidelity, graph nesting, counts, safety, paired randomization and intervals. The original M70 and the corrected solver comparisons stay separate.
