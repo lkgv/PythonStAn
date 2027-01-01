@@ -99,3 +99,12 @@ python -m scripts.s3.report_live
 python -m scripts.s3.trial_alignment
 python -m scripts.s3.trial_opportunity
 python -m scripts.s3.report_opportunity
+
+# Original D lock and suspension. New trials require separate records.
+python -m scripts.s3.trial_preflight
+python -m scripts.s3.trial_interruptions
+python -m scripts.s3.demand_plan
+python -m scripts.s3.trial_restart
+python -m scripts.s3.trial_checkpoint
+python -m scripts.s3.agile_admissions
+python -m scripts.s3.agile_pause

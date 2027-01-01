@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D redesign · Measure new calls after verification
+
+The [interim audit](artifacts/v31/public/SCALE3_EDGE_CHECKPOINT.md) traces seven additional C admissions to five statements and two pairs. Every target was already exact at its statement in −V. The nine-project totals stayed at 4,028 observed exports and 3,101 Joint pairs. The earlier D comparison stopped accepting new jobs after 18 starts. Keep its partial results separate. Revised Study D explores additional proof routes on these nine development projects only.
+
 ## Study D · Bound the search and count surviving edges
 
 The [preregistered offline test](artifacts/v31/public/SCALE3_STUDY_D_PROTOCOL.md) compares five treatments across 72 project builds. Study C refused all 160 reached, witnessed Scale-3 nominations. Of the 121 missing observed exports at the nine projects' candidate expressions, 104 are expressible by a menu. Dialogue selected 100, cached S3 selected 91 and Bind1 selected 54. These are opportunities. The headline outcome is the net change in distinct observed exports after native verification. Report each lost pair and each surviving two-hop attribution separately. No new inference. The 48 untouched projects remain sealed.

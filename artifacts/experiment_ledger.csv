@@ -2701,3 +2701,10 @@ S6D_preflight,Scale3,C_L,reached,160,incoming,39,artifacts/v31/public/scale3_d_p
 S6D_preflight,Scale3,C_L,reached,160,existing,15,artifacts/v31/public/scale3_d_preflight.json,Incoming to caller and matching exact native method at statement.
 S6D_preflight,Scale3,C_L,reached,160,both,43,artifacts/v31/public/scale3_d_preflight.json,Incoming to caller and matching exact native method at statement.
 S6D_lock,All9,five_conditions,registered_solves,72,new_provider_calls,0,artifacts/v31/public/scale3_s6d_design.json,One offline follow-up. Blind panel sealed.
+S6D_checkpoint,All9,study_B_guided,pairs,6716,net_observed,1,artifacts/v31/public/scale3_edge_checkpoint.json,Full build production L versus -V. Interim.
+S6D_checkpoint,All9,study_B_guided,pairs,6716,net_joint,9,artifacts/v31/public/scale3_edge_checkpoint.json,Full build production L versus -V. Interim.
+S6D_checkpoint,All9,study_C_guided,pairs,6716,net_observed,0,artifacts/v31/public/scale3_edge_checkpoint.json,Full build production L versus -V. Interim.
+S6D_checkpoint,All9,study_C_guided,pairs,6716,net_joint,0,artifacts/v31/public/scale3_edge_checkpoint.json,Full build production L versus -V. Interim.
+S6D_pause,All9,original,registered_solves,72,complete,13,artifacts/v31/public/scale3_d_pause.json,Original queue status at change of direction. No promotion.
+S6D_pause,All9,original,registered_solves,72,finishing,5,artifacts/v31/public/scale3_d_pause.json,Original queue status at change of direction. No promotion.
+S6D_pause,All9,original,registered_solves,72,held,54,artifacts/v31/public/scale3_d_pause.json,Original queue status at change of direction. No promotion.

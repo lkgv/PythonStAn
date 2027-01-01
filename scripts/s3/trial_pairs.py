@@ -108,7 +108,10 @@ def score(base, tag, folder, uid, mode, verify):
     proofs = {k: filename(base, tag + "_proof", mode, uid, k, 200) for k in paths}
     if verify:
         first = {k: digest(read(p)) for k, p in proofs.items()}
-    s3_post.panel(base, tag, folder, uid, mode, verify)
+    # Score with precisely the same registered project panel as the worker.
+    # In particular, Scan is defined on the six development projects too.
+    with matrix.expanded(tag):
+        s3_post.panel(base, tag, folder, uid, mode, verify)
     results = {k: read(p) for k, p in proofs.items()}
     original = read(filename(base, "s6c_proof", mode, uid, "B", 200))
     assert original == results["B"]
