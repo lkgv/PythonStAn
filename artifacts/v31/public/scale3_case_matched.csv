@@ -1,0 +1,37 @@
+uid,mode,example,request,category,family,reason,base,observations,scope_exports_add,scope_exports_drop,scope_joint_add,scope_joint_drop,prior_route,prior_prior_atoms,prior_placed,prior_eligible,prior_scheduled,prior_visited,prior_interpreted,prior_physical,prior_requested,prior_active,prior_mono,prior_ordinary_matches,prior_joint_matches,prior_verdicts,prior_scope_exports,prior_scope_joint,guided_route,guided_prior_atoms,guided_placed,guided_eligible,guided_scheduled,guided_visited,guided_interpreted,guided_physical,guided_requested,guided_active,guided_mono,guided_ordinary_matches,guided_joint_matches,guided_verdicts,guided_scope_exports,guided_scope_joint
+6,full,0,0010eb01544ae6b6a493f40310363c24140f3f13a96f290c5d7e68ad841239f1,seed,seeds,active abstention,-O,0,0,4,0,0,placed,15,1,26,0,0,0,1,0,0,0,0,0,{},7,0,empty,2,0,26,0,0,0,1,0,0,0,0,0,{},3,0
+6,full,1,0049cd44d1d986f7771099690a2a360149be3ca250e9b9790f425259375265c8,seed,seeds,compatible only,-O,1,0,0,0,0,cap,200,0,0,0,0,0,1,0,0,0,0,0,{},1,1,cap,200,0,0,0,0,0,1,0,0,0,0,0,{},1,1
+6,full,2,007688e049a66607934213fcebafcd9a76ff2b9d957e51f7425a84bde0520e73,composite,PropertyInvocation,request,-V,0,0,0,0,0,,,,25,0,0,0,1,0,0,0,0,0,{},13,2,,,,25,0,0,0,1,1,0,0,0,0,"{""refused order@107"":2}",13,2
+6,full,3,0161d35a94fe9f471ea31f59ea181cfabb48c2f33a0739b61ef3aa3da133b92c,composite,PropertyInvocation,request,-V,0,0,0,0,0,,,,0,0,0,0,1,0,0,0,0,0,{},7,1,,,,0,0,0,0,1,1,0,0,0,0,"{""refused order@107"":2}",7,1
+6,full,4,023b10a4f55adc850fa1c8fe32543bd5ceec4d45a142ac5e3f2bcbbcf59da1b2,role,roles,roles,-A,0,0,0,0,0,,,,5,0,0,0,0,0,0,0,0,0,{},1,1,,,,5,0,0,0,0,0,0,0,0,0,{},1,1
+6,full,5,0011cde422c8cb98a111dfe6dec97fda95b987ed1516cdbc70ee8887db4a3ce1,other,ClassEnvelope,abstain,-V,0,0,0,0,0,,,,0,0,0,0,0,0,0,0,0,0,{},3,3,,,,0,0,0,0,0,0,0,0,0,0,{},3,3
+6,library,0,0010eb01544ae6b6a493f40310363c24140f3f13a96f290c5d7e68ad841239f1,seed,seeds,active abstention,-O,0,0,4,0,0,placed,21,1,26,0,0,0,1,0,0,0,0,0,{},7,0,empty,3,0,26,0,0,0,1,0,0,0,0,0,{},3,0
+6,library,1,0049cd44d1d986f7771099690a2a360149be3ca250e9b9790f425259375265c8,seed,seeds,compatible only,-O,1,0,0,0,0,cap,200,0,0,0,0,0,1,0,0,0,0,0,{},1,1,cap,200,0,0,0,0,0,1,0,0,0,0,0,{},1,1
+6,library,2,007688e049a66607934213fcebafcd9a76ff2b9d957e51f7425a84bde0520e73,composite,PropertyInvocation,request,-V,0,0,0,0,0,,,,25,0,0,0,1,0,0,0,0,0,{},11,2,,,,25,0,0,0,1,1,0,0,0,0,"{""refused order@107"":2}",11,2
+6,library,3,0161d35a94fe9f471ea31f59ea181cfabb48c2f33a0739b61ef3aa3da133b92c,composite,PropertyInvocation,request,-V,0,0,0,0,0,,,,0,0,0,0,1,0,0,0,0,0,{},1,1,,,,0,0,0,0,1,1,0,0,0,0,"{""refused order@107"":2}",1,1
+6,library,4,023b10a4f55adc850fa1c8fe32543bd5ceec4d45a142ac5e3f2bcbbcf59da1b2,role,roles,roles,-A,0,0,0,0,0,,,,5,0,0,0,0,0,0,0,0,0,{},1,1,,,,5,0,0,0,0,0,0,0,0,0,{},1,1
+6,library,5,0011cde422c8cb98a111dfe6dec97fda95b987ed1516cdbc70ee8887db4a3ce1,other,ClassEnvelope,abstain,-V,0,0,0,0,0,,,,0,0,0,0,0,0,0,0,0,0,{},3,3,,,,0,0,0,0,0,0,0,0,0,0,{},3,3
+39,full,0,0009c36197038ed43452aadbc3751fec16ef8a10721598c10dacfd3dddb83695,seed,seeds,compatible only,-O,1,0,0,0,0,cap,200,0,3,0,0,0,1,0,0,0,0,0,{},0,0,cap,200,0,3,0,0,0,1,0,0,0,0,0,{},0,0
+39,full,1,00528e7854eadb7a15cc104b5d716b13ec5cba720d91886b6a9a33ec0615190a,seed,seeds,active abstention,-O,0,0,0,0,0,no_unique_open,200,0,6,0,0,0,1,0,0,0,0,0,{},0,0,empty,200,0,6,0,0,0,1,0,0,0,0,0,{},0,0
+39,full,2,01e6a4872cdfc0d35c0e065fb9f40b1b303336db1c7f41311eff68c4730867c5,composite,PropertyInvocation,request,-V,0,0,0,0,0,,,,8,0,0,0,1,0,0,0,0,0,{},2,1,,,,8,0,0,0,1,1,0,0,0,0,{},2,1
+39,full,3,06e34f93bebf86e854557b253c609ecd08e021b14be3bbb0927676a30eaddcb6,composite,PropertyInvocation,abstain,-V,0,0,0,0,0,,,,22,2,2,2,1,0,0,0,0,0,{},7,6,,,,22,2,2,2,1,0,0,0,0,0,{},7,6
+39,full,4,0067ee36d0603885049dcfd2e7af9361fc8f889309b2fba615f8b0d5c32e5943,role,roles,roles,-A,0,0,0,0,0,,,,65,1,1,1,0,0,0,0,0,0,{},11,7,,,,65,1,1,1,0,0,0,0,0,0,{},11,7
+39,full,5,0962523304cfd500ab8db762e167c8f7c96ce9b822268e9f702d0bfe7e92c268,other,AttrTypeEnvelope,abstain,-V,0,0,0,0,0,,,,6,0,0,0,0,0,0,0,0,0,{},2,2,,,,6,0,0,0,0,0,0,0,0,0,{},2,2
+39,library,0,0009c36197038ed43452aadbc3751fec16ef8a10721598c10dacfd3dddb83695,seed,seeds,compatible only,-O,1,0,0,0,0,cap,200,0,3,0,0,0,1,0,0,0,0,0,{},0,0,cap,200,0,3,0,0,0,1,0,0,0,0,0,{},0,0
+39,library,1,00528e7854eadb7a15cc104b5d716b13ec5cba720d91886b6a9a33ec0615190a,seed,seeds,active abstention,-O,0,0,0,0,0,cap,200,0,7,0,0,0,1,0,0,0,0,0,{},0,0,empty,200,0,7,0,0,0,1,0,0,0,0,0,{},0,0
+39,library,2,01e6a4872cdfc0d35c0e065fb9f40b1b303336db1c7f41311eff68c4730867c5,composite,PropertyInvocation,request,-V,0,0,0,0,0,,,,8,0,0,0,1,0,0,0,0,0,{},2,1,,,,8,0,0,0,1,1,0,0,0,0,{},2,1
+39,library,3,06e34f93bebf86e854557b253c609ecd08e021b14be3bbb0927676a30eaddcb6,composite,PropertyInvocation,abstain,-V,0,0,0,0,0,,,,22,3,3,3,1,0,0,0,0,0,{},7,6,,,,22,3,3,3,1,0,0,0,0,0,{},7,6
+39,library,4,0067ee36d0603885049dcfd2e7af9361fc8f889309b2fba615f8b0d5c32e5943,role,roles,roles,-A,0,0,0,0,0,,,,65,1,1,1,0,0,0,0,0,0,{},11,7,,,,65,1,1,1,0,0,0,0,0,0,{},11,7
+39,library,5,0962523304cfd500ab8db762e167c8f7c96ce9b822268e9f702d0bfe7e92c268,other,AttrTypeEnvelope,abstain,-V,0,0,0,0,0,,,,6,0,0,0,0,0,0,0,0,0,{},2,2,,,,6,0,0,0,0,0,0,0,0,0,{},2,2
+40,full,0,000feee8aefc8a76a3eed56f87d4073b230f4bc525de87f41a0f809800aca0fa,seed,seeds,active abstention,-O,0,0,0,0,0,cap,200,0,24,0,0,0,1,0,0,0,0,0,{},2,2,empty,200,0,24,0,0,0,1,0,0,0,0,0,{},2,2
+40,full,1,0035e576d0f921f6ffd1b0ac7cb2dacf59804c3bacca6b3da92400cb058195fa,seed,seeds,active abstention,-O,0,0,0,0,0,cap,200,0,7,0,0,0,1,0,0,0,0,0,{},1,1,empty,200,0,7,0,0,0,1,0,0,0,0,0,{},1,1
+40,full,2,003f9588f18530c2ae2d0f1e9230ec9dd2a134000fde211d997e5f4e09a4ebf6,composite,PropertyInvocation,request,-V,1,0,0,0,0,,,,5,0,0,0,1,0,0,0,0,0,{},0,0,,,,5,0,0,0,1,1,0,0,0,0,{},0,0
+40,full,3,00e5acfeaac9cb60c86648fae17ff697939c82787a116df8c4fd09d754fc3b41,composite,PropertyInvocation,request,-V,0,0,0,0,0,,,,0,0,0,0,1,0,0,0,0,0,{},4,3,,,,0,0,0,0,1,1,0,0,0,0,"{""refused _writes@49"":2}",4,3
+40,full,4,009cb5523c9b675033bd3d7b41cab7ccc00042426c0993e7f357aa54f52881f7,role,roles,roles,-A,0,0,0,0,0,,,,26,0,0,0,0,0,0,0,0,0,{},2,2,,,,26,0,0,0,0,0,0,0,0,0,{},2,2
+40,full,5,0445cd152db55e0b19867bcfd283b45014d81b74295000928d302172fad258d7,other,InterMethodDictMap,abstain,-V,0,0,0,0,0,,,,12,1,1,1,0,0,0,0,0,0,{},3,2,,,,12,1,1,1,0,0,0,0,0,0,{},3,2
+40,library,0,000feee8aefc8a76a3eed56f87d4073b230f4bc525de87f41a0f809800aca0fa,seed,seeds,active abstention,-O,0,0,0,0,0,cap,200,0,24,0,0,0,1,0,0,0,0,0,{},2,2,empty,200,0,24,0,0,0,1,0,0,0,0,0,{},2,2
+40,library,1,0035e576d0f921f6ffd1b0ac7cb2dacf59804c3bacca6b3da92400cb058195fa,seed,seeds,active abstention,-O,0,0,0,0,0,cap,200,0,7,0,0,0,1,0,0,0,0,0,{},1,1,empty,200,0,7,0,0,0,1,0,0,0,0,0,{},1,1
+40,library,2,003f9588f18530c2ae2d0f1e9230ec9dd2a134000fde211d997e5f4e09a4ebf6,composite,PropertyInvocation,request,-V,1,0,0,0,0,,,,5,0,0,0,1,0,0,0,0,0,{},0,0,,,,5,0,0,0,1,1,0,0,0,0,{},0,0
+40,library,3,00e5acfeaac9cb60c86648fae17ff697939c82787a116df8c4fd09d754fc3b41,composite,PropertyInvocation,request,-V,0,0,0,0,0,,,,0,0,0,0,1,0,0,0,0,0,{},4,3,,,,0,0,0,0,1,1,0,0,0,0,"{""refused _writes@49"":2}",4,3
+40,library,4,009cb5523c9b675033bd3d7b41cab7ccc00042426c0993e7f357aa54f52881f7,role,roles,roles,-A,0,0,0,0,0,,,,26,0,0,0,0,0,0,0,0,0,{},2,2,,,,26,0,0,0,0,0,0,0,0,0,{},2,2
+40,library,5,0445cd152db55e0b19867bcfd283b45014d81b74295000928d302172fad258d7,other,InterMethodDictMap,abstain,-V,0,0,0,0,0,,,,12,1,1,1,0,0,0,0,0,0,{},3,2,,,,12,1,1,1,0,0,0,0,0,0,{},3,2

@@ -419,3 +419,9 @@ The [P0/L release](v31/public/SCALE3_PAIRED_ANCHORS.md) verifies the two protect
 ## 2026-12-31 · S4b worklist accounting
 
 The [worklist observer](v31/public/SCALE3_WORKLIST.md) returns the native ordered groups unchanged. It verifies the recorded visits and original CPU event, preserving the explicit 250-group ceiling. This affects measurement only. All 613 S2R sources remain sealed.
+
+## 2027-01-01 · S5 registered evidence
+
+The [full matrix](v31/public/SCALE3_PRIMARY_REPORT.md) retains all 613 signed files. A reporting adapter supplies the interpretation count requested by the curve reader from the stored evaluation sequence. It checks that each evaluation refers to a visited descriptor and preserves repeated evaluations. At K = 512 the producer ceiling withheld 399 selected descriptors across the two builds. No issued descriptor missed its CPU deadline. Verification and exhaustive enumeration have separate candidate and CPU meters.
+
+The [safety ledger](v31/public/SCALE3_SAFETY.md) records 15 full production violations for either protected anchor versus 638 and 621 for the collapsed controls. All flags remain charged, including the case introduced by deterministic verification. No inference is authorized by this evidence on the remaining 48 projects. Two isolated [follow-up studies](v31/public/SCALE3_FOLLOWUP_PROTOCOL.md) keep the reference code, observations and decisions immutable.

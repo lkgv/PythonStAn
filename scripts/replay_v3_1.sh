@@ -34,3 +34,18 @@ python -m scripts.s3.report_anchors
 
 # Account for selected descriptors and bounded producer clusters separately
 python -m scripts.s3.cluster_accounting
+
+# S4 and S5. Cross-check every signed comparison, then regenerate all five reports in memory.
+python -m scripts.s3.reconcile
+python -m scripts.s3.support
+python -m scripts.s3.native_controls
+python -m scripts.s3.origin_review
+python -m scripts.s3.control_paths
+python -m scripts.s3.report_scheduling
+python -m scripts.s3.report_bridge
+python -m scripts.s3.report_seeds
+python -m scripts.s3.report_safety
+python -m scripts.s3.case_review
+python -m scripts.s3.case_matched
+python -m scripts.s3.report_cases
+python -m scripts.s3.rechecks

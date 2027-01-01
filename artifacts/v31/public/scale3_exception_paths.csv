@@ -1,0 +1,3 @@
+uid,module,scope,occurrences,blocks,explicit_returns,via_normal,via_normal_loop,via_handled,shortest_steps,exception_lines,graph
+40,celery.events.state,State._create_dispatcher.<locals>._event,21,410,3,False,False,True,38,"[394, 401]",ca227effe0992ebe4bd3d077345c216cee1267a83e417e40d8aec69d3abea1ef
+40,celery.platforms,Pidfile.read_pid,15,55,1,False,False,True,9,[104],8caa526be96884aac57d2c8f71ae82e72955462e38a187a95e05467be1a69743
