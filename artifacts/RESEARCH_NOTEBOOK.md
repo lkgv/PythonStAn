@@ -709,3 +709,7 @@ Of 303 nested-scope responses, 302 were valid and 143 were valid abstentions. Th
 ### S6D12 · Research matrix and paired native proof checkpoint
 
 The full-project S6R snapshot covers Arrow, Furl and Lektor. Versus minus-V the guided arm gains ten, nine and zero Joint hits respectively, with two additional witnessed exports on Arrow. Furl matches the enumeration hit sets. Changing accounting from the property comparator to all attempted registry and factory sites changes Furl's 282 vs 336 attempts to 411 vs 7,821, predominantly quick refusals. Solver CPU falls from 188.8 to 180.4 seconds. Furl library shows no Joint lift. The 72 S6T replays yield 1,401 versus 1,326 extra hits under equal nominations and 1,396 with static choices only in the final stage. The design register identifies 72 distinct research paths and nine development projects. Rows describe questions for investigation. All 48 blind projects remain sealed.
+
+### S6D13 · Synthesis of finite scheduling rules
+
+The 108 questions cross twelve research perspectives and nine structural profiles. Each question asks for a source-only rule and one that can also use semantic ballots. Across 15,891 eligible candidate occurrences, evaluate other-project coordinate medians against a masked contrast and strong source controls at four nested quotas. Eligibility inherits earlier C-L and cached choices. Full-budget consensus versus its own semantic ablation is primary. Alternative contrasts remain diagnostic. This commit fixes the design before any design requests or continuation outcome join.

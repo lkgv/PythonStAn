@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Independent rule design
+
+The [rule synthesis design](artifacts/v31/public/SCALE3_AGILE_RULE_PLAN.md) commits 108 anonymous structural requests and 31 ranking policies before the disjoint continuation is scored. Each project's own designs are excluded during evaluation on that project. The original continuation and native decisions remain independent.
+
 ## Study D · Research matrix
 
 The [research roadmap](artifacts/v31/public/SCALE3_AGILE_RESEARCH_ROADMAP.md) distinguishes nomination coverage, native effects and stronger static controls. Review the [648 design cells](artifacts/v31/public/scale3_agile_matrix.csv) and the paired evidence tables separately. Across three exploratory full-build comparisons the added verification pass recovers two witnessed calls and 19 Joint pairs. No blind inputs were used.

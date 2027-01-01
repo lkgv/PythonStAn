@@ -515,3 +515,7 @@ No solver or trusted interfaces changed in this accounting commit. The evaluatio
 ### S6D12 · Research matrix and paired native proof checkpoint
 
 The matrix and audit consume private receipts offline and do not modify production, sealed C or the paused D protocol. The named S6R engine is an experimental copy. It extends bounded field, registry and direct-factory proofs and retains open positive events. The S6T replay runs from a shared solver state without upstream recomputation. Exact provenance, observation order and seed identities are checked separately. A later source package is required to reproduce the experimental engines. This measurement milestone contains no release change.
+
+### S6D13 · Synthesis of finite scheduling rules
+
+Only anonymous structural counts enter the design requests. Strictly bounded integers can rank a fixed eligibility set. Both controllers remain outside proof and export authority. No model-generated program is executed. No observations or computed scores enter the policies.

@@ -3058,3 +3058,6 @@ S6D12_work,p39,L,build,full,total,1999,artifacts/v31/public/scale3_agile_signals
 S6D12_work,p41,-V,build,library,total,92,artifacts/v31/public/scale3_agile_signals_work.csv,Offline checkpoint. Separate shared-input replay from fresh production solves.
 S6D12_work,p41,L,build,library,total,375,artifacts/v31/public/scale3_agile_signals_work.csv,Offline checkpoint. Separate shared-input replay from fresh production solves.
 S6D12_work,p41,Scan,build,library,total,1431,artifacts/v31/public/scale3_agile_signals_work.csv,Offline checkpoint. Separate shared-input replay from fresh production solves.
+S6D13_schedule,All9,precommitted,opportunities,15891,locked_requests,108,artifacts/v31/public/scale3_agile_designs.json,Design only. Prior to scoring the disjoint extension.
+S6D13_schedule,All9,precommitted,opportunities,15891,policies,31,artifacts/v31/public/scale3_agile_designs.json,Design only. Prior to scoring the disjoint extension.
+S6D13_schedule,All9,precommitted,opportunities,15891,quota_levels,4,artifacts/v31/public/scale3_agile_designs.json,Design only. Prior to scoring the disjoint extension.
