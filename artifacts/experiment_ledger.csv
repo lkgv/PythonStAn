@@ -2723,3 +2723,9 @@ S6D3_native,exploratory,suspended,design,72,finished,18,artifacts/v31/public/sca
 S6D3_native,exploratory,suspended,design,72,held,54,artifacts/v31/public/scale3_d_drained.json,Implementation checkpoint only. No completed matrix or incremental dollar spend.
 S6D3_native,exploratory,implementation,modules,274,changed,11,artifacts/v31/public/scale3_agile_native_overlay.json,Implementation checkpoint only. No completed matrix or incremental dollar spend.
 S6D3_native,exploratory,implementation,focus_tests,21,passed,21,artifacts/v31/public/scale3_agile_native_overlay.json,Implementation checkpoint only. No completed matrix or incremental dollar spend.
+S6D4_family,development-8,screen,menus,618,eligible,30,artifacts/v31/public/scale3_agile_family.json,Exploratory eligibility and paired decision lock. No solver result or usage claim.
+S6D4_family,development-8,auxiliary,attempts,3402,rejected,672,artifacts/v31/public/scale3_agile_family.json,Exploratory eligibility and paired decision lock. No solver result or usage claim.
+S6D4_family,development-8,auxiliary,attempts,3402,binder,2730,artifacts/v31/public/scale3_agile_family.json,Exploratory eligibility and paired decision lock. No solver result or usage claim.
+S6D4_family,development-8,auxiliary,attempts,3402,cpu_ns,1287942885,artifacts/v31/public/scale3_agile_family.json,Exploratory eligibility and paired decision lock. No solver result or usage claim.
+S6D4_family,development-8,paired,sites,30,candidates,143,artifacts/v31/public/scale3_agile_family.json,Exploratory eligibility and paired decision lock. No solver result or usage claim.
+S6D4_family,development-8,paired,sites,30,requests_planned,60,artifacts/v31/public/scale3_agile_family.json,Exploratory eligibility and paired decision lock. No solver result or usage claim.

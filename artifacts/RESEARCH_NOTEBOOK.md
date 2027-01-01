@@ -673,3 +673,7 @@ The [order perturbation](v31/public/SCALE3_AGILE_ORIGINS_RESULTS.md) gave 96 val
 ### S6D3 · Native pilot implementation
 
 The [exploratory plan](v31/public/SCALE3_AGILE_NATIVE_PLAN.md) records the first three projects and freezes the same code for the six remaining development projects. The old D workers finished all five outstanding solves without starting any of the 54 held cells. The incomplete comparison cannot support a treatment conclusion. Twenty-one focused overlay tests exercise directional alignment, argument binding, stale publication, descriptors, getters and setters, mixed slots and finite limits. One early assertion assumed that a single visible caller closed a versioned formal. Its actual call stayed open, so the regression now verifies unchanged call evidence and strictly speculative additions there, plus refusal for an independently known local value.
+
+### S6D4 · Receiver-family search
+
+The [receiver-family protocol](v31/public/SCALE3_AGILE_FAMILY_PLAN.md) narrows 618 menus to 30 sites with at least two new names after excluding existing exports. Auxiliary enumeration of eight static inputs considered 3,402 class alternatives, rejected 672, invoked the binder 2,730 times, and consumed 1.288 CPU seconds after 45.576 seconds of loading and setup. Sixteen or more candidates can still yield several valid implementations, so each response may choose a subset. Score against matched budgets, check a reversed display and withhold claims of new verified dispatch until native replay.

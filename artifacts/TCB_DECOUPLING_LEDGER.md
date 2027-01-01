@@ -479,3 +479,7 @@ The [results](v31/public/SCALE3_AGILE_ORIGINS_RESULTS.md) audit the frozen prese
 ### S6D3 · Native pilot implementation
 
 A separate [overlay](v31/public/scale3_agile_native_overlay.json) reconstructs 274 Python package files from Study C. Seven new witness modules and four edited modules implement a revision-bound positive publication. Closed coordinates and solver values have no write path from nominations. The active pilot emits heuristic export candidates on model-dependent paths and experimental positive calls on independently rooted paths. An isolated regression materializes the package and checks retraction against a changed publication identity. No change to the baseline package. Independent proof review remains necessary.
+
+### S6D4 · Receiver-family search
+
+The [first family lock](v31/public/scale3_agile_family.json) binds an exploratory choice producer, public masked source digests and local candidate identities. This layer operates outside the trusted solver. A response must consist of distinct local option identifiers with an explicit cap. Solver counts and static ranks stay out of model messages. Enumeration charges remain outside deterministic Stage 1.
