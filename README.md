@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Routing experiment
+
+The [residual dispatch protocol](artifacts/v31/public/SCALE3_AGILE_FRONTIER_PLAN.md) freezes 360 requests and 1,183 options across the nine development projects. It separates choosing useful sites from choosing a target within a site. No result from this development screen changes the original locked comparison or the blind gate.
+
 ## Study D · Native pilot
 
 In [three fresh full-mode comparisons](artifacts/v31/public/SCALE3_AGILE_NATIVE_PILOT.md), guided production recall rose from 67.73% to 84.30%, versus 83.08% matched. The guided arm hit 21 more observed pairs than matched and exported 12 fewer total pairs. Both added the same 42 Joint pairs, all from Furl. All 42 match original expressions in two runtime observers. Nine recorded witnesses start at production allocations and eight have all recorded steps in production code. One unobserved Lektor client-only pair was removed in both arms. The pilot cannot authorize blind evaluation.
@@ -18,7 +22,7 @@ The [first paired run](artifacts/v31/public/scale3_agile_family_outcomes.csv) pr
 
 The [receiver-family protocol](artifacts/v31/public/SCALE3_AGILE_FAMILY_PLAN.md) fixes the first 60 development requests across 30 ambiguous sites with 143 candidates, after removing existing C exports and singleton choices. It compares high-reasoning DeepSeek choices against equal-count static controls, mirrors order and separates the enumeration bill. Celery has a separate batch under the same rule. See the [first lock](artifacts/v31/public/scale3_agile_family.json).
 
-## Study D · Native pilot
+## Study D · Native pilot plan
 
 The [native pilot plan](artifacts/v31/public/SCALE3_AGILE_NATIVE_PLAN.md) specifies an experimental publication overlay and a paired name substitution control. The [paused study receipts](artifacts/v31/public/scale3_d_drained.json) cover all 18 starts, including the final five solves. The other 54 stayed suspended. No inference or blind evaluation is authorized by this diagnostic milestone.
 

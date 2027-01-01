@@ -689,3 +689,7 @@ The [combined receiver analysis](v31/public/SCALE3_AGILE_FAMILY_RESULTS.md) show
 ### S6D7 · Native receiver pilot and original-coordinate audit
 
 The [native results](v31/public/SCALE3_AGILE_NATIVE_PILOT.md) compare independent solves on PyJWT, Furl and Lektor with 1,720 observed production pairs. C, matched and guided report 1,165, 1,429 and 1,450 hits. The two new arms each attempt 535 names at 520 directions. Guidance adds 25 and gives up four hits versus matched. Lektor accounts for 263 of 285 net gains over C. Scores at original coordinates corroborate 284 of 285 gains and 42 of 42 Joint gains. All six new full solves avoided global exhaustion. Width and depth refusals remain visible.
+
+### S6D8 · Residual dispatch query protocol
+
+A prior source-only comparison found signs of useful abstention alongside weak target selection at matched sites. This motivates a new conditional routing experiment. The first source pass retained 5,990 of 6,052 unresolved operation menus. Hash sampling and security screens give 200 method calls, 120 attributes and 40 subscripts. The source and control hashes are fixed before model use. Compare placement by project and target selection at identical sites. Funding remains within the existing inclusive limit. No queries to the blind projects.

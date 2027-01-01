@@ -2826,3 +2826,9 @@ S6D7_native,pilot-Production,Guided,gained,285,aligned_export_gains,284,artifact
 S6D7_native,pilot-Production,Guided,gained,42,aligned_joint_gains,42,artifacts/v31/public/scale3_agile_positions_pilot.csv,Post-hoc witness audit only.
 S6D7_native,pilot-Production,Guided,gained,42,production_origin,9,artifacts/v31/public/scale3_agile_paths_pilot.csv,Post-hoc witness audit only.
 S6D7_native,pilot-Production,Guided,gained,42,production_path,8,artifacts/v31/public/scale3_agile_paths_pilot.csv,Post-hoc witness audit only.
+S6D8_frontier,All-9,attribute,requests,120,offered_options,321,artifacts/v31/public/scale3_agile_frontier.json,Source-screened residual menus. No evaluation inputs used in the producer.
+S6D8_frontier,All-9,attribute,requests,120,singleton_sites,47,artifacts/v31/public/scale3_agile_frontier.json,Source-screened residual menus. No evaluation inputs used in the producer.
+S6D8_frontier,All-9,method,requests,200,offered_options,725,artifacts/v31/public/scale3_agile_frontier.json,Source-screened residual menus. No evaluation inputs used in the producer.
+S6D8_frontier,All-9,method,requests,200,singleton_sites,80,artifacts/v31/public/scale3_agile_frontier.json,Source-screened residual menus. No evaluation inputs used in the producer.
+S6D8_frontier,All-9,subscript,requests,40,offered_options,137,artifacts/v31/public/scale3_agile_frontier.json,Source-screened residual menus. No evaluation inputs used in the producer.
+S6D8_frontier,All-9,subscript,requests,40,singleton_sites,15,artifacts/v31/public/scale3_agile_frontier.json,Source-screened residual menus. No evaluation inputs used in the producer.

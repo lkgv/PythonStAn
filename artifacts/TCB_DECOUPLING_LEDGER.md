@@ -495,3 +495,7 @@ The [two-wave report](v31/public/SCALE3_AGILE_FAMILY_RESULTS.md) uses hashed dec
 ### S6D7 · Native receiver pilot and original-coordinate audit
 
 The [pilot records](v31/public/scale3_agile_native_pilot.json) identify the signed C control, the solver overlay, directions and per-pair provenance. Exact origins must have both allocation and anchor support independent of model requests. Production endpoints can be supplied by statically analyzed test drivers. [Root and path counts](v31/public/scale3_agile_paths_pilot.csv) and [dual-observer coordinates](v31/public/scale3_agile_positions_pilot.csv) are computed after solving. No positions, type evidence or hit information enter candidate selection. C and both arms have identical closure and alarm identities, including three all-files raw flags and zero residual flags. The zero false-silence count coexists with no certified negatives in these full builds.
+
+### S6D8 · Residual dispatch query protocol
+
+The new producer runs outside the solver. Its eligible menus depend on the full C-L snapshot, including client influence and previous scheduling. Requests contain masked production source only. An identifier can select an inspected alternative and carries no permission to close a site. The proof engine, its source snapshot and signed controls are unchanged.
