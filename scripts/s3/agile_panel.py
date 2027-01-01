@@ -11,6 +11,7 @@ from itertools import combinations
 from pathlib import Path
 
 from scripts.s3 import (
+    agile_coupled as coupled,
     agile_library,
     agile_native as a,
     agile_positions as positions,
@@ -21,7 +22,12 @@ from scripts.v31.fp_prepare import use
 from scripts.v31.native import canonical
 from scripts.v31.s3_tables import emit, read
 
-GROUPS = {"integrated": ("s6t",), "accessors": ("s6tl", "s6vl"), "nested": ("s6n",)}
+GROUPS = {
+    "integrated": ("s6t",),
+    "accessors": ("s6tl", "s6vl"),
+    "nested": ("s6n",),
+    "coupled": ("s6x",),
+}
 
 
 def named(group):
@@ -30,7 +36,11 @@ def named(group):
 
 
 def plan(group, data):
-    jobs = {key: data["runs"][key] for key in GROUPS[group]}
+    if group == "coupled":
+        lock = coupled.audit(read(coupled.FILE))
+        jobs = {"s6x": {"lock": lock}}
+    else:
+        jobs = {key: data["runs"][key] for key in GROUPS[group]}
     modes = {mode for spec in jobs.values() for u, mode, t in spec["lock"]["cells"]}
     assert len(modes) == 1
     cells = [
@@ -76,11 +86,17 @@ def enrich(stage, u, mode, points, expr, result, row, tag):
     result["owners"] = dict(Counter(x["kind"] for x in more["owners"]))
     result["checks"] = more["checks"]
     result["source"] = row["source"]
+    if tag in coupled.LABELS:
+        from scripts.s3 import agile_paths_audit
+
+        result["details"] = agile_paths_audit.evidence(row, events, points, expr, tag, u)
 
 
 def build(group, stage, folder, work, gold):
     data = read(v.SPEC)
-    v.restore(data)
+    units = v.restore(data)
+    if group == "coupled":
+        coupled.restore(read(coupled.FILE), units["s6n"])
     mode, ids, arms = plan(group, data)
     panels = []
     for uid in ids:
@@ -108,19 +124,22 @@ def build(group, stage, folder, work, gold):
                 measures[key] = sub["treatments"][name]
         panels.append(record)
     results = dict(group=group, mode=mode, source=v.checksum(v.SPEC), panels=panels)
+    if group == "coupled":
+        results["design"] = v.checksum(coupled.FILE)
     verify(results)
     use(named(group), results)
 
 
 def verify_view(tag, cell, baseline, unit, check, arms):
     for k in ("closed", "audit", "resolved", "alarm"):
-        assert cell[k] == baseline[k]
+        if k != "audit" or not tag.startswith(("s6n", "s6x")):
+            assert cell[k] == baseline[k]
+    a.check_mono(cell, baseline)
     s = cell["stats"]
     p = baseline["stats"]
     for k in (
         "closed",
         "closed_sites",
-        "singleton",
         "labels",
         "dead",
         "residual",
@@ -150,9 +169,34 @@ def verify_view(tag, cell, baseline, unit, check, arms):
     assert s["joint_hits"] <= min(s["exact_hits"], s["raw_hits"], s["exported_hits"])
 
 
+def check_offers(treatments, target, matched, disabled, complete, width):
+    head = treatments[target]["offers"]
+    assert len(head) == width
+    assert all(treatments[k]["offers"] == head for k in matched)
+    assert treatments[disabled]["offers"] == [*head[:-1], 0]
+    all_choices = treatments[complete]["offers"]
+    assert (
+        len(all_choices) == width and all_choices[:-1] == head[:-1] and all_choices[-1] >= head[-1]
+    )
+
+
+def check_snapshot(group, tag, arms, unit, core, c):
+    if group in ("nested", "coupled") and tag in arms:
+        assert unit["fixed"] == core["fixed"]
+        assert set(unit["fixed"]) == set(c["fixed"]) == set(a.FIXED)
+        for k in set(a.FIXED) - a.SETTLED:
+            assert unit["fixed"][k] == c["fixed"][k]
+        for view, result in unit["views"].items():
+            assert result["audit"] == core["views"][view]["audit"]
+    else:
+        assert unit["fixed"] == c["fixed"]
+
+
 def verify(results):
     group = results["group"]
     assert results["source"] == v.checksum(v.SPEC)
+    if group == "coupled":
+        assert results["design"] == v.checksum(coupled.FILE)
     mode, ids, arms = plan(group, read(v.SPEC))
     assert mode == results["mode"]
     assert [r["project"] for r in results["panels"]] == ids
@@ -164,8 +208,9 @@ def verify(results):
         assert set(treatments) == expected
         c = treatments["C"]
         check = {}
+        core = treatments[next(iter(arms))]
         for tag, unit in treatments.items():
-            assert unit["fixed"] == c["fixed"]
+            check_snapshot(group, tag, arms, unit, core, c)
             if tag in arms:
                 assert unit["source"] == arms[tag]
                 assert all(type(n) is int and n >= 0 for n in unit["offers"])
@@ -173,6 +218,15 @@ def verify(results):
             assert set(unit["views"]) == set(c["views"])
             for view, cell in unit["views"].items():
                 verify_view(tag, cell, c["views"][view], unit, check, arms)
+        if group == "nested":
+            check_offers(treatments, "s6ng", ("s6ns", "s6na"), "s6nz", "s6nx", 4)
+        if group == "coupled":
+            check_offers(treatments, "s6xg", ("s6xa", "s6xm", "s6xk"), "s6xd", "s6xe", 5)
+            assert treatments["s6xz"]["offers"] == [0] * 5
+            from scripts.s3 import agile_paths_audit
+
+            for tag in coupled.LABELS:
+                agile_paths_audit.check(treatments[tag], tag)
         if group == "integrated":
             assert (
                 treatments["s6t"]["offers"]

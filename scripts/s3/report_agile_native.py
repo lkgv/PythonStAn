@@ -398,6 +398,29 @@ def report(data, positions):
         *results(panel, "All"),
         "",
     ]
+    if which == "nine":
+        losses = [
+            [
+                r["treatments"][k]["views"][p].get("duplicate_mono", [])
+                for k in ("Guided", "Matched")
+            ]
+            for r in panel
+        ]
+        assert all(a == b for a, b in losses)
+        lost = sum(len(a) for a, _ in losses)
+        rows.extend(
+            [
+                "## Single-target calls",
+                "",
+                f"Both new arms lost {lost} single-target flags at the same production sites. "
+                "Each already had one closed exact callee. A duplicate heuristic record for "
+                "that same target disqualified the original Mono classification. The target "
+                "sets, closed-call count and closed type coordinates stayed fixed at these "
+                "sites. The receipts keep the original loss and include one digest per site. "
+                "The change affects the provenance of a target that was already exported.",
+                "",
+            ]
+        )
     if which == "pilot":
         rows.extend(
             [

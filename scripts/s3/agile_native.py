@@ -52,6 +52,10 @@ FIXED = (
     "selection_sha256",
     "roles_sha256",
 )
+# Native structural contract extensions may alter these outputs. The input
+# plan, all closed coordinates, site decisions and the flag sets stay fixed.
+# Paired policies on the same extension must reproduce *all* these digests.
+SETTLED = frozenset({"types", "attempts", "admissions", "routing"})
 VIEWS = ("Production", "All")
 SUBSETS = {"pilot": (15, 41, 39), "nine": tuple(UIDS)}
 
@@ -73,7 +77,17 @@ def pair(uid, key):
 
 def produced(work):
     # New variants may add independently checked events after the basic transfer.
-    return sum(work.get(k, 0) for k in ("accepted", "registry_events", "terminal_added"))
+    return sum(
+        work.get(k, 0)
+        for k in (
+            "accepted",
+            "registry_events",
+            "tuple_events",
+            "alias_events",
+            "operator_emitted",
+            "terminal_added",
+        )
+    )
 
 
 def witness(row, base, tag, uid, source, *, nested=False):
@@ -150,6 +164,34 @@ def change(uid, old, new, by, gt, expr, layout):
     return out
 
 
+def mono_loss(first, row, pri, act):
+    """Keep original singleton counts. Certify every plan-independent loss."""
+    old, new = (set(record["sites"]["mono"]) for record in (pri, act))
+    assert new <= old
+    lost = old - new
+    if not lost:
+        return []
+    proof = []
+    before, after = [
+        {s["stmt"]: s for s in r["projection"]["sites"] if s["stmt"] in lost} for r in (first, row)
+    ]
+    for stmt in sorted(lost):
+        ref, now = before[stmt], after[stmt]
+        assert ref["closed"] and now["closed"] and ref["mono"] and not now["mono"]
+        assert len(ref["exact"]) == 1 and not ref["heuristic"]
+        assert ref["exact"] == now["exact"] == now["heuristic"]
+        assert (ref["scope"], ref["span"]) == (now["scope"], now["span"])
+        proof.append(digest([stmt, ref["scope"], ref["span"], ref["exact"]]))
+    return proof
+
+
+def check_mono(now, old):
+    lost = now.get("duplicate_mono", [])
+    assert all(len(key) == 64 for key in lost)
+    assert len(set(lost)) == len(lost)
+    assert old["stats"]["singleton"] == now["stats"]["singleton"] + len(lost)
+
+
 def collect(base, folder, uid, source, mode="full", *, studies=None, enrich=None):
     assert mode in ("full", "library")
     parent = read(base / f"s6c/full/{uid}/B_200.json")
@@ -168,7 +210,10 @@ def collect(base, folder, uid, source, mode="full", *, studies=None, enrich=None
         row = read(p)
         proof = read(q)
         assert row["mode"] == mode and digest(row) == proof["receipt"]
-        assert all(digest(row[k]) == fixed[k] for k in FIXED)
+        physical = studies is not None and tag.startswith(("s6x", "s6n"))
+        observed_fixed = {k: digest(row[k]) for k in FIXED}
+        changed = {k for k in FIXED if fixed[k] != observed_fixed[k]}
+        assert not changed or (physical and changed <= SETTLED), (uid, tag, changed)
         assert proof["label_order"] == digest(sorted(labels)) == initial["label_order"]
         assert (
             proof["coordinate_order"] == digest(sorted(obs["types"])) == initial["coordinate_order"]
@@ -183,9 +228,11 @@ def collect(base, folder, uid, source, mode="full", *, studies=None, enrich=None
             act = proof["views"][view]
             pri = initial["views"][view]
             for k in ("closed", "flags", "resolved", "audit"):
-                assert pri[k] == act[k], (uid, tag, k)
-            for k in ("layout", "closed", "mono"):
+                if k != "audit" or not physical:
+                    assert pri[k] == act[k], (uid, tag, k)
+            for k in ("layout", "closed"):
                 assert pri["sites"][k] == act["sites"][k], (uid, tag, k)
+            lost = mono_loss(first, row, pri, act)
             now = panels(row, uid, view)
             gold = filtered(uid, view, labels)
             expr = filtered(uid, view, obs["expression"])
@@ -205,11 +252,12 @@ def collect(base, folder, uid, source, mode="full", *, studies=None, enrich=None
                 alarm=digest(act["flags"]),
                 negative=digest(act["negatives"]),
                 resolved=digest(act["resolved"]),
+                **({"duplicate_mono": lost} if lost else {}),
             )
         results[arm] = dict(
             receipt=proof["receipt"],
             check=checksum(q),
-            fixed=fixed,
+            fixed=observed_fixed,
             views=views,
             certificate=cert,
             costs=dict(
@@ -268,6 +316,7 @@ def verify(data):
             for arm, cell in arms.items():
                 assert cell["fixed"] == prior["fixed"]
                 now = cell["views"][view]
+                check_mono(now, old)
                 for k in ("audit", "closed", "resolved", "alarm"):
                     assert now[k] == old[k]
                 delta = now["delta"]
@@ -288,7 +337,6 @@ def verify(data):
                     "labels",
                     "closed",
                     "closed_sites",
-                    "singleton",
                     "dead",
                     "residual",
                     "raw_flags",

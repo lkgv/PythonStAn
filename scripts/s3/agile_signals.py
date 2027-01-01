@@ -87,9 +87,9 @@ def replays(base, folder):
             yield dict(**row, guided_only=plus, control_only=minus)
 
 
-def coupled(base):
+def coupled(base, pilot=PILOT):
     lock, seal = read(base / "s6r/exploration.json")
-    for uid, mode, scan in PILOT:
+    for uid, mode, scan in pilot:
         histories = []
         evidence = {}
         common = None
@@ -167,8 +167,8 @@ def coupled(base):
             yield row
 
 
-def amounts(base):
-    for uid, mode, scan in PILOT:
+def amounts(base, pilot=PILOT):
+    for uid, mode, scan in pilot:
         for label in ("-V", "L", "Scan") if scan else ("-V", "L"):
             x, s = read(base / "s6r" / f"{mode}/{uid}/{label}_200.json")
             info = x["projection"]["supplemental"]

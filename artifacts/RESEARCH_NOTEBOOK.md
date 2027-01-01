@@ -729,3 +729,7 @@ Outside C-L, the continuation recovered 183 of 210 available observed nomination
 ### S6D17 · Independent targets and candidate order
 
 The paired catalog has 12,536 expressions. Of these, 6,656 have only one local candidate. The rest break into 5,963 bounded blocks and 11,926 displays. Exactly 228 displays repeat complete paired evidence. The study will compare Forward and Reverse with Context, and Fusion with a frozen structural ablation. Verify identity of paired content and the limits on reply and resource use before launch. Record all failures, charge attempted requests once and preserve cumulative checkpoints.
+
+### S6D18 · Native paired evidence and cost review
+
+The nine-project receiver comparison gained 52 net observed exports against the matched ranker. All 59 Joint gains over Study C are shared. Two projects explain 50 of the net 52 hits. The three-project physical comparison matched Scan, with 19 Joint gains over -V only in full builds. A signed receiver digest revealed nine duplicate weak records on pre-existing exact targets. The original numbers retain the losses in singleton status. Stop the candidate-order plan after 400 attempts, with 339 valid replies and no policy chosen. Inclusive peak through that batch is $47.706986082. Continue with bounded structural searches inside the additional $50 exploration allowance.

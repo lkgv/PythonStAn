@@ -535,3 +535,7 @@ The continuation and design tests read a committed schedule before scoring. They
 ### S6D17 · Independent targets and candidate order
 
 The catalog uses an isolated scanner, a signed static front end, receiver lookup and syntax checks. Order controls require dual displays with identical content under local relabelling. Semantic votes carry no authority and scoring is outside selection. No change to the engine, the native matrix, micro settings or blind projects.
+
+### S6D18 · Native paired evidence and cost review
+
+The retrospective scorer requires the complete type and policy digests on the initial receiver comparison. Any lost Mono flag must name the same earlier exact target and duplicate its singleton through a heuristic record. No newly claimed closure is allowed. Later physical variants pin the decision inputs, closed coordinate sets, site sets and observed flags against C and compare settled values within the common variant. Candidate proposals cannot supply evidence. No solver changes in this archive.

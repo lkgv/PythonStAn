@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Native results across nine projects
+
+The [comparison and audit](artifacts/v31/public/SCALE3_AGILE_NINE_CHECKPOINT.md) separates guidance from shared engine gains. [Guided receiver selection](artifacts/v31/public/SCALE3_AGILE_NATIVE_NINE.md) gained 79 observed exports and lost 27 against matched ranking with 76 fewer exports. Both had 3,160 observed Joint pairs. [Field and registry verification](artifacts/v31/public/SCALE3_AGILE_CONTRACT_RESULTS.md) matched enumeration with 93.64% fewer checks in full builds and 88.10% fewer in library builds on three projects. Study D remains exploratory and all 48 blind projects remain sealed. The candidate-order experiment stopped after the first 400 paid attempts.
+
 ## Study D · Independent dispatch and position controls
 
 The [library protocol](artifacts/v31/public/SCALE3_AGILE_PAIRED_PLAN.md) commits both orientations of the full ambiguous population before inference. All 43,652 production options were generated and screened independently of model choices and outcome labels. The 5,963 paired blocks need 11,698 distinct requests after identical prompts are shared. The ordinary static comparator has the same number of opportunities. Budgeted selection is compared separately.

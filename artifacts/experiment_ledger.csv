@@ -3143,3 +3143,16 @@ S6D17_paired,All9,locked,library,200,options,43652,artifacts/v31/public/scale3_a
 S6D17_paired,All9,locked,library,200,ambiguous_blocks,5963,artifacts/v31/public/scale3_agile_paired.json,Plan only. Unscored library menus without model selection.
 S6D17_paired,All9,locked,library,200,displays,11926,artifacts/v31/public/scale3_agile_paired.json,Plan only. Unscored library menus without model selection.
 S6D17_paired,All9,locked,library,200,distinct_requests_planned,11698,artifacts/v31/public/scale3_agile_paired.json,Plan only. Unscored library menus without model selection.
+S6D18_receiver,All9,Guided,pairs,200,hits,5009,artifacts/v31/public/SCALE3_AGILE_NATIVE_NINE.md,"Full production, K=200. Matched static shares the selected widths."
+S6D18_receiver,All9,Guided,pairs,200,exports,13264,artifacts/v31/public/SCALE3_AGILE_NATIVE_NINE.md,"Full production, K=200. Matched static shares the selected widths."
+S6D18_receiver,All9,Guided,pairs,200,exact_hits,3314,artifacts/v31/public/SCALE3_AGILE_NATIVE_NINE.md,"Full production, K=200. Matched static shares the selected widths."
+S6D18_receiver,All9,Guided,pairs,200,joint_hits,3160,artifacts/v31/public/SCALE3_AGILE_NATIVE_NINE.md,"Full production, K=200. Matched static shares the selected widths."
+S6D18_receiver,All9,Matched,pairs,200,hits,4957,artifacts/v31/public/SCALE3_AGILE_NATIVE_NINE.md,"Full production, K=200. Matched static shares the selected widths."
+S6D18_receiver,All9,Matched,pairs,200,exports,13340,artifacts/v31/public/SCALE3_AGILE_NATIVE_NINE.md,"Full production, K=200. Matched static shares the selected widths."
+S6D18_receiver,All9,Matched,pairs,200,exact_hits,3314,artifacts/v31/public/SCALE3_AGILE_NATIVE_NINE.md,"Full production, K=200. Matched static shares the selected widths."
+S6D18_receiver,All9,Matched,pairs,200,joint_hits,3160,artifacts/v31/public/SCALE3_AGILE_NATIVE_NINE.md,"Full production, K=200. Matched static shares the selected widths."
+S6D18_contract,3projects,L,audit,200,full_checks,4532,artifacts/v31/public/SCALE3_AGILE_CONTRACT_RESULTS.md,Full and library grouped separately. Outer checks count registry and direct work once.
+S6D18_contract,3projects,L,audit,200,library_checks,1423,artifacts/v31/public/SCALE3_AGILE_CONTRACT_RESULTS.md,Full and library grouped separately. Outer checks count registry and direct work once.
+S6D18_contract,3projects,Scan,audit,200,full_checks,71247,artifacts/v31/public/SCALE3_AGILE_CONTRACT_RESULTS.md,Full and library grouped separately. Outer checks count registry and direct work once.
+S6D18_contract,3projects,Scan,audit,200,library_checks,11959,artifacts/v31/public/SCALE3_AGILE_CONTRACT_RESULTS.md,Full and library grouped separately. Outer checks count registry and direct work once.
+S6D18_cost,All9,paid,audit,200,inclusive_peak_USD,47.706986082,artifacts/v31/public/scale3_agile_review_6.json,Includes the earlier reserve plus all supplemental attempts through id 5243.
