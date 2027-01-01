@@ -2729,3 +2729,15 @@ S6D4_family,development-8,auxiliary,attempts,3402,binder,2730,artifacts/v31/publ
 S6D4_family,development-8,auxiliary,attempts,3402,cpu_ns,1287942885,artifacts/v31/public/scale3_agile_family.json,Exploratory eligibility and paired decision lock. No solver result or usage claim.
 S6D4_family,development-8,paired,sites,30,candidates,143,artifacts/v31/public/scale3_agile_family.json,Exploratory eligibility and paired decision lock. No solver result or usage claim.
 S6D4_family,development-8,paired,sites,30,requests_planned,60,artifacts/v31/public/scale3_agile_family.json,Exploratory eligibility and paired decision lock. No solver result or usage claim.
+S6D5_family,development-8,primary,picks,73,witnessed_proposals,41,artifacts/v31/public/scale3_agile_family_outcomes.csv,Distinct pairs missing from C. No native or Joint credit.
+S6D5_family,development-8,native,picks,73,witnessed_proposals,34,artifacts/v31/public/scale3_agile_family_outcomes.csv,Distinct pairs missing from C. No native or Joint credit.
+S6D5_family,development-8,source,picks,73,witnessed_proposals,35,artifacts/v31/public/scale3_agile_family_outcomes.csv,Distinct pairs missing from C. No native or Joint credit.
+S6D5_family,development-8,original,picks,73,witnessed_proposals,34,artifacts/v31/public/scale3_agile_family_outcomes.csv,Distinct pairs missing from C. No native or Joint credit.
+S6D5_family,development-8,hash,picks,73,witnessed_proposals,36,artifacts/v31/public/scale3_agile_family_outcomes.csv,Distinct pairs missing from C. No native or Joint credit.
+S6D5_family,development-8,mirror,picks,73,witnessed_proposals,41,artifacts/v31/public/scale3_agile_family_outcomes.csv,Distinct pairs missing from C. No native or Joint credit.
+S6D5_family,development-8,agree,picks,63,witnessed_proposals,37,artifacts/v31/public/scale3_agile_family_outcomes.csv,Distinct pairs missing from C. No native or Joint credit.
+S6D5_family,development-8,exhaustive,picks,143,witnessed_proposals,66,artifacts/v31/public/scale3_agile_family_outcomes.csv,Distinct pairs missing from C. No native or Joint credit.
+S6D5_family,development-8,paired,requests,60,valid,60,artifacts/v31/public/scale3_agile_family_cost.csv,Exploratory class pilot and same-rule Celery lock.
+S6D5_family,development-8,paired,journal_entries,156,inclusive_upper_usd,37.813432602,artifacts/v31/public/scale3_agile_review_2.json,Exploratory class pilot and same-rule Celery lock.
+S6D5_family,additional,paired,menus,573,eligible,73,artifacts/v31/public/scale3_agile_familytail.json,Exploratory class pilot and same-rule Celery lock.
+S6D5_family,additional,paired,requests,146,candidates,185,artifacts/v31/public/scale3_agile_familytail.json,Exploratory class pilot and same-rule Celery lock.

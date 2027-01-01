@@ -677,3 +677,7 @@ The [exploratory plan](v31/public/SCALE3_AGILE_NATIVE_PLAN.md) records the first
 ### S6D4 · Receiver-family search
 
 The [receiver-family protocol](v31/public/SCALE3_AGILE_FAMILY_PLAN.md) narrows 618 menus to 30 sites with at least two new names after excluding existing exports. Auxiliary enumeration of eight static inputs considered 3,402 class alternatives, rejected 672, invoked the binder 2,730 times, and consumed 1.288 CPU seconds after 45.576 seconds of loading and setup. Sixteen or more candidates can still yield several valid implementations, so each response may choose a subset. Score against matched budgets, check a reversed display and withhold claims of new verified dispatch until native replay.
+
+### S6D5 · Family pilot and Celery lock
+
+The [paired class record](v31/public/scale3_agile_family_record.json) contains 60 valid responses with no truncation. The primary and reversed orders yielded identical sets at 21 of 30 sites and the same first choice at 25. The primary agreed with native top-one at 16. At 73 equal selections, observed distinct proposals reached 41 for the primary, 34 for the native ranker, 35 for source-only, 34 for the solver-count tie-break and 36 for a fixed hash. Matched random expectation is 36.6223. Novel coverage beyond cached pilot replay was 39 vs 34 native. Exhaustive screening yielded 66 witnessed candidates at 143 picks. The additional wave screens 573 Celery menus and seals 146 requests at 73 sites with 185 options. No feedback from scoring affects those messages.

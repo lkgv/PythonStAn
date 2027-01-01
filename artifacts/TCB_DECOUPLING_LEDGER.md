@@ -483,3 +483,7 @@ A separate [overlay](v31/public/scale3_agile_native_overlay.json) reconstructs 2
 ### S6D4 · Receiver-family search
 
 The [first family lock](v31/public/scale3_agile_family.json) binds an exploratory choice producer, public masked source digests and local candidate identities. This layer operates outside the trusted solver. A response must consist of distinct local option identifiers with an explicit cap. Solver counts and static ranks stay out of model messages. Enumeration charges remain outside deterministic Stage 1.
+
+### S6D5 · Family pilot and Celery lock
+
+The [first family outcomes](v31/public/scale3_agile_family_outcomes.csv) classify after inference using hashed production pairs. All model choices remain outside the trusted core. No pair is granted native support by the evaluator. The [Celery lock](v31/public/scale3_agile_familytail.json) uses the same static enumerator, source reader, system message, protocol and transport. The actual private ledger reconciled all 156 attempts before recording the next review bracket.

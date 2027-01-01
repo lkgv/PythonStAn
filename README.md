@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · First family results
+
+The [first paired run](artifacts/v31/public/scale3_agile_family_outcomes.csv) proposed 41 witnessed missing pairs at 73 picks, compared with 34 native and 35 source-only. Only 27 of the 41 had a matching expression. Selection gave 15 witnessed first picks out of 30, including all six sites where native first choice missed a witnessed alternative. These are exploratory proposals with no Joint credit. The [Celery wave](artifacts/v31/public/scale3_agile_familytail.json) uses the unchanged earlier protocol. The [journal through 156 attempts](artifacts/v31/public/scale3_agile_review_2.json) places the cumulative upper estimate at $37.813432602.
+
 ## Study D · Ambiguous receiver families
 
 The [receiver-family protocol](artifacts/v31/public/SCALE3_AGILE_FAMILY_PLAN.md) fixes the first 60 development requests across 30 ambiguous sites with 143 candidates, after removing existing C exports and singleton choices. It compares high-reasoning DeepSeek choices against equal-count static controls, mirrors order and separates the enumeration bill. Celery has a separate batch under the same rule. See the [first lock](artifacts/v31/public/scale3_agile_family.json).
