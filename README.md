@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study C · Where the selection gains could matter
+
+The [pair audit](artifacts/v31/public/SCALE3_PAIR_OPPORTUNITIES.md) connects 324 trace-supported expression targets to 312 distinct caller–callee pairs across the nine projects. Of 121 such pairs absent from the S2R −V export, 104 were available on a menu. Dialogue identified 100 of those, Bind4 identified 92 and Bind1 identified 54. Dialogue found 2.44 times as many missing observed pairs per submitted name as Bind4. For 90 of those 100 pairs, −V had no candidate at any aligned expression. This analysis measures potential for direct recovery. It does not claim any of these as new solver edges.
+
 ## Study C · Reply length and feedback evidence
 
 The [paired trial](artifacts/v31/public/SCALE3_C_DIALOGUE_RESULTS.md) repeated the 101 first-turn length stops under two independent conditions. Allowing 32,768 tokens for reasoning and output yielded 100 normal stops and 99 valid decisions. On the 19 cases with a recorded target in the menu, the first choice matched 18 times with high reasoning and 12 times with direct JSON. There were 66 successful replies over 6,144 tokens. Only the original condition supplied prior suggestions to feedback.

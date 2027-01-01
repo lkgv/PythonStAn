@@ -94,3 +94,8 @@ python -m scripts.s3.feedback_ledger
 python -m scripts.s3.trial_plan s6cr
 python -m scripts.s3.live_outcomes
 python -m scripts.s3.report_live
+
+# Independent mapping of witnessed proposals to pair identities
+python -m scripts.s3.trial_alignment
+python -m scripts.s3.trial_opportunity
+python -m scripts.s3.report_opportunity

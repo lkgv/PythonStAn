@@ -453,3 +453,7 @@ The [frozen trial input](v31/public/scale3_s6cl_trial.json) commits all property
 ## 2027-01-01 · Study C · Reply length and feedback evidence
 
 [Second-turn commitments](v31/public/scale3_c_review_proposals.json) keep each of 202 diagnostic receipts separate from 627 fresh decisions and 443 carried votes. The [cost journal](v31/public/scale3_c_review_cost.csv) adds one row per new attempt, including failures. The [paired analysis](v31/public/SCALE3_C_DIALOGUE_RESULTS.md) consumes frozen decisions and one-way expression commitments. No experiment replaces a prediction using outcomes. The additional analysis of rank changes, project sensitivity and response sizes was added after seeing the diagnostics.
+
+## 2027-01-01 · Study C · Where the selection gains could matter
+
+The [evaluation-only mapping](v31/public/scale3_expression_pairs.json) links each request-salted target to the pre-existing per-project ordinal order. Both builds share this order, even when their denominators differ. The previous S3 subset is checked for exact equality in full. No scoring data reaches the model, verifier or scheduler. Overlap is assessed by project and pair before aggregating [changes](v31/public/scale3_live_opportunity_changes.csv). This diagnostic cannot alter any signed treatment.
