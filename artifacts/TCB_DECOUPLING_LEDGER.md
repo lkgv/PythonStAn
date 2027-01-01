@@ -445,3 +445,7 @@ The [signed supplement](v31/public/SCALE3_LIVE_EXTENSION.md) changes the untrust
 ## 2027-01-01 · S6A · First repair results
 
 The [projection study](v31/public/SCALE3_PROJECTION_REPORT.md) compares all 66 specified reruns against the unchanged S2R receipts. Source, observation order and plan identities were verified within their intended scopes. Role, query and seed selections were equal across studies. The exploratory type client can keep positive members while withholding a closure it cannot justify. Both a previously observed error and a previously clean prediction can become open. The [coverage ledger](v31/public/scale3_s6a_width.csv) records each cost alongside retained, widened and removed results. No observations or benchmark identities enter the solver rules. The [module analysis](v31/public/scale3_s6a_module_coverage.csv) is a read-only diagnostic on the completed scores.
+
+## 2027-01-01 · Study C · First-turn evidence
+
+The [frozen trial input](v31/public/scale3_s6cl_trial.json) commits all property answers, including 101 cutoff abstentions. No truncation or failed decode can establish a fact or trigger a fallback to an older vote. All other inputs are byte-checked before solving. [Post-hoc scoring](v31/public/scale3_c_live_choices.csv) uses per-question target hashes and the earlier expression evidence. These counts cannot enter an analysis worker or a challenge. The signed diagnostic population uses only provider stop status.

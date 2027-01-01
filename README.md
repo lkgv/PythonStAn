@@ -12,6 +12,12 @@ The signed [supplement](artifacts/v31/public/SCALE3_LIVE_EXTENSION.md) fixes all
 
 In the original [Scale-3 diagnostic](artifacts/v31/public/scale3_demand_headroom.csv), 84 witnessed nominees were missing from the −V export. The verifier refused 48. The other 36 never reached a proof attempt. Blind-48 remains sealed.
 
+## Study C · First-turn evidence
+
+The [first live property round](artifacts/v31/public/SCALE3_C_LIVE_FIRST.md) completed 1,070 questions and an isolated, separately charged smoke check. On 292 production expressions with recorded targets, an earlier S3 set matched 268, Bind1 matched 219, Bind4 matched 269 and the new First policy matched 257. All 101 length stops used the full allowance for reasoning and returned no answer text. Peak charges for this round were USD 2.370198204. Previous charges and reserves leave USD 165.302195930 under the single USD 200 cap at this point.
+
+The [feedback plan](artifacts/v31/public/scale3_c_review_plan.json) fixes 101 matched pairs of transport tests and 627 revisions. The [registration of the 18 direct solver comparisons](artifacts/v31/public/scale3_s6cl_trial.json) keeps the cached study unchanged. The treatment never selects between first-round responses and diagnostic answers on the basis of their outcomes. The proposal census and the proof audit use separate denominators.
+
 ## S6A · First repair results
 
 The [first repair](artifacts/v31/public/SCALE3_PROJECTION_REPORT.md) repeated 66 solves on the fixed inputs. In guided full production, closed predictions 3,204 → 3,084, observed exclusions 15 → 0 and joint exact hits 3,110 → 3,110. In L, closed-type errors per closed coordinate were 0/3,084 real and 0/3,084 raw for production, 0/10,926 real and 0/10,926 raw for all files and 0/3,054 real and 0/3,054 raw for the independent library build. See the [flag-by-flag audit](artifacts/v31/public/SCALE3_TYPE_FORENSICS.md). The [incident table](artifacts/v31/public/scale3_s6a_type_incidents.csv) and [module breakdown](artifacts/v31/public/scale3_s6a_module_coverage.csv) distinguish regained coverage from withdrawn claims. All 48 unseen repositories remain sealed.

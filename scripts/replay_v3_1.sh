@@ -81,3 +81,10 @@ python -m scripts.s3.study_figures s6a
 python -m scripts.s3.study_strata s6a
 python -m scripts.s3.report_strata
 python -m scripts.s3.report_projection
+
+# Study C first turn, the independent diagnostic population and the second-turn lock.
+python -m scripts.s3.live_ledger
+python -m scripts.s3.feedback_plan
+python -m scripts.s3.trial_plan s6cl
+python -m scripts.s3.live_outcomes --first
+python -m scripts.s3.report_live --first

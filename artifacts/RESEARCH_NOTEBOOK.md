@@ -635,3 +635,9 @@ All 18 matched groups completed. The first exploratory study used 4.548 treatmen
 * Production in the independent library build had closed predictions 3,164 → 3,054, observed exclusions 13 → 0 and joint exact hits 2,775 → 2,775.
 
 In L, closed-type errors per closed coordinate were 0/3,084 real and 0/3,084 raw for production, 0/10,926 real and 0/10,926 raw for all files and 0/3,054 real and 0/3,054 raw for the independent library build. The [two-stratum audit](v31/public/SCALE3_TYPE_FORENSICS.md) records the justification and pinned test references for each discount. The type membership audit reports reopened errors and formerly clean coordinates separately. [Independent recomputation](v31/public/scale3_s6a_rescore.json) verifies all 66 scores. The cumulative study uses its original 286 choices. There is no promotion on the strength of a partial study.
+
+## 2027-01-01 · Study C · First-turn evidence
+
+The [first live property round](v31/public/SCALE3_C_LIVE_FIRST.md) completed 1,070 questions and an isolated, separately charged smoke check. On 292 production expressions with recorded targets, an earlier S3 set matched 268, Bind1 matched 219, Bind4 matched 269 and the new First policy matched 257. All 101 length stops used the full allowance for reasoning and returned no answer text. Peak charges for this round were USD 2.370198204. Previous charges and reserves leave USD 165.302195930 under the single USD 200 cap at this point.
+
+The [feedback plan](v31/public/scale3_c_review_plan.json) fixes 101 matched pairs of transport tests and 627 revisions. The [registration of the 18 direct solver comparisons](v31/public/scale3_s6cl_trial.json) keeps the cached study unchanged. The treatment never selects between first-round responses and diagnostic answers on the basis of their outcomes. The proposal census and the proof audit use separate denominators.
