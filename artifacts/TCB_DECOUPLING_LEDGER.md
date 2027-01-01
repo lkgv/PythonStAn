@@ -511,3 +511,7 @@ These locks change no solver interface. Remainder preparation excludes every pil
 ### S6D11 · Decisions in nested functions and generators
 
 No solver or trusted interfaces changed in this accounting commit. The evaluation binds the finished transport, proposal counts and widths, independent static orders, receiver and family exclusion sets, and aligned source positions. Scoring begins after all ballots settle. The scorer is outside the solver. The wider replication remains separately locked.
+
+### S6D12 · Research matrix and paired native proof checkpoint
+
+The matrix and audit consume private receipts offline and do not modify production, sealed C or the paused D protocol. The named S6R engine is an experimental copy. It extends bounded field, registry and direct-factory proofs and retains open positive events. The S6T replay runs from a shared solver state without upstream recomputation. Exact provenance, observation order and seed identities are checked separately. A later source package is required to reproduce the experimental engines. This measurement milestone contains no release change.

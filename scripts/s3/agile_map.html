@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>Pyxis · VerifyGate research map</title>
+<style>
+:root{color-scheme:light;--text:#13223d;--green:#056353;--edge:#d8e0e6;--gray:#476078}
+*{box-sizing:border-box}body{margin:auto;color:var(--text);font:16px/1.52 system-ui,sans-serif;background:#f1f5f7}
+main,header>div{max-width:1240px;margin:auto;padding:24px}header{color:white;background:#102945;border-bottom:5px solid #1eab8e}
+header span{color:#97eddb;letter-spacing:.13em;font-size:.82em;font-weight:700}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:.35em 0;letter-spacing:-.035em}
+p{max-width:90ch;margin:7px 0}header p{color:#dfebf8}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+label{font-size:14px;font-weight:bold;flex:auto}input,select,button{display:block;background:white;border:1px solid #9caebb;border-radius:6px;color:inherit;padding:9px;font:inherit;min-height:43px;width:100%;margin:5px 0}
+button{width:auto;cursor:pointer;background:#096455;color:white;border-color:#096455;padding:9px 17px}button:hover{background:#094736}
+#status{color:var(--gray);padding:9px 0;font-weight:600}
+section{background:white;border:1px solid var(--edge);margin-bottom:16px;border-radius:10px;padding:0 18px}
+h2{font-size:1.1rem;letter-spacing:-.01em;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2 span,small{font-size:14px;color:var(--gray)}
+summary{cursor:pointer;list-style:none;display:grid;align-items:baseline;grid-template-columns:54px 1fr auto auto 14px;gap:9px;padding:12px 0}
+summary:after{content:'+';font-weight:700}details[open] summary:after{content:'−'}
+details{border-top:1px solid var(--edge)}summary::-webkit-details-marker{display:none}b{color:var(--green);font-variant-numeric:tabular-nums}
+em{font-style:normal;font-size:13px;color:#0b665a;background:#ddf6ef;border-radius:6px;padding:2px 7px}small{font-size:13px}
+dl{background:#f6f9fb;display:grid;grid-template-columns:160px 1fr;padding:14px;gap:7px;margin:0 0 14px;border-left:3px solid #14a587;font-size:.95em}
+dt{font-weight:700;color:var(--gray)}dd{margin:0}
+footer{font-size:14px;color:var(--gray);margin-bottom:30px}
+@media(max-width:760px){main,header>div{padding:15px}section{padding:0 12px}summary{grid-template-columns:41px 1fr 12px}small,em{display:none}dl{display:block}dd{margin-bottom:9px}}
+@media print{.controls{display:none}details{break-inside:avoid}body{background:white}}
+</style></head>
+<body><header><div><span>PYXIS 3.1 &nbsp; / &nbsp; STUDY D</span><h1>Where can VerifyGate win?</h1><p>12 tracks · 72 research paths · 9 development projects · 48 blind projects sealed</p><p>This map describes proposed comparisons. Open a row to see the control, evidence requirements and failure test. A project comparison is a design unit. It can require multiple runs or have no eligible site.</p></div></header>
+<main><div class="controls">
+<label>Search<input type="search" id="query" placeholder="e.g. getter, operator, R01"></label>
+<label>Track<select id="track"><option value="">All tracks</option></select></label>
+<label>Wave<select id="wave"><option value="">All waves</option></select></label>
+<label>Study type<select id="stage"><option value="">All types</option></select></label>
+<label>Metric<select id="primary"><option value="">All metrics</option></select></label>
+<label>Priority<select id="priority"><option value="">Any</option></select></label>
+<button id="clear">Reset</button><button id="open">Expand</button></div>
+<div id="status" role="status"></div><div id="result"></div><noscript>Use the accompanying CSV or Markdown roadmap if scripting is unavailable.</noscript>
+<footer>Wave 1 screens mechanisms. Wave 2 compares alternatives. Wave 3 tests interactions. Wave 4 checks reproducibility. Priority 1 is highest. Results on a shared snapshot cannot establish native gains. Only the locked promotion criteria govern any release.</footer></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id), src=JSON.parse(get("data").textContent);
+const make=(kind,text)=>{const n=document.createElement(kind);n.textContent=text;return n};
+const filters=["track","wave","stage","primary","priority"];
+let expanded=false;
+function draw(){
+const find=get("query").value.trim().toLowerCase(),root=get("result");
+const shown=src.filter(r=>filters.every(f=>!get(f).value || r[f]===get(f).value) && Object.values(r).join(" ").toLowerCase().includes(find));
+root.replaceChildren();
+const groups=[...new Set(shown.map(r=>r.track))];
+get("status").textContent=shown.length+" of "+src.length+" paths  ·  "+groups.length+" tracks  ·  "+shown.length*9+" potential project comparisons";
+for(const group of groups){
+ const sec=make("section",""), title=make("h2",group), rows=shown.filter(r=>r.track===group);
+ title.append(make("span",rows.length+" paths"));sec.append(title);
+ for(const row of rows){
+ const card=make("details",""), head=make("summary",""), dl=make("dl","");
+ head.append(make("b",row.id),make("span",row.intervention),make("small","Wave "+row.wave+" · P"+row.priority),make("em",row.stage));
+ for(const [key,value] of [["Design",row.stage+" · wave "+row.wave+" · priority "+row.priority],["Control",row.control],["Screen",row.screen],["Failure to test",row.failure],["Guard",row.guard],["Depends on",row.depends==="-"?"No prerequisite path":row.depends.split(",").join(", ")]]){dl.append(make("dt",key),make("dd",value))}
+ card.open=expanded;card.append(head,dl);sec.append(card)
+ }root.append(sec)
+}}
+for(const f of filters){for(const v of [...new Set(src.map(r=>r[f]))].sort()){get(f).add(new Option(v,v))}get(f).onchange=draw}
+get("query").oninput=draw;
+get("clear").onclick=()=>{for(const f of [...filters,"query"])get(f).value="";expanded=false;get("open").textContent="Expand";draw()};
+get("open").onclick=()=>{expanded=!expanded;get("open").textContent=expanded?"Collapse":"Expand";draw()};
+draw();
+</script></body></html>

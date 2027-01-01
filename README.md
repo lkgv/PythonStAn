@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Research matrix
+
+The [research roadmap](artifacts/v31/public/SCALE3_AGILE_RESEARCH_ROADMAP.md) distinguishes nomination coverage, native effects and stronger static controls. Review the [648 design cells](artifacts/v31/public/scale3_agile_matrix.csv) and the paired evidence tables separately. Across three exploratory full-build comparisons the added verification pass recovers two witnessed calls and 19 Joint pairs. No blind inputs were used.
+
 ## Study D · Nested dispatch results
 
 [Observed nominations](artifacts/v31/public/SCALE3_AGILE_INNER_RESULTS.md) reached 78 of 85 available pairs with 180 checks. A source-only allocation at the same per-project totals reached 56. Source-only ranking and the native preference at the same widths each reached 68. Three projects contributed the improvement. These are offline outcome joins on real DeepSeek responses. Native graph admission is a separate experiment.

@@ -1,0 +1,73 @@
+id|wave|stage|priority|intervention|control|primary|failure|depends
+R01|1|replay|1|Index open obligations by first missing premise and count reachable uncovered targets|First rejected predicate only|explain|A later usable path is hidden by the first refusal|-
+R02|1|replay|1|Trace receiver from use to one allocation and back through matching calls|Unbalanced type reachability|pairs|A path returns into a different caller|R01
+R03|2|replay|2|Deduplicate by caller and proposed target before filling a check quota|Deduplicate by expression only|pairs|The only admissible expression is dropped|R01
+R04|2|replay|2|Demand a fresh producer for newly opened regions after each insertion|Single discovery snapshot|joint|A speculative producer becomes its own support|R02
+R05|2|replay|2|Retain alternatives with independent producers until the verifier has tried each kind|Highest ranked class per name|pairs|Multiple aliases of one allocation consume the quota|R02
+R06|3|library|2|Rebuild opportunities from the library alone and compare coverage after origin removal|Full-project discovery applied to the same source|transfer|Client-only facts cross the boundary|R01
+P01|1|native|1|Promote a verified two-hop field read using a current exact receiver and bound method|Normal deterministic stage and metered enumeration|joint|An expired or mixed input supports the call|-
+P02|1|replay|1|Follow one strong initializer store through a fresh object into a direct getter|Type-wide field union|joint|Second store or escape before the read|P01
+P03|1|replay|1|Prove a registry lookup from a signed key, unique binding and current invocation|All classes with the requested name|joint|A possible rebinding or opaque alias competes|P01
+P04|2|replay|1|Admit existing singleton function or class values separately from pooled class resolution|One common rule for both cases|joint|A singleton at an unrelated program point is reused|P03
+P05|2|replay|2|Evaluate scoped exception constructors with verified built-in roots|Plain user-defined constructors only|joint|Overridden allocation or non-instance return|P02
+P06|3|native|1|Demand a second certified hop only where its terminal target remains absent|All one-hop and two-hop proofs in source order|joint|More proof records yield no missing call|P01,P03,R03
+D01|1|library|1|Separate getter and setter by action, source span and child scope with no propagation|Merge by qualified name|transfer|A setter supplies a getter return or an exact receiver|-
+D02|1|replay|1|Resolve nested calls and generators by lexical identity and signed use|Outer function assignment by line|pairs|A captured binding changes before iteration|-
+D03|1|replay|1|Bind forwarded arguments only for a proved tuple or keyword shape|Drop every unpacked site|pairs|Duplicate keys or positional-only parameters are accepted|-
+D04|2|replay|1|Resolve class-body aliases, qualified bases and cooperative super using signed C3 order|First owner by spelling|joint|A diamond or class decorator changes the lookup|R01
+D05|2|replay|2|Track cached descriptors separately before and after a witnessed cache store|Always invoke the getter|pairs|The instance dictionary shadows a non-data descriptor|D01
+D06|3|replay|2|Evaluate descriptor fallback and custom attribute hooks as ordered open branches|Direct member only|pairs|Unknown hook order is treated as exclusive|D05
+O01|1|replay|1|Follow signed forward binary slots to plain helpers on the same current operand|Static fan-out and all operator scan|joint|Reflected precedence, NotImplemented or wrong side|-
+O02|1|replay|1|Recover delegated callable-instance and explicit item-deletion events|Only ordinary attribute calls|joint|Synthetic or dead statement is treated as live|-
+O03|2|replay|2|Model augmented assignment as in-place and guarded ordinary fallback|Ordinary forward slot only|pairs|Operator changes object identity|O01
+O04|2|replay|2|Index callback registration, decorators and bound partials by stable callable identity|Callee spelling and declared arity|pairs|Wrapper or late rebinding changes callable|P03
+O05|3|replay|3|Represent generator resume, iterator and await entry as distinct events|Invocation treated as execution|pairs|An unconsumed generator is entered unconditionally|D02
+O06|3|replay|3|Check context manager, boolean and formatting hooks at authentic IR sites|Unconditional dunder expansion|pairs|A protocol shortcut invents a receiver or body|O02
+S01|1|replay|1|Reallocate a project quota using only production-source evidence|Guided choices at matched total and matched width|pairs|An inherited model mask is presented as autonomous|-
+S02|1|replay|1|Enumerate production names and arity before contextual filtering|Original menus and permissive scan|pairs|Inherited menu truncation hides a missed target|-
+S03|1|replay|1|Rank by marginal distinct target coverage and signed fan-out|Static rank and original order|cost|Popular helpers crowd out independent calls|R01
+S04|2|replay|1|Mix semantic ranking with deterministic choices only on near ties|Always static and always model|pairs|Confidence is calibrated using scored outcomes|S01
+S05|2|replay|1|Fill unused quota after a structural contradiction using top valid alternatives|Abstain without reallocation|cost|Unknown is misread as impossible|S03
+S06|3|native|1|Charge discovery, repeats, failed joins and all auxiliary search to actual work|Equal nominations plus equal cumulative check and CPU curves|cost|An expensive free prepass manufactures a win|S01,S03
+G01|1|replay|1|Decompose a nomination into typed premises and predict only the next obligation|Flat prediction of a destination|joint|A plausible chain lacks a live allocation|R01
+G02|2|replay|1|Enumerate a finite grammar of field, argument, return and registry routes|Same grammar in breadth-first order|joint|A fabricated or cyclic proof term enters storage|G01
+G03|2|replay|1|Refine a route by one explicit counterexample to argument binding or source identity|Independent resample and single turn at equal tokens|pairs|A verifier timeout becomes negative evidence|G01
+G04|3|replay|2|Schedule subgoals by novelty in a bounded search with memoized proof states|Fixed beam and depth-first at equal expansions|cost|Equivalent subgoals count multiple times|G02
+G05|3|replay|2|Compare predicted forward and reverse paths and retain independently checkable intersections|One forward proposal and union of both|pairs|Consistent answers are mistaken for proof|G02
+G06|3|native|1|Replay every selected proof from a fresh signed snapshot with provenance|Identical routes without the adviser and all-route enumeration|joint|Invalidation leaves an orphan in either client|G02,P06
+L01|1|replay|1|Route open residual method, property and subscript operations after saturation|Same-site static and project-wide Allocate|pairs|Previously credited pairs reappear as gains|-
+L02|1|replay|1|Combine nested and top-level directions after removing overlapping pairs|Single-layer directions and nested exhaustive|pairs|Losses to the base stack disappear from totals|L01,D02
+L03|2|replay|2|Compare masked use only with producer slices and verified failure codes|Length-matched unrelated masked context|pairs|A result depends on a leaked rank or fixture|R02
+L04|2|replay|2|Test order invariance under relabeling and reversed menus|Independent fixed permutation and first choice|stability|Model answers copy the presentation order|S01
+L05|2|replay|1|Synthesize bounded scheduling weights from anonymous feature descriptions|Fixed static formula and deterministic random weights|pairs|A winner is chosen after looking at labels|S01
+L06|3|replay|2|Compare explicit abstention, one choice and two choices on fixed menus|Per-project matched quota including abstentions|cost|More nominations are counted as better selection|L01
+W01|1|replay|1|Build a revision-local index of live producer positions and re-read at admission|Full scan with identical input values|identity|A cached slot survives a revision or replacement|-
+W02|2|replay|1|Reuse failed checks only when the full dependency tuple is identical|Uncached rechecks on every visit|identity|An unknown becomes permanently refused|W01
+W03|2|replay|2|Run sparse value flow only at def-use and potential interference boundaries|Dense propagation on the same tape|identity|A strong update drops an alias contribution|W01
+W04|2|replay|2|Prioritize work by expected distinct completions per unit of measured check cost|Round robin and maximum pending fan-out|cost|Cost estimates are trained on project outcomes|S03,W01
+W05|3|native|1|Measure scheduling with ordinary and tight deterministic budgets and symmetric seeds|No guidance, normal adaptation and static prioritization|cost|A shortened queue only postpones unsafe inputs|W04
+W06|3|native|2|Stress quarantine with independent stale-plan and mixed-frame injections|Split state and both collapsed controls|safety|An unsafe collapsed success is pooled as recall|W01
+A01|1|audit|1|Track exact dispatch through raw statement, exported client and expression span|Endpoint match alone|explain|Endpoint equivalence conceals the wrong expression|-
+A02|1|audit|1|Separate genuinely wrong closed types from externally injected mock atoms|Raw trace and independently adjudicated trace|safety|A mixed real error is removed with the mock|-
+A03|1|audit|1|Recheck signed paths against removed dependencies, stale epochs and forced withdrawal|Untouched valid proof and disabled policy|safety|A cancelled proof still exports its target|-
+A04|2|audit|1|Falsify class disjointness with shared descendants, reflection and hidden setters|Plain disjoint type hierarchies|safety|A module-wide relaxation permits interference|A03
+A05|2|audit|1|Vary AST spellings, imports, aliases and method order under fixed semantics|Counterexample mutation changing the real target|stability|Cosmetic changes flip a certified target|A01
+A06|3|audit|1|Exercise duplicate, stale, foreign, malformed and oversized model choices|Valid finite decisions on the identical revision|safety|Any extra authority or uncharged work|A03
+B01|1|library|1|Compare production with and without clients using independent discovery|Full-project production projection only|transfer|Test fixtures influence library directions|-
+B02|1|library|1|Distinguish public API, dunder protocol and reflective exports from local helpers|Open every private root and omit external roots|safety|An escaping or protocol entry loses its caller|B01
+B03|2|library|1|Trace recursive false anchors that mask missing genuine getters|Guided and recursive static alternative in isolation|transfer|Restoring a false recursive edge looks beneficial|D01,B01
+B04|2|library|2|Require independent origin evidence for registry and callback support|Production declarations without test registration|transfer|A test-only factory establishes an exact receiver|P03,B01
+B05|2|library|2|Resolve public re-exports through package imports with cycle protection|Direct classes visible in the defining module|transfer|Dynamic namespace mutation closes a public input|B02
+B06|3|library|1|Check transfer of discovery, routing and proof gains in both builds|Fully library-derived static policy and all choices|transfer|Only full-project eligibility improves|B01,L02
+M01|1|audit|1|Compute gained, lost, retained and unwitnessed sets per project with matched denominators|Comparing only aggregate recall|explain|Different denominator or build is pooled|-
+M02|1|audit|1|Classify operator, caller, arity, nested and receiver misses without feedback into routing|Aggregate miss count|explain|A scoring label is used by the selector|M01
+M03|2|audit|1|Measure wins, ties, leave-one-out ranges and exact project sign flips|Unpaired per-edge significance|stability|One project controls the result|M01
+M04|2|audit|2|Test calibration at increasing budgets, counting abstentions and failed replies|Report the single best observed cutoff|cost|A selected threshold is described as prospective|M01
+M05|2|audit|1|Separate primary comparisons from diagnostic families and disclose all attempts|Unadjusted best of many comparisons|stability|Exploratory results are treated as independent replication|M03
+M06|3|audit|2|Use an independent replay implementation on public hashes and paired counts|Same scoring code twice|identity|Projection, proof or receipt cannot be reproduced|A01,M01
+I01|1|replay|1|Ablate receiver, family and residual routing on a common unscored state|Skip, matched, source, first and guided arms|pairs|A changed base supplies the apparent improvement|S01,L01
+I02|2|native|1|Add each independently verified mechanism to one common native stack|One-at-a-time removals with the same initial inputs|joint|The paths all recover the same endpoints|A01,P01,O01
+I03|2|native|1|Distinguish choosing sites from choosing targets and checking proofs|Unassisted allocation, matched width, guided and exhaustive|pairs|Matched widths inadvertently reveal the entire answer|I01,S01
+I04|3|native|1|Cross isolated verification with the coupled static and guided systems|NoV, −V, L, Scan, B, U, P0, −A, −O, C0 and CL|joint|A seed or local change is attributed to VerifyGate|I02,I03,G06
+I05|3|audit|1|Reconcile independent safety, scarcity, veto, support, recall and cost gates|Conjunction of all prior promotion requirements|safety|Any unchecked criterion or unreconciled spend|I04,W05,W06,B06,A02,M05
+I06|4|audit|1|Freeze immutable source, inputs, scoring and denial checks and rehearse recovery on development data|Clean-room replay of development commitments|identity|Any missing hash or use of a blind result|I05,M06
