@@ -467,3 +467,7 @@ The observer records the position of an actual binding in a canonicalized offer.
 ## 2027-01-01 · Study D redesign · Measure new calls after verification
 
 The [audit](v31/public/SCALE3_EDGE_CHECKPOINT.md) adds no solver rules. It restores the nine-project Scan scope in the offline scoring wrapper, validates a pair-level attribution to native statements, accounts for interrupted runs, and records the original queue at suspension. Signed worker sources and input hashes remain unchanged. Raw model outputs and observations cannot create a native proof.
+
+### S6D1 · Receiver origins
+
+The [pilot](v31/public/SCALE3_AGILE_ORIGINS.md) adds only untrusted research scripts. A frozen nine-project list, source digests and normalized local pointers constrain the receiver menu. The isolated transport checks the prior model journals and supplementary charges before allowing a precommitted request. Its journal lives outside the release. There is no solver, trace, test or blind workload in the transport. No code under `pythonstan/` changes here. Eighteen synthetic tests cover order reversal, strict parsing, payload limits, duplicate prevention and lost-journal refusal.

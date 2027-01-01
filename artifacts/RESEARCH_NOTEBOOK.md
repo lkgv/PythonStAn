@@ -661,3 +661,7 @@ The [interruption ledger](v31/public/scale3_interruptions.json) records 33 earli
 ## 2027-01-01 · Study D redesign · Measure new calls after verification
 
 The [interim B and C comparison](v31/public/SCALE3_EDGE_CHECKPOINT.md) verifies 92 arm summaries. Study B gained one observed export and nine Joint pairs over −V. C gained zero of either. All seven extra C approval events concerned previously exact native and exported edges. The owner directed an exploratory redesign of Study D. At the pause, 13 jobs had completed, five were running and 54 were held. The signed design remains available. No complete decision can be made from this subset. Keep the other 48 projects blind.
+
+### S6D1 · Receiver origins
+
+Following the change to iterative research, the [first registered pilot](v31/public/SCALE3_AGILE_ORIGINS.md) measures selection separately from proof and export. Among 3,081 receiver groups on masked production code, 1,150 met the ambiguity criteria. Sample twelve per stratum. Present the 48 questions twice, reversing and renumbering owner alternatives. The previous 9,666 and 1,900 requests account for USD 37.355391090 including the historical reserve. All 48 blind projects and the microbenchmark remain sealed for development. This entry precedes dispatch.

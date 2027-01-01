@@ -2708,3 +2708,6 @@ S6D_checkpoint,All9,study_C_guided,pairs,6716,net_joint,0,artifacts/v31/public/s
 S6D_pause,All9,original,registered_solves,72,complete,13,artifacts/v31/public/scale3_d_pause.json,Original queue status at change of direction. No promotion.
 S6D_pause,All9,original,registered_solves,72,finishing,5,artifacts/v31/public/scale3_d_pause.json,Original queue status at change of direction. No promotion.
 S6D_pause,All9,original,registered_solves,72,held,54,artifacts/v31/public/scale3_d_pause.json,Original queue status at change of direction. No promotion.
+S6D1_origins,All9,origin,receiver_groups,3081,eligible,1150,artifacts/v31/public/scale3_agile_origin.json,Source-only production menus. No score consulted.
+S6D1_origins,All9,origin,eligible,1150,drawn,48,artifacts/v31/public/scale3_agile_origin.json,Twelve per ambiguity and route stratum.
+S6D1_origins,All9,origin,paired_groups,48,planned_requests,96,artifacts/v31/public/scale3_agile_origin.json,Fresh presentation and reversed renumbered order. Pre-dispatch.

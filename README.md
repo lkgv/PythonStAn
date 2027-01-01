@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D discovery · Which receiver is worth checking?
+
+The [first pilot protocol](artifacts/v31/public/SCALE3_AGILE_ORIGINS.md) freezes 48 cases with two candidate orders each. A syntax-only screen found 1,150 ambiguous receiver groups. The balanced sample contains 36 from Celery and 12 from Lektor. This probe measures selection and presentation bias. It cannot authorize a blind evaluation. The [commitments](artifacts/v31/public/scale3_agile_origin.json) contain no raw prompt or reply.
+
 ## Study D redesign · Measure new calls after verification
 
 The [interim audit](artifacts/v31/public/SCALE3_EDGE_CHECKPOINT.md) traces seven additional C admissions to five statements and two pairs. Every target was already exact at its statement in −V. The nine-project totals stayed at 4,028 observed exports and 3,101 Joint pairs. The earlier D comparison stopped accepting new jobs after 18 starts. Keep its partial results separate. Revised Study D explores additional proof routes on these nine development projects only.
