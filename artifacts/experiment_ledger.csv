@@ -2887,3 +2887,5 @@ S6D9_frontier,Dev6,first,picks,190,aligned,12,artifacts/v31/public/scale3_agile_
 S6D9_frontier,Dev6,all,picks,537,observed,24,artifacts/v31/public/scale3_agile_frontier_totals.csv,Disjoint project pairs. Nominations only.
 S6D9_frontier,Dev6,all,picks,537,aligned,24,artifacts/v31/public/scale3_agile_frontier_totals.csv,Disjoint project pairs. Nominations only.
 S6D9_frontier,All9,model,requests,360,conservative_USD,0.626993184,artifacts/v31/public/scale3_agile_frontier_cost.csv,All 360 valid and complete.
+S6D10_extension,All9,locked,groups,3770,candidates,15891,artifacts/v31/public/scale3_agile_extension.json,Nine transport batches. Excludes all pilot groups.
+S6D10_inner,All9,locked,groups,303,candidates,793,artifacts/v31/public/scale3_agile_inner.json,Unique nested presentations after exclusion.

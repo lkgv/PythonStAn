@@ -697,3 +697,7 @@ A prior source-only comparison found signs of useful abstention alongside weak t
 ### S6D9 · Residual routing pilot results
 
 The question of where to spend a check appears more promising than same-site ranking on this panel. Gains over Allocate were +15 and losses were 2. Static ranking at matched sites reduced those counts to +5 and 2. Four positive project differences give a descriptive sign-flip tail of 2/16. Removing any one project leaves +6 to +13 nominations. Of 360 real calls, 299 abstained and all 360 stopped normally. The cumulative ceiling calculation includes the full historical reserve. Only ranks, hashes, counts and costs are public.
+
+### S6D10 · Remainder and nested-scope locks
+
+The entire remainder is one comparison. Nine slices serve accounting and transport only. Match the Allocate control once across the complete remainder per project. The separate nested panel began with 333 lexical operations. One failed alignment. Of 332 presentations and 839 alternatives, 29 duplicate presentations were identified before sealing. Keep the first in hash order for all controls. The final nested population has 303 operations and 793 alternatives. Preserve the full caller, including local definitions and generator expressions. No model decisions or outcome joins have been used to change these populations.

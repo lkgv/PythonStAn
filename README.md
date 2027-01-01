@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Independent panels
+
+The [routing continuation](artifacts/v31/public/SCALE3_AGILE_EXTENSION_PLAN.md) fixes a further 3,770 disjoint groups and 15,891 alternatives. The [nested-scope panel](artifacts/v31/public/SCALE3_AGILE_INNER_PLAN.md) fixes 303 distinct requests and 793 alternatives. Each study has separate project allocation and matched site controls. The programs remain the same nine development projects.
+
 ## Study D · Routing results
 
 The [residual routing results](artifacts/v31/public/SCALE3_AGILE_FRONTIER_RESULTS.md) show 24 observed pairs with 81 model nominations, 11 for a static project allocation, 21 for static ranking at the model's chosen sites, and 17 for one static pick everywhere. All 24 model hits match recorded expressions. Four projects favored the model over static allocation, five tied and none favored allocation. These are reviewed nominations on known projects. Verification in the solver and a separate replication are still required.

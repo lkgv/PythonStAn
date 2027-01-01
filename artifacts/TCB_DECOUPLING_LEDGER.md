@@ -503,3 +503,7 @@ The new producer runs outside the solver. Its eligible menus depend on the full 
 ### S6D9 · Residual routing pilot results
 
 Labels enter only after all 360 decisions have settled. The outcome join independently verifies offer membership, host coordinates, hash order, project allocation, choice width and the ledger. Solver publication and type closure remain outside the nomination analysis. The solver implementation is unchanged by this accounting commit.
+
+### S6D10 · Remainder and nested-scope locks
+
+These locks change no solver interface. Remainder preparation excludes every pilot group, reproduces the masking and rank features, verifies the earlier source digests, checks duplicate presentations, then fixes the transport slices. The nested renderer validates scopes and spans separately, tracks capture and shadowing, and keeps ranking and constructor preference private. Responses may only select a displayed class for an independent check. Neither panel has access to solver closure or exact atom storage.
