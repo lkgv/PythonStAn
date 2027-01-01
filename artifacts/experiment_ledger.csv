@@ -2741,3 +2741,30 @@ S6D5_family,development-8,paired,requests,60,valid,60,artifacts/v31/public/scale
 S6D5_family,development-8,paired,journal_entries,156,inclusive_upper_usd,37.813432602,artifacts/v31/public/scale3_agile_review_2.json,Exploratory class pilot and same-rule Celery lock.
 S6D5_family,additional,paired,menus,573,eligible,73,artifacts/v31/public/scale3_agile_familytail.json,Exploratory class pilot and same-rule Celery lock.
 S6D5_family,additional,paired,requests,146,candidates,185,artifacts/v31/public/scale3_agile_familytail.json,Exploratory class pilot and same-rule Celery lock.
+S6D6_family,development-9,primary,picks,173,observed,90,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,primary,picks,173,new_hits,55,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,primary,picks,173,aligned,76,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,native,picks,173,observed,89,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,native,picks,173,new_hits,46,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,native,picks,173,aligned,78,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,source,picks,173,observed,90,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,source,picks,173,new_hits,46,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,source,picks,173,aligned,79,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,original,picks,173,observed,90,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,original,picks,173,new_hits,45,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,original,picks,173,aligned,80,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,hash,picks,173,observed,81,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,hash,picks,173,new_hits,51,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,hash,picks,173,aligned,67,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,mirror,picks,172,observed,91,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,mirror,picks,172,new_hits,58,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,mirror,picks,172,aligned,75,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,agree,picks,144,observed,78,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,agree,picks,144,new_hits,51,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,agree,picks,144,aligned,63,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,exhaustive,picks,328,observed,141,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,exhaustive,picks,328,new_hits,89,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,exhaustive,picks,328,aligned,120,artifacts/v31/public/scale3_agile_family_combined.csv,Distinct proposals absent from C. No native or Joint credit.
+S6D6_family,development-9,paired,requests,206,valid,206,artifacts/v31/public/SCALE3_AGILE_FAMILY_RESULTS.md,Receiver pilot on two preregistered development waves.
+S6D6_family,development-9,paired,sites,103,top_1_agreement_count,56,artifacts/v31/public/SCALE3_AGILE_FAMILY_RESULTS.md,Receiver pilot on two preregistered development waves.
+S6D6_family,development-9,paired,journal_entries,302,inclusive_upper_usd,38.176553346,artifacts/v31/public/SCALE3_AGILE_FAMILY_RESULTS.md,Receiver pilot on two preregistered development waves.

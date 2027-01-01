@@ -487,3 +487,7 @@ The [first family lock](v31/public/scale3_agile_family.json) binds an explorator
 ### S6D5 · Family pilot and Celery lock
 
 The [first family outcomes](v31/public/scale3_agile_family_outcomes.csv) classify after inference using hashed production pairs. All model choices remain outside the trusted core. No pair is granted native support by the evaluator. The [Celery lock](v31/public/scale3_agile_familytail.json) uses the same static enumerator, source reader, system message, protocol and transport. The actual private ledger reconciled all 156 attempts before recording the next review bracket.
+
+### S6D6 · Class search across nine development projects
+
+The [two-wave report](v31/public/SCALE3_AGILE_FAMILY_RESULTS.md) uses hashed decisions with offline labels. A separate advice decoder consumes the private journal and source commitments without access to scores. The decoder supplies class names to be checked, with no authority over dispatch, closure or budgets. All-project enumeration took 6,104 class checks including 1,343 rejections. Signed treatments and the blind sample remain untouched.
