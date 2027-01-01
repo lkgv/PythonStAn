@@ -1635,3 +1635,366 @@ S6C_reg,All9,Live,production property questions,1070,sites_with_static_diagnosti
 S6C_syntax,All9,Production,menu entries,4590,compatible,3510,artifacts/v31/public/scale3_c_review_syntax.json,Binding check only. No observer or model labels.
 S6C_syntax,All9,Production,menu entries,4590,reject,914,artifacts/v31/public/scale3_c_review_syntax.json,Binding check only. No observer or model labels.
 S6C_syntax,All9,Production,menu entries,4590,unknown,166,artifacts/v31/public/scale3_c_review_syntax.json,Binding check only. No observer or model labels.
+S6A,Dev6,B,type coordinates,5698,closed,655,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,B,observed exclusions,655,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,B,type coordinates,5698,open_misses,419,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,B,exit checks,1093,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,B,witnessed functions,1086,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,B,exact pairs,1415,joint_hits,641,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,B,pairs,1415,exported_hits,715,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,B,physical calls,8482,singleton,1786,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,type coordinates,5698,closed,702,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,observed exclusions,702,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,type coordinates,5698,open_misses,508,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,exit checks,1093,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,witnessed functions,1086,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,exact pairs,1415,joint_hits,720,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,pairs,1415,exported_hits,944,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,physical calls,8482,singleton,1769,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,L,type coordinates,5698,closed,702,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,L,observed exclusions,702,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,L,type coordinates,5698,open_misses,492,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,L,exit checks,1093,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,L,witnessed functions,1086,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,L,exact pairs,1415,joint_hits,730,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,L,pairs,1415,exported_hits,995,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,L,physical calls,8482,singleton,1770,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev6,B,type coordinates,12234,closed,2692,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,B,observed exclusions,2692,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,B,type coordinates,12234,open_misses,599,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,B,exit checks,2748,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,B,witnessed functions,1086,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,B,exact pairs,5035,joint_hits,1873,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,B,pairs,5035,exported_hits,2050,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,B,physical calls,27241,singleton,3841,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,P0,type coordinates,12234,closed,2765,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,P0,observed exclusions,2765,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,P0,type coordinates,12234,open_misses,679,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,P0,exit checks,2748,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,P0,witnessed functions,1086,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,P0,exact pairs,5035,joint_hits,2517,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,P0,pairs,5035,exported_hits,3055,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,P0,physical calls,27241,singleton,3729,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,L,type coordinates,12234,closed,2765,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,L,observed exclusions,2765,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,L,type coordinates,12234,open_misses,632,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,L,exit checks,2748,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,L,witnessed functions,1086,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,L,exact pairs,5035,joint_hits,2527,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,L,pairs,5035,exported_hits,3106,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,L,physical calls,27241,singleton,3730,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev6,B,type coordinates,5698,closed,652,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,B,observed exclusions,652,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,B,type coordinates,5698,open_misses,345,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,B,exit checks,1093,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,B,witnessed functions,1086,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,B,exact pairs,1415,joint_hits,570,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,B,pairs,1415,exported_hits,627,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,B,physical calls,8482,singleton,1788,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,type coordinates,5698,closed,703,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,observed exclusions,703,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,type coordinates,5698,open_misses,469,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,exit checks,1093,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,witnessed functions,1086,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,exact pairs,1415,joint_hits,575,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,pairs,1415,exported_hits,852,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,P0,physical calls,8482,singleton,1769,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,L,type coordinates,5698,closed,703,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,L,observed exclusions,703,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,L,type coordinates,5698,open_misses,450,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,L,exit checks,1093,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,L,witnessed functions,1086,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,L,exact pairs,1415,joint_hits,575,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,L,pairs,1415,exported_hits,906,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev6,L,physical calls,8482,singleton,1770,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,B,type coordinates,17714,closed,2282,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,B,observed exclusions,2282,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,B,type coordinates,17714,open_misses,1649,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,B,exit checks,3819,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,B,witnessed functions,4093,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,B,exact pairs,5301,joint_hits,2402,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,B,pairs,5301,exported_hits,2518,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,B,physical calls,21333,singleton,4631,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,type coordinates,17714,closed,2384,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,observed exclusions,2384,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,type coordinates,17714,open_misses,1865,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,exit checks,3819,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,witnessed functions,4093,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,exact pairs,5301,joint_hits,2380,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,pairs,5301,exported_hits,2898,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,physical calls,21333,singleton,4523,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,L,type coordinates,17714,closed,2382,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,L,observed exclusions,2382,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,L,type coordinates,17714,open_misses,1845,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,L,exit checks,3819,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,L,witnessed functions,4093,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,L,exact pairs,5301,joint_hits,2380,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,L,pairs,5301,exported_hits,3034,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,L,physical calls,21333,singleton,4528,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,type coordinates,17714,closed,2382,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,observed exclusions,2382,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,type coordinates,17714,open_misses,1845,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,exit checks,3819,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,witnessed functions,4093,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,exact pairs,5301,joint_hits,2380,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,pairs,5301,exported_hits,3034,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,physical calls,21333,singleton,4528,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,type coordinates,17714,closed,2313,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,observed exclusions,2313,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,type coordinates,17714,open_misses,1855,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,exit checks,3819,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,witnessed functions,4093,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,exact pairs,5301,joint_hits,2380,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,pairs,5301,exported_hits,3034,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,physical calls,21333,singleton,4526,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Scale3,B,type coordinates,41175,closed,8041,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,B,observed exclusions,8041,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,B,type coordinates,41175,open_misses,1963,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,B,exit checks,8834,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,B,witnessed functions,4109,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,B,exact pairs,18314,joint_hits,6284,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,B,pairs,18314,exported_hits,6658,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,B,physical calls,59315,singleton,8553,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,P0,type coordinates,41175,closed,8163,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,P0,observed exclusions,8163,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,P0,type coordinates,41175,open_misses,2261,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,P0,exit checks,8834,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,P0,witnessed functions,4109,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,P0,exact pairs,18314,joint_hits,6187,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,P0,pairs,18314,exported_hits,9087,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,P0,physical calls,59315,singleton,8343,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,L,type coordinates,41175,closed,8161,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,L,observed exclusions,8161,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,L,type coordinates,41175,open_misses,2241,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,L,exit checks,8834,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,L,witnessed functions,4109,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,L,exact pairs,18314,joint_hits,6187,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,L,pairs,18314,exported_hits,9223,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,L,physical calls,59315,singleton,8348,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,-V,type coordinates,41175,closed,8161,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,-V,observed exclusions,8161,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,-V,type coordinates,41175,open_misses,2241,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,-V,exit checks,8834,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,-V,witnessed functions,4109,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,-V,exact pairs,18314,joint_hits,6187,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,-V,pairs,18314,exported_hits,9223,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,-V,physical calls,59315,singleton,8348,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,NoV,type coordinates,41175,closed,8078,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,NoV,observed exclusions,8078,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,NoV,type coordinates,41175,open_misses,2254,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,NoV,exit checks,8834,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,NoV,witnessed functions,4109,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,NoV,exact pairs,18314,joint_hits,6199,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,NoV,pairs,18314,exported_hits,9223,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,NoV,physical calls,59315,singleton,8344,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Scale3,B,type coordinates,17714,closed,2276,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,B,observed exclusions,2276,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,B,type coordinates,17714,open_misses,1387,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,B,exit checks,3819,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,B,witnessed functions,4093,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,B,exact pairs,5301,joint_hits,2215,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,B,pairs,5301,exported_hits,2329,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,B,physical calls,21333,singleton,4460,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,type coordinates,17714,closed,2353,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,observed exclusions,2353,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,type coordinates,17714,open_misses,1684,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,exit checks,3819,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,witnessed functions,4093,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,exact pairs,5301,joint_hits,2200,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,pairs,5301,exported_hits,2682,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,P0,physical calls,21333,singleton,4352,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,L,type coordinates,17714,closed,2351,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,L,observed exclusions,2351,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,L,type coordinates,17714,open_misses,1642,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,L,exit checks,3819,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,L,witnessed functions,4093,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,L,exact pairs,5301,joint_hits,2200,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,L,pairs,5301,exported_hits,2810,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,L,physical calls,21333,singleton,4352,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,type coordinates,17714,closed,2351,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,observed exclusions,2351,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,type coordinates,17714,open_misses,1642,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,exit checks,3819,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,witnessed functions,4093,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,exact pairs,5301,joint_hits,2200,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,pairs,5301,exported_hits,2810,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,physical calls,21333,singleton,4352,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,type coordinates,17714,closed,2287,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,observed exclusions,2287,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,type coordinates,17714,open_misses,1616,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,exit checks,3819,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,witnessed functions,4093,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,exact pairs,5301,joint_hits,2200,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,pairs,5301,exported_hits,2810,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,NoV,physical calls,21333,singleton,4350,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,B,type coordinates,23412,closed,2937,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,B,observed exclusions,2937,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,B,type coordinates,23412,open_misses,2068,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,B,exit checks,4912,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,B,witnessed functions,5179,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,B,exact pairs,6716,joint_hits,3043,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,B,pairs,6716,exported_hits,3233,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,B,physical calls,29815,singleton,6417,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,type coordinates,23412,closed,3086,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,observed exclusions,3086,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,type coordinates,23412,open_misses,2373,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,exit checks,4912,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,witnessed functions,5179,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,exact pairs,6716,joint_hits,3100,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,pairs,6716,exported_hits,3842,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,physical calls,29815,singleton,6292,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,L,type coordinates,23412,closed,3084,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,L,observed exclusions,3084,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,L,type coordinates,23412,open_misses,2337,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,L,exit checks,4912,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,L,witnessed functions,5179,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,L,exact pairs,6716,joint_hits,3110,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,L,pairs,6716,exported_hits,4029,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,L,physical calls,29815,singleton,6298,artifacts/v31/public/scale3_s6a_summary.csv,full Production. Exploratory. Zero new calls.
+S6A,Dev9,B,type coordinates,53409,closed,10733,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,B,observed exclusions,10733,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,B,type coordinates,53409,open_misses,2562,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,B,exit checks,11582,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,B,witnessed functions,5195,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,B,exact pairs,23349,joint_hits,8157,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,B,pairs,23349,exported_hits,8708,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,B,physical calls,86556,singleton,12394,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,P0,type coordinates,53409,closed,10928,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,P0,observed exclusions,10928,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,P0,type coordinates,53409,open_misses,2940,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,P0,exit checks,11582,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,P0,witnessed functions,5195,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,P0,exact pairs,23349,joint_hits,8704,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,P0,pairs,23349,exported_hits,12142,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,P0,physical calls,86556,singleton,12072,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,L,type coordinates,53409,closed,10926,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,L,observed exclusions,10926,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,L,type coordinates,53409,open_misses,2873,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,L,exit checks,11582,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,L,witnessed functions,5195,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,L,exact pairs,23349,joint_hits,8714,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,L,pairs,23349,exported_hits,12329,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,L,physical calls,86556,singleton,12078,artifacts/v31/public/scale3_s6a_summary.csv,full All. Exploratory. Zero new calls.
+S6A,Dev9,B,type coordinates,23412,closed,2928,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,B,observed exclusions,2928,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,B,type coordinates,23412,open_misses,1732,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,B,exit checks,4912,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,B,witnessed functions,5179,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,B,exact pairs,6716,joint_hits,2785,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,B,pairs,6716,exported_hits,2956,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,B,physical calls,29815,singleton,6248,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,type coordinates,23412,closed,3056,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,observed exclusions,3056,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,type coordinates,23412,open_misses,2153,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,exit checks,4912,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,witnessed functions,5179,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,exact pairs,6716,joint_hits,2775,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,pairs,6716,exported_hits,3534,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,P0,physical calls,29815,singleton,6121,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,L,type coordinates,23412,closed,3054,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,L,observed exclusions,3054,residual,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,L,type coordinates,23412,open_misses,2092,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,L,exit checks,4912,dead,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,L,witnessed functions,5179,false_silences,0,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,L,exact pairs,6716,joint_hits,2775,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,L,pairs,6716,exported_hits,3716,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Dev9,L,physical calls,29815,singleton,6122,artifacts/v31/public/scale3_s6a_summary.csv,library Production. Exploratory. Zero new calls.
+S6A,Scale3,-V,real runtime coordinates,8161,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,-V,raw coordinates,8161,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,-V,raw coordinates,8161,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,All9,B,real runtime coordinates,10733,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,All9,B,raw coordinates,10733,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,All9,B,raw coordinates,10733,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Dev6,B,real runtime coordinates,2692,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Dev6,B,raw coordinates,2692,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Dev6,B,raw coordinates,2692,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,B,real runtime coordinates,8041,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,B,raw coordinates,8041,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,B,raw coordinates,8041,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,All9,L,real runtime coordinates,10926,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,All9,L,raw coordinates,10926,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,All9,L,raw coordinates,10926,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Dev6,L,real runtime coordinates,2765,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Dev6,L,raw coordinates,2765,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Dev6,L,raw coordinates,2765,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,L,real runtime coordinates,8161,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,L,raw coordinates,8161,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,L,raw coordinates,8161,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,NoV,real runtime coordinates,8078,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,NoV,raw coordinates,8078,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,NoV,raw coordinates,8078,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,All9,P0,real runtime coordinates,10928,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,All9,P0,raw coordinates,10928,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,All9,P0,raw coordinates,10928,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Dev6,P0,real runtime coordinates,2765,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Dev6,P0,raw coordinates,2765,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Dev6,P0,raw coordinates,2765,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,P0,real runtime coordinates,8163,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,P0,raw coordinates,8163,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,P0,raw coordinates,8163,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full All. Independently audited strata.
+S6A,Scale3,-V,real runtime coordinates,2382,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,-V,raw coordinates,2382,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,-V,raw coordinates,2382,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,All9,B,real runtime coordinates,2937,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,All9,B,raw coordinates,2937,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,All9,B,raw coordinates,2937,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Dev6,B,real runtime coordinates,655,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Dev6,B,raw coordinates,655,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Dev6,B,raw coordinates,655,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,B,real runtime coordinates,2282,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,B,raw coordinates,2282,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,B,raw coordinates,2282,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,All9,L,real runtime coordinates,3084,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,All9,L,raw coordinates,3084,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,All9,L,raw coordinates,3084,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Dev6,L,real runtime coordinates,702,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Dev6,L,raw coordinates,702,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Dev6,L,raw coordinates,702,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,L,real runtime coordinates,2382,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,L,raw coordinates,2382,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,L,raw coordinates,2382,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,NoV,real runtime coordinates,2313,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,NoV,raw coordinates,2313,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,NoV,raw coordinates,2313,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,All9,P0,real runtime coordinates,3086,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,All9,P0,raw coordinates,3086,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,All9,P0,raw coordinates,3086,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Dev6,P0,real runtime coordinates,702,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Dev6,P0,raw coordinates,702,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Dev6,P0,raw coordinates,702,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,P0,real runtime coordinates,2384,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,P0,raw coordinates,2384,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,P0,raw coordinates,2384,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,full Production. Independently audited strata.
+S6A,Scale3,-V,real runtime coordinates,2351,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,-V,raw coordinates,2351,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,-V,raw coordinates,2351,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,All9,B,real runtime coordinates,2928,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,All9,B,raw coordinates,2928,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,All9,B,raw coordinates,2928,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Dev6,B,real runtime coordinates,652,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Dev6,B,raw coordinates,652,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Dev6,B,raw coordinates,652,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,B,real runtime coordinates,2276,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,B,raw coordinates,2276,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,B,raw coordinates,2276,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,All9,L,real runtime coordinates,3054,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,All9,L,raw coordinates,3054,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,All9,L,raw coordinates,3054,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Dev6,L,real runtime coordinates,703,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Dev6,L,raw coordinates,703,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Dev6,L,raw coordinates,703,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,L,real runtime coordinates,2351,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,L,raw coordinates,2351,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,L,raw coordinates,2351,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,NoV,real runtime coordinates,2287,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,NoV,raw coordinates,2287,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,NoV,raw coordinates,2287,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,All9,P0,real runtime coordinates,3056,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,All9,P0,raw coordinates,3056,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,All9,P0,raw coordinates,3056,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Dev6,P0,real runtime coordinates,703,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Dev6,P0,raw coordinates,703,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Dev6,P0,raw coordinates,703,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,P0,real runtime coordinates,2353,real_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,P0,raw coordinates,2353,trace_errors,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.
+S6A,Scale3,P0,raw coordinates,2353,patch_resolved,0,artifacts/v31/public/scale3_s6a_strata_totals.csv,library Production. Independently audited strata.

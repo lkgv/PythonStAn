@@ -12,6 +12,10 @@ The signed [supplement](artifacts/v31/public/SCALE3_LIVE_EXTENSION.md) fixes all
 
 In the original [Scale-3 diagnostic](artifacts/v31/public/scale3_demand_headroom.csv), 84 witnessed nominees were missing from the −V export. The verifier refused 48. The other 36 never reached a proof attempt. Blind-48 remains sealed.
 
+## S6A · First repair results
+
+The [first repair](artifacts/v31/public/SCALE3_PROJECTION_REPORT.md) repeated 66 solves on the fixed inputs. In guided full production, closed predictions 3,204 → 3,084, observed exclusions 15 → 0 and joint exact hits 3,110 → 3,110. In L, closed-type errors per closed coordinate were 0/3,084 real and 0/3,084 raw for production, 0/10,926 real and 0/10,926 raw for all files and 0/3,054 real and 0/3,054 raw for the independent library build. See the [flag-by-flag audit](artifacts/v31/public/SCALE3_TYPE_FORENSICS.md). The [incident table](artifacts/v31/public/scale3_s6a_type_incidents.csv) and [module breakdown](artifacts/v31/public/scale3_s6a_module_coverage.csv) distinguish regained coverage from withdrawn claims. All 48 unseen repositories remain sealed.
+
 ## Study C · Prospective verification lock
 
 The [final offline protocol](artifacts/v31/public/SCALE3_STUDY_C_PROTOCOL.md) binds 108 cells to the [cumulative source patch](artifacts/v31/public/scale3_s6c.patch). The [supplementary B control](artifacts/v31/public/SCALE3_SCAN_EXTENSION.md) accounts for all twelve Dev-6 Scan builds separately. The [baseline coordinate audit](artifacts/v31/public/scale3_s2r_flag_details.csv) and [test patch evidence](artifacts/v31/public/scale3_type_provenance.json) distinguish real observations from test interventions. No additional model calls are authorized by these experiments.

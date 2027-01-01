@@ -625,3 +625,13 @@ In the [pre-repair S2R comparison](v31/public/scale3_demand_headroom.csv), the i
 The solver input adapter can replace all 1,070 property votes without changing the other 5,717 entries in the combined ballot. These include earlier development inputs. In the [production grammar](v31/public/scale3_c_review_syntax.json), ordinary method binding accepts 3,510 of 4,590 menu entries. A further 166 have an unknown descriptor or unpacking effect. The other 914 fail with too many positional arguments (345), missing required arguments (424), multiple values (1) or unexpected keywords (144). These are applicability checks. They establish no data flow. The [output-limit amendment](v31/public/SCALE3_OUTPUT_LIMIT_AMENDMENT.md) fixes the new 32,768-token allowance and pairs two recovery strategies on first-round truncations. The first round and the cached solver study keep their original results.
 
 The supplementary test set contains 75 tests, including a 180-case differential check against Python signature binding. The cost journal stores token counts and stop reasons without retaining the model's private reasoning. A preflight with the longest eligible assistant names on each ambiguous site gave a maximum message size of 22,976 bytes and a conservative total of USD 27.12 if all 627 answers consumed the full completion allowance. The two transport diagnostics are extra and are metered separately.
+
+## 2027-01-01 · S6A · First repair results
+
+All 18 matched groups completed. The first exploratory study used 4.548 treatment CPU hours and no new model calls. Results for L compare the [registered solver](v31/public/SCALE3_PRIMARY_REPORT.md) with the [first repair](v31/public/SCALE3_PROJECTION_REPORT.md).
+
+* Production in the full build had closed predictions 3,204 → 3,084, observed exclusions 15 → 0 and joint exact hits 3,110 → 3,110.
+* All files in that same build had closed predictions 11,874 → 10,926, observed exclusions 30 → 0 and joint exact hits 8,714 → 8,714.
+* Production in the independent library build had closed predictions 3,164 → 3,054, observed exclusions 13 → 0 and joint exact hits 2,775 → 2,775.
+
+In L, closed-type errors per closed coordinate were 0/3,084 real and 0/3,084 raw for production, 0/10,926 real and 0/10,926 raw for all files and 0/3,054 real and 0/3,054 raw for the independent library build. The [two-stratum audit](v31/public/SCALE3_TYPE_FORENSICS.md) records the justification and pinned test references for each discount. The type membership audit reports reopened errors and formerly clean coordinates separately. [Independent recomputation](v31/public/scale3_s6a_rescore.json) verifies all 66 scores. The cumulative study uses its original 286 choices. There is no promotion on the strength of a partial study.

@@ -441,3 +441,7 @@ The [signed supplement](v31/public/SCALE3_LIVE_EXTENSION.md) changes the untrust
 ## 2027-01-01 · Study C · Feedback grammar and completion budgets
 
 [Static feedback](v31/public/SCALE3_DIALOGUE.md) classifies an ordinary application as compatible, incompatible or unknown. The advisor sees those checks and masked production syntax. It cannot validate its own solution. Method ordinals are converted back to bounded names before solver input. External callers, stage limits, negative claims and observer semantics remain unchanged. A [budget correction](v31/public/SCALE3_OUTPUT_LIMIT_AMENDMENT.md) is confined to inference. The two independent length probes cannot replace a solver vote or create additional treatment cells.
+
+## 2027-01-01 · S6A · First repair results
+
+The [projection study](v31/public/SCALE3_PROJECTION_REPORT.md) compares all 66 specified reruns against the unchanged S2R receipts. Source, observation order and plan identities were verified within their intended scopes. Role, query and seed selections were equal across studies. The exploratory type client can keep positive members while withholding a closure it cannot justify. Both a previously observed error and a previously clean prediction can become open. The [coverage ledger](v31/public/scale3_s6a_width.csv) records each cost alongside retained, widened and removed results. No observations or benchmark identities enter the solver rules. The [module analysis](v31/public/scale3_s6a_module_coverage.csv) is a read-only diagnostic on the completed scores.

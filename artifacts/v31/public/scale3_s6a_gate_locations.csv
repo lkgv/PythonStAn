@@ -1,0 +1,93 @@
+uid,mode,verdict,reason,checks,statements,matches,sources
+6,full,refused,_self@59,8,4,1,pythonstan/tcb_core/gates/callable_use_v31.py
+6,full,refused,order@107,556,278,1,pythonstan/tcb_core/gates/property_order_v31.py
+6,library,refused,_self@59,8,4,1,pythonstan/tcb_core/gates/callable_use_v31.py
+6,library,refused,order@107,556,278,1,pythonstan/tcb_core/gates/property_order_v31.py
+39,full,refused,_alternatives@23,12,6,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+39,full,refused,_alternatives@25,2,1,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+39,full,refused,_binding@68,2,1,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+39,full,refused,_parents@88,2,1,1,pythonstan/tcb_core/gates/property_order_v31.py
+39,full,refused,_self@59,4,2,1,pythonstan/tcb_core/gates/callable_use_v31.py
+39,full,refused,_standard@17,16,8,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+39,full,refused,_standard@27,4,2,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+39,full,refused,_writes@49,34,17,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+39,full,refused,order@111,6,3,1,pythonstan/tcb_core/gates/property_order_v31.py
+39,full,refused,validate@123,46,23,1,pythonstan/tcb_core/gates/property_integrity_v31.py
+39,library,refused,_alternatives@23,14,7,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+39,library,refused,_alternatives@25,2,1,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+39,library,refused,_binding@68,2,1,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+39,library,refused,_parents@88,2,1,1,pythonstan/tcb_core/gates/property_order_v31.py
+39,library,refused,_self@59,4,2,1,pythonstan/tcb_core/gates/callable_use_v31.py
+39,library,refused,_standard@17,16,8,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+39,library,refused,_standard@27,4,2,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+39,library,refused,_writes@49,32,16,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+39,library,refused,order@111,6,3,1,pythonstan/tcb_core/gates/property_order_v31.py
+39,library,refused,validate@123,46,23,1,pythonstan/tcb_core/gates/property_integrity_v31.py
+40,full,refused,_alternatives@23,18,9,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+40,full,refused,_alternatives@25,2,1,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+40,full,refused,_binding@68,2,1,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+40,full,refused,_cached@45,68,34,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+40,full,refused,_decorator@35,20,10,2,pythonstan/tcb_core/gates/property_integrity_v31.py pythonstan/tcb_core/gates/property_order_v31.py
+40,full,refused,_parents@88,34,17,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,full,refused,_parents@96,16,8,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,full,refused,_self@59,4,2,1,pythonstan/tcb_core/gates/callable_use_v31.py
+40,full,refused,_standard@17,20,10,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+40,full,refused,_standard@31,6,3,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+40,full,refused,_unmodified@67,6,3,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,full,refused,_unmodified@74,2,1,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,full,refused,_writes@49,74,37,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+40,full,refused,order@111,84,42,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,full,refused,order@114,8,4,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,full,refused,validate@123,22,11,1,pythonstan/tcb_core/gates/property_integrity_v31.py
+40,library,refused,_alternatives@23,18,9,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+40,library,refused,_alternatives@25,14,7,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+40,library,refused,_binding@68,2,1,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+40,library,refused,_cached@45,68,34,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+40,library,refused,_decorator@35,20,10,2,pythonstan/tcb_core/gates/property_integrity_v31.py pythonstan/tcb_core/gates/property_order_v31.py
+40,library,refused,_parents@88,34,17,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,library,refused,_parents@96,16,8,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,library,refused,_self@59,4,2,1,pythonstan/tcb_core/gates/callable_use_v31.py
+40,library,refused,_standard@17,16,8,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+40,library,refused,_standard@31,10,5,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+40,library,refused,_unmodified@67,6,3,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,library,refused,_unmodified@74,2,1,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,library,refused,_writes@49,62,31,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+40,library,refused,order@111,84,42,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,library,refused,order@114,8,4,1,pythonstan/tcb_core/gates/property_order_v31.py
+40,library,refused,validate@123,22,11,1,pythonstan/tcb_core/gates/property_integrity_v31.py
+15,full,refused,_writes@49,6,3,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+15,library,refused,_writes@49,6,3,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+17,full,refused,_parents@96,12,6,1,pythonstan/tcb_core/gates/property_order_v31.py
+17,full,refused,_unmodified@74,4,2,1,pythonstan/tcb_core/gates/property_order_v31.py
+17,full,refused,_writes@49,20,10,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+17,full,refused,validate@123,46,23,1,pythonstan/tcb_core/gates/property_integrity_v31.py
+17,library,refused,_parents@96,12,6,1,pythonstan/tcb_core/gates/property_order_v31.py
+17,library,refused,_unmodified@74,4,2,1,pythonstan/tcb_core/gates/property_order_v31.py
+17,library,refused,_writes@49,20,10,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+17,library,refused,validate@123,46,23,1,pythonstan/tcb_core/gates/property_integrity_v31.py
+23,full,refused,_alternatives@23,2,1,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+23,full,refused,_unmodified@74,2,1,1,pythonstan/tcb_core/gates/property_order_v31.py
+23,full,refused,_writes@49,16,8,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+23,library,refused,_alternatives@23,2,1,1,pythonstan/tcb_core/gates/property_envelope_v31.py
+23,library,refused,_unmodified@74,2,1,1,pythonstan/tcb_core/gates/property_order_v31.py
+23,library,refused,_writes@49,16,8,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+28,full,refused,_parents@96,2,1,1,pythonstan/tcb_core/gates/property_order_v31.py
+28,full,refused,_unmodified@74,6,3,1,pythonstan/tcb_core/gates/property_order_v31.py
+28,full,refused,validate@123,2,1,1,pythonstan/tcb_core/gates/property_integrity_v31.py
+28,library,refused,_parents@96,2,1,1,pythonstan/tcb_core/gates/property_order_v31.py
+28,library,refused,_unmodified@74,6,3,1,pythonstan/tcb_core/gates/property_order_v31.py
+28,library,refused,validate@123,2,1,1,pythonstan/tcb_core/gates/property_integrity_v31.py
+41,full,refused,_branch@77,12,4,1,pythonstan/tcb_core/gates/property_setter_v31.py
+41,full,refused,_cached@45,3,1,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+41,full,refused,_standard@17,27,9,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+41,full,refused,_writes@49,7,5,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+41,full,refused,check@101,6,2,1,pythonstan/tcb_core/gates/property_setter_v31.py
+41,full,verified,RequestedFieldInvocation,6,3,0,
+41,full,verified,RequestedPropertyInvocation,50,17,0,
+41,library,refused,_branch@77,12,4,1,pythonstan/tcb_core/gates/property_setter_v31.py
+41,library,refused,_cached@45,3,1,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+41,library,refused,_standard@27,27,9,1,pythonstan/tcb_core/gates/initialized_member_v31.py
+41,library,refused,_writes@49,55,21,2,pythonstan/tcb_core/gates/fixpoint_v31.py pythonstan/tcb_core/gates/property_envelope_v31.py
+41,library,refused,check@101,6,2,1,pythonstan/tcb_core/gates/property_setter_v31.py
+41,library,verified,RequestedFieldInvocation,6,3,0,
+41,library,verified,RequestedPropertyInvocation,2,1,0,

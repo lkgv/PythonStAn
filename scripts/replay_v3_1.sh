@@ -69,3 +69,15 @@ python -m scripts.s3.live_plan
 
 # Static feedback grammar and masked method commitments.
 python -m scripts.s3.feedback_plan --check-syntax
+
+# S6A. Compare the projection change with the matched S2R treatments.
+python -m scripts.s3.study_results s6a
+python -m scripts.s3.study_rechecks s6a
+python -m scripts.s3.study_types s6a
+python -m scripts.s3.study_modules s6a
+python -m scripts.s3.study_links s6a
+python -m scripts.s3.study_hosts s6a
+python -m scripts.s3.study_figures s6a
+python -m scripts.s3.study_strata s6a
+python -m scripts.s3.report_strata
+python -m scripts.s3.report_projection
