@@ -66,3 +66,6 @@ python -m scripts.s3.sprint_plan
 python -m scripts.s3.campaign_cap
 python -m scripts.s3.demand_headroom
 python -m scripts.s3.live_plan
+
+# Static feedback grammar and masked method commitments.
+python -m scripts.s3.feedback_plan --check-syntax

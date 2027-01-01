@@ -437,3 +437,7 @@ The [source overlays](v31/public/SCALE3_REPAIR_LOCK.md) leave the 613 signed S2R
 ## 2027-01-01 · Study C · Live inference registration
 
 The [signed supplement](v31/public/SCALE3_LIVE_EXTENSION.md) changes the untrusted proposal source for property queries. It leaves the original cached experiment, solver, root policy, entry rules and exclusive proof conditions intact. Provider access is restricted to a standalone budgeted process. The solver receives the same typed query format with only a bounded list of names. Missing, invalid and off-menu answers cannot provide evidence. The [diagnostic crosswalk](v31/public/scale3_demand_headroom.json) belongs to post-hoc measurement only.
+
+## 2027-01-01 · Study C · Feedback grammar and completion budgets
+
+[Static feedback](v31/public/SCALE3_DIALOGUE.md) classifies an ordinary application as compatible, incompatible or unknown. The advisor sees those checks and masked production syntax. It cannot validate its own solution. Method ordinals are converted back to bounded names before solver input. External callers, stage limits, negative claims and observer semantics remain unchanged. A [budget correction](v31/public/SCALE3_OUTPUT_LIMIT_AMENDMENT.md) is confined to inference. The two independent length probes cannot replace a solver vote or create additional treatment cells.

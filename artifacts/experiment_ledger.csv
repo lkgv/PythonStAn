@@ -1632,3 +1632,6 @@ S6C_headroom,Dev6,-V,pairs,7,export_refused_only,4,artifacts/v31/public/scale3_d
 S6C_headroom,Dev6,-V,pairs,7,export_unreached,2,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
 S6C_headroom,Dev6,-V,pairs,80,joint_missing,60,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
 S6C_reg,All9,Live,production property questions,1070,sites_with_static_diagnostics,635,artifacts/v31/public/scale3_c_live_plan.json,Registered proposals. No measured treatment effect yet.
+S6C_syntax,All9,Production,menu entries,4590,compatible,3510,artifacts/v31/public/scale3_c_review_syntax.json,Binding check only. No observer or model labels.
+S6C_syntax,All9,Production,menu entries,4590,reject,914,artifacts/v31/public/scale3_c_review_syntax.json,Binding check only. No observer or model labels.
+S6C_syntax,All9,Production,menu entries,4590,unknown,166,artifacts/v31/public/scale3_c_review_syntax.json,Binding check only. No observer or model labels.
