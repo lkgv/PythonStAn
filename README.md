@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Independent dispatch and position controls
+
+The [library protocol](artifacts/v31/public/SCALE3_AGILE_PAIRED_PLAN.md) commits both orientations of the full ambiguous population before inference. All 43,652 production options were generated and screened independently of model choices and outcome labels. The 5,963 paired blocks need 11,698 distinct requests after identical prompts are shared. The ordinary static comparator has the same number of opportunities. Budgeted selection is compared separately.
+
 ## Study D · Remaining receiver operations
 
 The [3,770-operation replication](artifacts/v31/public/SCALE3_AGILE_EXTENSION_RESULTS.md) yielded 183 observed nominations at 665 choices against 150 at matched sites and 91 with project-level static allocation. The [31-policy comparison](artifacts/v31/public/SCALE3_AGILE_RULE_RESULTS.md) showed 124 with a shared decision rule against 74 with the same coefficients and local responses removed. The direct per-operation recommendations performed best. The native comparison measures whether those nominations produce more witnessed calls and Joint proofs.

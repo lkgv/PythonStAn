@@ -3138,3 +3138,8 @@ S6D16_designs,All9,consensus,K,200,observed_nominations,124,artifacts/v31/public
 S6D16_designs,All9,remove_votes,K,200,observed_nominations,74,artifacts/v31/public/scale3_agile_designs_totals.csv,"Residual operations. Quota of 665 choices, except complete enumeration. No solver credit."
 S6D16_designs,All9,semantic,K,200,observed_nominations,183,artifacts/v31/public/scale3_agile_designs_totals.csv,"Residual operations. Quota of 665 choices, except complete enumeration. No solver credit."
 S6D16_designs,All9,fixed,K,200,observed_nominations,91,artifacts/v31/public/scale3_agile_designs_totals.csv,"Residual operations. Quota of 665 choices, except complete enumeration. No solver credit."
+S6D17_paired,All9,locked,library,200,production_sites,12536,artifacts/v31/public/scale3_agile_paired.json,Plan only. Unscored library menus without model selection.
+S6D17_paired,All9,locked,library,200,options,43652,artifacts/v31/public/scale3_agile_paired.json,Plan only. Unscored library menus without model selection.
+S6D17_paired,All9,locked,library,200,ambiguous_blocks,5963,artifacts/v31/public/scale3_agile_paired.json,Plan only. Unscored library menus without model selection.
+S6D17_paired,All9,locked,library,200,displays,11926,artifacts/v31/public/scale3_agile_paired.json,Plan only. Unscored library menus without model selection.
+S6D17_paired,All9,locked,library,200,distinct_requests_planned,11698,artifacts/v31/public/scale3_agile_paired.json,Plan only. Unscored library menus without model selection.

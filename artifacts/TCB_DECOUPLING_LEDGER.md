@@ -531,3 +531,7 @@ The S6X experimental delta integrates scoped registered paths, proof-checked ope
 ### S6D16 · Local advice and structural transfer
 
 The continuation and design tests read a committed schedule before scoring. They issue no new calls and change no semantic rule. The public reconstruction uses opaque pairs, ranks and features, integer weights and decoded decisions. Expression alignment is a scoring observation, never a credential. Neither the advisory producer flag nor a matching caller and target justifies a native admission.
+
+### S6D17 · Independent targets and candidate order
+
+The catalog uses an isolated scanner, a signed static front end, receiver lookup and syntax checks. Order controls require dual displays with identical content under local relabelling. Semantic votes carry no authority and scoring is outside selection. No change to the engine, the native matrix, micro settings or blind projects.

@@ -725,3 +725,7 @@ All 3,770 additional operation requests and 108 independent design requests fini
 ### S6D16 · Local advice and structural transfer
 
 Outside C-L, the continuation recovered 183 of 210 available observed nominations, including 178 supported at the expression. The direct arm gained 98 and lost 6 compared to Allocate, and gained 36 and lost 3 at fixed sites versus Static. After omitting Celery the net advantage remains +33 and +13 respectively. The original operation-level route outperformed all 30 other policies. Restoring advice to the median design added 50 hits, with 51 extra expression matches. The principal result concerns ranking. Further experiments must identify, verify and preserve clean native premises. Do not convert a conditional proposal into a physical witness.
+
+### S6D17 · Independent targets and candidate order
+
+The paired catalog has 12,536 expressions. Of these, 6,656 have only one local candidate. The rest break into 5,963 bounded blocks and 11,926 displays. Exactly 228 displays repeat complete paired evidence. The study will compare Forward and Reverse with Context, and Fusion with a frozen structural ablation. Verify identity of paired content and the limits on reply and resource use before launch. Record all failures, charge attempted requests once and preserve cumulative checkpoints.
