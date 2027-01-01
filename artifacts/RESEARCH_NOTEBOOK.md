@@ -701,3 +701,7 @@ The question of where to spend a check appears more promising than same-site ran
 ### S6D10 · Remainder and nested-scope locks
 
 The entire remainder is one comparison. Nine slices serve accounting and transport only. Match the Allocate control once across the complete remainder per project. The separate nested panel began with 333 lexical operations. One failed alignment. Of 332 presentations and 839 alternatives, 29 duplicate presentations were identified before sealing. Keep the first in hash order for all controls. The final nested population has 303 operations and 793 alternatives. Preserve the full caller, including local definitions and generator expressions. No model decisions or outcome joins have been used to change these populations.
+
+### S6D11 · Decisions in nested functions and generators
+
+Of 303 nested-scope responses, 302 were valid and 143 were valid abstentions. The one malformed response received no repair. All finished without truncation. All 78 witnessed model pairs match original expressions. Against Allocate the counts were 23 unique model hits and one loss. Against Static at matching sites the corresponding counts were ten and zero. Removing the largest project leaves seven extra over Allocate. Only three of nine paired differences are nonzero. The small number of projects and earlier tuning preclude a generalization claim. The incremental cost ceiling is $0.491812764. Use the same attempts only once in cumulative reconciliation.

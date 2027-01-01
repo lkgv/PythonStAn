@@ -80,7 +80,14 @@ def validate(data):
     assert data["cost"] == f.p.sha(COST.read_bytes())
     doc = read(v.SPEC)
     entries = doc["requests"]
-    rows = data["decisions"]
+    with COST.open(newline="") as stream:
+        costs = list(csv.DictReader(stream))
+    return verify_choices(entries, data["decisions"], costs)
+
+
+def verify_choices(entries, rows, costs, *, native=False):
+    """Replay controls from public commitments. Native preference is a separate control."""
+    active = (*rules.ARMS, "native", "native_first") if native else rules.ARMS
     lookup = {r["group"]: r for r in entries}
     assert len(lookup) == len(rows) == len(entries)
     evidence = {}
@@ -99,7 +106,7 @@ def validate(data):
             assert facts == evidence.setdefault(k, facts)
             assert t["seen"] or not (t["aligned"] or t["primary"])
         choices = r["assignment"]
-        assert set(choices) == set(rules.ARMS)
+        assert set(choices) == set(active)
         picks = r["answers"] or []
         assert choices["model"] == [i for i, b in picks]
         assert all(b in ("usage", "producer") for i, b in picks)
@@ -111,7 +118,13 @@ def validate(data):
         assert choices["static"] == ordered[:width] and choices["first"] == ordered[:1]
         assert choices["original"] == original[:width]
         assert choices["hash"] == list(range(width)) and choices["all"] == list(range(n))
-        for arm in rules.ARMS:
+        if native:
+            top = r["native"]
+            assert type(top) is int and 0 <= top < n
+            assert choices["native_first"] == [top]
+            assert choices["native"] == ([top] + [i for i in ordered if i != top])[:width]
+        for arm in active:
+            assert all(type(i) is int for i in choices[arm])
             assert len(set(choices[arm])) == len(choices[arm]) and set(choices[arm]) <= set(
                 range(n)
             )
@@ -136,13 +149,12 @@ def validate(data):
             assert placed == amount and all(
                 r["assignment"][arm] == expected[k] for k, r in rr.items()
             )
-    with COST.open(newline="") as stream:
-        costs = list(csv.DictReader(stream))
     assert len(costs) == len(lookup) == len({s["group"] for s in costs})
     for s in costs:
         k = s["group"]
         assert s["request"] == lookup[k]["request"]
         assert int(s["uid"]) == rows[k]["uid"] and int(s["held"]) == lookup[k]["hold"]
+        assert int(s["choices"]) == lookup[k]["size"]
         assert int(s["picked"]) == len(rows[k]["assignment"]["model"])
         assert bool(int(s["valid"])) == (rows[k]["answers"] is not None)
     return costs

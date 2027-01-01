@@ -507,3 +507,7 @@ Labels enter only after all 360 decisions have settled. The outcome join indepen
 ### S6D10 · Remainder and nested-scope locks
 
 These locks change no solver interface. Remainder preparation excludes every pilot group, reproduces the masking and rank features, verifies the earlier source digests, checks duplicate presentations, then fixes the transport slices. The nested renderer validates scopes and spans separately, tracks capture and shadowing, and keeps ranking and constructor preference private. Responses may only select a displayed class for an independent check. Neither panel has access to solver closure or exact atom storage.
+
+### S6D11 · Decisions in nested functions and generators
+
+No solver or trusted interfaces changed in this accounting commit. The evaluation binds the finished transport, proposal counts and widths, independent static orders, receiver and family exclusion sets, and aligned source positions. Scoring begins after all ballots settle. The scorer is outside the solver. The wider replication remains separately locked.

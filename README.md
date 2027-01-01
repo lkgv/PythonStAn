@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Nested dispatch results
+
+[Observed nominations](artifacts/v31/public/SCALE3_AGILE_INNER_RESULTS.md) reached 78 of 85 available pairs with 180 checks. A source-only allocation at the same per-project totals reached 56. Source-only ranking and the native preference at the same widths each reached 68. Three projects contributed the improvement. These are offline outcome joins on real DeepSeek responses. Native graph admission is a separate experiment.
+
 ## Study D · Independent panels
 
 The [routing continuation](artifacts/v31/public/SCALE3_AGILE_EXTENSION_PLAN.md) fixes a further 3,770 disjoint groups and 15,891 alternatives. The [nested-scope panel](artifacts/v31/public/SCALE3_AGILE_INNER_PLAN.md) fixes 303 distinct requests and 793 alternatives. Each study has separate project allocation and matched site controls. The programs remain the same nine development projects.
