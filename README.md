@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study C · Reply length and feedback evidence
+
+The [paired trial](artifacts/v31/public/SCALE3_C_DIALOGUE_RESULTS.md) repeated the 101 first-turn length stops under two independent conditions. Allowing 32,768 tokens for reasoning and output yielded 100 normal stops and 99 valid decisions. On the 19 cases with a recorded target in the menu, the first choice matched 18 times with high reasoning and 12 times with direct JSON. There were 66 successful replies over 6,144 tokens. Only the original condition supplied prior suggestions to feedback.
+
+All 627 feedback requests stopped normally and passed the grammar checks. Of the 292 expressions with evidence, First matched 257, Dialogue 275, Bind1 219 and Bind4 269. This measures nomination coverage. The [second 18-cell solver trial](artifacts/v31/public/scale3_s6cr_trial.json) checks the verifier separately. Peak charges for all 1,900 supplementary attempts were USD 5.027785224. Including earlier spending and the uncertainty reserve gives USD 37.355391090 of USD 200. Blind-48 remains sealed.
+
 ## Study C · Feedback grammar and completion budgets
 
 The solver input adapter can replace all 1,070 property votes without changing the other 5,717 entries in the combined ballot. These include earlier development inputs. In the [production grammar](artifacts/v31/public/scale3_c_review_syntax.json), ordinary method binding accepts 3,510 of 4,590 menu entries. A further 166 have an unknown descriptor or unpacking effect. The other 914 fail with too many positional arguments (345), missing required arguments (424), multiple values (1) or unexpected keywords (144). These are applicability checks. They establish no data flow. The [output-limit amendment](artifacts/v31/public/SCALE3_OUTPUT_LIMIT_AMENDMENT.md) fixes the new 32,768-token allowance and pairs two recovery strategies on first-round truncations. The first round and the cached solver study keep their original results.

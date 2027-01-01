@@ -449,3 +449,7 @@ The [projection study](v31/public/SCALE3_PROJECTION_REPORT.md) compares all 66 s
 ## 2027-01-01 · Study C · First-turn evidence
 
 The [frozen trial input](v31/public/scale3_s6cl_trial.json) commits all property answers, including 101 cutoff abstentions. No truncation or failed decode can establish a fact or trigger a fallback to an older vote. All other inputs are byte-checked before solving. [Post-hoc scoring](v31/public/scale3_c_live_choices.csv) uses per-question target hashes and the earlier expression evidence. These counts cannot enter an analysis worker or a challenge. The signed diagnostic population uses only provider stop status.
+
+## 2027-01-01 · Study C · Reply length and feedback evidence
+
+[Second-turn commitments](v31/public/scale3_c_review_proposals.json) keep each of 202 diagnostic receipts separate from 627 fresh decisions and 443 carried votes. The [cost journal](v31/public/scale3_c_review_cost.csv) adds one row per new attempt, including failures. The [paired analysis](v31/public/SCALE3_C_DIALOGUE_RESULTS.md) consumes frozen decisions and one-way expression commitments. No experiment replaces a prediction using outcomes. The additional analysis of rank changes, project sensitivity and response sizes was added after seeing the diagnostics.

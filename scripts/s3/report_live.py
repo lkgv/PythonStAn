@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import sys
 
-from scripts.s3 import feedback_ledger, feedback_plan, live_ledger
+from scripts.s3 import feedback_ledger, feedback_plan, live_ledger, live_limits
 from scripts.s3.report_inference import NAMES, table
 from scripts.s3.report_primary import index, load
 from scripts.v31.native_report import PUB
@@ -207,6 +207,8 @@ Each row covers the same {initial['requests']} questions. Inputs, available meth
 
 The cohort is deliberately selected on prior failure. A fresh sample may stop earlier even under the old limit. Completions that actually exceeded 6,144 tokens show that the extra room was used. The paired counts describe the hard subset only. At most {cut['eligible']} original failures could produce a witnessed match using the offered names. Empty and malformed answers count as abstentions. A returned list with no observable expression is unassessed.
 
+{live_limits.section(table, pct)}
+
 ## 2 · One additional dialogue turn
 
 The [feedback design](SCALE3_DIALOGUE.md) provided a normalized first answer and an index-based grammar. The static checker tested {syntax['total']:,} method signatures. {syntax['compatible']:,} matched ordinary binding, {syntax['reject']:,} contradicted it and {syntax['unknown']:,} remained uncertain because of decorators or argument unpacking. It removed {totals.get('eliminated',0)} proposed branches that contradicted ordinary binding. A bindable signature alone supplies no evidence of data flow.
@@ -233,6 +235,8 @@ Set changes ignore ordering. The {totals['changed']} revised ordered lists inclu
 
 The policy columns include all questions. The calls and charges cover only the second turn. The full and library builds use the same list. Each attempt is charged once.
 
+{interpretation(choices, changes, costs)}
+
 ## 3 · Inclusive budget and evidence
 
 The cost of the larger-limit diagnostic was {dollars(growth['peak'])}, direct JSON was {dollars(direct['peak'])} and feedback was {dollars(check['peak'])} at peak rates. The cumulative Study C supplement comprises {totals['attempts']:,} attempts including the synthetic smoke check, {totals['input']:,} input tokens and {totals['output']:,} completion tokens. Of the latter, {totals['reasoning']:,} were reasoning tokens. The time-band estimate is USD {totals['estimate_usd']} and the peak bound is USD {totals['peak_usd']}. Including USD {totals['prior']} for past use and the unresolved historical reserve gives **USD {totals['inclusive_usd']}** against the single USD 200 ceiling. Available under that accounting is **USD {totals['left_usd']}**. This is an internal upper bound.
@@ -241,6 +245,24 @@ The cost of the larger-limit diagnostic was {dollars(growth['peak'])}, direct JS
 
 All evaluation evidence comes from the previously authorized nine projects. No suggestion can override a native safety or promotion condition. The 48 blind projects remain sealed.
 """
+
+
+def interpretation(choices, changes, costs):
+    voted, broad = (choices["All","all",k] for k in ("Dialogue","Bind4"))
+    pair = changes["All","all","Bind4","Dialogue"]
+    groups = [changes[g,"all","Bind4","Dialogue"] for g in ("Dev6","Scale3")]
+    cut, rest = (changes["All",k,"First","Dialogue"] for k in ("cut","uncut"))
+    gain = lambda d: int(d["gain"]) - int(d["loss"])
+    assert gain(pair) == sum(map(gain,groups))
+    saved = 100*(1-int(voted["nominations"])/int(broad["nominations"]))
+    check = costs["All","all","Dialogue"]
+    missing = int(voted["witnessed"]) - int(voted["eligible"])
+    outside = int(voted["eligible"]) - int(voted["any_hit"])
+    return f"""### What changed in the comparison?
+
+* **Length.** The original cutoff group accounts for {gain(cut):+d} net matched expressions. On all other questions the second turn gained {rest['gain']} and lost {rest['loss']}. A total of {check['stop_above6144']} feedback replies exceeded the original 6,144-token limit. There is no measured net gain in matched coverage from revising already complete answers.
+* **Selection.** Against Bind4, Dialogue gained {pair['gain']} and lost {pair['loss']} expressions. The net differences were {gain(groups[0]):+d} on Dev-6 and {gain(groups[1]):+d} on Scale-3. Across both panels the model nominated {int(voted['nominations']):,} names versus {int(broad['nominations']):,} for Bind4, a reduction of {saved:.2f}%. Native candidate checks, proof work and total solver CPU remain separate measurements.
+* **Remaining headroom.** Of the expressions without a match, {missing} lacked any witnessed target in the menu and {outside} had at least one. An observed method name is only a proposal. A valid proof still needs a receiver and a compatible, grounded call path."""
 
 
 def flag_groups(values):

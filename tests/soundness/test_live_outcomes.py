@@ -96,3 +96,22 @@ def test_size_strata(size, bin_name):
     r = question(menu=range(size))
     assert outcomes.part(r, bin_name)
     assert sum(outcomes.part(r,n) for n in ("singleton","2-4","5-9","10+")) == 1
+
+
+def test_conditional_pairs_keep_abstentions_and_exclude_unobservable():
+    from scripts.s3 import live_limits as limits
+    rows = [dict(r,uid=i//2) for i, r in enumerate([
+        question(),question(choices=()),question(choices=("a",)),question(witness=()),question(witness=("d",))])]
+    stats = limits.paired(rows, "First","Dialogue")
+    assert (stats["n"],stats["both"],stats["gained"],stats["lost"]) == (3,1,2,0)
+    assert limits.sensitivity(rows,"First","Dialogue") == (2,"+0.0 to +100.0 pp")
+    assert limits.sensitivity(rows[:2],"First","Dialogue",True) == (1,"—")
+    assert limits.sensitivity(rows[3:],"First","Dialogue") == (0,"—")
+
+
+def test_hard_pairs_exclude_known_first_choice_and_score_rank():
+    from scripts.s3 import live_limits as limits
+    rows = [question(ranking=("a",)),question(witness=("c",)),question(choices=())]
+    assert limits.paired(rows,"First","Dialogue")["b"] == 2
+    stats = limits.paired(rows,"First","Dialogue",True)
+    assert (stats["n"],stats["gained"],stats["lost"],stats["both"]) == (2,1,1,0)

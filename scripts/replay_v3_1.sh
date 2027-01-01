@@ -88,3 +88,9 @@ python -m scripts.s3.feedback_plan
 python -m scripts.s3.trial_plan s6cl
 python -m scripts.s3.live_outcomes --first
 python -m scripts.s3.report_live --first
+
+# Complete live accounting, matched limits and feedback
+python -m scripts.s3.feedback_ledger
+python -m scripts.s3.trial_plan s6cr
+python -m scripts.s3.live_outcomes
+python -m scripts.s3.report_live
