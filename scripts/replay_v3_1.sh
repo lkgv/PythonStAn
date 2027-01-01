@@ -52,3 +52,12 @@ python -m scripts.s3.rechecks
 
 # S6 source locks and both QA histories. Apply each patch only to scratch copies.
 python -m scripts.s3.study_qa
+
+# S6. Verify the raw baseline audit, the extra Scan cells and the final offline lock.
+python -m scripts.s3.study_types s2r
+python -m scripts.s3.study_links s2r
+python -m scripts.s3.study_provenance
+python -m scripts.s3.study_strata s2r
+python -m scripts.s3.scan_extension
+python -m scripts.s3.sprint_descriptors
+python -m scripts.s3.sprint_plan

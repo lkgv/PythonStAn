@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study C · Prospective verification lock
+
+The [final offline protocol](artifacts/v31/public/SCALE3_STUDY_C_PROTOCOL.md) binds 108 cells to the [cumulative source patch](artifacts/v31/public/scale3_s6c.patch). The [supplementary B control](artifacts/v31/public/SCALE3_SCAN_EXTENSION.md) accounts for all twelve Dev-6 Scan builds separately. The [baseline coordinate audit](artifacts/v31/public/scale3_s2r_flag_details.csv) and [test patch evidence](artifacts/v31/public/scale3_type_provenance.json) distinguish real observations from test interventions. No additional model calls are authorized by these experiments.
+
 ## Scale-3 · S6 repair studies
 
 The [two source locks and QA history](artifacts/v31/public/SCALE3_REPAIR_LOCK.md) preserve the registered solver and publish the two experimental patches separately. They cover 66 projection treatments and 286 cumulative treatments. The 48 blind projects remain untouched.

@@ -1603,3 +1603,13 @@ S6-lock,Dev9,s6b,offline treatments,286,boundary,PASSED: 640 file(s) passed TCB 
 S6-lock,QA,s6b_first,tests,5705,passes,5701,artifacts/v31/public/scale3_study_qa.json,"2 timed Z3 failures, 2 skips"
 S6-lock,QA,s6b_z3,tests,8,passes,8,artifacts/v31/public/scale3_study_qa.json,"Unchanged timeout, separate CPU"
 S6-lock,QA,s6b_verifier,tests,259,passes,259,artifacts/v31/public/scale3_study_qa.json,Focused tests
+S6C-lock,Dev6,s6bx,offline treatments,12,source_digest,b178d93adc2fbc15d9515acb5a84a5fb555b7ba69bcca62042e3751c004f3cba,artifacts/v31/public/scale3_s6bx_design.json,Prespecified extension. Keep the 48 blind.
+S6C-lock,Dev6,s6bx,offline treatments,12,api_calls,0,artifacts/v31/public/scale3_s6bx_design.json,Prespecified extension. Keep the 48 blind.
+S6C-lock,Dev6,s6bx,offline treatments,12,source_protocol,eef26a31b644b0726ff7da8d13252f0a47ae9d04f53059572e68da2546199cf9,artifacts/v31/public/scale3_s6bx_design.json,Prespecified extension. Keep the 48 blind.
+S6C-lock,Dev9,s6c,offline treatments,108,source_digest,df2e7692826f6537bcf1a37b4e86a024180857cf5ed2fa63f445397a4b716644,artifacts/v31/public/scale3_s6c_design.json,Prespecified extension. Keep the 48 blind.
+S6C-lock,Dev9,s6c,offline treatments,108,api_calls,0,artifacts/v31/public/scale3_s6c_design.json,Prespecified extension. Keep the 48 blind.
+S6C-lock,Dev9,s6c,offline treatments,108,source_protocol,ec3c65d1c4dbaf9bf7f8df86b5aa507a9310c53c0a4a9fb6075c220bf21d7c2d,artifacts/v31/public/scale3_s6c_design.json,Prespecified extension. Keep the 48 blind.
+S6C-lock,Dev9,s6c,offline treatments,108,boundary,PASSED: 651 file(s) passed TCB boundary audit.,artifacts/v31/public/scale3_s6c_qa.json,Full cumulative overlay. No change to S2R.
+S6C-lock,Dev9,s6c,offline treatments,108,lint_log,a67ab30aaaee0c2c94e1c20f95e7e96ac658137ed2a1cb542ebb1aaaeecc7017,artifacts/v31/public/scale3_s6c_qa.json,Full cumulative overlay. No change to S2R.
+S6C-lock,Dev9,s6c,offline treatments,108,test_log,90f197c9067bac533f5a9bb87929cdd153fbfdfe3384d510d85cc8ad131dc459,artifacts/v31/public/scale3_s6c_qa.json,Full cumulative overlay. No change to S2R.
+S6C-lock,Dev9,s6c,offline treatments,108,tests,"5900 passed, 2 skipped, 9 deselected in 569.18s (0:09:29)",artifacts/v31/public/scale3_s6c_qa.json,Full cumulative overlay. No change to S2R.

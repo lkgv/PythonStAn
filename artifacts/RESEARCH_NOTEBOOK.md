@@ -607,3 +607,7 @@ Guidance added 187 observed pairs and removed 33 exports net on full production.
 ## 2027-01-01 · S6 repair source locks
 
 Follow the [two-study protocol](v31/public/SCALE3_FOLLOWUP_PROTOCOL.md) with [independently applicable patches](v31/public/SCALE3_REPAIR_LOCK.md) and the original decisions. The first study was running when these locks were published. The second design includes the first patch in full. There is no additional inference. The [QA record](v31/public/scale3_study_qa.json) retains both B suite attempts, including the two timed Z3 failures on the shared CPU pool.
+
+## 2027-01-01 · Study C · Prospective verification lock
+
+The owner commissioned one additional bounded, offline verifier sprint. Read the [protocol](v31/public/SCALE3_STUDY_C_PROTOCOL.md) before interpreting outcomes. [Twelve supplemental Scan solves](v31/public/scale3_s6bx_design.json) use the unmodified B engine. [Study C](v31/public/scale3_s6c_design.json) uses six arms in each build, nine projects and no additional inference. The S3 decisions include 1,070 property and 382 other contracts. The new protocol binds the source digest `df2e7692826f6537bcf1a37b4e86a024180857cf5ed2fa63f445397a4b716644`, the test-suite and boundary results, the installed dependency evidence and the decision rule before project execution. This release includes the [original trace strata](v31/public/scale3_s2r_strata_totals.csv). All follow-up results have separate identities.

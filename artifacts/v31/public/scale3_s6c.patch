@@ -1,0 +1,4327 @@
+--- a/pythonstan/clients_and_eval/exact_type_proj.py
++++ b/pythonstan/clients_and_eval/exact_type_proj.py
+@@ -93,6 +93,8 @@
+                 real.append(aid)
+     return real or inst or valid_h
+
++def retain_yields(scope: ir.IRScopeUnit, returns: Mapping[tuple[StmtId, ...], object]) -> bool:
++    return not returns and any(isinstance(s, ir.IRYieldStmt) for s in scope.stmts)
+ def has_implicit_none_fallthrough(
+     graph: ControlFlowGraph, explicit: Mapping[tuple[StmtId, ...], object]
+ ) -> bool:
+@@ -102,9 +104,10 @@
+         bid = queue.pop()
+         if bid == graph.normal_exit_block:
+             return True
+-        if graph.get_block(bid).stmts[-1:] in explicit:
++        if bid == graph.uncaught_exc_exit_block or graph.get_block(bid).stmts[-1:] in explicit:
+             continue
+-        for edge in graph.succs(bid, EdgeChannel.NORMAL):
++        # Handlers can rejoin normal flow. Yield edges resume at the next statement.
++        for edge in graph.succs(bid):
+             if edge.dst not in seen:
+                 seen.add(edge.dst)
+                 queue.append(edge.dst)
+@@ -121,8 +124,7 @@
+     if has_nontrivial:
+         return has_implicit_none_fallthrough(graph, explicit)
+     return any(
+-        graph.get_block(e.src).stmts[-1:] not in explicit
+-        for e in graph.preds(graph.normal_exit_block, EdgeChannel.NORMAL)
++        graph.get_block(e.src).stmts[-1:] not in explicit for e in graph.preds(graph.normal_exit_block)
+     )
+
+ def _index_single_writers(scope: ir.IRScopeUnit) -> tuple[dict[str, ir.IRStmt], set[str]]:
+--- /dev/null
++++ b/pythonstan/clients_and_eval/projection_guards_v31.py
+@@ -0,0 +1,156 @@
++"""Publication obligations for late bindings, captured variables and partial joins.
++
++This pass only adds open flags. Edges in this dependency graph relate
++published coordinates, never solver atoms. In particular a heuristic fact is
++never lifted to close an unresolved coordinate.
++"""
++from __future__ import annotations
++
++from collections import Counter, defaultdict
++from collections.abc import Callable, Mapping, Sequence
++
++from pythonstan.clients_and_eval import exact_type_proj as etp, local_refinement_proj as lrp
++from pythonstan.clients_and_eval.scope_projections import _param_names
++from pythonstan.graph.cfg_model import CellId, ScopeId
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.lattice.intern_table import AtomId, AtomKind
++from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
++from pythonstan.tcb_core.orchestrator import SessionOutput
++
++_Key = tuple[ScopeId, str]
++_Facts = Mapping[str, Value]
++_Scopes = Mapping[str, ir.IRScopeUnit]
++_Arcs = dict[_Key, list[_Key]]
++
++
++def _covered(value: Value | None) -> bool:
++    return value is not None and bool(value.v_exact) and value.is_closed_exact()
++
++
++def _plain_class(
++    out: SessionOutput, scopes: _Scopes, owner: ir.IRScopeUnit, stmt: ir.IRClassDef, facts: _Facts,
++) -> bool:
++    # type[C] is a positive class identity. Its use as an exhaustive runtime
++    # type also requires a plain metaclass throughout the resolved hierarchy.
++    child = out.sym_index.get_scope_unit(stmt.child_scope_id)
++    name = child.qualname.replace(":", ".")
++    if child != scopes.get(name) or stmt.metaclass_var or stmt.decorator_vars or stmt.keyword_vars:
++        return False
++    for key in stmt.base_vars:
++        if key in owner.local_vars or key in owner.free_vars:
++            value = facts.get(key)
++            if value is None or not _covered(value) or len(value.v_exact) != 1:
++                return False
++            base = out.intern.get_atom(AtomId(next(iter(value.v_exact))))
++            if base.kind is not AtomKind.CLASS:
++                return False
++    return bool(lrp.resolve_owner_mro(out, scopes, name))
++
++
++def _dependencies(
++    arcs: _Arcs, scope: ir.IRScopeUnit, stmt: ir.IRCallStmt,
++    out: SessionOutput, scopes: _Scopes, facts: _Facts,
++) -> None:
++    if (target := stmt.target) is None:
++        return
++    # A return projected as open cannot be a closed certificate at its caller.
++    arcs[scope.scope_id, stmt.func_var].append((scope.scope_id, target))
++    anchor = etp._call_anchor_val(out, stmt.stmt_id).v_exact
++    # Direct calls need not have a local-refinement anchor at all.
++    exact = facts.get(stmt.func_var, Value.bottom()).v_exact
++    for i in anchor.union(exact):
++        a = out.intern.get_atom(AtomId(i))
++        if a.kind not in (AtomKind.FUNCTION, AtomKind.BOUND_METHOD):
++            continue
++        callee = scopes.get(a.qualname.replace(":", "."))
++        if callee is not None:
++            arcs[callee.scope_id, "<return>"].append((scope.scope_id, target))
++
++
++def _cell_arcs(
++    units: Sequence[ir.IRScopeUnit], out: SessionOutput, solved: bool,
++    arcs: _Arcs, opened: set[_Key],
++) -> None:
++    members: dict[CellId, list[_Key]] = defaultdict(list)
++    escaped: set[CellId] = set()
++    for scope in units:
++        for name, cell in (*scope.cell_bindings, *scope.free_bindings):
++            members[cell].append((scope.scope_id, name))
++        for name, cell in scope.cell_bindings:
++            closed = solved and out.pt_solver.is_all_callers_closed(scope.scope_id)
++            if name in _param_names(scope) and not closed:
++                escaped.add(cell)
++    for cell, bindings in members.items():
++        head = bindings[0]
++        for key in bindings[1:]:
++            arcs[head].append(key)
++            arcs[key].append(head)
++        if cell in escaped:
++            opened.update(bindings)
++
++
++def _source(stmt: ir.IRStmt) -> str | None:
++    if isinstance(stmt, ir.IRCopyVar):
++        return stmt.source
++    if isinstance(stmt, (ir.IRLoadAttr, ir.IRLoadSubscr)):
++        return stmt.base_var
++    return None
++
++
++def _index_scope(
++    out: SessionOutput, scope: ir.IRScopeUnit, facts: _Facts, scopes: _Scopes,
++    arcs: _Arcs, opened: set[_Key],
++) -> None:
++    sid = scope.scope_id
++    counts = Counter(name for stmt in scope.stmts for name in ir.stmt_write_vars(stmt))
++    counts.update(_param_names(scope))
++    for st in scope.stmts:
++        if isinstance(st, ir.IRReturnStmt) and st.value_var:
++            arcs[sid, st.value_var].append((sid, "<return>"))
++        elif isinstance(st, ir.IRImportStmt) and scope.kind is ir.ScopeKind.FUNCTION:
++            # Import-time facts precede arbitrary calls. Neither sys.modules
++            # nor an imported attribute has a stability proof at function entry.
++            opened.add((sid, st.target_var))
++        elif isinstance(st, ir.IRClassDef) and not _plain_class(out, scopes, scope, st, facts):
++            opened.add((sid, st.target_var))
++        elif isinstance(st, ir.IRCallStmt):
++            _dependencies(arcs, scope, st, out, scopes, facts)
++        elif (source := _source(st)) is not None:
++            _input(arcs, opened, counts, facts, sid, st, source, out)
++
++
++def _input(
++    arcs: _Arcs, opened: set[_Key], counts: Counter[str], facts: _Facts,
++    sid: ScopeId, stmt: ir.IRStmt, source: str, out: SessionOutput,
++) -> None:
++    # Do not accept a merged destination's known arm as evidence for another
++    # writer whose input is bottom, speculative, or unresolved.
++    target, = ir.stmt_write_vars(stmt)
++    arcs[sid, source].append((sid, target))
++    if isinstance(stmt, ir.IRLoadAttr):
++        arcs[sid, source].append((sid, source + "." + stmt.attr_name))
++    if counts[target] < 2 or _covered(facts.get(source)):
++        return
++    query = etp.valid_value_query(out, stmt.stmt_id, facts.get(target, Value.bottom()))
++    if not _covered(query):
++        opened.add((sid, target))
++
++
++def obligations(
++    out: SessionOutput, units: Sequence[ir.IRScopeUnit], scopes: _Scopes, solved: bool,
++    facts: Callable[[ir.IRScopeUnit], _Facts],
++) -> set[_Key]:
++    """Compute the transitive closure once per settled publication."""
++    arcs: _Arcs = defaultdict(list)
++    opened: set[_Key] = set()
++    _cell_arcs(units, out, solved, arcs, opened)
++    for unit in units:
++        if unit.kind in (ir.ScopeKind.FUNCTION, ir.ScopeKind.MODULE):
++            _index_scope(out, unit, facts(unit), scopes, arcs, opened)
++    todo = list(opened)
++    while todo:
++        for key in arcs.get(todo.pop(), ()):
++            if key not in opened:
++                opened.add(key)
++                todo.append(key)
++    return opened
+--- a/pythonstan/clients_and_eval/type_inference_client.py
++++ b/pythonstan/clients_and_eval/type_inference_client.py
+@@ -8,6 +8,7 @@
+ from types import MappingProxyType
+ from typing import Final, TypeVar
+
++from pythonstan.clients_and_eval.projection_guards_v31 import obligations
+ from pythonstan.clients_and_eval.scope_projections import ScopeProjections, _param_names
+ from pythonstan.tcb_core.gates.formal_closure_v31 import BoundFormals
+ from pythonstan.tcb_core.global_base.provenance_contexts import SPECULATIVE_VERSION
+@@ -236,9 +237,8 @@
+         }
+         self._index_slots(output)
+         self.formals = BoundFormals(output.pt_solver)
+-        self.aliases = (
+-            output.pt_solver._descriptors.aliases if self.formals.active else {}
+-        )
++        self.aliases = output.pt_solver._descriptors.aliases if self.formals.active else {}
++        self.open_keys: set[tuple[ScopeId, str]] = set()
+         self.alias_targets = {(key, target) for names in self.aliases.values() for key, target in names.items()}
+
+     def _index_slots(self, output: SessionOutput) -> None:
+@@ -293,6 +293,7 @@
+         needs_callers = not possible or name in _param_names(scope)
+         closed = closed or self.formals.proves(scope, name, value, self.solved)
+         opened = incomplete or not value.is_closed_exact() or (needs_callers and not closed)
++        opened |= (scope.scope_id, name) in self.open_keys
+         return NormalizedTypeRecord(scope.module_qualname, local_scope, name, possible, opened)
+
+ def _merge_refined(lookup: _TypeLookup, base: ProductLatticeVal, refined: ProductLatticeVal | None) -> ProductLatticeVal:
+@@ -317,6 +318,8 @@
+     incomplete = bool(output.syntax_residuals) or _BOTTOM in explicit.values()
+     if _etp.should_append_implicit_none(graph, explicit, observed, lookup.atom_type):
+         observed.append(none)
++        if _etp.retain_yields(scope, explicit):
++            observed.append(fallback)
+     return (lookup.combine(observed) if observed else fallback), incomplete
+
+ def _scope_values(
+@@ -324,11 +327,10 @@
+ ) -> dict[str, ProductLatticeVal]:
+     return lookup.projections.get(scope.scope_id, rets, lambda ret: _project_values(scope, lookup, ret))
+
+-
+ def _project_values(scope: ir.IRScopeUnit, lookup: _TypeLookup, rets: Mapping[ScopeId, ProductLatticeVal]) -> dict[str, ProductLatticeVal]:
+     slots = lookup.scoped.get(scope.scope_id, {})
+     values = {name: lookup.value(parts) for name, parts in slots.items()}
+-    for name, cell in scope.free_bindings:
++    for name, cell in (*scope.cell_bindings, *scope.free_bindings):
+         if cell in lookup.cells:
+             values[name] = lookup.value((*slots.get(name, ()), lookup.cells[cell]))
+     params = _param_names(scope)
+@@ -358,14 +360,12 @@
+             return True
+     return False
+
+-
+ def _alias_records(scope: ir.IRScopeUnit, lookup: _TypeLookup) -> Iterable[NormalizedTypeRecord]:
+     # Retain the declaration's real code owner. An alias has no new lexical function scope.
+     for key, target in lookup.aliases.get(scope.qualname, {}).items():
+         value = lookup.value(lookup.scoped.get(scope.scope_id, {}).get(key, ()))
+         if key.isidentifier() and _method_alias(lookup, key, value, target):
+             yield lookup.record(scope, key, value, incomplete=True)
+-
+
+ def _collect_attr_stmt(
+     stmt: ir.IRLoadAttr | ir.IRStoreAttr, scope: ir.IRScopeUnit, lookup: _TypeLookup,
+@@ -431,6 +431,7 @@
+         output = lookup.output
+         units = [output.sym_index.get_scope_unit(s) for s in output.sym_index.scope_ids_in_project()]
+         rets = _build_return_map(units, lookup)
++        lookup.open_keys = obligations(output, units, lookup.scopes_by_name, lookup.solved, lambda sc: _scope_values(sc, lookup, rets))
+         records: list[NormalizedTypeRecord] = []
+         for scope in units:
+             if scope.kind is ir.ScopeKind.CLASS:
+--- /dev/null
++++ b/pythonstan/tcb_core/gates/cached_descriptor_v31.py
+@@ -0,0 +1,123 @@
++"""Verify cached-property declaration and decorator provenance.
++
++External library summaries describe only a possible call on a cache miss.
++They do not authorize a negative, a strong read or a closed receiver set.
++"""
++from __future__ import annotations
++
++import ast
++
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import property_families_v31 as families
++from pythonstan.tcb_core.gates import property_setter_v31 as setter
++from pythonstan.tcb_core.gates.recent_object_v31 import require
++
++
++def _external(ctx, target):
++    # Library contracts are checked separately against the pinned dependency
++    # sources. A local module, even if it has the same spelling, takes precedence.
++    if target.rpartition(".")[0] in ctx.module:
++        target = families.provider(ctx, target)
++    require(target in ("functools.cached_property", "werkzeug.utils.cached_property",
++                       "kombu.utils.objects.cached_property", "kombu.utils.cached_property"))
++    head = target.split(".", 1)[0]
++    require(head not in ctx.module and target.rpartition(".")[0] not in ctx.module)
++    require("cached_property" not in ctx.s._attribute_writes)
++
++
++def _function(ctx, q):
++    unit = ctx.signed(q)
++    require(unit and unit.kind is ir.ScopeKind.FUNCTION)
++    obj = ctx.lens.defs.get(q)
++    require(obj and isinstance(obj.node, ast.FunctionDef) and not obj.node.decorator_list)
++    return obj.node
++
++
++def _wrapper(ctx, q):
++    fn = _function(ctx, q)
++    name, = setter.formals(fn, 1)
++    mod = ctx.signed(q).module_qualname
++    match setter.statements(fn):
++        case [ast.Return(value=ast.Call(func=expr, args=[ast.Name(id=source)], keywords=[]))]:
++            require(source == name)
++            if isinstance(expr, ast.Name) and expr.id == "property":
++                require("property" not in ctx.module[mod].local_vars and name != "property")
++                return
++            require(families.spelling(expr).split(".")[0] != name)
++            _external(ctx, families.imported(ctx, mod, expr))
++            return
++    require(False)
++
++
++def _stored(ctx, q):
++    init = _function(ctx, q + ".__init__")
++    instance, arg = setter.formals(init, 2)
++    match setter.statements(init):
++        case [ast.Assign(targets=[ast.Attribute(value=ast.Name(id=who), attr=field)],
++                         value=ast.Name(id=rhs))]:
++            require(who == instance and rhs == arg)
++            return field
++    require(False)
++
++
++def _invoke(fn, field):
++    args = fn.args.posonlyargs + fn.args.args
++    require(len(args) in (2, 3) and not fn.args.kwonlyargs)
++    first, second = args[0].arg, args[1].arg
++    body = setter.statements(fn)
++    match body:
++        case [ast.If(test=ast.Compare(left=ast.Name(id=o), ops=[ast.Is()],
++                                      comparators=[ast.Constant(value=None)]),
++                     body=[ast.Return(value=ast.Name(id=me))], orelse=[]), *tail]:
++            require((o, me) == (second, first))
++            body = tail
++    match body:
++        case [ast.Return(value=ast.Call(
++                func=ast.Attribute(value=ast.Name(id=base), attr=key),
++                args=[ast.Name(id=actual)], keywords=[]))]:
++            require((base, key, actual) == (first, field, second))
++            return
++    require(False)
++
++
++def _descriptor(ctx, q):
++    cls = ctx.signed(q)
++    node = ctx.lens.classes[q]
++    require(not node.keywords and not node.decorator_list and cls)
++    if node.bases:
++        require(len(node.bases) == 1 and not cls.local_vars.intersection(
++            {"__new__", "__init__", "__get__", "__getattribute__", "__set_name__"}))
++        _external(ctx, families.imported(ctx, cls.module_qualname, node.bases[0]))
++        return
++    require(ctx.simple_class(q) is cls)
++    field = _stored(ctx, q)
++    require(not field.startswith("__") and len(ctx.stores.get(field, ())) == 1)
++    _invoke(_function(ctx, q + ".__get__"), field)
++
++
++def check(ctx, cls, name, method):
++    require(method in ctx.lens.classes[cls.qualname].body and len(method.decorator_list) == 1)
++    mod = ctx.module[cls.module_qualname]
++    require(ctx.signed(mod.qualname) is mod)
++    expr = method.decorator_list[0]
++    head = families.spelling(expr).split(".")[0]
++    require(head not in cls.local_vars and name != head)
++    binding = ctx.single(mod, head)
++    if isinstance(binding, ir.IRImportStmt):
++        target = families.imported(ctx, mod.qualname, expr)
++    else:
++        require(isinstance(expr, ast.Name) and isinstance(binding, (ir.IRClassDef, ir.IRFuncDef)))
++        target = mod.qualname + "." + head
++    require(target.rsplit(".", 1)[-1] == "cached_property")
++    if target in ctx.lens.classes:
++        _descriptor(ctx, target)
++    elif target in ctx.lens.defs:
++        _wrapper(ctx, target)
++    else:
++        _external(ctx, target)
++    values = ctx.writers[cls.scope_id, name]
++    require(len(values) == 2)
++    first, last = values
++    require(isinstance(first, ir.IRFuncDef) and len(first.decorator_vars) == 1)
++    require(isinstance(last, ir.IRCallStmt) and last.target == name and not last.kw_args)
++    require(last.pos_args == ((name, False),) and last.func_var == first.decorator_vars[0])
+--- a/pythonstan/tcb_core/gates/class_sets_v31.py
++++ b/pythonstan/tcb_core/gates/class_sets_v31.py
+@@ -13,7 +13,7 @@
+ from pythonstan.tcb_core.gates import proof_calls_v31 as calls
+ from pythonstan.tcb_core.gates.proof_index_v31 import _span
+ from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require, statements
+-from pythonstan.tcb_core.gates.value_origins_v31 import _ordinary_init
++from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive, property_integrity_v31 as integrity
+ from pythonstan.tcb_core.lattice import intern_table as ids
+ from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
+ from pythonstan.tcb_core.options import ContractKind as Kind
+@@ -51,34 +51,6 @@
+     return False
+
+
+-def _ordinary(ctx, cls, st):
+-    order = ck.linear_ancestry(ctx, cls)
+-    require(order)
+-    initializer = None
+-    for qualified in order:
+-        u = ctx.signed(qualified)
+-        require("__init_subclass__" not in u.local_vars and _ordinary_init(ctx, u))
+-        if initializer is None:
+-            initializer = ctx.s._descriptors.direct(qualified, "__init__")
+-    if initializer is None:
+-        require(not st.pos_args and not st.kw_args)
+-    else:
+-        require(calls.compatible(initializer.target.param_sig, st, True))
+-
+-
+-def _allocation(ctx, st, cls, watch):
+-    _ordinary(ctx, cls, st)
+-    slot = ctx.anchor(st)
+-    require(slot is not None)
+-    facts = ctx.read(slot, watch)
+-    require(len(facts.v_exact) == 1 and not facts.v_heur)
+-    ident = ids.AtomId(next(iter(facts.v_exact)))
+-    desc = ctx.slots.get_atom(ident)
+-    require(desc.kind is ids.AtomKind.INSTANCE and desc.class_qualname == cls)
+-    require(desc.alloc_stmt_id == st.stmt_id)
+-    return ident
+-
+-
+ @dataclass
+ class Candidate:
+     names: frozenset[str]
+@@ -93,7 +65,7 @@
+         require(atom is not None)
+         if atom.kind is ids.AtomKind.CLASS:
+             cls = atom.qualname
+-            ident = _allocation(ctx, call, cls, self.watch)
++            ident, _ = exclusive.allocation(ctx, call, cls, self.watch)
+             self.roots[ident] = cls
+         else:
+             other = calls.procedure(ctx, call, self.watch)
+@@ -127,12 +99,16 @@
+     node = ck.source(ctx, u)
+     require(isinstance(node, ast.FunctionDef) and not node.decorator_list)
+     require(u.scope_id not in ctx.s._suspending and not u.free_vars and not u.cell_vars)
+-    require(not ck.dynamic_writes(ctx, {u.module_qualname}))
++    require(ctx.signed(u.module_qualname))
+     require(1 <= len(query.members) <= 5 and query.subject in ("return", "ret"))
+     exits = []
+     require(_outputs(statements(node), exits) and 0 < len(exits) <= 64)
+     result = Candidate(frozenset(q.removeprefix("src.") for q in query.members))
++    integrity.validate(ctx, (), node.name, result.watch, module=u.module_qualname)
+     for expr in exits:
++        for name in ast.walk(expr.func):
++            if isinstance(name, ast.Name):
++                integrity.validate(ctx, (), name.id, result.watch, module=u.module_qualname)
+         result.cover(ctx, u, expr)
+     return result
+
+--- /dev/null
++++ b/pythonstan/tcb_core/gates/exclusive_member_v31.py
+@@ -0,0 +1,75 @@
++"""Closed lookup obligations shared by class envelopes and fresh reads.
++
++A complete, signed MRO is mandatory. This module never uses the positive-only
++leaf fallback. Every instance is already present at its native allocation site.
++"""
++from __future__ import annotations
++
++import ast
++
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import property_integrity_v31 as integrity
++from pythonstan.tcb_core.gates import property_method_v31 as methods, property_order_v31 as mro
++from pythonstan.tcb_core.gates.proof_calls_v31 import compatible
++from pythonstan.tcb_core.gates.recent_object_v31 import require
++from pythonstan.tcb_core.gates.value_origins_v31 import _ordinary_init
++from pythonstan.tcb_core.lattice import intern_table as ids
++
++
++def hierarchy(ctx, name, watch, module=None):
++    seq = mro.order(ctx, name, watch)
++    require(seq and seq[0] == name)
++    for q in seq:
++        unit = ctx.signed(q)
++        require(unit and unit.scope_id in ctx.class_nodes)
++        require(not unit.local_vars.intersection({"__setattr__", "__del__", "__get__", "__set_name__"}))
++        require(not ctx.lens.classes[q].decorator_list)
++    integrity.validate(ctx, seq, name.rsplit(".", 1)[-1], watch, module=module)
++    methods._unchanged(ctx, seq, "__init__", watch)
++    return seq
++
++
++def declaration(ctx, seq, label, watch):
++    member = methods.resolve(ctx, seq, label, watch)
++    require(member is not None and member.owner in seq)
++    cls = ctx.signed(member.owner)
++    st = ctx.single(cls, label)
++    require(isinstance(st, ir.IRFuncDef) and st.child_scope_id == member.target.scope_id)
++    unit = ctx.signed(member.target.qualname)
++    require(unit is member.target and unit.scope_id not in ctx.s._suspending)
++    node = ctx.lens.defs[unit.qualname].node
++    require(isinstance(node, ast.FunctionDef) and not node.decorator_list)
++    return unit, node
++
++
++def allocation(ctx, st, name, watch, *, initialize=False):
++    seq = hierarchy(ctx, name, watch, ctx.by_stmt[st.stmt_id][0].module_qualname)
++    mro.concrete(ctx, seq)
++    if not initialize:
++        require(all(_ordinary_init(ctx, ctx.signed(cls)) for cls in seq))
++    if any("__init__" in ctx.signed(cls).local_vars for cls in seq):
++        unit, _ = declaration(ctx, seq, "__init__", watch)
++        require(compatible(unit.param_sig, st, True))
++    else:
++        require(not st.pos_args and not st.kw_args)
++    slot = ctx.anchor(st)
++    require(slot is not None)
++    facts = ctx.read(slot, watch)
++    require(len(facts.v_exact) == 1 and not facts.v_heur)
++    atom = ids.AtomId(next(iter(facts.v_exact)))
++    desc = ctx.slots.get_atom(atom)
++    require(desc.kind is ids.AtomKind.INSTANCE and desc.class_qualname == name)
++    require(desc.alloc_stmt_id == st.stmt_id)
++    return atom, seq
++
++
++def constructor(ctx, st, watch, *, initialize=False):
++    target = ctx.callee(st, watch)
++    require(target and target.kind is ids.AtomKind.CLASS)
++    return allocation(ctx, st, target.qualname, watch, initialize=initialize)
++
++
++def field(ctx, seq, label, watch):
++    """An initialized field must not be a descriptor anywhere on the path."""
++    require(all(label not in ctx.signed(q).local_vars for q in seq))
++    integrity.validate(ctx, seq, label, watch, field=True)
+--- a/pythonstan/tcb_core/gates/initialized_member_v31.py
++++ b/pythonstan/tcb_core/gates/initialized_member_v31.py
+@@ -4,6 +4,8 @@
+ import ast
+
+ from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import cached_descriptor_v31
++from pythonstan.tcb_core.gates import property_guard_v31 as guard, property_argument_v31 as argument
+ from pythonstan.tcb_core.gates import callable_use_v31 as cb, property_integrity_v31 as integrity
+ from pythonstan.tcb_core.gates import property_order_v31 as mro, property_path_v31 as path
+ from pythonstan.tcb_core.gates import property_setter_v31 as setter
+@@ -12,40 +14,23 @@
+
+
+ def _standard(ctx, cls, name, method):
+-    """Only the ordinary stdlib cached_property with a direct, unshadowed import."""
+-    require("functools" not in ctx.module and "cached_property" not in ctx.s._attribute_writes)
+-    require(name not in ctx.s._attribute_writes and None not in ctx.s._attribute_writes)
+-    require(method in ctx.lens.classes[cls.qualname].body)
+-    mod = ctx.module[cls.module_qualname]
+-    require(ctx.signed(mod.qualname) is mod)
+-    match method.decorator_list:
+-        case [ast.Name(id="cached_property")]:
+-            label, symbol = "cached_property", "cached_property"
+-        case [ast.Attribute(value=ast.Name(id="functools"), attr="cached_property")]:
+-            label, symbol = "functools", None
+-        case _:
+-            raise Refused
+-    require(label not in cls.local_vars)
+-    stmt = ctx.single(mod, label)
+-    require(isinstance(stmt, ir.IRImportStmt) and stmt.relative_level == 0)
+-    require(stmt.module_qualname == "functools" and stmt.imported_symbol == symbol)
+-    values = ctx.writers[cls.scope_id, name]
+-    require(len(values) == 2)
+-    first, last = values
+-    require(isinstance(first, ir.IRFuncDef) and len(first.decorator_vars) == 1)
+-    require(isinstance(last, ir.IRCallStmt) and last.target == name and not last.kw_args)
+-    require(last.pos_args == ((name, False),) and last.func_var == first.decorator_vars[0])
++    cached_descriptor_v31.check(ctx, cls, name, method)
+
+
+-def _cached(ctx, seq, prop):
++def _definition(ctx, seq, prop):
+     declaring = next((q for q in seq if prop in ctx.signed(q).local_vars), None)
+     require(declaring)
+     name = declaring + "." + prop
+     unit = ctx.signed(name)
+     require(unit and unit.kind is ir.ScopeKind.FUNCTION and name in ctx.lens.defs)
+     fn = ctx.lens.defs[name].node
+-    require(isinstance(fn, ast.FunctionDef))
+-    _standard(ctx, ctx.signed(declaring), prop, fn)
++    require(isinstance(fn, ast.FunctionDef) and fn in ctx.lens.classes[declaring].body)
++    return ctx.signed(declaring), fn, unit
++
++
++def _cached(ctx, seq, prop):
++    cls, fn, _ = _definition(ctx, seq, prop)
++    _standard(ctx, cls, prop, fn)
+     match setter.statements(fn):
+         case [ast.Return(value=ast.Attribute(value=ast.Name(id=who), attr=field))]:
+             require(setter.formals(fn, 1) == (who,) and field != prop)
+@@ -55,11 +40,32 @@
+     raise Refused
+
+
+-def _chain(ctx, order, prop):
+-    if all(prop not in ctx.signed(q).local_vars for q in order):
++def factory(ctx, seq, prop, watch):
++    """A single direct constructor return, with no read of a pooled getter frame."""
++    cls, fn, unit = _definition(ctx, seq, prop)
++    setter.formals(fn, 1)
++    require(unit.scope_id not in ctx.s._suspending)
++    match fn.decorator_list:
++        case [ast.Name(id="property")]:
++            decl = mro.member(ctx, seq, prop, "property")
++            require(decl and decl.target is unit)
++            require("property" not in cls.local_vars and "property" not in ctx.module[cls.module_qualname].local_vars)
++            kind = "Property"
++        case _:
++            _standard(ctx, cls, prop, fn)
++            kind = "Cached"
++    integrity.validate(ctx, seq, prop, watch)
++    match setter.statements(fn):
++        case [ast.Return(value=ast.Call() as call)]:
++            return unit, call, kind
++    raise Refused
++
++
++def _chain(ctx, order, prop, watch):
++    if guard.literal_default(ctx, order, prop, watch):
+         # A single ordinary store with no descriptor, spelling mutation or aliasing hook.
+         setter.check(ctx, order, prop)
+-        integrity.validate(ctx, order, None)
++        integrity.validate(ctx, order, prop, watch, field=True)
+         return prop, "Field"
+     try:
+         field = path._getter(ctx, order, prop)
+@@ -67,7 +73,8 @@
+     except Refused:
+         field = _cached(ctx, order, prop)
+         kind = "Cached"
+-    integrity.validate(ctx, order, prop)
++    integrity.validate(ctx, order, prop, watch)
++    integrity.validate(ctx, order, field, watch, field=True)
+     return field, kind
+
+
+@@ -81,21 +88,29 @@
+     return mro.member(ctx, order, prop, "property").owner == owner
+
+
+-def witness(ctx, unit, producer, watch, directed):
++def witness(ctx, unit, producer, watch, directed, incoming):
+     """A class label is never a receiver. Validate both live constructor invocations."""
+     owner = cb._self(ctx, unit, producer.base_var, watch)
+     order = mro.order(ctx, owner, watch)
+-    field, kind = _chain(ctx, order, producer.attr_name)
+-    integrity.unique_store(ctx, field)
++    field, kind = _chain(ctx, order, producer.attr_name, watch)
++    store = guard.unique(ctx, field, order, watch)
+     structural = _inside(ctx, owner, order, producer.attr_name, kind)
+     require(structural or directed)
+-    values = cb._live(ctx, ctx.source(unit, producer.base_var), watch)
++    values = guard.receivers(ctx, unit, producer.base_var, watch, incoming)
+     for index in sorted(values):
+         branch = watch.copy()
+         try:
+             child, cls = path._object(ctx, order, field, ids.AtomId(index), branch)
+         except Refused:
+-            continue
++            if not directed:
++                continue
++            branch = watch.copy()
++            try:
++                child, cls = argument.witness(ctx, order, store, ids.AtomId(index), branch)
++            except Refused:
++                continue
++            watch.update(branch)
++            return child, cls, kind, False
+         # Forwarding constructors may invoke a different base initializer.
+         init, _, _ = cb._origin(ctx, child, branch)
+         single = structural and init.qualname == owner + ".__init__"
+--- a/pythonstan/tcb_core/gates/intermethod_v31.py
++++ b/pythonstan/tcb_core/gates/intermethod_v31.py
+@@ -5,19 +5,20 @@
+
+ from pythonstan.frontend.semantic_index_v31 import members
+ from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive
+ from pythonstan.tcb_core.gates import checked_sites_v31 as ck, recent_object_v31 as rec
+ from pythonstan.tcb_core.gates.proof_index_v31 import _span
+ from pythonstan.tcb_core.lattice import intern_table as ids
+ from pythonstan.tcb_core.options import ContractKind as Kind, SemanticRole as Role
+
+
+-def _classes(ctx, values):
++def _classes(ctx, values, watch):
+     types = set()
+     for value in values:
+         for ident in value.v_exact:
+             desc = ctx.slots.get_atom(ids.AtomId(ident))
+             rec.require(desc.kind is ids.AtomKind.INSTANCE and desc.class_qualname)
+-            rec.require(ctx.simple_class(desc.class_qualname) is not None)
++            exclusive.hierarchy(ctx, desc.class_qualname, watch)
+             types.add(desc.class_qualname)
+     return types
+
+@@ -26,7 +27,7 @@
+     if table is not None and set(q.members) == set(table) and q.members:
+         return True
+     values = [value] if table is None else table.values()
+-    return ck.accepts(q.members, _classes(fresh.ctx, values))
++    return ck.accepts(q.members, _classes(fresh.ctx, values, fresh.watch))
+
+
+ def _family(fresh, target, field, value, table):
+@@ -67,7 +68,7 @@
+ def _method(ctx, u, expr):
+     name = expr.func.attr
+     fresh = rec.build(ctx, u, expr, expr.func.value)
+-    getter, method = rec.header(ctx, fresh.cls, name)
++    getter, method = rec.header(fresh, name)
+     call = rec.binding(fresh, u, expr, getter)
+     self_name, env = rec.bind(method, rec.arguments(ctx, u, expr, {}, fresh.watch))
+     read, direct = _selection(method)
+--- /dev/null
++++ b/pythonstan/tcb_core/gates/positive_arguments_v31.py
+@@ -0,0 +1,67 @@
++"""Source-anchored argument and receiver witnesses for open dispatch.
++
++Follow a unique call argument to a direct allocation, or to the independently
++verified receiver of the invoking method. Never lift a pooled formal on its own.
++"""
++from __future__ import annotations
++
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import callable_use_v31 as cb, property_argument_v31 as argument
++from pythonstan.tcb_core.gates import property_guard_v31 as guard, positive_routes_v31 as routes
++from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
++from pythonstan.tcb_core.gates.value_origins_v31 import unshared
++from pythonstan.tcb_core.lattice import intern_table as ids
++
++
++def _receiver(ctx, host, key, incoming, watch):
++    owner = cb._self(ctx, host, key, watch)
++    require(incoming is None or incoming[3] is not None)
++    via = guard.receivers(ctx, host, key, watch, incoming)
++    require(1 <= len(via) <= 32)
++    return [(ids.AtomId(i), owner) for i in sorted(via)
++            if ctx.slots.get_atom(i).alloc_stmt_id in ctx.by_stmt]
++
++
++def _allocation(ctx, host, key, use, incoming, watch):
++    require(unshared(ctx, host, key))
++    allocation = ctx.single(host, key, use.stmt_id)
++    require(isinstance(allocation, ir.IRCallStmt) and allocation.target == key)
++    values = routes.live(ctx, host, ctx.source(host, key), incoming, watch)
++    require(len(values) == 1)
++    atom = ids.AtomId(next(iter(values)))
++    value = ctx.slots.get_atom(atom)
++    require(value.kind is ids.AtomKind.INSTANCE and value.alloc_stmt_id == allocation.stmt_id)
++    u, st, cls, entry = routes.origin(ctx, atom, watch)
++    require(u is host and st is allocation and entry == incoming)
++    return [(atom, cls)]
++
++
++def _actual(ctx, host, key, site, incoming, watch):
++    if ctx.writers.get((host.scope_id, key)):
++        return _allocation(ctx, host, key, site, incoming, watch)
++    return _receiver(ctx, host, key, incoming, watch)
++
++
++def through(ctx, host, key, site, incoming, watch):
++    """At most one additional binding. Follow the exact call into this version."""
++    branch = watch.copy()
++    try:
++        candidates = _actual(ctx, host, key, site, incoming, branch)
++    except Refused:
++        require(not ctx.writers.get((host.scope_id, key)))
++        require(key not in host.cell_vars and key not in host.free_vars)
++        src, atom = incoming[2:] if incoming else routes.establish(ctx, host, watch)
++        caller, call = ctx.by_stmt[src]
++        actual = argument._binding(ctx, caller, call, host.param_sig, key, implicit=atom is not None)
++        outer = routes.entry(ctx, caller, watch)
++        choices = _actual(ctx, caller, actual, call, outer, watch)
++        values = routes.live(ctx, host, ctx.source(host, key), incoming, watch)
++        return [(i, cls) for i, cls in choices if values.contains(i)]
++    watch.update(branch)
++    return candidates
++
++
++def direct(ctx, host, load, incoming, watch):
++    """A selected local receiver must have a genuine allocation or formal route."""
++    require(not ctx.writers.get((host.scope_id, load.base_var)) or unshared(ctx, host, load.base_var))
++    return through(ctx, host, load.base_var, load, incoming, watch)
+--- /dev/null
++++ b/pythonstan/tcb_core/gates/positive_defaults_v31.py
+@@ -0,0 +1,79 @@
++"""Positive witnesses for conditional construction with an actual None input.
++
++Only a verified explicit None or an omitted literal None default can take
++this path. Default objects, indirect aliases and arbitrary conditions cannot.
++"""
++from __future__ import annotations
++
++import ast
++
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import property_argument_v31 as argument
++from pythonstan.tcb_core.gates.proof_calls_v31 import compatible
++from pythonstan.tcb_core.gates.proof_index_v31 import _span
++from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
++
++
++def _none(ctx, unit, key, host, call):
++    require(compatible(unit.param_sig, call, True))
++    fn = ctx.lens.defs[unit.qualname].node
++    args = fn.args.posonlyargs + fn.args.args
++    params = [a.arg for a in args]
++    require(key in params[1:] and key not in unit.cell_vars and key not in unit.free_vars)
++    i = params.index(key)
++    if i > len(call.pos_args) and key not in dict(call.kw_args):
++        n = len(params) - i
++        require(n <= len(fn.args.defaults))
++        default = fn.args.defaults[-n]
++        require(isinstance(default, ast.Constant) and default.value is None)
++        return
++    actual = argument._binding(ctx, host, call, unit.param_sig, key)
++    st = ctx.single(host, actual, call.stmt_id)
++    require(isinstance(st, ir.IRAssignConst) and st.lit_kind is ir.LiteralKind.NONE)
++
++
++def _guarded(prev, expr):
++    match prev, expr:
++        case (ast.If(test=ast.Compare(left=ast.Name(id=key), ops=[ast.Is()],
++                    comparators=[ast.Constant(value=None)]), orelse=[],
++                    body=[ast.Assign(targets=[ast.Name(id=dest)], value=ast.Call() as invoke)]),
++              ast.Name(id=source)):
++            require(key == dest == source)
++            return key, invoke
++    raise Refused
++
++
++def _lazy(expr):
++    match expr:
++        case ast.BoolOp(op=ast.Or(), values=[ast.Name(id=key), ast.Call() as invoke]):
++            return key, invoke
++        case ast.IfExp(test=ast.Compare(left=ast.Name(id=key), ops=[ast.IsNot()],
++                      comparators=[ast.Constant(value=None)]), body=ast.Name(id=alias),
++                      orelse=ast.Call() as invoke):
++            require(key == alias)
++            return key, invoke
++    raise Refused
++
++
++def _expression(fn, store):
++    for pos, st in enumerate(fn.body):
++        match st:
++            case ast.Assign(targets=[ast.Attribute(value=ast.Name(id=obj), attr=label) as field]):
++                if obj != store.base_var or label != store.attr_name:
++                    continue
++                require(field.lineno == store.span.start_line)
++                if isinstance(st.value, ast.Name):
++                    require(pos > 0)
++                    return *_guarded(fn.body[pos - 1], st.value), 1
++                return *_lazy(st.value), 0
++    raise Refused
++
++
++def assignment(ctx, unit, store, host, call):
++    fn = ctx.lens.defs[unit.qualname].node
++    require(not fn.decorator_list and argument._ordinary(fn))
++    key, invoke, assignments = _expression(fn, store)
++    require(len(ctx.writers[unit.scope_id, key]) == assignments)
++    require(ctx.statement(unit, _span(invoke), ir.IRCallStmt))
++    _none(ctx, unit, key, host, call)
++    return invoke
+--- /dev/null
++++ b/pythonstan/tcb_core/gates/positive_member_v31.py
+@@ -0,0 +1,184 @@
++"""Bounded source certificates for possible two-hop calls.
++
++Reconstruct an ordinary bound receiver, a specific object-producing instruction
++and a compatible declaration. No name from a request supplies a receiver or
++class. Partial hierarchies are usable only for direct local members. Consumers
++must publish with open_dispatch and must not narrow an existing value.
++"""
++from __future__ import annotations
++
++import ast
++
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import callable_use_v31 as cb, initialized_member_v31 as init
++from pythonstan.tcb_core.gates import property_families_v31 as families, positive_arguments_v31 as actual
++from pythonstan.tcb_core.gates import property_argument_v31 as argument, positive_defaults_v31 as defaults
++from pythonstan.tcb_core.gates import property_guard_v31 as guard, property_order_v31 as mro
++from pythonstan.tcb_core.gates import property_method_v31 as methods, property_path_v31 as path
++from pythonstan.tcb_core.gates import property_integrity_v31 as integrity, positive_routes_v31 as routes
++from pythonstan.tcb_core.gates import positive_transfer_v31 as transfer
++from pythonstan.tcb_core.gates.proof_calls_v31 import compatible
++from pythonstan.tcb_core.gates.proof_index_v31 import _span
++from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
++from pythonstan.tcb_core.lattice import intern_table as ids
++
++
++def lookup(ctx, name, label, watch):
++    try:
++        return mro.order(ctx, name, watch)
++    except Refused:
++        return mro.local(ctx, name, label, watch)
++
++
++def _class(ctx, unit, func, watch):
++    """A module binding and a signed declaration, not a name-based guess."""
++    path_name = families.spelling(func)
++    head = path_name.split(".")[0]
++    require(head not in unit.local_vars and head not in unit.free_vars)
++    mod = ctx.module[unit.module_qualname]
++    name = ctx.lens.resolve(mod.qualname, path_name, ctx.lens.classes)
++    require(name and ctx.signed(name) and ctx.signed(mod.qualname) is mod)
++    if name == mod.qualname + "." + head:
++        require(isinstance(func, ast.Name))
++        mro.bound(ctx, mod, head, name)
++    else:
++        require(families.imported(ctx, mod.qualname, func) == name)
++    cls = ctx.signed(name)
++    origin = ctx.module[cls.module_qualname]
++    key = name.rsplit(".", 1)[-1]
++    val = ctx.read(ctx.source(origin, key), watch)
++    require(len(val.v_exact) == 1 and not val.v_heur)
++    desc = ctx.slots.get_atom(next(iter(val.v_exact)))
++    require(desc == ids.AtomDescriptor(ids.AtomKind.CLASS, name))
++    integrity.validate(ctx, (name,), key, watch, module=mod.qualname)
++    return name
++
++
++def _bound_init(ctx, seq, call, watch):
++    mro.concrete(ctx, seq)
++    methods._unchanged(ctx, seq, "__init__", watch)
++    decl = mro.member(ctx, seq, "__init__", "method")
++    if not decl:
++        require(not call.pos_args and not call.kw_args)
++        return
++    node = ctx.lens.defs[decl.target.qualname].node
++    require(not node.decorator_list and decl.target.scope_id not in ctx.s._suspending)
++    require(compatible(decl.target.param_sig, call, True))
++
++
++def _construct(ctx, host, node, label, watch):
++    """Recover a source allocation without reading method return or merged slots."""
++    call = ctx.statement(host, _span(node), ir.IRCallStmt)
++    require(call and call.stmt_id not in host.compiler_only_dispatch_ids and call.target)
++    name = _class(ctx, host, node.func, watch)
++    order = lookup(ctx, name, label, watch)
++    _bound_init(ctx, order, call, watch)
++    if host.scope_id not in ctx.s._frames.scopes:
++        targets = cb._target(ctx, call, watch)
++        require(len(targets) == 1)
++        require(ctx.slots.get_atom(next(iter(targets))) == ids.AtomDescriptor(ids.AtomKind.CLASS, name))
++        output = ctx.read(ctx.anchor(call), watch)
++        require(not output.v_heur)
++        if output.v_exact:
++            require(len(output.v_exact) == 1)
++            atom = ids.AtomId(next(iter(output.v_exact)))
++            value = ctx.slots.get_atom(atom)
++            require(value.kind is ids.AtomKind.INSTANCE and value.class_qualname == name)
++            require(value.alloc_stmt_id == call.stmt_id)
++            return atom, name
++    # A direct, signed return can occur on a normal path even when there is
++    # no propagated return. Use the actual constructor site in root context.
++    atom = ids.AtomDescriptor(ids.AtomKind.INSTANCE, name, call.stmt_id, name)
++    return ctx.slots.intern_atom(atom), name
++
++
++def _origin(ctx, parent, order, watch):
++    caller, call, owner, incoming = routes.origin(ctx, parent, watch)
++    require(owner == order[0])
++    _bound_init(ctx, order, call, watch)
++    return caller, call, incoming
++
++
++def _argument(ctx, parent, order, store, watch):
++    origin = _origin(ctx, parent, order, watch)
++    items = transfer.witness(ctx, order, parent, store, origin, watch)
++    for _, _, make, seq in items:
++        _bound_init(ctx, seq, make, watch)
++    return tuple((atom, name) for atom, name, _, _ in items)
++
++
++def _assignment(ctx, unit, store):
++    fn = ctx.lens.defs[unit.qualname].node
++    require(not fn.decorator_list and argument._ordinary(fn))
++    for node in fn.body:
++        match node:
++            case ast.Assign(targets=[ast.Attribute(value=ast.Name(id=base), attr=label)],
++                            value=ast.Call() as call):
++                if (base, label) == (store.base_var, store.attr_name):
++                    st = ctx.statement(unit, _span(call), ir.IRCallStmt)
++                    require(st and ctx.single(unit, store.value_var, store.stmt_id) is st)
++                    require(st.target == store.value_var)
++                    return call
++    raise Refused
++
++
++def _field(ctx, parent, order, field, label, watch):
++    store = guard.unique(ctx, field, order, watch)
++    methods._unchanged(ctx, order, "__init__", watch)
++    ctor = mro.member(ctx, order, "__init__", "method")
++    require(ctor)
++    if ctor.target is not ctx.by_stmt[store.stmt_id][0]:
++        return _argument(ctx, parent, order, store, watch)
++    unit = ctor.target
++    require(cb._self(ctx, unit, store.base_var) == ctor.owner)
++    host, call, _ = _origin(ctx, parent, order, watch)
++    if unit.scope_id not in ctx.s._frames.scopes:
++        path._participant(ctx, unit, parent, watch)
++    try:
++        node = _assignment(ctx, unit, store)
++    except Refused:
++        try:
++            node = defaults.assignment(ctx, unit, store, host, call)
++        except Refused:
++            return _argument(ctx, parent, order, store, watch)
++    return (_construct(ctx, unit, node, label, watch),)
++
++
++def _positive(ctx, parent, unit, load, owner, label, watch):
++    obj = ctx.slots.get_atom(parent)
++    require(obj.kind is ids.AtomKind.INSTANCE and obj.alloc_stmt_id in ctx.by_stmt)
++    name = obj.class_qualname
++    route = unit.qualname.rsplit(".", 1)[-1]
++    order = lookup(ctx, name, route, watch)
++    require(owner in order)
++    if unit.qualname == owner + "." + route:
++        caller = methods.resolve(ctx, order, route, watch)
++        require(caller and caller.target is unit)
++    _origin(ctx, parent, order, watch)
++    try:
++        getter, node, kind = init.factory(ctx, order, load.attr_name, watch)
++    except Refused:
++        field, kind = init._chain(ctx, order, load.attr_name, watch)
++        return _field(ctx, parent, order, field, label, watch), kind
++    return (_construct(ctx, getter, node, label, watch),), kind
++
++
++def witness(ctx, unit, load, label, watch, incoming):
++    receivers = actual.direct(ctx, unit, load, incoming, watch)
++    require(1 <= len(receivers) <= 32)
++    witnesses, kinds, failure = set(), set(), None
++    for index, owner in sorted(receivers):
++        local = watch.copy()
++        try:
++            items, kind = _positive(ctx, ids.AtomId(index), unit, load, owner, label, local)
++        except Refused as exc:
++            failure = exc
++            continue
++        watch.update(local)
++        kinds.add(kind)
++        witnesses.update(items)
++        require(len(witnesses) <= 4)
++    if not witnesses and failure is not None:
++        raise failure
++    require(witnesses and len(kinds) == 1)
++    return tuple(sorted(witnesses)), next(iter(kinds))
+--- /dev/null
++++ b/pythonstan/tcb_core/gates/positive_routes_v31.py
+@@ -0,0 +1,185 @@
++"""Read an exact allocation across at most three grounded method calls.
++
++An extra positive witness may originate in a different split method. Its
++receiver, entry, version and live values must be proved independently. All
++entry routes become lifetime dependencies of the single-use dispatch.
++"""
++from __future__ import annotations
++
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import callable_use_v31 as cb, property_guard_v31 as guard
++from pythonstan.tcb_core.gates.proof_calls_v31 import compatible
++from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
++from pythonstan.tcb_core.lattice import intern_table as ids
++
++
++class Evidence(dict):
++    """A forkable slot snapshot plus the routes which give those slots meaning."""
++
++    def __init__(self):
++        super().__init__()
++        self.routes = set()
++
++    def update(self, other):
++        super().update(other)
++        self.routes.update(getattr(other, "routes", ()))
++
++    def copy(self):
++        other = Evidence()
++        other.update(self)
++        return other
++
++
++def version(ctx, unit, slot, incoming):
++    require(slot is not None)
++    frames = ctx.s._frames
++    if incoming is None:
++        require(unit.scope_id not in frames.scopes and slot not in frames.mapping)
++        require(frames.public_peer(slot) is None)
++        return slot
++    uid, bit, _, _ = incoming
++    require(uid == unit.scope_id and frames.owner.get(slot) == uid and slot in frames.mapping)
++    require(guard.available(ctx, unit))
++    return frames.version(slot, bit)
++
++
++def live(ctx, unit, slot, incoming, watch):
++    values = ctx.read(version(ctx, unit, slot, incoming), watch)
++    require(not values.v_heur and values.v_exact)
++    return values.v_exact
++
++
++def _caller(ctx, unit, site, watch, trail):
++    require(site in ctx.by_stmt)
++    host, call = ctx.by_stmt[site]
++    require(isinstance(call, ir.IRCallStmt) and ctx.signed(host.qualname) is host)
++    require(unit.param_sig)
++    require(any(e.provenance == "Exact" and e.callee_qualname == unit.qualname
++                for e in ctx.s._calls_by_stmt.get(site, ())))
++    incoming = entry(ctx, host, watch, trail)
++    slot = ctx.slots._slot_map.get(ids.make_call_target_slot_desc(site))
++    targets = live(ctx, host, slot, incoming, watch)
++    atoms = [ctx.slots.get_atom(i) for i in targets]
++    require(len(atoms) <= 4)
++    return _receiver(ctx, unit, call, atoms)
++
++
++def _receiver(ctx, unit, call, atoms):
++    matches = [b for b in atoms if b.qualname == unit.qualname]
++    require(len(matches) == 1)
++    target = matches[0]
++    if target.kind is ids.AtomKind.FUNCTION:
++        module = ctx.s._scopes.get(unit.parent_scope_id)
++        require(module and module.kind is ir.ScopeKind.MODULE)
++        binding = ctx.single(module, unit.qualname.rsplit(".", 1)[-1])
++        require(isinstance(binding, ir.IRFuncDef) and not binding.decorator_vars)
++        require(binding.child_scope_id == unit.scope_id and compatible(unit.param_sig, call, False))
++        return None
++    require(target.kind is ids.AtomKind.BOUND_METHOD and target.receiver_atom is not None)
++    require(compatible(unit.param_sig, call, True))
++    return target.receiver_atom
++
++
++def entry(ctx, unit, watch, trail=()):
++    f, uid = ctx.s._frames, unit.scope_id
++    if uid not in f.scopes:
++        return None
++    require(uid not in trail and len(trail) < 3 and guard.available(ctx, unit))
++    bit = int(uid in f.active)
++    sites = ctx.property_routes.get((uid, bit), ())
++    # Prefer a direct, unversioned caller. Do not union incompatible entries.
++    for site in sorted(sites, key=lambda i: _priority(ctx, i))[:4]:
++        branch = watch.copy()
++        try:
++            atom = _caller(ctx, unit, site, branch, (*trail, uid))
++        except Refused:
++            continue
++        watch.update(branch)
++        watch.routes.add((uid, bit, site))
++        return uid, bit, site, atom
++    raise Refused
++
++
++def _priority(ctx, site):
++    return (site not in ctx.by_stmt or ctx.by_stmt[site][0].scope_id in ctx.s._frames.scopes, site)
++
++
++def origin(ctx, atom, watch):
++    desc = ctx.slots.get_atom(atom)
++    require(desc.kind is ids.AtomKind.INSTANCE and desc.alloc_stmt_id in ctx.by_stmt)
++    unit, call = ctx.by_stmt[desc.alloc_stmt_id]
++    if unit.scope_id not in ctx.s._frames.scopes:
++        return (*cb._origin(ctx, atom, watch), None)
++    require(isinstance(call, ir.IRCallStmt) and ctx.signed(unit.qualname) is unit)
++    incoming = entry(ctx, unit, watch)
++    slot = ctx.slots._slot_map.get(ids.make_call_target_slot_desc(call.stmt_id))
++    targets = live(ctx, unit, slot, incoming, watch)
++    name = desc.class_qualname
++    require(len(targets) == 1)
++    require(ctx.slots.get_atom(next(iter(targets))) == ids.AtomDescriptor(ids.AtomKind.CLASS, name))
++    require(live(ctx, unit, ctx.anchor(call), incoming, watch).contains(atom))
++    require(any(e.provenance == "Exact" and e.callee_qualname == name
++                for e in ctx.s._calls_by_stmt.get(call.stmt_id, ())))
++    return unit, call, name, incoming
++
++
++def initializer(ctx, unit, call, parent, watch):
++    """Pin a class invocation that supplies self to a split initializer.
++
++    A normal constructor has a class at its target, not a bound method.
++    The caller has proved the exact allocation with origin. Require the
++    second edge and the routed instance independently at the very same site.
++    """
++    f, uid = ctx.s._frames, unit.scope_id
++    require(guard.available(ctx, unit))
++    if uid not in f.scopes:
++        return None
++    bit, site = int(uid in f.active), call.stmt_id
++    require(ctx.slots.get_atom(parent).alloc_stmt_id == site)
++    require((uid, site, bit) in f.routes and unit.qualname.endswith(".__init__"))
++    require(any(e.provenance == "Exact" and e.callee_qualname == unit.qualname
++                for e in ctx.s._calls_by_stmt.get(site, ())))
++    require(compatible(unit.param_sig, call, True))
++    incoming = (uid, bit, site, parent)
++    sig = ctx.lens.defs[unit.qualname].node.args
++    args = sig.posonlyargs + sig.args
++    require(args and live(ctx, unit, ctx.source(unit, args[0].arg), incoming, watch).contains(parent))
++    watch.routes.add(incoming[:3])
++    return incoming
++
++
++def _index(ctx):
++    """Build once per verification pass. Synthetic entry is never a source."""
++    if not hasattr(ctx, "plain_incoming"):
++        index = {}
++        for site, calls in ctx.s._calls_by_stmt.items():
++            if site not in ctx.by_stmt:
++                continue
++            for edge in calls:
++                if edge.provenance == "Exact":
++                    index.setdefault(edge.callee_qualname, set()).add(site)
++        ctx.plain_incoming = index
++    return ctx.plain_incoming
++
++
++def establish(ctx, unit, watch):
++    """Recover an actual parameter even if this function has no split frame.
++
++    No parameter can be justified by the public union alone. Minus one marks
++    a dependency on a concrete unversioned call, never a third frame version.
++    """
++    uid = unit.scope_id
++    require(uid not in ctx.s._frames.scopes and uid not in ctx.s._frames.external)
++    sites = _index(ctx).get(unit.qualname, ())
++    for site in sorted(sites, key=lambda i: _priority(ctx, i))[:4]:
++        if ctx.by_stmt[site][0] is unit:
++            continue
++        branch = watch.copy()
++        try:
++            atom = _caller(ctx, unit, site, branch, (uid,))
++        except Refused:
++            continue
++        watch.update(branch)
++        watch.routes.add((uid, -1, site))
++        return site, atom
++    raise Refused
+--- /dev/null
++++ b/pythonstan/tcb_core/gates/positive_transfer_v31.py
+@@ -0,0 +1,152 @@
++"""A short, positive-only constructor-to-field proof.
++
++Bind a concrete class invocation independently. A parameter can flow to one
++direct store, or through one explicit and verified base initializer. A default
++expression behind a lazy test is never taken when proving the actual branch.
++All inferences remain conditional on normal execution of the signed path.
++"""
++from __future__ import annotations
++
++import ast
++
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import callable_use_v31 as cb, positive_arguments_v31 as actual
++from pythonstan.tcb_core.gates import positive_routes_v31 as routes, property_argument_v31 as argument
++from pythonstan.tcb_core.gates import property_method_v31 as methods, property_order_v31 as mro
++from pythonstan.tcb_core.gates import property_path_v31 as path
++from pythonstan.tcb_core.gates.proof_index_v31 import _span
++from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
++from pythonstan.tcb_core.lattice import intern_table as ids
++
++
++def _selected(expr):
++    match expr:
++        case ast.Name(id=source):
++            return source, False
++        case ast.IfExp(test=ast.Compare(left=ast.Name(id=key), ops=[ast.IsNot()],
++                         comparators=[ast.Constant(value=None)]), body=ast.Name(id=source)):
++            require(key == source)
++            return source, False
++        case ast.IfExp(test=ast.Compare(left=ast.Name(id=key), ops=[ast.Is()],
++                         comparators=[ast.Constant(value=None)]), orelse=ast.Name(id=source)):
++            require(key == source)
++            return source, False
++        case ast.BoolOp(op=ast.Or(), values=[ast.Name(id=source), _]):
++            return source, True
++    raise Refused
++
++
++def _argument(ctx, unit, store):
++    fn = ctx.lens.defs[unit.qualname].node
++    for st in fn.body:
++        match st:
++            case ast.Assign(targets=[ast.Attribute(value=ast.Name(id=who), attr=field)], value=expr):
++                if (who, field) != (store.base_var, store.attr_name):
++                    continue
++                require(store.span.start_line == st.lineno == expr.lineno)
++                return _selected(expr)
++    raise Refused
++
++
++def _formal(ctx, unit, name):
++    node = ctx.lens.defs[unit.qualname].node
++    require(not node.decorator_list and argument._ordinary(node))
++    args = node.args.posonlyargs + node.args.args
++    require(args and name in {a.arg for a in args[1:] + node.args.kwonlyargs})
++    require(not ctx.writers[unit.scope_id, name] and name not in unit.cell_vars | unit.free_vars)
++    return args[0].arg
++
++
++def _direct(ctx, start, init, call, owner, self_name, route, watch):
++    match call.func:
++        case ast.Attribute(value=ast.Name(id=base), attr="__init__"):
++            target = ctx.lens.resolve(start.module_qualname, base, ctx.lens.classes)
++            require(target == owner and base not in start.local_vars and base not in start.free_vars)
++            mro.bound(ctx, ctx.module[start.module_qualname], base, owner)
++        case _:
++            raise Refused
++    st = ctx.statement(start, _span(call), ir.IRCallStmt)
++    require(st and st.pos_args and st.pos_args[0] == (self_name, False))
++    key = ids.make_call_target_slot_desc(st.stmt_id)
++    slot = ctx.slots._slot_map.get(key)
++    targets = routes.live(ctx, start, slot, route, watch)
++    require(len(targets) == 1)
++    atom = ctx.slots.get_atom(next(iter(targets)))
++    require(atom.kind is ids.AtomKind.FUNCTION and atom.qualname == init.qualname)
++    require(any(e.provenance == "Exact" and e.callee_qualname == init.qualname
++                for e in ctx.s._calls_by_stmt.get(st.stmt_id, ())))
++    return st
++
++
++def _forward(ctx, parent, start, init, name, route, watch):
++    """Forward only a direct, unmodified named parameter to the exact ancestor."""
++    if init is start:
++        return name
++    owner = init.qualname.rsplit(".", 1)[0]
++    if route is None:
++        path._participant(ctx, start, parent, watch)
++    fn = ctx.lens.defs[start.qualname].node
++    args = fn.args.posonlyargs + fn.args.args
++    require(args and not ctx.writers.get((start.scope_id, args[0].arg)))
++    calls = [st.value for st in fn.body if isinstance(st, ast.Expr)
++             and isinstance(st.value, ast.Call) and isinstance(st.value.func, ast.Attribute)
++             and st.value.func.attr == "__init__"]
++    require(len(calls) == 1)
++    call = _direct(ctx, start, init, calls[0], owner, args[0].arg, route, watch)
++    key = argument._binding(ctx, start, call, init.param_sig, name, implicit=False)
++    require(_formal(ctx, start, key) == call.pos_args[0][0])
++    return key
++
++
++def _procedures(ctx, order, parent, store, watch):
++    owner = ctx.by_stmt[store.stmt_id][0]
++    cls = cb._self(ctx, owner, store.base_var)
++    require(cls in order)
++    declared = mro.member(ctx, (cls,), "__init__", "method")
++    current = mro.member(ctx, order, "__init__", "method")
++    require(declared and current and declared.target is owner)
++    if current.target is not owner or owner.scope_id not in ctx.s._frames.scopes:
++        path._participant(ctx, owner, parent, watch)
++    return current.target, owner
++
++
++def _truthy(ctx, seq, watch):
++    # A truth test may call either method even on an ordinary non-None object.
++    for label in ("__bool__", "__len__"):
++        methods._unchanged(ctx, seq, label, watch)
++        require(all(label not in ctx.signed(q).local_vars for q in seq))
++
++
++def _field(ctx, parent, store, watch):
++    slot = ids.SlotDescriptor(ids.SlotKind.FIELD_CONST, parent, store.attr_name)
++    slot = ctx.slots._slot_map.get(slot)
++    if slot is None:
++        return ()
++    value = ctx.read(slot, watch)
++    require(not value.v_heur)
++    return value.v_exact
++
++
++def witness(ctx, order, parent, store, origin, watch):
++    host, call, incoming = origin
++    first, init = _procedures(ctx, order, parent, store, watch)
++    formal, truthy = _argument(ctx, init, store)
++    require(_formal(ctx, init, formal) == store.base_var)
++    route = routes.initializer(ctx, first, call, parent, watch)
++    name = _forward(ctx, parent, first, init, formal, route, watch)
++    arg = argument._binding(ctx, host, call, first.param_sig, name)
++    via = actual.through(ctx, host, arg, call, incoming, watch)
++    values = routes.live(ctx, init, ctx.source(init, formal), route if first is init else None, watch)
++    children = _field(ctx, parent, store, watch)
++    items = []
++    for atom, source in via:
++        if not values.contains(atom) or (children and not children.contains(atom)):
++            continue
++        _, make, cls, _ = routes.origin(ctx, atom, watch)
++        seq = mro.order(ctx, cls, watch)
++        require(source in seq)
++        if truthy:
++            _truthy(ctx, seq, watch)
++        items.append((atom, cls, make, seq))
++    require(1 <= len(items) <= 4)
++    return items
+--- /dev/null
++++ b/pythonstan/tcb_core/gates/property_argument_v31.py
+@@ -0,0 +1,110 @@
++"""Trace one constructor parameter to its actual, signed allocation.
++
++This is a positive witness for a single object, never a closure of a public
++parameter. Synthetic callers, inferred annotations and default arguments cannot
++supply it. All runtime evidence is part of the checked write's dependency set.
++"""
++from __future__ import annotations
++
++import ast
++
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import callable_use_v31 as cb, property_order_v31 as mro
++from pythonstan.tcb_core.gates import property_path_v31 as path, property_method_v31 as methods
++from pythonstan.tcb_core.gates.proof_calls_v31 import compatible
++from pythonstan.tcb_core.gates.proof_index_v31 import _span
++from pythonstan.tcb_core.gates.recent_object_v31 import require
++from pythonstan.tcb_core.gates.value_origins_v31 import unshared
++from pythonstan.tcb_core.global_base.call_bind_processor import (
++    BindingPlan, BoundArgument, CallArguments, CallBindProcessor,
++)
++from pythonstan.tcb_core.lattice import intern_table as ids
++from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
++
++
++def _binding(ctx, host, call, sig, formal, *, implicit=True):
++    """Use the native binder to distinguish named, positional and omitted inputs."""
++    require(compatible(sig, call, implicit))
++    empty = BoundArgument(Value.bottom())
++    actuals = {}
++
++    def operand(key):
++        slot = ctx.source(host, key)
++        actuals[slot] = key
++        return BoundArgument(Value.bottom(), (slot,))
++
++    args = CallArguments(tuple(operand(key) for key, _ in call.pos_args),
++                         tuple((k, operand(key)) for k, key in call.kw_args))
++    defaults = {src: empty for _, src in sig.default_init_vars}
++    plan = CallBindProcessor().bind_call_arguments(sig, args, defaults, bound_self=empty if implicit else None)
++    require(isinstance(plan, BindingPlan))
++    item = dict(plan.named).get(formal)
++    require(item and len(item.producers) == 1)
++    return actuals[item.producers[0]]
++
++
++def _assignment(stmt, store):
++    match stmt:
++        case ast.Assign(targets=[ast.Attribute(value=ast.Name(id=who), attr=key)],
++                        value=ast.Name(id=name)):
++            return (who, key, name) == (store.base_var, store.attr_name, store.value_var)
++    return False
++
++
++def _ordinary(fn):
++    # A potentially skipped transfer does not certify the owner. Keep
++    # constructor bodies with arbitrary control flow outside this proof.
++    for node in ast.walk(fn):
++        if isinstance(node, (ast.Yield, ast.YieldFrom, ast.Return, ast.Await, ast.AsyncFunctionDef)):
++            return False
++    return True
++
++
++def _constructor(ctx, seq, store, watch):
++    methods._unchanged(ctx, seq, "__init__", watch)
++    method = mro.member(ctx, seq, "__init__", "method")
++    require(method and method.owner in seq)
++    unit = method.target
++    fn = ctx.lens.defs[unit.qualname].node
++    require(ctx.by_stmt[store.stmt_id][0] is unit and not fn.decorator_list and _ordinary(fn))
++    require(cb._self(ctx, unit, store.base_var) == method.owner)
++    formal = store.value_var
++    require(formal != store.base_var and not ctx.writers.get((unit.scope_id, formal)))
++    require(formal not in unit.cell_vars and formal not in unit.free_vars)
++    require(any(_assignment(stmt, store) for stmt in fn.body))
++    return unit
++
++
++def _actual(ctx, host, call, arg, child, watch):
++    """No reconstruction from a pooled formal or another invocation's live field."""
++    require(unshared(ctx, host, arg))
++    origin, make, cls = cb._origin(ctx, child, watch)
++    require(origin is host and ctx.single(host, arg, call.stmt_id) is make)
++    require(make.target == arg and ctx.statement(host, _span(make), ir.IRCallStmt) is make)
++    values = cb._live(ctx, ctx.source(host, arg), watch)
++    require(len(values) == 1 and values.contains(child))
++    seq = mro.order(ctx, cls, watch)
++    methods._unchanged(ctx, seq, "__init__", watch)
++    init = mro.member(ctx, seq, "__init__", "method")
++    if init:
++        require(not ctx.lens.defs[init.target.qualname].node.decorator_list)
++        require(compatible(init.target.param_sig, make, True))
++    else:
++        require(not make.pos_args and not make.kw_args)
++    return cls
++
++
++def witness(ctx, seq, store, instance, watch):
++    unit = _constructor(ctx, seq, store, watch)
++    host, call, owner = cb._origin(ctx, instance, watch)
++    require(owner == seq[0])
++    path._participant(ctx, unit, instance, watch)
++    formal = store.value_var
++    arg = _binding(ctx, host, call, unit.param_sig, formal)
++    desc = ids.SlotDescriptor(ids.SlotKind.FIELD_CONST, instance, store.attr_name)
++    children = cb._live(ctx, ctx.slots._slot_map.get(desc), watch)
++    require(len(children) == 1)
++    child = ids.AtomId(next(iter(children)))
++    require(cb._live(ctx, ctx.source(unit, formal), watch).contains(child))
++    cls = _actual(ctx, host, call, arg, child, watch)
++    return child, cls
+--- a/pythonstan/tcb_core/gates/property_call_v31.py
++++ b/pythonstan/tcb_core/gates/property_call_v31.py
+@@ -10,10 +10,12 @@
+ from dataclasses import replace
+
+ from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import property_guard_v31 as guard
+ from pythonstan.tcb_core.gates import checked_sites_v31 as ck, initialized_member_v31 as initialized
+ from pythonstan.tcb_core.gates import property_order_v31 as mro, property_path_v31 as path
+ from pythonstan.tcb_core.gates import property_method_v31 as methods, property_envelope_v31 as envelope
+-from pythonstan.tcb_core.gates import property_entry_v31
++from pythonstan.tcb_core.gates import property_entry_v31, positive_member_v31 as positive
++from pythonstan.tcb_core.gates import positive_routes_v31 as routes
+ from pythonstan.tcb_core.gates.proof_calls_v31 import compatible
+ from pythonstan.tcb_core.gates.proof_index_v31 import _span
+ from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
+@@ -45,7 +47,7 @@
+     raise Refused
+
+
+-def _receiver(ctx, u, base, watch, matching):
++def _receiver(ctx, u, base, watch, matching, incoming):
+     plan = ctx.s._plan
+     if not plan.independent_stages:
+         ident, cls = path.witness(ctx, u, base, watch)
+@@ -53,20 +55,22 @@
+     directed = bool(matching or plan.enumerate_property_calls)
+     branch = watch.copy()
+     try:
+-        ident, cls, kind, single = initialized.witness(ctx, u, base, branch, directed)
++        ident, cls, kind, single = initialized.witness(ctx, u, base, branch, directed, incoming)
+     except Refused:
+         require(directed)
+-        return envelope.choices(ctx, u, base, watch)
++        return envelope.choices(ctx, u, base, watch, incoming)
+     watch.update(branch)
+     return ((ident, cls),), kind, single
+
+
+-def _links(ctx, u, call, base, label, witnesses, watch):
++def _links(ctx, u, call, base, label, witnesses, watch, relaxed):
+     value, names, links = Value.bottom(), set(), []
+     anchor = ctx.slots._slot_map.get(ids.make_call_target_slot_desc(call.stmt_id))
+     require(anchor is not None and 1 <= len(witnesses) <= 4)
+     for ident, cls in witnesses:
+-        order = mro.order(ctx, cls, watch)
++        order = positive.lookup(ctx, cls, label, watch) if relaxed else mro.order(ctx, cls, watch)
++        if ctx.s._plan.independent_stages:
++            mro.concrete(ctx, order)
+         target = methods.resolve(ctx, order, label, watch)
+         require(target and compatible(target.target.param_sig, call, True))
+         bound = method(ctx.s, target, ident, call.stmt_id)
+@@ -86,27 +90,79 @@
+     return st.attr_name, base
+
+
++def _direct(ctx, u, base, label, watch, matching, incoming):
++    branch = watch.copy()
++    try:
++        group, kind, _ = _receiver(ctx, u, base, branch, matching, incoming)
++    except Refused:
++        group, kind = positive.witness(ctx, u, base, label, watch, incoming)
++        return group, kind
++    watch.update(branch)
++    return group, kind
++
++
+ def _verify(ctx, u, call, matching, label, base):
+     plan = ctx.s._plan
+-    watch = {}
+-    witnesses, kind, single = _receiver(ctx, u, base, watch, matching)
+-    value, names, links = _links(ctx, u, call, base, label, witnesses, watch)
+-    requested = any(1 <= len(q.members) <= 4 and ck.accepts(q.members, names) for q in matching)
+-    require(single or requested or plan.enumerate_property_calls)
+-    tier = "Structural" if single else ("Requested" if requested else "Enumerated")
+-    family = tier + kind + "Invocation"
+-    write = ck.positive(ctx, u, family, base, value, watch)
+-    require(write is not None)
+-    return replace(write, uses=links)
++    extra = matching is not None and plan.independent_stages
++    watch = routes.Evidence() if extra else {}
++    incoming = routes.entry(ctx, u, watch) if extra else guard.entry(ctx, u, watch)
++    # None is exactly one normal, bounded deterministic attempt. An empty
++    # tuple requests the same second pass as a direction, by enumeration.
++    structural = matching is None
++    if structural:
++        ident, cls, kind, single = initialized.witness(ctx, u, base, watch, False, incoming)
++        require(single)
++        witnesses = ((ident, cls),)
++    elif plan.independent_stages:
++        witnesses, kind = _direct(ctx, u, base, label, watch, matching, incoming)
++    else:
++        witnesses, kind, _ = _receiver(ctx, u, base, watch, matching, incoming)
++    relaxed = not structural and plan.independent_stages
++    value, names, links = _links(ctx, u, call, base, label, witnesses, watch, relaxed)
++    if structural:
++        tier = "Structural"
++    elif matching:
++        require(any(1 <= len(q.members) <= 4 and ck.accepts(q.members, names) for q in matching))
++        tier = "Requested"
++    else:
++        require(plan.enumerate_property_calls)
++        tier = "Enumerated"
++    write = ck.positive(ctx, u, tier + kind + "Invocation", base, value, watch)
++    require(write is not None and not write.narrow)
++    result = guard.guarded(ctx, u, write, links, base, incoming)
++    parents = getattr(watch, "routes", set()) - {result.entry}
++    return replace(result, open_dispatch=relaxed, prerequisites=tuple(sorted(parents)))
++
++
++def _attempt(ctx, u, call, matching, label, base):
++    ctx.count("property_candidates_attempted")
++    if matching:
++        ctx.count("property_directed_attempts")
++    tier = "property_primary_" if matching is None else "property_extension_"
++    ctx.count(tier + "attempts")
++    try:
++        write = _verify(ctx, u, call, matching, label, base)
++    except Refused:
++        ctx.count("property_candidates_refused")
++        ctx.count(tier + "refused")
++        return None
++    ctx.count("property_candidates_admitted")
++    ctx.count(tier + "admitted")
++    return write
+
+
+ def writes(ctx):
+     enabled = ctx.s._plan.independent_stages or ctx.s._plan.enumerate_property_calls
+     if not (enabled or any(k is Kind.PROPERTY for _, k in ctx.queries)):
+         return
++    with guard.sweep(ctx):
++        yield from _writes(ctx, enabled)
++
++
++def _writes(ctx, enabled):
+     yield from property_entry_v31.writes(ctx)
+     for u in ctx.s._scopes.values():
+-        if u.kind is not ir.ScopeKind.FUNCTION or u.scope_id in ctx.s._frames.scopes:
++        if u.kind is not ir.ScopeKind.FUNCTION or not guard.available(ctx, u):
+             continue
+         requests = ctx.requests(u, Kind.PROPERTY)
+         if not requests and not enabled:
+@@ -130,13 +186,19 @@
+         except Refused:
+             ctx.count("property_shape_refused")
+             continue
+-        ctx.count("property_candidates_attempted")
+-        if matching:
+-            ctx.count("property_directed_attempts")
+-        try:
+-            write = _verify(ctx, u, call, matching, label, base)
+-        except Refused:
+-            ctx.count("property_candidates_refused")
+-            continue
+-        ctx.count("property_candidates_admitted")
+-        yield write
++        yield from _tiers(ctx, u, call, matching, label, base)
++
++
++def _tiers(ctx, u, call, matching, label, base):
++    plan = ctx.s._plan
++    if plan.independent_stages:
++        first = _attempt(ctx, u, call, None, label, base)
++        if first is not None:
++            if matching:
++                ctx.count("property_nominated_structural")
++            yield first
++            return
++    if matching or plan.enumerate_property_calls:
++        extra = _attempt(ctx, u, call, matching, label, base)
++        if extra is not None:
++            yield extra
+--- a/pythonstan/tcb_core/gates/property_envelope_v31.py
++++ b/pythonstan/tcb_core/gates/property_envelope_v31.py
+@@ -4,6 +4,7 @@
+ import ast
+
+ from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import property_guard_v31 as guard
+ from pythonstan.tcb_core.gates import callable_use_v31 as cb, initialized_member_v31 as init
+ from pythonstan.tcb_core.gates import property_order_v31 as mro, property_path_v31 as path
+ from pythonstan.tcb_core.gates.proof_calls_v31 import compatible
+@@ -43,11 +44,10 @@
+     return calls
+
+
+-def _writes(ctx, unit, field, receiver):
++def _writes(ctx, unit, field, receiver, order, watch):
+     """A conditional store is not a total initialization. Only its RHS may branch."""
+-    stores = ctx.stores.get(field, ())
+-    require(len(stores) == 1 and ctx.by_stmt[stores[0].stmt_id][0] is unit)
+-    store = stores[0]
++    store = guard.unique(ctx, field, order, watch)
++    require(ctx.by_stmt[store.stmt_id][0] is unit)
+     require(store.base_var == receiver)
+     fn = ctx.lens.defs[unit.qualname].node
+     for node in fn.body:
+@@ -63,14 +63,14 @@
+     raise Refused
+
+
+-def _binding(ctx, seq, field):
++def _binding(ctx, seq, field, watch):
+     declaration = mro.member(ctx, seq, "__init__", "method")
+-    require(declaration and declaration.owner == seq[0])
++    require(declaration and declaration.owner in seq)
+     unit = declaration.target
+     sig = unit.param_sig
+     require(sig and (params := sig.posonly_params + sig.pos_or_kw_params))
+-    require(cb._self(ctx, unit, params[0]) == seq[0])
+-    return unit, _writes(ctx, unit, field, params[0])
++    require(cb._self(ctx, unit, params[0]) == declaration.owner)
++    return unit, _writes(ctx, unit, field, params[0], seq, watch)
+
+
+ def _child_set(ctx, parent, field, constructor, sites, watch):
+@@ -88,13 +88,13 @@
+     return tuple(out)
+
+
+-def choices(ctx, u, load, watch):
++def choices(ctx, u, load, watch, incoming):
+     """A multi-target envelope requires all live leaves. There is no subset admission."""
+     owner = cb._self(ctx, u, load.base_var, watch)
+     seq = mro.order(ctx, owner, watch)
+-    field, kind = init._chain(ctx, seq, load.attr_name)
+-    constructor, sites = _binding(ctx, seq, field)
+-    values = cb._live(ctx, ctx.source(u, load.base_var), watch)
++    field, kind = init._chain(ctx, seq, load.attr_name, watch)
++    constructor, sites = _binding(ctx, seq, field, watch)
++    values = guard.receivers(ctx, u, load.base_var, watch, incoming)
+     for index in sorted(values):
+         branch, instance = watch.copy(), ids.AtomId(index)
+         try:
+--- /dev/null
++++ b/pythonstan/tcb_core/gates/property_families_v31.py
+@@ -0,0 +1,288 @@
++"""Source identity and disjointness for class-local interference checks.
++
++The implicit root is not an alias between two unrelated classes. An unresolved
++ancestor, rebinding or possible shared descendant defeats separation.
++"""
++from __future__ import annotations
++
++import ast
++
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates.proof_index_v31 import _span
++from pythonstan.tcb_core.lattice import intern_table as ids
++from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
++
++
++def spelling(node):
++    parts = []
++    while isinstance(node, ast.Attribute):
++        parts.append(node.attr)
++        node = node.value
++    require(isinstance(node, ast.Name))
++    return ".".join((node.id, *reversed(parts)))
++
++
++def imported(ctx, mod, expr):
++    """Resolve import aliases without accepting an arbitrary dotted suffix."""
++    name = spelling(expr)
++    head, sep, tail = name.partition(".")
++    unit = ctx.module.get(mod)
++    require(unit and ctx.signed(mod) is unit)
++    stmt = ctx.single(unit, head)
++    require(isinstance(stmt, ir.IRImportStmt) and stmt.imported_symbol != "*")
++    actual = ctx.lens.imports.get(mod, {}).get(head)
++    require(actual and not head.startswith("__"))
++    return actual + sep + tail
++
++
++def provider(ctx, target):
++    """Follow at most two explicit re-exports to a missing upstream provider.
++
++    A project-local definition, dynamic module or a possible rebind does not
++    count as an imported external base. Only a positive leaf reads this path.
++    """
++    seen = set()
++    for _ in range(3):
++        require(target not in ctx.lens.classes and target not in ctx.lens.defs)
++        require(target not in seen and target not in ctx.module)
++        seen.add(target)
++        source, _, label = target.rpartition(".")
++        require(source and label)
++        if source not in ctx.module:
++            require(source.split(".")[0] not in ctx.module)
++            return target
++        unit = ctx.module[source]
++        require("__getattr__" not in unit.local_vars and label not in ctx.s._attribute_writes)
++        require(not any(isinstance(st, ir.IRImportStmt) and st.imported_symbol == "*" for st in unit.stmts))
++        target = imported(ctx, source, ast.Name(id=label))
++    raise Refused
++
++
++def _standard(ctx, module, name):
++    require(name not in ctx.module)
++    st = ctx.single(module, name)
++    require(isinstance(st, ir.IRImportStmt) and st.module_qualname == name)
++    require(st.relative_level == 0 and st.imported_symbol is None)
++
++
++def _identity(ctx, module, expr):
++    """Recognize a signed, single-argument class identity, without opaque effects."""
++    if not isinstance(expr, ast.Name):
++        return False
++    binding = ctx.single(module, expr.id)
++    if not isinstance(binding, ir.IRFuncDef) or binding.decorator_vars:
++        return False
++    target = ctx.s._scopes.get(binding.child_scope_id)
++    require(target and ctx.signed(target.qualname) is target)
++    info = ctx.lens.defs.get(target.qualname)
++    require(info and isinstance(info.node, ast.FunctionDef))
++    args = info.node.args
++    names = args.posonlyargs + args.args
++    require(len(names) == 1 and not (args.defaults or args.kwonlyargs or args.vararg or args.kwarg))
++    match info.node.body:
++        case [ast.Return(value=ast.Name(id=key))]:
++            return names[0].arg == key
++    return False
++
++
++def _registration(ctx, module, receiver):
++    """Registration on an ordinary ABC returns the candidate class itself.
++
++    Use explicitly bound abstract protocols only. A method called register
++    on another class can replace or mutate its input and is not sufficient.
++    """
++    require("register" not in ctx.s._attribute_writes)
++    target = imported(ctx, module.qualname, receiver)
++    base, _, label = target.rpartition(".")
++    require(label not in ctx.s._attribute_writes and base not in ctx.module)
++    if target in {"vine.Thenable", "vine.abstract.Thenable"}:
++        require("vine" not in ctx.module)
++        return
++    require(base == "collections.abc" and "collections" not in ctx.module)
++    require(label in {"Collection", "Iterator", "Iterable", "Callable", "Mapping",
++                      "MutableMapping", "Sequence", "MutableSequence", "Set", "MutableSet"})
++
++
++def _decorator(ctx, module, items):
++    match items:
++        case [ast.Call(func=ast.Attribute(value=ast.Name(id="six"), attr="add_metaclass"),
++                       args=[ast.Attribute(value=ast.Name(id="abc"), attr="ABCMeta")],
++                       keywords=[])]:
++            _standard(ctx, module, "abc")
++            _standard(ctx, module, "six")
++            return
++        case [ast.Attribute(value=receiver, attr="register")]:
++            _registration(ctx, module, receiver)
++            return
++        case [expr]:
++            if _identity(ctx, module, expr):
++                return
++            require(imported(ctx, module.qualname, expr) == "typing.final")
++            require("typing" not in ctx.module and "final" not in ctx.s._attribute_writes)
++            return
++    raise Refused
++
++
++def _meta(ctx, mod, node):
++    if not node.keywords:
++        return
++    require(len(node.keywords) == 1 and node.keywords[0].arg == "metaclass")
++    expr = node.keywords[0].value
++    require("abc" not in ctx.module and imported(ctx, mod.qualname, expr) == "abc.ABCMeta")
++    require("ABCMeta" not in ctx.s._attribute_writes)
++
++
++def _class_binding(ctx, module, source, definition):
++    if not source.decorator_list:
++        require(ctx.single(module, source.name) is definition)
++        return
++    _decorator(ctx, module, source.decorator_list)
++    writes = ctx.writers[module.scope_id, source.name]
++    require(len(writes) == 2 and writes[0] is definition)
++    call = writes[1]
++    require(isinstance(call, ir.IRCallStmt) and call.target == source.name)
++    require(call.pos_args == ((source.name, False),) and not call.kw_args)
++    require(definition.decorator_vars == (call.func_var,))
++    expr = source.decorator_list[0]
++    if isinstance(expr, ast.Call):
++        make = ctx.single(module, call.func_var, definition.stmt_id)
++        require(isinstance(make, ir.IRCallStmt) and _span(make) == _span(expr) == _span(call))
++    else:
++        require(_span(call) == _span(expr))
++
++
++def bound(ctx, module, label, name):
++    if name == module.qualname + "." + label:
++        unit = ctx.signed(name)
++        require(unit and unit.scope_id in ctx.class_nodes)
++        source = ctx.lens.classes.get(name)
++        mod, definition = ctx.class_nodes[unit.scope_id]
++        require(module is mod and source is not None)
++        _class_binding(ctx, mod, source, definition)
++        return
++    require(isinstance(ctx.single(module, label), ir.IRImportStmt))
++
++
++def declaration(ctx, name):
++    unit = ctx.signed(name)
++    require(unit and unit.scope_id in ctx.class_nodes)
++    source = ctx.lens.classes.get(name)
++    mod, definition = ctx.class_nodes[unit.scope_id]
++    require(mod.kind is ir.ScopeKind.MODULE and ctx.signed(mod.qualname) is mod)
++    require(source and source in ctx.lens.modules[mod.qualname].body)
++    _class_binding(ctx, mod, source, definition)
++    _meta(ctx, mod, source)
++    require(not unit.free_vars)
++    require(not ({"__getattribute__", "__getattr__", "__new__", "__delattr__", "__slots__",
++                  "__init_subclass__"} & unit.local_vars))
++    require(not any(isinstance(x, ir.IRImportStmt) and x.imported_symbol == "*" for x in mod.stmts))
++    return mod, source
++
++
++def resolve(ctx, mod, expr):
++    name = spelling(expr)
++    short = name.split(".", 1)[0]
++    target = ctx.lens.resolve(mod, name, ctx.lens.classes)
++    require(target and ctx.signed(target))
++    if target == mod + "." + short:
++        require(isinstance(expr, ast.Name))
++        cls = ctx.signed(target)
++        require(cls.scope_id in ctx.class_nodes)
++        parent, _ = ctx.class_nodes[cls.scope_id]
++        require(parent.qualname == mod)
++        bound(ctx, parent, short, target)
++    else:
++        require(imported(ctx, mod, expr) == target)
++    return target
++
++
++def _parents(ctx, name):
++    mod, node = declaration(ctx, name)
++    cls = ctx.signed(name)
++    require(not ctx._custom_lookup(cls))
++    for base in node.bases:
++        if isinstance(base, ast.Name) and base.id == "object":
++            require("object" not in mod.local_vars and not ctx.writers[mod.scope_id, "object"])
++        else:
++            yield resolve(ctx, cls.module_qualname, base)
++
++
++def lineage(ctx, name):
++    found = set()
++    todo = [(name, ())]
++    while todo:
++        key, path = todo.pop()
++        require(key not in path and len(path) < 32 and len(found) <= 64)
++        if key not in found:
++            found.add(key)
++            todo.extend((p, path + (key,)) for p in _parents(ctx, key))
++    return found
++
++
++def descendants(ctx, name):
++    if not hasattr(ctx, "local_descendants"):
++        children = {}
++        for cls in ctx.lens.classes:
++            for item in ctx.lens.ancestry(cls):
++                children.setdefault(item, set()).add(cls)
++        ctx.local_descendants = children
++    return ctx.local_descendants.get(name, set())
++
++
++def disjoint(ctx, name, family):
++    """Reject related classes even when the writer has no live instances yet."""
++    other = lineage(ctx, name)
++    require(other.isdisjoint(family))
++    for cls in family:
++        if cls not in ctx.lens.classes:
++            continue
++        require(name not in descendants(ctx, cls))
++        require(cls not in descendants(ctx, name))
++        require(descendants(ctx, cls).isdisjoint(descendants(ctx, name)))
++    return other
++
++
++def owned(method):
++    queue = list(method.body)
++    while queue:
++        item = queue.pop()
++        if isinstance(item, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda,
++                             ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
++            continue
++        yield item
++        queue.extend(ast.iter_child_nodes(item))
++
++
++def method_owner(ctx, unit, name):
++    if unit.kind is not ir.ScopeKind.FUNCTION or ctx.signed(unit.qualname) is not unit:
++        return None
++    cls = ctx.s._scopes.get(unit.parent_scope_id)
++    if not cls or cls.kind is not ir.ScopeKind.CLASS:
++        return None
++    fn = ctx.lens.defs.get(unit.qualname)
++    if not fn or fn.node.decorator_list or not isinstance(fn.node, ast.FunctionDef):
++        return None
++    args = fn.node.args.posonlyargs + fn.node.args.args
++    if not args or args[0].arg != name or ctx.writers.get((unit.scope_id, name)):
++        return None
++    if name in (unit.cell_vars | unit.free_vars):
++        return None
++    return cls.qualname
++
++
++def audit_receivers(ctx, unit, name, family, watch):
++    """Use another method's versions only to veto, never to infer a receiver."""
++    owner = method_owner(ctx, unit, name)
++    require(owner and unit.scope_id not in ctx.s._frames.external)
++    disjoint(ctx, owner, family)
++    frames = ctx.s._frames
++    slot = ctx.source(unit, name)
++    if unit.scope_id in frames.scopes:
++        require(slot in frames.mapping and frames.owner.get(slot) == unit.scope_id)
++    for checked in sorted({slot, frames.version(slot, 1)}):
++        value = ctx.read(checked, watch)
++        require(not value.v_heur)
++        for index in value.v_exact:
++            obj = ctx.slots.get_atom(index)
++            require(obj.kind is ids.AtomKind.INSTANCE)
++            disjoint(ctx, obj.class_qualname, family)
+--- /dev/null
++++ b/pythonstan/tcb_core/gates/property_guard_v31.py
+@@ -0,0 +1,319 @@
++"""Side conditions for read-only, allocation-backed two-hop support.
++
++A certificate is tied to one independently supported bound call and one live
++version. A mixed frame cannot be used. An unobserved arm never justifies a negative.
++"""
++from __future__ import annotations
++
++import ast
++from collections import defaultdict
++from contextlib import contextmanager
++from dataclasses import replace
++
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import checked_sites_v31 as ck, property_families_v31 as families
++from pythonstan.tcb_core.gates.proof_calls_v31 import compatible
++from pythonstan.tcb_core.gates.proof_index_v31 import _span
++from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
++from pythonstan.tcb_core.global_base.constraint_builder import ConstraintKind
++from pythonstan.tcb_core.lattice import intern_table as ids
++
++_NAMES = frozenset(("object", "ABCMeta", "add_metaclass"))
++
++
++def _receivers(index, mod, tree, items):
++    for cls in tree.body:
++        if not isinstance(cls, ast.ClassDef):
++            continue
++        for fn in cls.body:
++            if not isinstance(fn, ast.FunctionDef):
++                continue
++            for item in families.owned(fn):
++                if item in items and isinstance(item.value, ast.Name):
++                    index[item.attr].append((".".join((mod, cls.name, fn.name)), item.value.id))
++                    items.remove(item)
++
++
++def deletions(ctx):
++    """Keep deletions with a signed lexical receiver distinct from unknown aliases."""
++    index = defaultdict(list)
++    for mod, tree in ctx.lens.modules.items():
++        items = {n for n in ast.walk(tree) if isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Del)}
++        if not items:
++            continue
++        _receivers(index, mod, tree, items)
++        for item in items:
++            index[item.attr].append((None, None))
++    return index
++
++
++def index_deletions(ctx):
++    if not hasattr(ctx, "property_deletions"):
++        ctx.property_deletions = deletions(ctx)
++        ctx.deleted_attribute_names = frozenset(ctx.property_deletions)
++
++
++def intact(ctx, label, order, watch):
++    index_deletions(ctx)
++    if label not in ctx.deleted_attribute_names:
++        return
++    require(ctx.s._plan.independent_stages)
++    for name, key in ctx.property_deletions[label]:
++        require(name and (unit := ctx.signed(name)))
++        families.audit_receivers(ctx, unit, key, order, watch)
++
++
++@contextmanager
++def sweep(ctx):
++    """Index only structure. Rebuild on each settled snapshot, including DRed."""
++    routes, stores = defaultdict(list), defaultdict(list)
++    for uid, site, bit in ctx.s._frames.routes:
++        routes[uid, bit].append(site)
++    for item in ctx.s._dynamic:
++        if item.kind is ConstraintKind.STORE_ATTR:
++            stores[item.member_name].append(item.stmt_id)
++    index_deletions(ctx)
++    ctx.property_routes, ctx.property_stores = routes, stores
++    try:
++        yield
++    finally:
++        del ctx.property_routes, ctx.property_stores
++        if hasattr(ctx, "plain_incoming"):
++            del ctx.plain_incoming
++
++
++def available(ctx, unit):
++    f = ctx.s._frames
++    uid = unit.scope_id
++    if uid not in f.scopes:
++        return True
++    if not ctx.s._plan.independent_stages or uid in f.external:
++        return False
++    if uid in f.clean:
++        return uid not in f.active
++    return uid in f.active and uid in f.supported
++
++
++def _binding(ctx, unit, site, watch):
++    # The supported bit alone could come from another argument or from
++    # synthetic entry. Insist on this callee, a real bound call and its receiver.
++    if site not in ctx.by_stmt:
++        return None
++    caller, call = ctx.by_stmt[site]
++    if caller.scope_id in ctx.s._frames.scopes or ctx.signed(caller.qualname) is not caller:
++        return None
++    if not isinstance(call, ir.IRCallStmt) or not compatible(unit.param_sig, call, True):
++        return None
++    if not any(e.provenance == "Exact" and e.callee_qualname == unit.qualname
++               for e in ctx.s._calls_by_stmt.get(site, ())):
++        return None
++    return _bound_receiver(ctx, unit, site, watch)
++
++
++def _bound_receiver(ctx, unit, site, watch):
++    anchor = ctx.slots._slot_map.get(ids.make_call_target_slot_desc(site))
++    require(anchor is not None)
++    targets = ctx.read(anchor, watch)
++    require(not targets.v_heur and 1 <= len(targets.v_exact) <= 4)
++    bound = [ctx.slots.get_atom(ids.AtomId(i)) for i in targets.v_exact]
++    matching = [b for b in bound if b.kind is ids.AtomKind.BOUND_METHOD and b.qualname == unit.qualname]
++    require(len(matching) == 1 and matching[0].receiver_atom is not None)
++    return matching[0].receiver_atom
++
++
++def entry(ctx, unit, watch):
++    if unit.scope_id not in ctx.s._frames.scopes:
++        return None
++    require(available(ctx, unit))
++    f, uid = ctx.s._frames, unit.scope_id
++    bit = int(uid in f.active)
++    for site in sorted(ctx.property_routes.get((uid, bit), ())):
++        branch = watch.copy()
++        try:
++            atom = _binding(ctx, unit, site, branch)
++        except Refused:
++            continue
++        if atom is not None:
++            watch.update(branch)
++            return uid, bit, site, atom
++    raise Refused
++
++
++def receivers(ctx, unit, key, watch, incoming):
++    """Read only the version attested by the incoming call, never its public join."""
++    frames = ctx.s._frames
++    slot = ctx.source(unit, key)
++    require(available(ctx, unit))
++    if incoming is None:
++        require(slot not in frames.mapping and frames.public_peer(slot) is None)
++        value = ctx.read(slot, watch)
++        require(not value.v_heur and bool(value.v_exact))
++        return value.v_exact
++    uid, bit, _, atom = incoming
++    require(uid == unit.scope_id and uid == frames.owner.get(slot))
++    source = frames.version(slot, bit)
++    require(frames.public_peer(source) is None)
++    value = ctx.read(source, watch)
++    require(not value.v_heur and value.v_exact.contains(atom))
++    return (atom,)
++
++
++def guarded(ctx, unit, write, links, producer, incoming):
++    if incoming is None:
++        return replace(write, uses=links)
++    frames = ctx.s._frames
++    uid, bit, site, _ = incoming
++    require(available(ctx, unit) and not write.narrow)
++    slots = [ctx.anchor(producer), *(i for link in links for i in (link.operand, link.anchor))]
++    require(all(frames.owner.get(i) == uid and i in frames.mapping for i in slots))
++    require(write.slot == frames.version(slots[0], bit))
++    mapped = tuple(replace(link, operand=frames.version(link.operand, bit),
++                           anchor=frames.version(link.anchor, bit)) for link in links)
++    return replace(write, uses=mapped, entry=(uid, bit, site))
++
++
++def _stores(ctx, field):
++    """Require every native store to match a concrete source instruction."""
++    writes = ctx.s._attribute_writes
++    require(None not in writes and "*" not in writes)
++    if hasattr(ctx, "property_stores"):
++        active = ctx.property_stores.get(field, ())
++    else:
++        active = [a.stmt_id for a in ctx.s._dynamic if a.kind is ConstraintKind.STORE_ATTR
++                  and a.member_name == field]
++    stores = ctx.stores.get(field, ())
++    # A split receiver may have two constraints at the same signed
++    # instruction. Check every distinct source and both live versions.
++    require(active and set(active) == {st.stmt_id for st in stores})
++    return stores
++
++
++def _adjacent(ctx, unit, store, creation, cls):
++    # A side-effect-free assignment to a freshly constructed bare object.
++    # All three statements must be adjacent at module level and signed.
++    require(unit.kind is ir.ScopeKind.MODULE and cls.module_qualname == unit.qualname)
++    tree = ctx.lens.modules[unit.qualname]
++    decl = ctx.lens.classes[cls.qualname]
++    require(len(decl.body) == 1 and isinstance(decl.body[0], ast.Pass))
++    require(decl in tree.body and not ck.dynamic_writes(ctx, {unit.qualname}))
++    pos = tree.body.index(decl) + 1
++    match tree.body[pos:pos+2]:
++        case [ast.Assign(targets=[ast.Name(id=v)], value=ast.Call(
++                func=ast.Name(id=name), args=[], keywords=[]) as call),
++              ast.Assign(targets=[ast.Attribute(value=ast.Name(id=alias), attr=label)],
++                         value=ast.Constant()) as assignment]:
++            require(v == alias == store.base_var and name == decl.name and label == store.attr_name)
++            require(ctx.single(unit, v) is creation and _span(call) == _span(creation))
++            require(assignment.lineno == store.span.start_line)
++            return
++    raise Refused
++
++
++def _fresh(ctx, unit, store, value, creation, cls, watch):
++    # A constructor can carry the generic extension fallback even for
++    # 'class C: pass'. Prove the nominal, zero-argument allocation independently.
++    require(len(value.v_exact) == 1 and len(value.omega_open) == 1)
++    port = ctx.slots.get_port(ids.PortId(next(iter(value.omega_open))))
++    require(port.kind is ids.OpenPortKind.EXT_OPEN_TOP and port.site_stmt_id == creation.stmt_id)
++    require(not (creation.kw_args or creation.pos_args or cls.free_vars))
++    _adjacent(ctx, unit, store, creation, cls)
++    key = ids.make_call_target_slot_desc(creation.stmt_id)
++    slot = ctx.slots._slot_map.get(key)
++    require(slot is not None)
++    atom = ctx.sole(slot, watch)
++    require(atom is not None and ctx.slots.get_atom(atom) == ids.AtomDescriptor(ids.AtomKind.CLASS, cls.qualname))
++
++
++def _separate(ctx, store, family, watch):
++    """Account for an unrelated lexical writer and every live receiver it has."""
++    unit, _ = ctx.by_stmt[store.stmt_id]
++    require(ctx.signed(unit.qualname) is unit)
++    if families.method_owner(ctx, unit, store.base_var):
++        families.audit_receivers(ctx, unit, store.base_var, family, watch)
++        return
++    require(unit.scope_id not in ctx.s._frames.scopes)
++    value = ctx.read(ctx.source(unit, store.base_var), watch)
++    require(value.v_exact and not value.v_heur)
++    for index in value.v_exact:
++        obj = ctx.slots.get_atom(ids.AtomId(index))
++        require(obj.kind is ids.AtomKind.INSTANCE and obj.alloc_stmt_id in ctx.by_stmt)
++        hierarchy = families.disjoint(ctx, obj.class_qualname, family)
++        cls = ctx.signed(obj.class_qualname)
++        require(all(store.attr_name not in ctx.signed(q).local_vars for q in hierarchy))
++        _, creation = ctx.by_stmt[obj.alloc_stmt_id]
++        require(isinstance(creation, ir.IRCallStmt))
++        if value.omega_open:
++            _fresh(ctx, unit, store, value, creation, cls, watch)
++        slot = ctx.anchor(creation)
++        require(slot is not None and ctx.read(slot, watch).v_exact.contains(index))
++
++
++def _dependencies(ctx, order):
++    # Implicit class roots use the interpreter's object. They do not read the
++    # module name 'object'. Explicit bases and supported setters do read it.
++    names = set()
++    for cls in order:
++        body = ctx.lens.classes[cls]
++        if body.decorator_list or body.keywords:
++            names.update(("ABCMeta", "add_metaclass"))
++        if "__setattr__" in ctx.signed(cls).local_vars:
++            names.add("object")
++        if any(isinstance(b, ast.Name) and b.id == "object" for b in body.bases):
++            names.add("object")
++    return names
++
++
++def namespace(ctx, order, watch):
++    overlap = _NAMES.intersection(ctx.s._attribute_writes | getattr(ctx, "deleted_attribute_names", frozenset()))
++    if not overlap:
++        return
++    require(ctx.s._plan.independent_stages)
++    for key in sorted(overlap & _dependencies(ctx, order)):
++        require(key not in getattr(ctx, "deleted_attribute_names", ()))
++        for store in _stores(ctx, key):
++            _separate(ctx, store, order, watch)
++
++
++def unique(ctx, field, order, watch):
++    intact(ctx, field, order, watch)
++    stores = ctx.stores.get(field, ())
++    if len(stores) == 1:
++        return stores[0]
++    require(ctx.s._plan.independent_stages and stores)
++    active = []
++    for store in _stores(ctx, field):
++        unit, _ = ctx.by_stmt[store.stmt_id]
++        if unit.qualname.rpartition(".")[0] in order:
++            active.append(store)
++        else:
++            _separate(ctx, store, order, watch)
++    require(len(active) == 1)
++    return active[0]
++
++
++def literal_default(ctx, order, prop, watch):
++    """Recognize only direct non-descriptor class constants, with a live slot."""
++    for cls in order:
++        unit = ctx.signed(cls)
++        if prop not in unit.local_vars:
++            continue
++        value = ctx.single(unit, prop)
++        if not isinstance(value, ir.IRAssignConst):
++            return False
++        if value.lit_kind not in (ir.LiteralKind.NONE, ir.LiteralKind.INT, ir.LiteralKind.BOOL):
++            return False
++        direct = ctx.lens.classes[cls].body
++        require(any(_constant(node, prop, value.lit_val) for node in direct))
++        actual = ctx.read(ctx.source(unit, prop), watch)
++        require(actual.is_closed_exact() and len(actual.v_exact) == 1 and not actual.v_heur)
++        obj = ctx.slots.get_atom(ids.AtomId(next(iter(actual.v_exact))))
++        require(obj.kind in (ids.AtomKind.CONST_NONE, ids.AtomKind.CONST_INT, ids.AtomKind.CONST_BOOL))
++        require(type(obj.const_val) is type(value.lit_val) and obj.const_val == value.lit_val)
++    return True
++
++
++def _constant(node, label, value):
++    match node:
++        case ast.Assign(targets=[ast.Name(id=key)], value=ast.Constant(value=literal)):
++            return key == label and type(literal) is type(value) and literal == value
++    return False
+--- a/pythonstan/tcb_core/gates/property_integrity_v31.py
++++ b/pythonstan/tcb_core/gates/property_integrity_v31.py
+@@ -8,7 +8,9 @@
+ import ast
+
+ from pythonstan.tcb_core import ir_nodes as ir
+-from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
++from pythonstan.tcb_core.gates import property_families_v31 as families
++from pythonstan.tcb_core.gates.recent_object_v31 import require
++from pythonstan.tcb_core.gates import property_guard_v31 as guard
+
+
+ def _loop(decorator, kwargs):
+@@ -98,8 +100,11 @@
+     return True
+
+
+-def _inspect(tree):
++def _contexts(tree):
++    # Cache the lexical context of possible mutations, never a verdict for the
++    # whole module. Native values and aliasing are rechecked on every pass.
+     allowed = {_decorator(tree, n) for n in tree.body if isinstance(n, ast.FunctionDef)}
++    owner = {}
+     for cls in tree.body:
+         if not isinstance(cls, ast.ClassDef):
+             continue
+@@ -107,29 +112,152 @@
+             if isinstance(fn, ast.FunctionDef):
+                 allowed.add(_local_dictionary(fn))
+                 allowed.update(_forwarded(fn))
+-    require(all(_ordinary(n, allowed) for n in ast.walk(tree)))
+-
+-
+-def validate(ctx, seq, label):
++                for item in families.owned(fn):
++                    owner[item] = (cls.name, fn)
++    return allowed, owner
++
++
++def _hazards(tree):
++    allowed, owner = _contexts(tree)
++    parent = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
++    for n in parent:
++        if not _ordinary(n, allowed):
++            yield n, parent[n], owner.get(n)
++        elif isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Del):
++            yield n, parent[n], owner.get(n)
++
++
++def _sensitive(ctx, seq, label):
++    keys = {"object", "property", "cached_property", "abc", "six", "ABCMeta", "add_metaclass", "register",
++            "__getattribute__", "__getattr__", "__new__", "__setattr__", "__delattr__",
++            "__class__", "__bases__", "__code__", "__dict__", "__init__", "__mro__"}
++    if label:
++        keys.add(label)
++    for cls in seq:
++        if cls not in ctx.lens.classes:
++            continue
++        node = ctx.lens.classes[cls]
++        keys.add(node.name)
++        for expr in (*node.bases, *node.decorator_list, *(kw.value for kw in node.keywords)):
++            keys.update(n.id for n in ast.walk(expr) if isinstance(n, ast.Name))
++    return keys
++
++
++def _subject(node, parent, keys):
++    if isinstance(node, ast.Global):
++        return None, keys.isdisjoint(node.names)
++    if isinstance(node, ast.Attribute):
++        if isinstance(node.ctx, ast.Del):
++            return node.value, node.attr not in keys
++        if node.attr == "__dict__":
++            if isinstance(parent, ast.Subscript) and isinstance(parent.slice, ast.Constant):
++                return node.value, parent.slice.value not in keys
++            return node.value, False
++    return _call_subject(node, parent, keys)
++
++
++def _static_operands(parent):
++    return not parent.keywords and not any(isinstance(arg, ast.Starred) for arg in parent.args)
++
++
++def _special(node, parent, keys):
++    size = 2 if node.attr == "__setattr__" else 1
++    if not _static_operands(parent):
++        return None, False
++    if len(parent.args) == size:
++        base, field = node.value, parent.args[0]
++    elif len(parent.args) == size + 1 and isinstance(node.value, ast.Name) and node.value.id == "object":
++        base, field = parent.args[:2]
++    else:
++        return None, False
++    return base, isinstance(field, ast.Constant) and field.value not in keys
++
++
++def _call_subject(node, parent, keys):
++    if not isinstance(parent, ast.Call) or parent.func is not node:
++        return None, False
++    label = node.id if isinstance(node, ast.Name) else node.attr
++    if label in {"__setattr__", "__delattr__"} and isinstance(node, ast.Attribute):
++        # Bound calls put the key first. The unbound object operation takes
++        # an explicit receiver. Reject a starred or ambiguous spelling.
++        return _special(node, parent, keys)
++    if label in {"setattr", "delattr"} and len(parent.args) >= 2:
++        if not _static_operands(parent):
++            return None, False
++        field = parent.args[1]
++        return parent.args[0], isinstance(field, ast.Constant) and field.value not in keys
++    if label == "vars" and len(parent.args) == 1:
++        return parent.args[0], False
++    return None, False
++
++
++def _clone(ctx, mod, fn, unit, subject):
++    """A fresh shallow copy can only alias the dictionary of its own family."""
++    module = ctx.module[mod]
++    key = subject.id
++    require(not ctx.writers[module.scope_id, "object"] and "object" not in module.local_vars)
++    require("object" not in unit.local_vars and "object" not in unit.free_vars)
++    require(len(ctx.writers[unit.scope_id, key]) == 1)
++    for st, successor in zip(fn.body, fn.body[1:]):
++        match st, successor:
++            case (ast.Assign(targets=[ast.Name(id=var)], value=ast.Call(
++                    func=ast.Attribute(value=ast.Name(id="object"), attr="__new__"),
++                    args=[ast.Attribute(value=ast.Name(id=who), attr="__class__")], keywords=[])),
++                  ast.Expr(value=ast.Call(func=ast.Attribute(value=ast.Attribute(
++                    value=ast.Name(id=alias) as fresh, attr="__dict__"), attr="update"),
++                    args=[ast.Attribute(value=ast.Name(id=source), attr="__dict__")], keywords=[]))):
++                if fresh is subject and var == key == alias and who == source:
++                    require({"__new__", "__class__"}.isdisjoint(ctx.s._attribute_writes))
++                    return who
++    return None
++
++
++def _other(ctx, seq, mod, owner, subject, watch):
++    if not owner or not isinstance(subject, ast.Name):
++        return False
++    name, fn = owner
++    cls = mod + "." + name
++    unit = ctx.signed(cls + "." + fn.name)
++    if not unit:
++        return False
++    key = subject.id
++    if families.method_owner(ctx, unit, key) != cls:
++        key = _clone(ctx, mod, fn, unit, subject)
++        if not key or families.method_owner(ctx, unit, key) != cls:
++            return False
++    families.audit_receivers(ctx, unit, key, seq, watch)
++    return True
++
++
++def _mutations(ctx, modules, keys, seq, watch):
++    for mod in sorted(modules):
++        if mod not in ctx.property_writes:
++            tree = ctx.lens.modules.get(mod)
++            require(tree is not None)
++            ctx.property_writes[mod] = tuple(_hazards(tree))
++        for node, parent, owner in ctx.property_writes[mod]:
++            subject, safe = _subject(node, parent, keys)
++            require(safe or (watch is not None and _other(ctx, seq, mod, owner, subject, watch)))
++
++
++def validate(ctx, seq, label, watch=None, *, field=False, module=None):
++    """Check dynamic mutations against the actual lookup and its hierarchy.
++
++    The unique field checker separately accounts for all ordinary field stores.
++    Class and method replacements require a disjoint receiver at each store.
++    """
++    keys = _sensitive(ctx, seq, label)
++    modules = {module} if module else set()
+     for name in seq:
+         unit = ctx.signed(name)
+         require(unit is not None)
+-        mod = unit.module_qualname
+-        if mod not in ctx.property_writes:
+-            tree = ctx.lens.modules.get(mod)
+-            require(tree is not None)
+-            ctx.property_writes[mod] = _attributes(tree)
+-        written = ctx.property_writes[mod]
+-        require(written is not None and (label is None or label not in written))
+-
+-
+-def _attributes(tree):
+-    try:
+-        _inspect(tree)
+-    except Refused:
+-        return None
+-    return frozenset(n.attr for n in ast.walk(tree)
+-                     if isinstance(n, ast.Attribute) and not isinstance(n.ctx, ast.Load))
++        modules.add(unit.module_qualname)
++    _mutations(ctx, modules, keys, seq, watch)
++    guard.intact(ctx, label, seq, watch)
++    if not field and label is not None and label in ctx.s._attribute_writes:
++        require(ctx.s._plan.independent_stages and watch is not None)
++        for store in guard._stores(ctx, label):
++            guard._separate(ctx, store, seq, watch)
+
+
+ def unique_store(ctx, field):
+--- a/pythonstan/tcb_core/gates/property_method_v31.py
++++ b/pythonstan/tcb_core/gates/property_method_v31.py
+@@ -6,6 +6,7 @@
+ from dataclasses import replace
+
+ from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.gates import property_families_v31 as families
+ from pythonstan.tcb_core.gates import property_integrity_v31 as integrity
+ from pythonstan.tcb_core.gates.recent_object_v31 import require
+ from pythonstan.tcb_core.global_base.constraints_decorators import _matches_decorator_chain
+@@ -60,55 +61,26 @@
+                 for i in bound.v_exact))
+
+
+-def _outside(ctx, name, order):
+-    if not name or name not in ctx.lens.classes or ctx.signed(name) is None:
+-        return False
+-    return name not in order and not ctx.lens.ancestry(name).intersection(order)
+-
+-
+-def _own_method(ctx, unit, name):
+-    if unit.kind is not ir.ScopeKind.FUNCTION or ctx.signed(unit.qualname) is not unit:
+-        return None
+-    cls = ctx.s._scopes.get(unit.parent_scope_id)
+-    if not cls or cls.kind is not ir.ScopeKind.CLASS:
+-        return None
+-    fn = ctx.lens.defs.get(unit.qualname)
+-    if not fn or fn.node.decorator_list or not isinstance(fn.node, ast.FunctionDef):
+-        return None
+-    args = fn.node.args.posonlyargs + fn.node.args.args
+-    if not args or args[0].arg != name or ctx.writers.get((unit.scope_id, name)):
+-        return None
+-    if name in (unit.cell_vars | unit.free_vars):
+-        return None
+-    return cls.qualname
+-
+-
+ def _other_writer(ctx, store, order, watch):
+     unit, _ = ctx.by_stmt[store.stmt_id]
++    receiver = store.base_var
++    if families.method_owner(ctx, unit, receiver):
++        families.audit_receivers(ctx, unit, receiver, order, watch)
++        return
+     require(unit.scope_id not in ctx.s._frames.scopes)
+-    receiver = store.base_var
+-    owner = _own_method(ctx, unit, receiver)
+     value = ctx.read(ctx.source(unit, receiver), watch)
+-    require(not value.v_heur)
+-    if owner:
+-        require(_outside(ctx, owner, order))
+-    else:
+-        require(value.is_closed_exact() and bool(value.v_exact))
++    require(not value.v_heur and value.is_closed_exact() and bool(value.v_exact))
+     for atom in value.v_exact:
+         obj = ctx.slots.get_atom(atom)
+         require(obj.kind in (ids.AtomKind.CLASS, ids.AtomKind.INSTANCE))
+         cls = obj.qualname if obj.kind is ids.AtomKind.CLASS else obj.class_qualname
+-        require(_outside(ctx, cls, order))
++        families.disjoint(ctx, cls, order)
+
+
+ def _unchanged(ctx, order, label, watch):
+-    integrity.validate(ctx, order, None)
++    integrity.validate(ctx, order, label, watch, field=True)
+     writes = ctx.s._attribute_writes
+     require(None not in writes and "*" not in writes)
+-    for name in order:
+-        tree = ctx.lens.modules[ctx.signed(name).module_qualname]
+-        require(not any(isinstance(n, ast.Attribute) and n.attr == label and isinstance(n.ctx, ast.Del)
+-                        for n in ast.walk(tree)))
+     if label not in writes:
+         return
+     # Unknown writes, deletions, aliases into the family, and unaccounted stores fail closed.
+--- a/pythonstan/tcb_core/gates/property_order_v31.py
++++ b/pythonstan/tcb_core/gates/property_order_v31.py
+@@ -8,73 +8,33 @@
+
+ import ast
+
+-from pythonstan.tcb_core import ir_nodes as ir
+-from pythonstan.tcb_core.gates.proof_index_v31 import _span
+-from pythonstan.tcb_core.gates.recent_object_v31 import require
++from pythonstan.tcb_core.gates import property_guard_v31 as guard, property_families_v31 as families
++from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
++from pythonstan.tcb_core.global_base.constraint_builder import encode_tuple_index_key
+ from pythonstan.tcb_core.global_base.oop_mro_processor import compute_c3_mro
+ from pythonstan.tcb_core.lattice import intern_table as ids
+
+
+-def _standard(ctx, module, name):
+-    require(name not in ctx.module)
+-    st = ctx.single(module, name)
+-    require(isinstance(st, ir.IRImportStmt) and st.module_qualname == name)
+-    require(st.relative_level == 0 and st.imported_symbol is None)
+-
+-
+-def _decorator(ctx, module, items):
+-    if not items:
+-        return
+-    match items:
+-        case [ast.Call(func=ast.Attribute(value=ast.Name(id="six"), attr="add_metaclass"),
+-                       args=[ast.Attribute(value=ast.Name(id="abc"), attr="ABCMeta")],
+-                       keywords=[])]:
+-            _standard(ctx, module, "abc")
+-            _standard(ctx, module, "six")
+-            return
+-    require(False)
+-
+-
+-def _class_binding(ctx, module, source, definition):
+-    if not source.decorator_list:
+-        require(ctx.single(module, source.name) is definition)
+-        return
+-    _decorator(ctx, module, source.decorator_list)
+-    writes = ctx.writers[module.scope_id, source.name]
+-    require(len(writes) == 2 and writes[0] is definition)
+-    call = writes[1]
+-    require(isinstance(call, ir.IRCallStmt) and call.target == source.name)
+-    require(call.pos_args == ((source.name, False),) and not call.kw_args)
+-    make = ctx.single(module, call.func_var, definition.stmt_id)
+-    span = _span(source.decorator_list[0])
+-    require(isinstance(make, ir.IRCallStmt) and _span(make) == span == _span(call))
+-
+-
+ def bound(ctx, module, label, name):
+-    if name == module.qualname + "." + label:
+-        unit = ctx.signed(name)
+-        require(unit and unit.scope_id in ctx.class_nodes)
+-        source = ctx.lens.classes.get(name)
+-        mod, definition = ctx.class_nodes[unit.scope_id]
+-        require(module is mod and source is not None)
+-        _class_binding(ctx, mod, source, definition)
+-        return
+-    require(isinstance(ctx.single(module, label), ir.IRImportStmt))
++    return families.bound(ctx, module, label, name)
+
+
+ def _unmodified(ctx, name):
+-    unit = ctx.signed(name)
+-    require(unit and unit.scope_id in ctx.class_nodes)
+-    source = ctx.lens.classes.get(name)
+-    mod, definition = ctx.class_nodes[unit.scope_id]
+-    require(mod.kind is ir.ScopeKind.MODULE and ctx.signed(mod.qualname) is mod)
+-    require(source and source in ctx.lens.modules[mod.qualname].body)
+-    _class_binding(ctx, mod, source, definition)
+-    require(not source.keywords and not unit.free_vars)
+-    require(not ({"__getattribute__", "__getattr__", "__new__", "__delattr__", "__slots__",
+-                  "__init_subclass__"} & unit.local_vars))
+-    require(not any(isinstance(x, ir.IRImportStmt) and x.imported_symbol == "*" for x in mod.stmts))
+-    return mod, source
++    return families.declaration(ctx, name)
++
++
++def _parent(ctx, module, expr, root):
++    if isinstance(expr, ast.Name) and expr.id == "object":
++        require(not ctx.writers[module.scope_id, "object"] and "object" not in module.local_vars)
++        return root
++    head = families.spelling(expr)
++    name = ctx.lens.resolve(module.qualname, head, ctx.lens.classes)
++    require(name and ctx.signed(name))
++    if "." in head or not name.startswith(module.qualname + "."):
++        require(families.imported(ctx, module.qualname, expr) == name)
++    else:
++        bound(ctx, module, head, name)
++    return ctx.slots.intern_atom(ids.AtomDescriptor(ids.AtomKind.CLASS, name))
+
+
+ def _parents(ctx, name, bases, root):
+@@ -84,42 +44,120 @@
+         return bases
+     require(len(node.bases) == len(bases))
+     result = []
+-    for parent, atom in zip(node.bases, bases, strict=True):
+-        require(isinstance(parent, ast.Name))
+-        observed = ctx.slots.get_atom(atom)
+-        if parent.id == "object":
+-            require(not ctx.writers[module.scope_id, "object"] and "object" not in module.local_vars)
+-            require(atom == root or observed.qualname.startswith("$ext_base:" + name + ":"))
+-            result.append(root)
+-        else:
+-            target = ctx.lens.resolve(module.qualname, parent.id, ctx.lens.classes)
+-            require(target)
+-            bound(ctx, module, parent.id, target)
+-            require(observed == ids.AtomDescriptor(ids.AtomKind.CLASS, target))
+-            result.append(atom)
++    for expr, atom in zip(node.bases, bases, strict=True):
++        parent = _parent(ctx, module, expr, root)
++        if atom != parent:
++            observed = ctx.slots.get_atom(atom)
++            require(parent == root and observed.qualname.startswith("$ext_base:" + name + ":"))
++        result.append(parent)
+     return tuple(result)
+
+
+-def order(ctx, name, watch):
++def _slot(ctx, cls, index, watch):
++    desc = ids.SlotDescriptor(ids.SlotKind.TUPLE_IDX, cls, encode_tuple_index_key(index))
++    slot = ctx.slots._slot_map.get(desc)
++    if slot is None:
++        return None
++    value = ctx.read(slot, watch)
++    require(not value.v_heur and len(value.v_exact) <= 1)
++    return ids.AtomId(next(iter(value.v_exact))) if value.v_exact else None
++
++
++def _declarations(ctx, origin, root, watch):
++    """Fill missing rows only from signed project definitions and watched bases."""
++    graph = {root: ()}
++    todo = [origin]
++    while todo:
++        current = todo.pop()
++        if current in graph:
++            continue
++        require(len(graph) <= 64)
++        name = ctx.slots.get_atom(current).qualname
++        mod, node = _unmodified(ctx, name)
++        parents = []
++        for i, expr in enumerate(node.bases):
++            expected = _parent(ctx, mod, expr, root)
++            live = _slot(ctx, current, i, watch)
++            require(live == expected or (live is None and expected == root))
++            parents.append(expected)
++        graph[current] = tuple(parents) or (root,)
++        todo.extend(parents)
++    return graph
++
++
++def _guarded(ctx, name, watch):
+     require("builtins" not in ctx.module)
+-    hooks = {"__bases__", "__code__", "__class__", "__mro__", "__getattribute__", "__getattr__",
+-             "__new__", "__setattr__", "__delattr__", "__dict__", "object", "ABCMeta", "add_metaclass"}
+-    require(not hooks.intersection(ctx.s._attribute_writes))
+     origin = ctx.slots.intern_atom(ids.AtomDescriptor(ids.AtomKind.CLASS, name))
+     root = ctx.slots.intern_atom(ids.AtomDescriptor(ids.AtomKind.CLASS, "builtins.object"))
+     bases, inputs = ctx.s._class_graph(origin)
+-    require(bases and len(bases) <= 64)
++    require(len(bases) <= 64)
+     for slot in inputs:
+         row = ctx.read(slot, watch)
+         require(not row.v_heur and len(row.v_exact) <= 1)
++    return origin, root, bases
++
++
++def _finish(ctx, result, watch):
++    hooks = {"__bases__", "__code__", "__class__", "__mro__", "__getattribute__", "__getattr__",
++             "__new__", "__setattr__", "__delattr__", "__dict__", "__init_subclass__"}
++    for label in sorted(hooks.intersection(ctx.s._attribute_writes)):
++        require(ctx.s._plan.independent_stages and ctx.stores.get(label))
++        for st in ctx.stores[label]:
++            guard._separate(ctx, st, result, watch)
++    guard.namespace(ctx, result, watch)
++    return result
++
++
++def order(ctx, name, watch):
++    origin, root, bases = _guarded(ctx, name, watch)
+     graph = {root: ()}
+     for cls, parents in bases.items():
+         q = ctx.slots.get_atom(cls).qualname
+         if cls != root and not q.startswith("$ext_base:"):
+             graph[cls] = _parents(ctx, q, parents, root)
++    if not bases:
++        graph = _declarations(ctx, origin, root, watch)
+     stable, opened = compute_c3_mro(origin, graph)
+     require(not opened and stable and stable[-1] == root)
+-    return tuple(ctx.slots.get_atom(i).qualname for i in stable[:-1])
++    result = tuple(ctx.slots.get_atom(i).qualname for i in stable[:-1])
++    return _finish(ctx, result, watch)
++
++
++def _base_source(ctx, mod, origin, expr, i, root, watch):
++    live = _slot(ctx, origin, i, watch)
++    name = families.spelling(expr)
++    if name == "object":
++        require(_parent(ctx, mod, expr, root) == root)
++        require(live is None or live == root)
++        return "builtins.object"
++    if ctx.lens.resolve(mod.qualname, name, ctx.lens.classes):
++        parent = _parent(ctx, mod, expr, root)
++        require(live == parent and origin != parent)
++        target = ctx.slots.get_atom(parent).qualname
++        ancestors = order(ctx, target, watch)
++        require(ctx.slots.get_atom(origin).qualname not in ancestors)
++        return target
++    target = families.imported(ctx, mod.qualname, expr)
++    target = families.provider(ctx, target)
++    require(live is None or ctx.slots.get_atom(live).qualname == target)
++    return target
++
++
++def local(ctx, name, label, watch):
++    """Positive-only lookup on the most-derived class above an unresolved import.
++
++    Do not continue into a partially known linearization. Never return this
++    prefix to a caller that needs proof of an exclusive set or a strong read.
++    """
++    origin, root, _ = _guarded(ctx, name, watch)
++    mod, node = _unmodified(ctx, name)
++    require(node.bases and label in ctx.signed(name).local_vars)
++    sources = tuple(_base_source(ctx, mod, origin, expr, i, root, watch)
++                    for i, expr in enumerate(node.bases))
++    require(len(set(sources)) == len(sources))
++    external = any(x != "builtins.object" and x not in ctx.lens.classes for x in sources)
++    require(external)
++    return _finish(ctx, (name,), watch)
+
+
+ def member(ctx, seq, label, kind):
+@@ -134,3 +172,33 @@
+         require(isinstance(fn, ast.FunctionDef) and fn in ctx.lens.classes[name].body)
+         return candidate
+     return None
++
++
++def _abstract(ctx, mod, node):
++    abstract = {"abc.abstractmethod", "abc.abstractproperty", "abc.abstractclassmethod",
++                "abc.abstractstaticmethod"}
++    if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
++        return False
++    for item in node.decorator_list:
++        if not isinstance(item, (ast.Name, ast.Attribute)):
++            continue
++        try:
++            head, sep, tail = families.spelling(item).partition(".")
++        except Refused:
++            continue
++        path = ctx.lens.imports.get(mod, {}).get(head, head) + sep + tail
++        if path in abstract:
++            return True
++    return False
++
++
++def concrete(ctx, seq):
++    """An abstract member left unimplemented prevents a normal allocation."""
++    seen = set()
++    for name in seq:
++        unit = ctx.signed(name)
++        require(unit and "__abstractmethods__" not in unit.local_vars)
++        for node in ctx.lens.classes[name].body:
++            if getattr(node, "name", None) not in seen:
++                require(not _abstract(ctx, unit.module_qualname, node))
++        seen.update(unit.local_vars)
+--- a/pythonstan/tcb_core/gates/property_path_v31.py
++++ b/pythonstan/tcb_core/gates/property_path_v31.py
+@@ -101,7 +101,8 @@
+     owner = cb._self(ctx, u, producer.base_var)
+     seq = mro.order(ctx, owner, watch)
+     field = _getter(ctx, seq, producer.attr_name)
+-    integrity.validate(ctx, seq, producer.attr_name)
++    integrity.validate(ctx, seq, producer.attr_name, watch)
++    integrity.validate(ctx, seq, field, watch, field=True)
+     integrity.unique_store(ctx, field)
+     values = cb._live(ctx, ctx.source(u, producer.base_var), watch)
+     for index in sorted(values):
+--- a/pythonstan/tcb_core/gates/recent_object_v31.py
++++ b/pythonstan/tcb_core/gates/recent_object_v31.py
+@@ -12,7 +12,7 @@
+ from pythonstan.tcb_core import ir_nodes as ir
+ from pythonstan.tcb_core.gates import checked_sites_v31 as ck
+ from pythonstan.tcb_core.gates.proof_index_v31 import ProofIndex, Unit, Watch, _span
+-from pythonstan.tcb_core.gates.value_origins_v31 import constructor, expression, unshared
++from pythonstan.tcb_core.gates.value_origins_v31 import expression, unshared
+ from pythonstan.tcb_core.lattice import intern_table as ids
+ from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
+
+@@ -29,6 +29,12 @@
+ def value_of(ctx, u, expr, args, watch):
+     if isinstance(expr, ast.Name) and expr.id in args:
+         return args[expr.id]
++    if isinstance(expr, ast.Call):
++        from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive
++        call = ctx.statement(u, _span(expr), ir.IRCallStmt)
++        require(call)
++        atom, _ = exclusive.constructor(ctx, call, watch)
++        return Value.from_exact_atom(atom)
+     value = expression(ctx, u, expr, watch)
+     require(value is not None and value.is_closed_exact() and len(value.v_exact) == 1)
+     return value
+@@ -39,17 +45,9 @@
+     return tuple(value_of(ctx, u, arg, env, watch) for arg in call.args)
+
+
+-def header(ctx, cls, label):
+-    require(label not in ctx.s._attribute_writes)
+-    desc = ctx.s._descriptors.direct(cls.qualname, label)
+-    require(desc is not None and desc.binding == "method")
+-    st = ctx.single(cls, label)
+-    require(isinstance(st, ir.IRFuncDef) and st.child_scope_id == desc.target.scope_id)
+-    unit = ctx.signed(desc.target.qualname)
+-    require(unit is not None and unit.scope_id not in ctx.s._suspending)
+-    node = ck.source(ctx, unit)
+-    require(isinstance(node, ast.FunctionDef) and not node.decorator_list)
+-    return unit, node
++def header(fresh, label):
++    from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive
++    return exclusive.declaration(fresh.ctx, fresh.order, label, fresh.watch)
+
+
+ def bind(method, operands):
+@@ -104,6 +102,7 @@
+     cls: Unit
+     owner: ids.AtomId
+     watch: Watch
++    order: tuple[str, ...]
+     fields: dict = field(default_factory=dict)
+     initializers: set = field(default_factory=set)
+     steps: int = 0
+@@ -118,7 +117,8 @@
+             table[key] = value_of(self.ctx, u, expr, env, self.watch)
+             return
+         label = attribute(target, name)
+-        require(label not in self.cls.local_vars)
++        from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive
++        exclusive.field(self.ctx, self.order, label, self.watch)
+         if isinstance(expr, ast.Dict):
+             self.fields[label] = _mapping(self.ctx, u, expr, env, self.watch)
+         else:
+@@ -126,7 +126,7 @@
+
+     def initialize(self, label, operands, depth=0):
+         require(depth < 5)
+-        unit, method = header(self.ctx, self.cls, label)
++        unit, method = header(self, label)
+         self.initializers.add(unit.qualname)
+         name, env = bind(method, operands)
+         for stmt in statements(method):
+@@ -205,7 +205,7 @@
+         call = stmt.value
+         label = attribute(call.func, name)
+         require(label not in fresh.fields)
+-        unit, _ = header(fresh.ctx, fresh.cls, label)
++        unit, _ = header(fresh, label)
+         binding(fresh, u, call, unit)
+         args = arguments(fresh.ctx, u, call, {}, fresh.watch)
+         fresh.initialize(label, args)
+@@ -219,14 +219,12 @@
+     ctor = ctx.statement(u, _span(node), ir.IRCallStmt)
+     require(ctor is not None and len(stores) <= 48)
+     watch = {}
+-    owner = constructor(ctx, ctor, watch, allow_init=True)
+-    require(owner is not None)
+-    cls = ctx.simple_class(ctx.slots.get_atom(owner).class_qualname)
+-    require(cls is not None and "__slots__" not in cls.local_vars)
+-    require(not ck.dynamic_writes(ctx, {u.module_qualname, cls.module_qualname}))
+-    fresh = Recent(ctx, cls, owner, watch)
++    from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive
++    owner, order = exclusive.constructor(ctx, ctor, watch, initialize=True)
++    cls = ctx.signed(order[0])
++    fresh = Recent(ctx, cls, owner, watch, order)
+     args = arguments(ctx, u, node, {}, watch)
+-    if "__init__" in cls.local_vars:
++    if any("__init__" in ctx.signed(q).local_vars for q in order):
+         fresh.initialize("__init__", args)
+     else:
+         require(not args)
+--- a/pythonstan/tcb_core/global_base/contract_store.py
++++ b/pythonstan/tcb_core/global_base/contract_store.py
+@@ -8,7 +8,7 @@
+ from dataclasses import dataclass
+ from typing import TYPE_CHECKING
+
+-from pythonstan.graph.cfg_model import StmtId
++from pythonstan.graph.cfg_model import ScopeId, StmtId
+ from pythonstan.tcb_core.global_base.solver_invalidation import (
+     ActiveAnchorRedirect, DependencyFingerprint, _Certificate, suspend_coarse_producers_batch,
+ )
+@@ -43,9 +43,44 @@
+     uses: tuple[Dispatch, ...] = ()
+     # A use-only certificate interprets an existing atom. It may add no base fact.
+     use_only: bool = False
++    # The bit and support must still refer to the same real caller. A new
++    # peer expires this proof even if its facts leave the public join unchanged.
++    entry: tuple[ScopeId, int, StmtId] | None = None
++
++    # A one-sided dispatch is allowed to add a possible edge. Its producer
++    # and call target must remain open for the entire certificate lifetime.
++    open_dispatch: bool = False
++    prerequisites: tuple[tuple[ScopeId, int, StmtId], ...] = ()
++
++    def frame_current(self, s: Engine) -> bool:
++        if self.entry is not None and not self._current(s, self.entry):
++            return False
++        return all(self._current(s, entry) for entry in self.prerequisites)
++
++    @staticmethod
++    def _current(s: Engine, entry: tuple[ScopeId, int, StmtId]) -> bool:
++        uid, bit, site = entry
++        if uid not in s._scopes or uid in s._frames.external:
++            return False
++        if not Write._routed(s, uid, bit, site):
++            return False
++        return any(e.provenance == "Exact" and e.callee_qualname == s._scopes[uid].qualname
++                   for e in s._calls_by_stmt.get(site, ()))
++
++    @staticmethod
++    def _routed(s: Engine, uid: ScopeId, bit: int, site: StmtId) -> bool:
++        f = s._frames
++        # -1 denotes a live ordinary argument, never a third split version.
++        if bit == -1:
++            return uid not in f.scopes
++        if bit not in (0, 1) or uid not in f.scopes or (uid, site, bit) not in f.routes:
++            return False
++        if bit == 1 and uid not in f.supported:
++            return False
++        return ((uid in f.clean) != (bit == 1) and (uid in f.active) == bool(bit))
+
+     def inputs_current(self, s: Engine) -> bool:
+-        return all(s.get_slot_val(slot) == val for slot, val in self.inputs)
++        return self.frame_current(s) and all(s.get_slot_val(slot) == val for slot, val in self.inputs)
+
+
+ @dataclass(frozen=True, slots=True)
+@@ -82,7 +117,7 @@
+     def _live(self, s: Engine, cert: CertId, use: Dispatch) -> bool:
+         w = self.owned[cert].write
+         return (
+-            s._slot(w.slot).v_exact.contains(use.source)
++            w.frame_current(s) and s._slot(w.slot).v_exact.contains(use.source)
+             and s._slot(use.operand).v_exact.contains(use.source)
+         )
+
+@@ -146,9 +181,35 @@
+             return False
+         if not any(v.v_exact for _, v in w.inputs) or not w.inputs_current(s):
+             return False
++        return self._transfer_allowed(s, w)
++
++    def _transfer_allowed(self, s: Engine, w: Write) -> bool:
++        if w.prerequisites and not w.open_dispatch:
++            return False
++        if w.open_dispatch and not self._open_link(s, w):
++            return False
+         if w.use_only:
+             return self._backed_use(s, w)
+         return self._can_replace(s, w) if w.narrow else self._adds_support(s, w)
++
++    @staticmethod
++    def _open_link(s: Engine, w: Write) -> bool:
++        if w.narrow or w.use_only or not w.uses or any(v.v_heur for _, v in w.inputs):
++            return False
++        if {u.source for u in w.uses} != set(w.exact.v_exact):
++            return False
++        return ContractStore._guarded_transfers(s, w)
++
++    @staticmethod
++    def _guarded_transfers(s: Engine, w: Write) -> bool:
++        for link in w.uses:
++            if link.implicit or link.observe_only or link.anchor in s._suspended_coarse_edges:
++                return False
++            if s._intern.get_atom(link.target).receiver_atom != link.source:
++                return False
++            if link.anchor in dict(w.inputs) or w.slot == link.anchor:
++                return False
++        return True
+
+     @staticmethod
+     def _backed_use(s: Engine, w: Write) -> bool:
+@@ -258,5 +319,16 @@
+                 s._add_dependency(use.operand, use.anchor)
+             self.count("dispatch_" + w.family)
+         self.count("admitted_" + w.family)
+-        if not w.use_only:
++        if w.open_dispatch:
++            # The native binder sees a non-closed callee and leaves the result
++            # open even when the one method returns a constant. Removing this
++            # owner retracts both ports and the newly derived edges together.
++            ports = Value.bottom()
++            for link in w.uses:
++                port = s._open(link.site)
++                s.add_base_fact(link.anchor, port, cert)
++                ports = ports.join(port, s._norm)
++            s.add_base_fact(w.slot, w.exact.join(ports, s._norm), cert)
++            self.count("open_dispatch_writes")
++        elif not w.use_only:
+             s.add_base_fact(w.slot, w.exact, cert)
+--- /dev/null
++++ b/tests/soundness/test_publication_guards_v31.py
+@@ -0,0 +1,150 @@
++"""Projection must justify every closed arm without changing any solver facts."""
++import pytest
++from tests.soundness.test_verified_writeback import run
++
++from pythonstan.clients_and_eval.type_inference_client import TypeInferenceClient
++
++
++def project(tmp_path, source):
++    out = run(tmp_path, source)
++    snap = out.pt_solver.settled_publication()
++    facts = out.pt_solver.call_edges()
++    client = TypeInferenceClient()
++    rows = client.extract_project_types(out, current=True)
++    assert rows == client.extract_project_types(out, current=True)
++    assert snap is out.pt_solver.settled_publication()
++    assert facts == out.pt_solver.call_edges()
++    return {(r.lexical_scope, r.var_location): r for r in rows if r.module == "example"}
++
++
++@pytest.mark.parametrize("handler, include", [
++    ("pass", True), ("return 3", False), ("raise", False),
++    ("if x: return 7", True),
++])
++def test_handled_exception_can_complete_normally(tmp_path, handler, include):
++    rows = project(tmp_path, f"""def read(x):
++    try:
++        external(x)
++        return 1
++    except ValueError:
++        {handler}
++read(3)
++""")
++    row = rows["read", "<return>"]
++    assert "builtins.int" in row.inferred_types
++    assert ("NoneType" in row.inferred_types) == include
++
++
++def test_unhandled_exception_does_not_rejoin(tmp_path):
++    rows = project(tmp_path, """def read(x):
++    external(x)
++    return 1
++read(3)
++""")
++    assert rows["read", "<return>"].inferred_types == ("builtins.int",)
++
++
++def test_generator_resume_can_fall_through_but_explicit_return_does_not(tmp_path):
++    rows = project(tmp_path, """def walk():
++    yield 3
++def emit():
++    yield 3
++    return "done"
++list(walk())
++list(emit())
++""")
++    assert "NoneType" in rows["walk", "<return>"].inferred_types
++    assert rows["emit", "<return>"].inferred_types == ("builtins.str",)
++
++
++def test_mixed_assignment_retains_known_arm_and_marks_open(tmp_path):
++    rows = project(tmp_path, """def make(obj, flag):
++    result = None
++    if flag:
++        result = obj.callback
++    def saved():
++        return result
++    return saved
++""")
++    row = rows["make", "result"]
++    assert "NoneType" in row.inferred_types and row.has_open_boundary
++    assert rows["make.<locals>.saved", "result"].has_open_boundary
++
++
++def test_known_local_join_stays_closed(tmp_path):
++    rows = project(tmp_path, """def pick(x):
++    answer = None
++    if x:
++        answer = "ok"
++    return answer
++pick(True)
++""")
++    row = rows["pick", "answer"]
++    assert set(row.inferred_types) == {"NoneType", "builtins.str"} and not row.has_open_boundary
++
++
++def test_captured_formal_does_not_gain_a_caller_proof(tmp_path):
++    rows = project(tmp_path, """def factory(items):
++    items = items or (1, 2)
++    def extract():
++        return items
++    escape(extract)
++    return extract
++escape(factory)
++factory((1,))
++""")
++    assert rows["factory", "items"].has_open_boundary
++    assert rows["factory.<locals>.extract", "items"].has_open_boundary
++    assert rows["factory.<locals>.extract", "<return>"].has_open_boundary
++
++
++def test_late_import_and_its_aliases_stay_open_across_capture(tmp_path):
++    (tmp_path / "part.py").write_text("def hook(): return 1\n")
++    rows = project(tmp_path, """def delayed():
++    import part
++    alias = part.hook
++    def use():
++        return alias
++    return use
++delayed()()
++""")
++    for key in [("delayed", "part"), ("delayed", "alias"), ("delayed.<locals>.use", "alias"),
++                ("delayed.<locals>.use", "<return>")]:
++        assert rows[key].has_open_boundary
++    assert "typing.Callable" in rows["delayed.<locals>.use", "alias"].inferred_types
++
++
++def test_direct_local_from_import_preserves_identity_as_a_possibility(tmp_path):
++    (tmp_path / "part.py").write_text("class Builder: pass\n")
++    rows = project(tmp_path, """def call():
++    from part import Builder
++    return Builder
++alias = call()
++""")
++    for key in [("call", "Builder"), ("call", "<return>"), ("<module>", "alias")]:
++        row = rows[key]
++        assert row.has_open_boundary and "builtins.type[part.Builder]" in row.inferred_types
++
++
++def test_plain_and_custom_inherited_metaclasses(tmp_path):
++    rows = project(tmp_path, """class Root: pass
++class Meta(type): pass
++class Custom(metaclass=Meta): pass
++def install():
++    class Derived(Custom): pass
++    class Plain(Root): pass
++    return Derived, Plain
++install()
++""")
++    assert rows["install", "Derived"].has_open_boundary
++    assert rows["<module>", "Custom"].has_open_boundary
++    assert not rows["install", "Plain"].has_open_boundary
++
++
++def test_dynamic_base_lacks_metaclass_evidence(tmp_path):
++    rows = project(tmp_path, """def make(base):
++    class Result(base): pass
++    return Result
++escape(make)
++""")
++    assert rows["make", "Result"].has_open_boundary
+--- /dev/null
++++ b/tests/soundness/test_s6c_abstract.py
+@@ -0,0 +1,22 @@
++"""ABC support does not license direct instantiation of abstract classes."""
++import pytest
++from tests.soundness.test_initialized_member import CACHED, ask, observed
++from tests.soundness.test_property_call import run
++from tests.soundness.test_s6c_positive import only
++
++ABC = """from abc import ABCMeta, abstractmethod as duty
++class Contract(metaclass=ABCMeta):
++    @duty
++    def need(self): pass
++"""
++
++
++@pytest.mark.parametrize("base", [
++    ABC,
++    ABC.replace("from abc", "import abc\nfrom abc").replace("@duty", "@abc.abstractmethod"),
++])
++def test_instance_proof_requires_concrete_implementation(tmp_path, base):
++    code = base + CACHED.replace("class Speaker:", "class Speaker(Contract):")
++    assert not observed(run(tmp_path, code, False, ask(code)))
++    concrete = code.replace("class Speaker(Contract):", "class Speaker(Contract):\n    def need(self): pass")
++    only(concrete, tmp_path)
+--- /dev/null
++++ b/tests/soundness/test_s6c_arguments.py
+@@ -0,0 +1,76 @@
++"""Independent entry and argument flow for positive-only member dispatch."""
++from dataclasses import replace
++
++import pytest
++
++from pythonstan.tcb_core.options import ContractKind as K, ContractQuery as Q
++from tests.soundness.test_initialized_member import CACHED, ONE, observed
++from tests.soundness.test_s2r_property import solve
++from tests.soundness.test_s6c_positive import only, INJECT
++from tests.soundness.test_property_call import TARGET, position, report
++
++WRAP = INJECT.replace("Cabinet(Speaker()).listen()", """def wrap(item):
++    return Cabinet(item)
++wrap(Speaker()).listen()""")
++MEMBER = """class Shelf:
++    def wrap(self, item):
++        return Cabinet(part=item)
++Shelf().wrap(item=Speaker()).listen()"""
++PRODUCER = INJECT.replace("Cabinet(Speaker()).listen()", MEMBER)
++LOCAL = CACHED.split("    def listen")[0] + """
++def play():
++    receiver = Cabinet()
++    return receiver.part.tune(3)
++play()
++"""
++FORMAL = LOCAL.replace("play():\n    receiver = Cabinet()", "play(receiver):").replace(
++    "\nplay()\n", "\nplay(Cabinet())\n")
++
++
++@pytest.mark.parametrize("src", [WRAP, PRODUCER])
++def test_constructor_argument_follows_a_grounded_call(tmp_path, src):
++    out, cid = only(src, tmp_path)
++    assert out.pt_solver.contracts.owned[cid].write.prerequisites
++
++
++def trial(tmp_path, src):
++    q = Q("example.play", K.PROPERTY, ".".join(map(str, position(src))), (TARGET,))
++    out, _ = solve(tmp_path, src, plan=replace(ONE, queries=(q,)))
++    return out
++
++
++@pytest.mark.parametrize("source", [LOCAL, FORMAL])
++def test_local_or_argument_instead_of_implicit_self(tmp_path, source):
++    out = trial(tmp_path, source)
++    raw, export, _ = report(out)
++    assert ("example.play", TARGET, position(source)[0]) in raw & export
++    (cid, _), = observed(out)
++    assert out.pt_solver.contracts.owned[cid].write.open_dispatch
++    out.pt_solver.invalidate_certificate(cid)
++    assert not observed(out)
++
++
++@pytest.mark.parametrize("source", [
++    FORMAL.replace("play(Cabinet())", ""),
++    FORMAL.replace("play(Cabinet())", "play(None)"),
++    FORMAL.replace("play(Cabinet())", "play(alias=Cabinet())"),
++    FORMAL.replace("play(Cabinet())", "play(*[Cabinet()])"),
++    FORMAL.replace("play(Cabinet())", "play(Cabinet(), Cabinet())"),
++    FORMAL.replace("receiver):", "receiver):\n    receiver = other"),
++    LOCAL.replace("    return receiver", "    receiver = other\n    return receiver"),
++])
++def test_question_cannot_supply_missing_actuals(tmp_path, source):
++    assert not observed(trial(tmp_path, source))
++
++
++@pytest.mark.parametrize("src", [
++    WRAP.replace("wrap(Speaker())", "wrap(unresolved)"),
++    WRAP.replace("wrap(Speaker())", "wrap(Speaker(3))"),
++    WRAP.replace("wrap(Speaker())", "wrap(**{'item': Speaker()})"),
++    WRAP.replace("wrap(Speaker())", "wrap(alias=Speaker())"),
++    WRAP.replace("def wrap(item):", "def wrap(item):\n    item = Speaker()\n    item = unknown"),
++    PRODUCER.replace("item=Speaker()", "item=Speaker(3)"),
++])
++def test_opaque_or_invalid_wrappers_fail(tmp_path, src):
++    out, _ = solve(tmp_path, src)
++    assert not observed(out)
+--- /dev/null
++++ b/tests/soundness/test_s6c_defaults.py
+@@ -0,0 +1,63 @@
++"""Real omitted and explicit None inputs, plus field deletion locality."""
++import pytest
++
++from tests.soundness.test_initialized_member import CACHED, ask, observed
++from tests.soundness.test_property_call import run
++from tests.soundness.test_s6c_positive import only
++
++BASE = CACHED.replace("def __init__(self):", "def __init__(self, part=None):")
++IF = BASE.replace("self._part = Speaker()", """if part is None:
++            part = Speaker()
++        self._part = part""")
++OR = BASE.replace("self._part = Speaker()", "self._part = part or Speaker()")
++TERNARY = OR.replace("part or", "part if part is not None else")
++
++
++@pytest.mark.parametrize("src", [IF, OR, TERNARY])
++@pytest.mark.parametrize("invocation", ["Cabinet()", "Cabinet(part=None)", "Cabinet(None)"])
++def test_initialize_default_when_binding_proves_none(tmp_path, src, invocation):
++    code = src.replace("Cabinet()", invocation)
++    out, claim = only(code, tmp_path)
++    assert out.pt_solver.contracts.owned[claim].write.open_dispatch
++
++
++@pytest.mark.parametrize("code", [
++    IF.replace("part=None", "part"),
++    IF.replace("part=None", "part=object()"),
++    IF.replace("part is None", "unknown"),
++    IF.replace("part is None", "part is not None"),
++    IF.replace("if part is None", "part = something\n        if part is None"),
++    IF.replace("Speaker()", "Speaker(42)"),
++    IF.replace("Cabinet()", "Cabinet(other)"),
++    IF.replace("Cabinet()", "Cabinet(*args)"),
++    IF.replace("Cabinet()", "Cabinet(part=other)"),
++    OR.replace("part=None", "part={1: 2}"),
++    TERNARY.replace("part if", "other if"),
++    TERNARY.replace("part=None", "part=False"),
++])
++def test_conditional_store_needs_the_actual_argument(tmp_path, code):
++    assert not observed(run(tmp_path, code, False, ask(code)))
++
++
++DELETE = """
++class Earlier: pass
++class Later(Earlier):
++    def remove(self):
++        del self._part
++"""
++
++
++def test_independent_field_deletion(tmp_path):
++    only(CACHED + DELETE, tmp_path)
++
++
++@pytest.mark.parametrize("extra", [
++    DELETE.replace("Later(Earlier)", "Later(Cabinet)"),
++    DELETE + "Later.remove(Cabinet())\n",
++    DELETE.replace("self._part", "other._part"),
++    DELETE.replace("del self._part", "def escape(self): del self._part"),
++    DELETE + "class Mixed(Later, Cabinet): pass\n",
++])
++def test_unproven_deletion_still_vetoes_the_field(tmp_path, extra):
++    src = CACHED + extra
++    assert not observed(run(tmp_path, src, False, ask(src)))
+--- /dev/null
++++ b/tests/soundness/test_s6c_hazards.py
+@@ -0,0 +1,54 @@
++"""Bound mutation hazards and positive-only local MRO prefixes."""
++import pytest
++
++from tests.soundness.test_initialized_member import CACHED, ask, observed
++from tests.soundness.test_property_call import run
++from tests.soundness.test_s6c_positive import only
++
++
++@pytest.mark.parametrize("change", [
++    "instance.__setattr__('tune', 'x')",
++    "instance.__delattr__('tune')",
++    "object.__setattr__(instance, 'tune', 'x')",
++    "object.__delattr__(instance, 'tune')",
++    "setattr(instance, 'tune', replacement)",
++    "delattr(instance, 'tune')",
++    "setattr(*hidden, 'wrong', 'x')",
++    "instance.__setattr__(*hidden)",
++    "other.__setattr__(instance, 'tune', 'x')",
++])
++def test_potential_interference_with_dispatch(tmp_path, change):
++    code = CACHED + "\ndef mutate(instance, hidden):\n    " + change + "\n"
++    assert not observed(run(tmp_path, code, False, ask(code)))
++
++
++@pytest.mark.parametrize("change", [
++    "instance.__setattr__('other', 'tune')",
++    "object.__delattr__(instance, 'other')",
++    "setattr(instance, 'other', 'tune')",
++])
++def test_ignore_only_an_unrelated_attribute(tmp_path, change):
++    code = CACHED + "\ndef mutate(instance):\n    " + change + "\n"
++    only(code, tmp_path)
++
++
++@pytest.mark.parametrize("parents", ["Root, Missing", "Missing, Root", "Missing"])
++def test_known_roots_and_external_mixin_leave_local_edge_open(tmp_path, parents):
++    (tmp_path / "roots.py").write_text("from upstream import Component as Missing\n")
++    src = "from roots import Missing\nclass Root: pass\n" + CACHED.replace(
++        "class Speaker:", f"class Speaker({parents}):")
++    out, cid = only(src, tmp_path)
++    assert out.pt_solver.contracts.owned[cid].write.open_dispatch
++
++
++@pytest.mark.parametrize("source", [
++    "from upstream import Component as Missing\nMissing = mystery",
++    "class Missing: pass\nMissing = fake",
++    "from somewhere import *",
++    "from roots import Missing",
++    "from upstream import Component as Missing\ndef __getattr__(k): return opaque",
++])
++def test_do_not_treat_unresolved_local_definitions_as_external(tmp_path, source):
++    (tmp_path / "roots.py").write_text(source + "\n")
++    src = "from roots import Missing\n" + CACHED.replace("class Speaker:", "class Speaker(Missing):")
++    assert not observed(run(tmp_path, src, False, ask(src)))
+--- /dev/null
++++ b/tests/soundness/test_s6c_hierarchy.py
+@@ -0,0 +1,170 @@
++"""Hierarchy separation, scope-local reflection and closed-envelope boundaries."""
++import pytest
++
++from pythonstan.tcb_core.options import ContractKind as K, ContractQuery, FixpointPlan
++from tests.soundness import test_class_sets as envelopes
++from tests.soundness.test_initialized_member import CACHED, ask, observed
++from tests.soundness.test_property_call import TARGET, run
++from tests.soundness.test_s2r_property import joint
++from tests.soundness.test_s6c_positive import only
++from tests.soundness.test_verified_writeback import owned, read, run as native
++
++UNRELATED = """
++class Origin: pass
++class Another(Origin):
++    def __init__(self):
++        self._part = 0
++Another()
++"""
++
++
++@pytest.mark.parametrize("extra", [
++    UNRELATED,
++    "\nclass Other: pass\nclass Child(Other): pass\nx = Child()\nx._part = 1\n",
++    "\nclass Helper:\n    def noise(self): self.__dict__['scratch'] = 1\n",
++    "\nclass Helper:\n    def noise(self): self.__dict__['tune'] = 1\n",
++    "\ndef unrelated():\n    global count\n    count = 0\n",
++    "\nclass Helper:\n    def noise(self, key): setattr(self, key, 0)\n",
++])
++def test_independent_hierarchy_does_not_veto_another_chain(tmp_path, extra):
++    only(CACHED + extra, tmp_path)
++
++
++@pytest.mark.parametrize("extra", [
++    UNRELATED.replace("Another(Origin)", "Another(Cabinet)"),
++    UNRELATED.replace("Another(Origin)", "Another(Unknown)"),
++    UNRELATED + "class Shares(Cabinet, Another): pass\n",
++    "\nclass Other:\n    def noise(self): self._part = 0\nOther.noise(Cabinet())\n",
++    "\nclass Other:\n    def noise(self, alias): alias.__dict__['tune'] = 0\n",
++    "\nclass Other:\n    def noise(self, key): setattr(Speaker, key, 0)\n",
++    "\nclass Other:\n    def noise(self): del Speaker.tune\n",
++    "\ndef replace():\n    global Speaker\n    Speaker = 0\n",
++    "\nref = Speaker\nref.__dict__['tune'] = fake\n",
++])
++def test_hierarchy_overlap_or_unaccounted_mutation(tmp_path, extra):
++    code = CACHED + extra
++    assert not observed(run(tmp_path, code, False, ask(code)))
++
++
++@pytest.mark.parametrize("header,clazz", [
++    ("from abc import ABCMeta", "class Speaker(metaclass=ABCMeta):"),
++    ("import abc", "class Speaker(metaclass=abc.ABCMeta):"),
++    ("from abc import ABCMeta as Meta", "class Speaker(metaclass=Meta):"),
++    ("def keep(cls): return cls", "@keep\nclass Speaker:"),
++    ("from typing import final", "@final\nclass Speaker:"),
++])
++def test_identity_or_standard_metaclass_does_not_erase_method(tmp_path, header, clazz):
++    code = header + "\n" + CACHED.replace("class Speaker:", clazz)
++    only(code, tmp_path)
++
++
++@pytest.mark.parametrize("header,clazz", [
++    ("from substitute import ABCMeta", "class Speaker(metaclass=ABCMeta):"),
++    ("import abc\nabc.ABCMeta = replacement", "class Speaker(metaclass=abc.ABCMeta):"),
++    ("def keep(cls): return replaced", "@keep\nclass Speaker:"),
++    ("def keep(cls):\n    cls.tune = other\n    return cls", "@keep\nclass Speaker:"),
++    ("def keep(cls): return cls\nkeep = other", "@keep\nclass Speaker:"),
++    ("from typing import final\nfinal = fake", "@final\nclass Speaker:"),
++])
++def test_do_not_trust_lookalike_metaclasses_or_class_replacement(tmp_path, header, clazz):
++    code = header + "\n" + CACHED.replace("class Speaker:", clazz)
++    assert not observed(run(tmp_path, code, False, ask(code)))
++
++
++@pytest.mark.parametrize("alias", ["parts", "library"])
++def test_qualified_base_uses_real_module_binding(tmp_path, alias):
++    (tmp_path / "parts.py").write_text("class Parent: pass\n")
++    src = f"import parts as {alias}\n" + CACHED.replace("class Speaker:", f"class Speaker({alias}.Parent):")
++    only(src, tmp_path)
++    broken = src.replace("class Speaker(", f"{alias} = fake\nclass Speaker(")
++    assert not observed(run(tmp_path, broken, False, ask(broken)))
++
++
++def test_missing_external_row_only_licenses_a_leaf_positive(tmp_path):
++    code = "from external_api import UnknownBase\n" + CACHED.replace("class Speaker:", "class Speaker(UnknownBase):")
++    out, cert = only(code, tmp_path)
++    assert out.pt_solver.contracts.owned[cert].write.open_dispatch
++    assert joint(out) == {TARGET}
++    src = code.replace("def tune(self, channel)", "def other(self, channel)")
++    assert not observed(run(tmp_path, src, False, ask(src)))
++
++
++def test_qualified_base_closed_envelope_and_retraction(tmp_path):
++    (tmp_path / "roots.py").write_text("class Root: pass\n")
++    body = "import roots\n" + envelopes.CODE.replace("class Base:", "class Base(roots.Root):")
++    body += "\nclass Separate:\n    def reset(self): self.__dict__['memo'] = 0\n"
++    s = envelopes.checked(tmp_path, body)
++    claims = tuple(owned(s, K.ENVELOPE.value))
++    assert len(claims) == 2 and read(s, "y").is_closed_exact()
++    for claim in claims:
++        if claim.ident in s.contracts.owned:
++            s.invalidate_certificate(claim.ident)
++    assert read(s, "y").omega_open
++
++
++FIELD = """class Leaf:
++    def f(self): return 3
++class Parent:
++    def __init__(self):
++        self.component = Leaf()
++    def read(self):
++        return self.component
++class Child(Parent):
++    pass
++inst = Child()
++value = inst.read()
++"""
++Q = ContractQuery("example.Parent.read", K.FIELD, "component", ("example.Leaf",))
++
++
++def test_fresh_read_inherited_member_has_complete_path(tmp_path):
++    s = native(tmp_path, FIELD, FixpointPlan(queries=(Q,))).pt_solver
++    claims = tuple(owned(s, K.FIELD.value))
++    assert len(claims) == 1 and read(s, "value").is_closed_exact()
++    s.invalidate_certificate(claims[0].ident)
++    assert read(s, "value").omega_open
++
++
++@pytest.mark.parametrize("extra", [
++    "    component = external_descriptor", "    def __getattr__(self, name): return fake",
++    "    def __setattr__(self, key, val): pass", "    def __new__(cls): return other",
++])
++def test_no_closed_envelope_with_an_intercepting_subclass(tmp_path, extra):
++    bad = FIELD.replace("    pass\ninst", extra + "\ninst")
++    s = native(tmp_path, bad, FixpointPlan(queries=(Q,))).pt_solver
++    assert not owned(s, K.FIELD.value)
++
++
++
++CLONE = """
++class Base: pass
++class Wrapper(Base):
++    def clone(self):
++        fresh = object.__new__(self.__class__)
++        fresh.__dict__.update(self.__dict__)
++        return fresh
++"""
++
++
++@pytest.mark.parametrize("extra", [
++    CLONE,
++    UNRELATED.replace("Another(Origin)", "Another(Origin, metaclass=ABCMeta)").replace(
++        "class Origin", "from abc import ABCMeta\nclass Origin"),
++    UNRELATED.replace("class Another", "from typing import final\n@final\nclass Another"),
++    UNRELATED.replace("_part", "part"),
++])
++def test_disjoint_metadata_does_not_block_a_field(tmp_path, extra):
++    only(CACHED + extra, tmp_path)
++
++
++@pytest.mark.parametrize("extra", [
++    CLONE.replace("Wrapper(Base)", "Wrapper(Cabinet)"),
++    CLONE.replace("object.__new__(self.__class__)", "other"),
++    CLONE.replace("def clone(self):", "def clone(self, object):"),
++    CLONE.replace("return fresh", "fresh.__dict__['tune'] = fake\n        return fresh"),
++    CLONE + "Wrapper.clone(Cabinet())\n",
++    CLONE + "\n    def silence(self):\n        def overwrite(self): self.__dict__['tune'] = fake\n",
++])
++def test_shallow_copy_exception_is_local_and_lexical(tmp_path, extra):
++    code = CACHED + extra
++    assert not observed(run(tmp_path, code, False, ask(code)))
+--- /dev/null
++++ b/tests/soundness/test_s6c_meter.py
+@@ -0,0 +1,33 @@
++"""The work meter observes the same validation calls and final open slots."""
++import json
++from hashlib import sha256
++
++import pytest
++
++from scripts.s3.sprint_telemetry import capture
++from scripts.v31 import s3_solve
++from scripts.v31.s3_project import dispatch
++from tests.soundness.test_initialized_member import CACHED
++from tests.soundness.test_s6c_positive import only
++from tests.soundness.test_s6c_routes import DISPATCH, FACTORY
++
++
++@pytest.mark.parametrize("source,transitive", [(CACHED, False), (DISPATCH, True), (FACTORY, True)])
++def test_on_path_accounting(tmp_path, source, transitive, monkeypatch):
++    path = tmp_path / "test.json"
++    receipt = tmp_path / "s6c_search/sample.json"
++    monkeypatch.setattr(s3_solve, "measure", lambda out, edges: dict(sites=dispatch(out.pt_solver)))
++    with capture(tmp_path, "sample", path):
++        out, cid = only(source, tmp_path)
++        data = s3_solve.measure(out, [])
++        path.write_text(json.dumps(data))
++    record = json.loads(receipt.read_text())
++    assert record["file"] == sha256(path.read_bytes()).hexdigest()
++    site = out.pt_solver.contracts.owned[cid].write.uses[0].site
++    layers = {evt[0] for evt in record["events"] if evt[1] == site}
++    assert layers == {"stage1", "directed"} and min(record["cpu_ns"].values()) > 0
++    assert all("@" in reason and "_v31." in reason for _, _, verdict, reason, _ in record["events"]
++               if verdict == "refused")
++    (stmt, family, receiver, target, inputs, entry, depth), = record["positive"]
++    assert stmt == site and family.startswith("Requested") and receiver and target and inputs
++    assert isinstance(entry, bool) and (depth > 0) is transitive
+--- /dev/null
++++ b/tests/soundness/test_s6c_positive.py
+@@ -0,0 +1,142 @@
++"""Two-sided dispatch with an explicitly open, withdrawable second tier."""
++from dataclasses import replace
++
++import pytest
++
++from pythonstan.tcb_core.gates import property_call_v31
++from pythonstan.tcb_core.lattice import intern_table as ids
++from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
++from scripts.v31.s3_project import dispatch
++from tests.soundness.test_initialized_member import BASE, CACHED, ONE, ask, observed
++from tests.soundness.test_property_call import HOST, TARGET, position, report, run
++from tests.soundness.test_s2r_property import joint, solve
++
++FACTORY = CACHED.replace("self._part = Speaker()", "pass").replace("return self._part", "return Speaker()")
++PLAIN = FACTORY.replace("@cached_property", "@property")
++INJECT = CACHED.replace("__init__(self)", "__init__(self, part)").replace(
++    "self._part = Speaker()", "self._part = part").replace(
++    "Cabinet().listen()", "Cabinet(Speaker()).listen()")
++
++
++def only(src, tmp_path):
++    out, phases = solve(tmp_path, src)
++    assert phases and out.pt_solver.settled_publication()
++    assert joint(out) == {TARGET}
++    (cert, _), = observed(out)
++    return out, cert
++
++
++@pytest.mark.parametrize("src", [FACTORY, INJECT, CACHED])
++def test_possible_dispatch_does_not_issue_a_closure_or_return_proof(tmp_path, src):
++    before, _ = solve(tmp_path, src, plan=ONE)
++    after, cid = only(src, tmp_path)
++    s = after.pt_solver
++    entry = s.contracts.owned[cid]
++    w = entry.write
++    assert w.open_dispatch and not entry.removed and not w.narrow
++    link, = w.uses
++    for slot in (w.slot, link.anchor, link.operand):
++        assert s.get_slot_val(slot).omega_open
++    row, = [r for r in dispatch(s) if r["stmt"] == link.site]
++    assert row["opaque"] and not (row["closed"] or row["mono"])
++    assert TARGET in row["exact"] and row["owned"]
++    unit = s._by_name[HOST]
++    call, = [st for st in unit.stmts if st.stmt_id == link.site]
++    assert s.get_slot_val(s._variable(unit, call.target)).omega_open
++    assert (HOST, TARGET, position(src)[0]) in set.intersection(*report(after)[:2])
++    s.invalidate_certificate(cid)
++    assert s.settled_publication() and not observed(after)
++    assert report(before)[:2] == report(after)[:2]
++
++
++@pytest.mark.parametrize("src", [
++    FACTORY, PLAIN, FACTORY.replace("Speaker()", "Speaker(17)").replace(
++        "class Speaker:", "class Speaker:\n    def __init__(self, kind): self.k = kind"),
++])
++def test_factory_may_already_have_a_native_edge(tmp_path, src, monkeypatch):
++    accepted = []
++    original = property_call_v31._verify
++
++    def inspect(*args):
++        result = original(*args)
++        accepted.append(result)
++        return result
++
++    monkeypatch.setattr(property_call_v31, "_verify", inspect)
++    out = run(tmp_path, src, False, ask(src))
++    assert joint(out) == {TARGET}
++    assert accepted and all(w.open_dispatch and not w.narrow for w in accepted)
++
++
++@pytest.mark.parametrize("src", [
++    FACTORY.replace("from functools", "from werkzeug.utils"),
++    FACTORY.replace("from functools", "from kombu.utils.objects"),
++    FACTORY.replace("from functools", "from kombu.utils"),
++    FACTORY.replace("from functools import cached_property", "def cached_property(f): return property(f)"),
++    FACTORY.replace("from functools import cached_property", "class cached_property:\n"
++                    "    def __init__(self, f): self.func = f\n"
++                    "    def __get__(self, obj, owner=None): return self.func(obj)"),
++    FACTORY.replace("from functools import cached_property", "import functools\n"
++                    "class cached_property(functools.cached_property): pass"),
++    FACTORY.replace("cached_property\n", "cached_property as memo\n", 1).replace("@cached_property", "@memo"),
++])
++def test_cache_protocol_and_import_identity(tmp_path, src):
++    after, cert = only(src, tmp_path)
++    assert after.pt_solver.contracts.owned[cert].write.open_dispatch
++
++
++@pytest.mark.parametrize("src", [
++    FACTORY.replace("from functools", "from untrusted"),
++    FACTORY.replace("from functools import cached_property", "def cached_property(f): return other(f)"),
++    FACTORY.replace("return Speaker()", "return change(Speaker())"),
++    FACTORY.replace("return Speaker()", "return Speaker"),
++    FACTORY.replace("return Speaker()", "return Speaker(flag)"),
++    FACTORY.replace("return Speaker()", "return Speaker(*args)"),
++    FACTORY.replace("return Speaker()", "Speaker = other\n        return Speaker()"),
++    FACTORY.replace("return Speaker()", "if flag: return Speaker()"),
++    FACTORY.replace("def tune(self, channel)", "def tune(self, *, channel)"),
++    FACTORY.replace("class Speaker:", "class Speaker:\n    def __new__(cls): return other"),
++    FACTORY.replace("class Speaker:", "class Speaker:\n    def __init__(self, required): pass"),
++    FACTORY.replace("self.power = True", "self.part = other"),
++    FACTORY.replace("self.power = True", "setattr(self, 'part', other)"),
++    FACTORY.replace("Cabinet().listen()", "Cabinet()"),
++    FACTORY + "Speaker.tune = lambda *xs: 0\n",
++    FACTORY + "alias = Speaker\nsetattr(alias, 'tune', other)\n",
++    FACTORY + "del Speaker.tune\n",
++])
++def test_refuse_deceptive_getters_and_incompatible_calls(tmp_path, src):
++    assert not observed(run(tmp_path, src, False, ask(src)))
++
++
++def test_wrong_directions_cannot_create_a_witness(tmp_path):
++    assert not observed(run(tmp_path, FACTORY, False, ask(FACTORY, "example.NoSuch.tune")))
++
++
++def test_new_fact_in_receiver_invalidates_the_open_owner(tmp_path):
++    out, cid = only(FACTORY, tmp_path)
++    s = out.pt_solver
++    w = s.contracts.owned[cid].write
++    slot = s._variable(s._by_name[HOST], "self")
++    assert slot in dict(w.inputs)
++    fake = s._intern.intern_atom(ids.AtomDescriptor(ids.AtomKind.CLASS, "foreign.Other"))
++    s.add_base_fact(slot, Value(v_heur=Value.from_exact_atom(fake).v_exact))
++    s.solve_to_fixpoint()
++    assert cid not in s.contracts.owned and not joint(out)
++
++
++def test_separate_costs_real_extra_search(tmp_path):
++    src = FACTORY + "\n" + BASE.replace("Speaker", "Phone").replace("Cabinet", "Other")
++    req = ask(FACTORY)
++    a, _ = solve(tmp_path, src, plan=ONE)
++    b, _ = solve(tmp_path, src, plan=req)
++    c, _ = solve(tmp_path, src, plan=replace(ONE, enumerate_property_calls=True))
++    for out in (a, b, c):
++        counts = out.pt_solver.contracts.counters
++        assert counts["property_primary_attempts"] > 0
++        for tier in ("primary", "extension"):
++            def get(k):
++                return counts.get("property_" + tier + "_" + k, 0)
++            assert get("attempts") == get("admitted") + get("refused")
++    assert "property_extension_attempts" not in a.pt_solver.contracts.counters
++    assert b.pt_solver.contracts.counters["property_extension_attempts"] > 0
++    assert c.pt_solver.contracts.counters["property_extension_attempts"] > 0
+--- /dev/null
++++ b/tests/soundness/test_s6c_reexport.py
+@@ -0,0 +1,29 @@
++"""Re-exports must be explicit and cannot turn a shadow into a standard descriptor."""
++import pytest
++
++from tests.soundness.test_initialized_member import ask, observed
++from tests.soundness.test_property_call import run
++from tests.soundness.test_s6c_positive import FACTORY, only
++
++
++@pytest.mark.parametrize("module", ["functools", "werkzeug.utils", "kombu.utils"])
++def test_explicit_cached_import_chain(tmp_path, module):
++    (tmp_path / "impl.py").write_text(f"from {module} import cached_property as memo\n")
++    (tmp_path / "api.py").write_text("from impl import memo as cached_property\n")
++    code = FACTORY.replace("from functools", "from api")
++    out, cid = only(code, tmp_path)
++    assert out.pt_solver.contracts.owned[cid].write.open_dispatch
++
++
++@pytest.mark.parametrize("module", [
++    "from functools import cached_property\ncached_property = another",
++    "from functools import *",
++    "from unknown import cached_property",
++    "from api import cached_property",
++    "from functools import cached_property\nfrom others import *",
++    "from functools import cached_property\ndef __getattr__(name): return opaque",
++])
++def test_import_chain_can_be_vetoed(tmp_path, module):
++    (tmp_path / "api.py").write_text(module + "\n")
++    code = FACTORY.replace("from functools", "from api")
++    assert not observed(run(tmp_path, code, False, ask(code)))
+--- /dev/null
++++ b/tests/soundness/test_s6c_registration.py
+@@ -0,0 +1,30 @@
++"""A verified ABC decorator may register a class but may not replace it."""
++import pytest
++from tests.soundness.test_initialized_member import CACHED, ask, observed
++from tests.soundness.test_property_call import run
++from tests.soundness.test_s6c_positive import only
++
++
++@pytest.mark.parametrize("header,decl", [
++    ("from vine import Thenable", "Thenable"),
++    ("from vine.abstract import Thenable as Interface", "Interface"),
++    ("import collections.abc as abc", "abc.MutableMapping"),
++    ("from collections.abc import Callable", "Callable"),
++])
++def test_identity_class_registration(tmp_path, header, decl):
++    code = header + "\n" + CACHED.replace("class Speaker:", f"@{decl}.register\nclass Speaker:")
++    s, cert = only(code, tmp_path)
++    assert s.pt_solver.contracts.owned[cert].write.open_dispatch
++
++
++@pytest.mark.parametrize("header", [
++    "from external import Thenable",
++    "from vine import Thenable\nThenable = replacement",
++    "from vine import Thenable\nThenable.register = other",
++    "from vine import Thenable\nsetattr(Thenable, 'register', other)",
++    "from collections.abc import Other as Thenable",
++    "class Thenable:\n    def register(cls): return replacement",
++])
++def test_registration_requires_a_specific_noninterfering_api(tmp_path, header):
++    code = header + "\n" + CACHED.replace("class Speaker:", "@Thenable.register\nclass Speaker:")
++    assert not observed(run(tmp_path, code, False, ask(code)))
+--- /dev/null
++++ b/tests/soundness/test_s6c_routes.py
+@@ -0,0 +1,79 @@
++"""A proof may depend on another method only through a real, immutable route."""
++import pytest
++
++from tests.soundness.test_initialized_member import CACHED, ask, observed
++from tests.soundness.test_property_call import run
++from tests.soundness.test_s6c_positive import INJECT, only
++
++DISPATCH = CACHED.replace("        self.power = True\n", "").replace(
++    "Cabinet().listen()", """
++class Remote:
++    def request(self):
++        return Cabinet().listen()
++Remote().request()""")
++FACTORY = INJECT.replace("    def tune(self, channel):", """    def create(self):
++        return Cabinet(self)
++    def tune(self, channel):""").replace("Cabinet(Speaker()).listen()", "Speaker().create().listen()")
++INHERIT = INJECT.replace("class Cabinet:", "class Base:").replace(
++    "    @cached_property", "class Cabinet(Base):\n    @cached_property")
++
++
++@pytest.mark.parametrize("src", [DISPATCH, FACTORY])
++def test_two_grounded_methods_keep_both_routes(tmp_path, src):
++    out, ident = only(src, tmp_path)
++    s = out.pt_solver
++    claim = s.contracts.owned[ident].write
++    assert claim.open_dispatch and claim.prerequisites and claim.frame_current(s)
++    uid, bit, site = claim.prerequisites[0]
++    route = uid, site, bit
++    assert route in s._frames.routes
++    s._frames.routes.remove(route)
++    assert not claim.frame_current(s)
++    assert ident in s.contracts.expired(s)
++    assert all(not s.contracts._live(s, ident, use) for use in claim.uses)
++    # A live exact caller can re-create its route during the next worklist pass.
++    s.solve_to_fixpoint()
++    if ident in s.contracts.owned:
++        assert route in s._frames.routes and claim.inputs_current(s)
++        s.invalidate_certificate(ident)
++    assert not observed(out)
++
++
++@pytest.mark.parametrize("code", [
++    DISPATCH.replace("Remote().request()", ""),
++    FACTORY.replace("Speaker().create().listen()", ""),
++    FACTORY.replace("return Cabinet(self)", "return Cabinet(unknown)"),
++    FACTORY.replace("def create(self):", "def create(self):\n        self = unknown"),
++    FACTORY.replace("Speaker().create()", "Speaker().create(1)"),
++    INHERIT.replace("class Cabinet(Base):", "class Cabinet(Base):\n    def __init__(self, obj): pass"),
++])
++def test_no_support_from_missing_or_incompatible_intermediate_calls(tmp_path, code):
++    assert not observed(run(tmp_path, code, False, ask(code)))
++
++
++@pytest.mark.parametrize("src", [DISPATCH, FACTORY])
++@pytest.mark.parametrize("mutation", ["external", "mixed", "unsupported", "caller"])
++def test_any_ungrounded_prerequisite_withdraws_the_transfer(tmp_path, src, mutation):
++    out, ident = only(src, tmp_path)
++    s = out.pt_solver
++    claim = s.contracts.owned[ident].write
++    uid, bit, site = claim.prerequisites[0]
++    assert bit == 1 and claim.frame_current(s)
++    if mutation == "external":
++        s._frames.external = frozenset((uid,))
++    elif mutation == "mixed":
++        s._frames.clean.add(uid)
++    elif mutation == "unsupported":
++        s._frames.supported.discard(uid)
++    else:
++        s._calls_by_stmt.pop(site)
++    assert not claim.frame_current(s)
++    assert ident in s.contracts.expired(s)
++    assert all(not s.contracts._live(s, ident, u) for u in claim.uses)
++    if mutation in {"mixed", "external"}:
++        s.solve_to_fixpoint()
++        assert not observed(out)
++
++
++def test_an_inherited_constructor_can_transfer_a_real_argument(tmp_path):
++    only(INHERIT, tmp_path)
+--- /dev/null
++++ b/tests/soundness/test_s6c_transfer.py
+@@ -0,0 +1,43 @@
++"""Coverage and rollback of verified, open constructor argument transfers."""
++import pytest
++
++from tests.soundness.test_initialized_member import ask, observed
++from tests.soundness.test_property_call import run
++from tests.soundness.test_s6c_positive import INJECT, only
++from tests.soundness.test_s6c_routes import INHERIT
++
++CHILD = INHERIT.replace("class Cabinet(Base):", """class Cabinet(Base):
++    def __init__(self, given):
++        Base.__init__(self, given)
++""")
++LAZY = INJECT.replace("self._part = part", "self._part = part or default")
++
++
++@pytest.mark.parametrize("source", [
++    CHILD, CHILD.replace("(self, given)\n\n", "(self, part=given)\n\n"),
++    LAZY, LAZY.replace("part or default", "part if part is not None else fallback()"),
++    LAZY.replace("part or default", "fallback() if part is None else part"),
++    LAZY.replace("Cabinet(Speaker())", "Cabinet(part=Speaker())"),
++])
++def test_bound_value_can_be_the_source_of_a_normal_read(tmp_path, source):
++    out, cid = only(source, tmp_path)
++    s = out.pt_solver
++    assert s.contracts.owned[cid].write.open_dispatch
++    s.invalidate_certificate(cid)
++    assert not observed(out)
++
++
++@pytest.mark.parametrize("source", [
++    CHILD.replace("(self, given)\n\n", "(self, other)\n\n"),
++    CHILD.replace("Base.__init__(self, given)", "Base.__init__(other, given)"),
++    CHILD.replace("Base.__init__(self, given)", "given = fake\n        Base.__init__(self, given)"),
++    CHILD.replace("Base.__init__(self, given)", "Base.__init__(self, given, other)"),
++    CHILD.replace("Base.__init__(self, given)", "Base.__init__(self, transform(given))"),
++    LAZY.replace("class Speaker:", "class Speaker:\n    def __len__(self): return 0"),
++    LAZY.replace("class Speaker:", "class Speaker:\n    def __bool__(self): return False"),
++    LAZY.replace("part or default", "part if other else default"),
++    LAZY.replace("part or default", "part if part is None else default"),
++    LAZY.replace("part or default", "default or part"),
++])
++def test_impossible_or_unknown_argument_paths_do_not_verify(tmp_path, source):
++    assert not observed(run(tmp_path, source, False, ask(source)))
+--- /dev/null
++++ b/tests/soundness/test_s6c_unsplit.py
+@@ -0,0 +1,42 @@
++"""Unsplit arguments still require a real, live caller at the source site."""
++from dataclasses import replace
++
++import pytest
++
++from pythonstan.tcb_core.options import ContractKind as K, ContractQuery as Q
++from tests.soundness.test_initialized_member import ONE, observed
++from tests.soundness.test_property_call import TARGET, position
++from tests.soundness.test_s2r_property import solve
++from tests.soundness.test_s6c_arguments import FORMAL, WRAP
++
++
++def plain_run(tmp_path, source, name):
++    q = Q(f"example.{name}", K.PROPERTY, ".".join(map(str, position(source))), (TARGET,))
++    out, _ = solve(tmp_path, source, plan=replace(ONE, queries=(q,), split_provenance=False))
++    return out
++
++
++@pytest.mark.parametrize("src,owner", [(FORMAL, "play"), (WRAP, "Cabinet.listen")])
++def test_unversioned_edge_is_a_lifetime_dependency(tmp_path, src, owner):
++    out = plain_run(tmp_path, src, owner)
++    (cid, _), = observed(out)
++    s = out.pt_solver
++    w = s.contracts.owned[cid].write
++    assert w.open_dispatch and w.frame_current(s)
++    (uid, bit, site), = w.prerequisites
++    assert bit == -1 and uid not in s._frames.scopes
++    calls = s._calls_by_stmt.pop(site)
++    try:
++        assert not w.frame_current(s) and cid in s.contracts.expired(s)
++    finally:
++        s._calls_by_stmt[site] = calls
++    assert w.frame_current(s)
++    s._frames.external = s._frames.external | {uid}
++    assert not w.frame_current(s)
++
++
++@pytest.mark.parametrize("text", [
++    "", "play(missing)", "play(wrong=Cabinet())", "play(*items)", "play(Cabinet(), Cabinet())",
++])
++def test_unversioned_formal_cannot_self_authenticate(tmp_path, text):
++    assert not observed(plain_run(tmp_path, FORMAL.replace("play(Cabinet())", text), "play"))
+--- /dev/null
++++ b/tests/soundness/test_two_hop_locality_v31.py
+@@ -0,0 +1,205 @@
++"""Proof locality, single-version lifetimes and conservative shadowing."""
++from dataclasses import replace
++
++import pytest
++
++from tests.soundness.test_initialized_member import CACHED, DIRECT, ONE, ask, observed
++from tests.soundness.test_property_call import HOST, SOURCE, TARGET, position, report, run
++
++OTHER = "\nclass Unrelated: pass\nother = Unrelated()\n"
++PURE = CACHED.replace("        self.power = True\n", "")
++
++
++def admitted(tmp_path, source):
++    out = run(tmp_path, source, False, ask(source))
++    expected = HOST, TARGET, position(source)[0]
++    a, b, links = report(out)
++    assert expected in a & b
++    (cert, _), = observed(out)
++    assert any(c == cert for c, *_ in links)
++    return out, cert
++
++
++def test_only_independently_supported_version_receives_the_additive_dispatch(tmp_path):
++    out, cert = admitted(tmp_path, PURE)
++    solver = out.pt_solver
++    write = solver.contracts.owned[cert].write
++    uid = solver._by_name[HOST].scope_id
++    assert (uid, 1) == write.entry[:2] and uid in solver._frames.supported
++    assert uid in solver._frames.active and uid not in solver._frames.clean and not write.narrow
++    originals = {b: a for a, b in solver._frames.mapping.items()}
++    for link in write.uses:
++        for slot in (link.anchor, link.operand, write.slot):
++            assert solver._frames.owner[originals[slot]] == uid
++        assert solver.contracts._live(solver, cert, link)
++    solver.invalidate_certificate(cert)
++    assert not observed(out)
++    raw, exported, _ = report(out)
++    assert (HOST, TARGET, position(PURE)[0]) not in raw | exported
++
++
++def test_even_an_empty_new_peer_expires_a_single_version_proof(tmp_path):
++    out, cert = admitted(tmp_path, PURE)
++    s = out.pt_solver
++    w = s.contracts.owned[cert].write
++    assert w.inputs_current(s)
++    s._frames.clean.add(w.entry[0])
++    # Identical public values cannot mask the activation. No edge is usable
++    # while the native invalidation pass is pending.
++    assert not w.inputs_current(s)
++    assert cert in s.contracts.expired(s)
++    assert all(not s.contracts._live(s, cert, link) for link in w.uses)
++    s.solve_to_fixpoint()
++    assert not observed(out)
++
++
++@pytest.mark.parametrize("action", ["none", "dormant", "speculative", "mixed", "external", "route", "caller"])
++def test_frame_preconditions(tmp_path, action):
++    out, cert = admitted(tmp_path, PURE)
++    s = out.pt_solver
++    w = s.contracts.owned[cert].write
++    uid, bit, site = w.entry
++    if action == "dormant":
++        s._frames.active.discard(uid)
++    if action == "speculative":
++        s._frames.supported.discard(uid)
++    if action == "mixed":
++        s._frames.clean.add(uid)
++    if action == "route":
++        s._frames.routes.discard((uid, site, bit))
++    if action == "external":
++        s._frames.external = frozenset((uid,))
++    if action == "caller":
++        s._calls_by_stmt.pop(site)
++    if action == "none":
++        s._frames.scopes.remove(uid)
++    assert not w.frame_current(s)
++
++
++def test_unreached_caller_stays_unreached(tmp_path):
++    code = PURE.replace("Cabinet().listen()", "Cabinet()")
++    assert not observed(run(tmp_path, code, False, ask(code)))
++
++
++def test_no_directed_or_scan_request_no_cached_search(tmp_path):
++    assert not observed(run(tmp_path, PURE, False, ONE))
++    out = run(tmp_path, PURE, False, replace(ONE, enumerate_property_calls=True))
++    assert any(k == "EnumeratedCachedInvocation" for _, k in observed(out))
++
++
++def test_implicit_root_does_not_depend_on_the_name_object(tmp_path):
++    source = CACHED + """
++class Holder:
++    def __init__(self, value):
++        self.object = value
++    def __getattr__(self, name):
++        return getattr(self.object, name)
++"""
++    admitted(tmp_path, source)
++
++
++@pytest.mark.parametrize("key", ["object", "ABCMeta", "add_metaclass", "_part"])
++def test_closed_independent_instance_store(tmp_path, key):
++    source = SOURCE + OTHER + "other." + key + " = 17\n"
++    out, cert = admitted(tmp_path, source)
++    w = out.pt_solver.contracts.owned[cert].write
++    s = out.pt_solver
++    other = s._variable(s._by_name["example"], "other")
++    assert other in dict(w.inputs) and not w.narrow
++
++
++@pytest.mark.parametrize("extra", [
++    "unknown.object = 17", "unknown._part = fake", "import builtins\nbuiltins.object = fake",
++    "six.add_metaclass = replacement", "abc.ABCMeta = something",
++    "self = unknown\nself._part = 1", "instance = Cabinet()\ninstance._part = replacement",
++    "other = Cabinet()\nother.__class__ = Spoof", "setattr(Cabinet, key, value)",
++    "other = Cabinet()\nother._part = another", "alias = Cabinet\nalias._part = other",
++    "class X:\n    def __setattr__(self, k, v): pass\nx = X()\nx.object = 1",
++])
++def test_unproved_store_is_not_disjoint(tmp_path, extra):
++    src = SOURCE + extra + "\n"
++    assert not observed(run(tmp_path, src, False, ask(src)))
++
++
++@pytest.mark.parametrize("literal", ["0", "False", "None"])
++def test_inert_class_default_is_not_a_descriptor(tmp_path, literal):
++    source = DIRECT.replace("class Cabinet:", "class Cabinet:\n    _part = " + literal)
++    out = run(tmp_path, source, False, ONE)
++    s = out.pt_solver
++    assert s.contracts.counters.get("property_candidates_admitted", 0) > 0
++    raw, exported, _ = report(out)
++    assert (HOST, TARGET, position(source)[0]) in raw & exported
++
++
++@pytest.mark.parametrize("rhs", ["descriptor()", "computed", "0\n    _part = None"])
++def test_nonliteral_or_duplicate_class_write_refused(tmp_path, rhs):
++    source = DIRECT.replace("class Cabinet:", "class Cabinet:\n    _part = " + rhs)
++    assert not observed(run(tmp_path, source, False, ask(source)))
++
++INJECTED = PURE.replace("__init__(self)", "__init__(self, component)").replace(
++    "self._part = Speaker()", "self._part = component").replace(
++    "Cabinet().listen()", "Cabinet(Speaker()).listen()")
++
++
++@pytest.mark.parametrize("code", [
++    INJECTED,
++    INJECTED.replace("Cabinet(Speaker())", "Cabinet(component=Speaker())"),
++    INJECTED.replace("Cabinet(Speaker())", "radio = Speaker()\nCabinet(radio)"),
++    INJECTED.replace("self, component", "self, component, /"),
++    INJECTED.replace("self, component", "self, *, component").replace(
++        "Cabinet(Speaker())", "Cabinet(component=Speaker())"),
++    INJECTED.replace("self, component", "self, n, component").replace(
++        "Cabinet(Speaker())", "Cabinet(3, Speaker())"),
++])
++def test_argument_must_bind_a_real_allocation(tmp_path, code):
++    out, cert = admitted(tmp_path, code)
++    s = out.pt_solver
++    w = s.contracts.owned[cert].write
++    assert not w.narrow and w.family == "RequestedCachedInvocation"
++    unit = s._by_name["example.Cabinet.__init__"]
++    formal = s._variable(unit, "component")
++    assert formal in dict(w.inputs) and s.get_slot_val(formal).omega_open
++    s.invalidate_certificate(cert)
++    assert not observed(out)
++    raw, exported, _ = report(out)
++    assert (HOST, TARGET, position(code)[0]) not in raw | exported
++
++
++def test_injection_is_not_an_unbudgeted_baseline_search(tmp_path):
++    assert not observed(run(tmp_path, INJECTED, False, ONE))
++    result = run(tmp_path, INJECTED, False, replace(ONE, enumerate_property_calls=True))
++    assert any(k == "EnumeratedCachedInvocation" for _, k in observed(result))
++
++
++@pytest.mark.parametrize("code", [
++    INJECTED.replace("Cabinet(Speaker())", "Cabinet(unknown)"),
++    INJECTED.replace("Cabinet(Speaker())", "def run(component):\n    Cabinet(component)"),
++    INJECTED.replace("Cabinet(Speaker())", "Cabinet(*[Speaker()])"),
++    INJECTED.replace("Cabinet(Speaker())", "Cabinet(**{'component':Speaker()})"),
++    INJECTED.replace("Cabinet(Speaker())", "Cabinet(wrong=Speaker())"),
++    INJECTED.replace("Cabinet(Speaker())", "Cabinet(Speaker(), 5)"),
++    INJECTED.replace("self, component", "self, component=Speaker()").replace(
++        "Cabinet(Speaker())", "Cabinet()"),
++    INJECTED.replace("self._part = component", "component = other\n        self._part = component"),
++    INJECTED.replace("self._part = component", "if cond: self._part = component"),
++    INJECTED.replace("self._part = component", "self._part = transform(component)"),
++    INJECTED.replace("Cabinet(Speaker())", "radio = Speaker()\nradio = unknown\nCabinet(radio)"),
++    INJECTED.replace("Cabinet(Speaker())", "Cabinet(Speaker(1))"),
++    INJECTED.replace("class Speaker:", "class Speaker:\n    def __init__(self, x): pass"),
++    INJECTED.replace("class Cabinet:", "class Cabinet:\n    _part = descriptor()"),
++    INJECTED.replace("def __init__(self, component):", "@unknown\n    def __init__(self, component):"),
++    INJECTED.replace("Cabinet(Speaker())", "x = Cabinet(Speaker())\nx._part = other\nx"),
++])
++def test_annotation_or_pooled_parameter_cannot_supply_an_actual(tmp_path, code):
++    assert not observed(run(tmp_path, code, False, ask(code)))
++
++@pytest.mark.parametrize("code", [
++    INJECTED.replace("self._part = component", "if cond: return\n        self._part = component"),
++    INJECTED.replace("self._part = component", "self._part = component\n        yield self"),
++    INJECTED.replace("Cabinet(Speaker())", "Cabinet.__init__ = custom\nCabinet(Speaker())"),
++    INJECTED.replace("Cabinet(Speaker())", "Speaker.__init__ = custom\nCabinet(Speaker())"),
++    INJECTED.replace("Cabinet(Speaker())", "x = Cabinet(Speaker())\ndel x._part\nx"),
++    SOURCE + "del abc.ABCMeta\n",
++])
++def test_unstable_constructor_or_deletion_prevents_admission(tmp_path, code):
++    assert not observed(run(tmp_path, code, False, ask(code)))
