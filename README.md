@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Bound the search and count surviving edges
+
+The [preregistered offline test](artifacts/v31/public/SCALE3_STUDY_D_PROTOCOL.md) compares five treatments across 72 project builds. Study C refused all 160 reached, witnessed Scale-3 nominations. Of the 121 missing observed exports at the nine projects' candidate expressions, 104 are expressible by a menu. Dialogue selected 100, cached S3 selected 91 and Bind1 selected 54. These are opportunities. The headline outcome is the net change in distinct observed exports after native verification. Report each lost pair and each surviving two-hop attribution separately. No new inference. The 48 untouched projects remain sealed.
+
 ## Study C · Where the selection gains could matter
 
 The [pair audit](artifacts/v31/public/SCALE3_PAIR_OPPORTUNITIES.md) connects 324 trace-supported expression targets to 312 distinct caller–callee pairs across the nine projects. Of 121 such pairs absent from the S2R −V export, 104 were available on a menu. Dialogue identified 100 of those, Bind4 identified 92 and Bind1 identified 54. Dialogue found 2.44 times as many missing observed pairs per submitted name as Bind4. For 90 of those 100 pairs, −V had no candidate at any aligned expression. This analysis measures potential for direct recovery. It does not claim any of these as new solver edges.

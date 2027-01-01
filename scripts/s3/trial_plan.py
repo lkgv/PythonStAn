@@ -53,13 +53,20 @@ def patch_for(tag, base, uid, data):
     return {key:dict(reason=v["reason"], members=v["members"]) for key, v in votes.items()}
 
 
+def adapters(tag):
+    if tag in trial.OFFLINE:
+        from scripts.s3 import demand_overlay
+        return demand_overlay.adapters()
+    return trial.adapters()
+
+
 def common(tag):
     control = read(DESIGN)
     engine = read(origin(tag))
     assert control["study"] == "s6c" and engine["study"] == ("s6d" if tag in trial.OFFLINE else "s6c")
     return dict(study=tag, protocol=trial.SOURCES[tag], control=digest(control),
                 source_design=checksum(origin(tag)), inputs=control["inputs"], sources=engine["sources"],
-                decision_input=checksum(source(tag)[0]), adapters=trial.adapters(),
+                decision_input=checksum(source(tag)[0]), adapters=adapters(tag),
                 treatments=trial.selected(tag), api_calls=0, budget=0, ordinary_k=200,
                 prior_answers=control["answers"], prior_requests=control["request_lock"])
 

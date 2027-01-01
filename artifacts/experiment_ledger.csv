@@ -2648,3 +2648,56 @@ S6CR_opportunities,Dev6,Dialogue,library_names,144,distinct,77,artifacts/v31/pub
 S6CR_opportunities,Dev6,Dialogue,library_names,144,missing_export,10,artifacts/v31/public/scale3_live_opportunities.csv,top1. Trace-supported proposals. No solver credit.
 S6CR_opportunities,Dev6,Dialogue,library_names,144,missing_joint,76,artifacts/v31/public/scale3_live_opportunities.csv,top1. Trace-supported proposals. No solver credit.
 S6CR_opportunities,Dev6,Dialogue,library_names,144,missing_export_known,6,artifacts/v31/public/scale3_live_opportunities.csv,top1. Trace-supported proposals. No solver credit.
+S6D_preflight,All9,Available,projects,9,missing_export,104,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,Available,projects,9,missing_joint,200,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,Bind1,projects,9,missing_export,54,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,Bind1,projects,9,missing_joint,140,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,Bind4,projects,9,missing_export,92,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,Bind4,projects,9,missing_joint,187,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,Dialogue,projects,9,missing_export,100,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,Dialogue,projects,9,missing_joint,195,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,First,projects,9,missing_export,85,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,First,projects,9,missing_joint,178,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,Menu1,projects,9,missing_export,45,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,Menu1,projects,9,missing_joint,99,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,Observed,projects,9,missing_export,121,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,Observed,projects,9,missing_joint,221,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,S3,projects,9,missing_export,91,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,All9,S3,projects,9,missing_joint,184,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Available,projects,3,missing_export,94,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Available,projects,3,missing_joint,135,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Bind1,projects,3,missing_export,48,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Bind1,projects,3,missing_joint,83,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Bind4,projects,3,missing_export,82,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Bind4,projects,3,missing_joint,122,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Dialogue,projects,3,missing_export,90,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Dialogue,projects,3,missing_joint,130,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,First,projects,3,missing_export,75,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,First,projects,3,missing_joint,113,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Menu1,projects,3,missing_export,41,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Menu1,projects,3,missing_joint,72,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Observed,projects,3,missing_export,111,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,Observed,projects,3,missing_joint,156,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,S3,projects,3,missing_export,84,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,S3,projects,3,missing_joint,124,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Available,projects,6,missing_export,10,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Available,projects,6,missing_joint,65,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Bind1,projects,6,missing_export,6,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Bind1,projects,6,missing_joint,57,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Bind4,projects,6,missing_export,10,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Bind4,projects,6,missing_joint,65,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Dialogue,projects,6,missing_export,10,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Dialogue,projects,6,missing_joint,65,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,First,projects,6,missing_export,10,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,First,projects,6,missing_joint,65,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Menu1,projects,6,missing_export,4,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Menu1,projects,6,missing_joint,27,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Observed,projects,6,missing_export,10,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,Observed,projects,6,missing_joint,65,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,S3,projects,6,missing_export,7,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Dev6,S3,projects,6,missing_joint,60,artifacts/v31/public/scale3_d_preflight.json,Against C L. Potential only.
+S6D_preflight,Scale3,C_L,reached,160,neither,63,artifacts/v31/public/scale3_d_preflight.json,Incoming to caller and matching exact native method at statement.
+S6D_preflight,Scale3,C_L,reached,160,incoming,39,artifacts/v31/public/scale3_d_preflight.json,Incoming to caller and matching exact native method at statement.
+S6D_preflight,Scale3,C_L,reached,160,existing,15,artifacts/v31/public/scale3_d_preflight.json,Incoming to caller and matching exact native method at statement.
+S6D_preflight,Scale3,C_L,reached,160,both,43,artifacts/v31/public/scale3_d_preflight.json,Incoming to caller and matching exact native method at statement.
+S6D_lock,All9,five_conditions,registered_solves,72,new_provider_calls,0,artifacts/v31/public/scale3_s6d_design.json,One offline follow-up. Blind panel sealed.

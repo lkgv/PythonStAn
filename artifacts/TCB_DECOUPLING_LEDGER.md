@@ -457,3 +457,9 @@ The [frozen trial input](v31/public/scale3_s6cl_trial.json) commits all property
 ## 2027-01-01 · Study C · Where the selection gains could matter
 
 The [evaluation-only mapping](v31/public/scale3_expression_pairs.json) links each request-salted target to the pre-existing per-project ordinal order. Both builds share this order, even when their denominators differ. The previous S3 subset is checked for exact equality in full. No scoring data reaches the model, verifier or scheduler. Overlap is assessed by project and pair before aggregating [changes](v31/public/scale3_live_opportunity_changes.csv). This diagnostic cannot alter any signed treatment.
+
+## 2027-01-01 · Study D · Bound the search and count surviving edges
+
+The [D overlay](v31/public/scale3_s6d.patch) retains C as an immutable comparator. Its five changed files relative to C cover options, property routing, bounded fresh reproof, descriptor-aware native storage and an independent measurement assertion. The 19 new modules reconstruct actual receiver paths. No proof may depend on an advisor as a source of native evidence. Reject speculative frames, unproved bindings and stale certificates. Reproof requires strict growth of exact arguments, unchanged ports and a fresh matching transfer. The first certificate is removed before reconsideration. The native owner and client paths must both retain the edge.
+
+The observer records the position of an actual binding in a canonicalized offer. Post-solve scoring joins these positions to opaque per-request IDs. Repeated attempts, dependencies, wrong members and existing exports are distinct from new directly attributed hits. The [signed design](v31/public/scale3_s6d_design.json) binds the source overlay, inputs, controls and observation code. No payloads, credentials or trace labels enter solver search.

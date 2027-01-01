@@ -651,3 +651,9 @@ All 627 feedback requests stopped normally and passed the grammar checks. Of the
 ## 2027-01-01 · Study C · Where the selection gains could matter
 
 The [pair audit](v31/public/SCALE3_PAIR_OPPORTUNITIES.md) connects 324 trace-supported expression targets to 312 distinct caller–callee pairs across the nine projects. Of 121 such pairs absent from the S2R −V export, 104 were available on a menu. Dialogue identified 100 of those, Bind4 identified 92 and Bind1 identified 54. Dialogue found 2.44 times as many missing observed pairs per submitted name as Bind4. For 90 of those 100 pairs, −V had no candidate at any aligned expression. This analysis measures potential for direct recovery. It does not claim any of these as new solver edges.
+
+## 2027-01-01 · Study D · Bound the search and count surviving edges
+
+The [D protocol](v31/public/SCALE3_STUDY_D_PROTOCOL.md) registers one 72-solve offline follow-up. The [C quorum](v31/public/scale3_c_quorum.json) fixes 184 matched requests. Of these, 160 were reached, all refused, and none produced a linked dispatch. A real call to the host and a matching exact method at the statement are distinct facts. Among the 160, 63 had neither, 39 only an incoming edge, 15 only a matching target and 43 both. Attribute gains from settled exports relative to the same baseline hit IDs, after deduplication within each project.
+
+The [interruption ledger](v31/public/scale3_interruptions.json) records 33 earlier starts without exit receipts. They cannot substitute for completed cells. Two left raw outputs. Their reruns require new successful exit receipts. Timing of incomplete work is unavailable, and successful-cell CPU cannot be interpreted as total machine expenditure. Neither the interruptions nor the follow-up generated any provider traffic.
