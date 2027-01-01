@@ -491,3 +491,7 @@ The [first family outcomes](v31/public/scale3_agile_family_outcomes.csv) classif
 ### S6D6 · Class search across nine development projects
 
 The [two-wave report](v31/public/SCALE3_AGILE_FAMILY_RESULTS.md) uses hashed decisions with offline labels. A separate advice decoder consumes the private journal and source commitments without access to scores. The decoder supplies class names to be checked, with no authority over dispatch, closure or budgets. All-project enumeration took 6,104 class checks including 1,343 rejections. Signed treatments and the blind sample remain untouched.
+
+### S6D7 · Native receiver pilot and original-coordinate audit
+
+The [pilot records](v31/public/scale3_agile_native_pilot.json) identify the signed C control, the solver overlay, directions and per-pair provenance. Exact origins must have both allocation and anchor support independent of model requests. Production endpoints can be supplied by statically analyzed test drivers. [Root and path counts](v31/public/scale3_agile_paths_pilot.csv) and [dual-observer coordinates](v31/public/scale3_agile_positions_pilot.csv) are computed after solving. No positions, type evidence or hit information enter candidate selection. C and both arms have identical closure and alarm identities, including three all-files raw flags and zero residual flags. The zero false-silence count coexists with no certified negatives in these full builds.

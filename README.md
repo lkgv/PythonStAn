@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Native pilot
+
+In [three fresh full-mode comparisons](artifacts/v31/public/SCALE3_AGILE_NATIVE_PILOT.md), guided production recall rose from 67.73% to 84.30%, versus 83.08% matched. The guided arm hit 21 more observed pairs than matched and exported 12 fewer total pairs. Both added the same 42 Joint pairs, all from Furl. All 42 match original expressions in two runtime observers. Nine recorded witnesses start at production allocations and eight have all recorded steps in production code. One unobserved Lektor client-only pair was removed in both arms. The pilot cannot authorize blind evaluation.
+
 ## Study D · Combined receiver results
 
 The [two-wave comparison](artifacts/v31/public/SCALE3_AGILE_FAMILY_RESULTS.md) records the Celery reversal. Across 103 menus, DeepSeek recovered 12 of 14 opportunities where native first missed, and gave up 13 native-first hits. Among 173 proposals per policy there were 90 distinct witnessed pairs for the model and 89 for native. The difference after removing earlier replay coverage was 55 versus 46, falling to 55 versus 51 when the native ranker could prioritize remaining work. All are opportunities awaiting independent native checks.

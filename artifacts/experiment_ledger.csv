@@ -2768,3 +2768,61 @@ S6D6_family,development-9,exhaustive,picks,328,aligned,120,artifacts/v31/public/
 S6D6_family,development-9,paired,requests,206,valid,206,artifacts/v31/public/SCALE3_AGILE_FAMILY_RESULTS.md,Receiver pilot on two preregistered development waves.
 S6D6_family,development-9,paired,sites,103,top_1_agreement_count,56,artifacts/v31/public/SCALE3_AGILE_FAMILY_RESULTS.md,Receiver pilot on two preregistered development waves.
 S6D6_family,development-9,paired,journal_entries,302,inclusive_upper_usd,38.176553346,artifacts/v31/public/SCALE3_AGILE_FAMILY_RESULTS.md,Receiver pilot on two preregistered development waves.
+S6D7_native,p15-Production,C,labels,104,exported_hits,84,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-Production,C,labels,104,joint_hits,81,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-Production,C,labels,104,exact_hits,84,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-All,C,labels,675,exported_hits,647,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-All,C,labels,675,joint_hits,643,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-All,C,labels,675,exact_hits,647,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-Production,Matched,labels,104,exported_hits,84,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-Production,Matched,labels,104,joint_hits,81,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-Production,Matched,labels,104,exact_hits,84,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-All,Matched,labels,675,exported_hits,647,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-All,Matched,labels,675,joint_hits,643,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-All,Matched,labels,675,exact_hits,647,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-Production,Guided,labels,104,exported_hits,86,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-Production,Guided,labels,104,joint_hits,81,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-Production,Guided,labels,104,exact_hits,84,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-All,Guided,labels,675,exported_hits,649,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-All,Guided,labels,675,joint_hits,643,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p15-All,Guided,labels,675,exact_hits,647,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-Production,C,labels,251,exported_hits,201,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-Production,C,labels,251,joint_hits,123,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-Production,C,labels,251,exact_hits,178,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-All,C,labels,651,exported_hits,482,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-All,C,labels,651,joint_hits,299,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-All,C,labels,651,exact_hits,446,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-Production,Matched,labels,251,exported_hits,220,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-Production,Matched,labels,251,joint_hits,165,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-Production,Matched,labels,251,exact_hits,187,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-All,Matched,labels,651,exported_hits,501,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-All,Matched,labels,651,joint_hits,400,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-All,Matched,labels,651,exact_hits,455,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-Production,Guided,labels,251,exported_hits,221,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-Production,Guided,labels,251,joint_hits,165,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-Production,Guided,labels,251,exact_hits,187,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-All,Guided,labels,651,exported_hits,502,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-All,Guided,labels,651,joint_hits,400,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p41-All,Guided,labels,651,exact_hits,455,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-Production,C,labels,1365,exported_hits,880,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-Production,C,labels,1365,joint_hits,627,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-Production,C,labels,1365,exact_hits,641,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-All,C,labels,2247,exported_hits,1227,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-All,C,labels,2247,joint_hits,959,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-All,C,labels,2247,exact_hits,976,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-Production,Matched,labels,1365,exported_hits,1125,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-Production,Matched,labels,1365,joint_hits,627,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-Production,Matched,labels,1365,exact_hits,641,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-All,Matched,labels,2247,exported_hits,1472,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-All,Matched,labels,2247,joint_hits,959,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-All,Matched,labels,2247,exact_hits,976,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-Production,Guided,labels,1365,exported_hits,1143,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-Production,Guided,labels,1365,joint_hits,627,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-Production,Guided,labels,1365,exact_hits,641,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-All,Guided,labels,2247,exported_hits,1490,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-All,Guided,labels,2247,joint_hits,959,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,p39-All,Guided,labels,2247,exact_hits,976,artifacts/v31/public/scale3_agile_native_pilot_totals.csv,Fresh full-mode pilot. Controls share upstream C-L choices.
+S6D7_native,pilot-Production,Guided,gained,285,aligned_export_gains,284,artifacts/v31/public/scale3_agile_positions_pilot.csv,Post-hoc witness audit only.
+S6D7_native,pilot-Production,Guided,gained,42,aligned_joint_gains,42,artifacts/v31/public/scale3_agile_positions_pilot.csv,Post-hoc witness audit only.
+S6D7_native,pilot-Production,Guided,gained,42,production_origin,9,artifacts/v31/public/scale3_agile_paths_pilot.csv,Post-hoc witness audit only.
+S6D7_native,pilot-Production,Guided,gained,42,production_path,8,artifacts/v31/public/scale3_agile_paths_pilot.csv,Post-hoc witness audit only.

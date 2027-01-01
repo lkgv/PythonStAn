@@ -685,3 +685,7 @@ The [paired class record](v31/public/scale3_agile_family_record.json) contains 6
 ### S6D6 · Class search across nine development projects
 
 The [combined receiver analysis](v31/public/SCALE3_AGILE_FAMILY_RESULTS.md) shows a distinct interaction with menu size. At the 72 binary choices, the primary returned 35 witnessed pairs to the native ranker's 42. In the 31 wider menus the corresponding counts were 55 and 47. These are post-hoc subgroups. Celery supplied 73 of the 103 menus. Top choices agreed with native at 56 sites and stayed the same under reversal at 79 sites. No answer was truncated. At 302 supplemental attempts, inclusive conservative exposure was $38.176553346.
+
+### S6D7 · Native receiver pilot and original-coordinate audit
+
+The [native results](v31/public/SCALE3_AGILE_NATIVE_PILOT.md) compare independent solves on PyJWT, Furl and Lektor with 1,720 observed production pairs. C, matched and guided report 1,165, 1,429 and 1,450 hits. The two new arms each attempt 535 names at 520 directions. Guidance adds 25 and gives up four hits versus matched. Lektor accounts for 263 of 285 net gains over C. Scores at original coordinates corroborate 284 of 285 gains and 42 of 42 Joint gains. All six new full solves avoided global exhaustion. Width and depth refusals remain visible.

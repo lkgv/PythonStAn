@@ -1,0 +1,13 @@
+uid,arm,view,gains,production_root,production_path
+15,Guided,Production,0,0,0
+15,Guided,All,0,0,0
+15,Matched,Production,0,0,0
+15,Matched,All,0,0,0
+41,Guided,Production,42,9,8
+41,Guided,All,101,11,8
+41,Matched,Production,42,9,8
+41,Matched,All,101,11,8
+39,Guided,Production,0,0,0
+39,Guided,All,0,0,0
+39,Matched,Production,0,0,0
+39,Matched,All,0,0,0
