@@ -527,3 +527,7 @@ Reconstruction covers the S6R, S6T, S6N and S6V experimental source deltas, laun
 ### S6D15 · Frozen schedules and full-system controls
 
 The S6X experimental delta integrates scoped registered paths, proof-checked operator helpers, nested dispatch, getter/setter separation and a guarded forwarding pass. The operator verifier requires physical receiver evidence, helper binding and replay, including constructor storage capacity. Conditional suggestions cannot promote themselves to Exact. The optional mapping paths are disabled in every treatment. Suggestions are confined to a sealed eligibility set, outside the active package. The previous baseline, micro and holdout remain unchanged.
+
+### S6D16 · Local advice and structural transfer
+
+The continuation and design tests read a committed schedule before scoring. They issue no new calls and change no semantic rule. The public reconstruction uses opaque pairs, ranks and features, integer weights and decoded decisions. Expression alignment is a scoring observation, never a credential. Neither the advisory producer flag nor a matching caller and target justifies a native admission.

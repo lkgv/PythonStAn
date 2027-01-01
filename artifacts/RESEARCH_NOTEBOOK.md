@@ -721,3 +721,7 @@ Fresh development runs with K=200 isolated three stages of advice and a library 
 ### S6D15 · Frozen schedules and full-system controls
 
 All 3,770 additional operation requests and 108 independent design requests finished. The 31 policies, four quotas and nine projects generated 1,116 pre-scoring schedules. No retries or truncations. The cost ledger conservatively charges USD 46.282442322 through 4,843 Study D attempts including previous studies and the reserve. The separate 63-cell comparison commits seven native arms before execution. Test against both matched site widths and reallocated static quotas. Verify the conditional and independently rooted layers separately. No blind transfer can be inferred from these development comparisons.
+
+### S6D16 · Local advice and structural transfer
+
+Outside C-L, the continuation recovered 183 of 210 available observed nominations, including 178 supported at the expression. The direct arm gained 98 and lost 6 compared to Allocate, and gained 36 and lost 3 at fixed sites versus Static. After omitting Celery the net advantage remains +33 and +13 respectively. The original operation-level route outperformed all 30 other policies. Restoring advice to the median design added 50 hits, with 51 extra expression matches. The principal result concerns ranking. Further experiments must identify, verify and preserve clean native premises. Do not convert a conditional proposal into a physical witness.

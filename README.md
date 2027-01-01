@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Remaining receiver operations
+
+The [3,770-operation replication](artifacts/v31/public/SCALE3_AGILE_EXTENSION_RESULTS.md) yielded 183 observed nominations at 665 choices against 150 at matched sites and 91 with project-level static allocation. The [31-policy comparison](artifacts/v31/public/SCALE3_AGILE_RULE_RESULTS.md) showed 124 with a shared decision rule against 74 with the same coefficients and local responses removed. The direct per-operation recommendations performed best. The native comparison measures whether those nominations produce more witnessed calls and Joint proofs.
+
 ## Study D · Full-system comparison
 
 The [coupled design](artifacts/v31/public/SCALE3_AGILE_COUPLED_PLAN.md) commits 63 new development cells, the five routing stages and an independent operator ablation. All 108 ranking-design replies decoded, and the 1,116 project, rule and quota schedules were frozen before joining outcomes. This checkpoint reports input commitments and costs.
