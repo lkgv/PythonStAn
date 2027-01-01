@@ -1,0 +1,421 @@
+--- a/pythonstan/clients_and_eval/exact_type_proj.py
++++ b/pythonstan/clients_and_eval/exact_type_proj.py
+@@ -93,6 +93,8 @@
+                 real.append(aid)
+     return real or inst or valid_h
+
++def retain_yields(scope: ir.IRScopeUnit, returns: Mapping[tuple[StmtId, ...], object]) -> bool:
++    return not returns and any(isinstance(s, ir.IRYieldStmt) for s in scope.stmts)
+ def has_implicit_none_fallthrough(
+     graph: ControlFlowGraph, explicit: Mapping[tuple[StmtId, ...], object]
+ ) -> bool:
+@@ -102,9 +104,10 @@
+         bid = queue.pop()
+         if bid == graph.normal_exit_block:
+             return True
+-        if graph.get_block(bid).stmts[-1:] in explicit:
++        if bid == graph.uncaught_exc_exit_block or graph.get_block(bid).stmts[-1:] in explicit:
+             continue
+-        for edge in graph.succs(bid, EdgeChannel.NORMAL):
++        # Handlers can rejoin normal flow. Yield edges resume at the next statement.
++        for edge in graph.succs(bid):
+             if edge.dst not in seen:
+                 seen.add(edge.dst)
+                 queue.append(edge.dst)
+@@ -121,8 +124,7 @@
+     if has_nontrivial:
+         return has_implicit_none_fallthrough(graph, explicit)
+     return any(
+-        graph.get_block(e.src).stmts[-1:] not in explicit
+-        for e in graph.preds(graph.normal_exit_block, EdgeChannel.NORMAL)
++        graph.get_block(e.src).stmts[-1:] not in explicit for e in graph.preds(graph.normal_exit_block)
+     )
+
+ def _index_single_writers(scope: ir.IRScopeUnit) -> tuple[dict[str, ir.IRStmt], set[str]]:
+--- /dev/null
++++ b/pythonstan/clients_and_eval/projection_guards_v31.py
+@@ -0,0 +1,156 @@
++"""Publication obligations for late bindings, captured variables and partial joins.
++
++This pass only adds open flags. Edges in this dependency graph relate
++published coordinates, never solver atoms. In particular a heuristic fact is
++never lifted to close an unresolved coordinate.
++"""
++from __future__ import annotations
++
++from collections import Counter, defaultdict
++from collections.abc import Callable, Mapping, Sequence
++
++from pythonstan.clients_and_eval import exact_type_proj as etp, local_refinement_proj as lrp
++from pythonstan.clients_and_eval.scope_projections import _param_names
++from pythonstan.graph.cfg_model import CellId, ScopeId
++from pythonstan.tcb_core import ir_nodes as ir
++from pythonstan.tcb_core.lattice.intern_table import AtomId, AtomKind
++from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
++from pythonstan.tcb_core.orchestrator import SessionOutput
++
++_Key = tuple[ScopeId, str]
++_Facts = Mapping[str, Value]
++_Scopes = Mapping[str, ir.IRScopeUnit]
++_Arcs = dict[_Key, list[_Key]]
++
++
++def _covered(value: Value | None) -> bool:
++    return value is not None and bool(value.v_exact) and value.is_closed_exact()
++
++
++def _plain_class(
++    out: SessionOutput, scopes: _Scopes, owner: ir.IRScopeUnit, stmt: ir.IRClassDef, facts: _Facts,
++) -> bool:
++    # type[C] is a positive class identity. Its use as an exhaustive runtime
++    # type also requires a plain metaclass throughout the resolved hierarchy.
++    child = out.sym_index.get_scope_unit(stmt.child_scope_id)
++    name = child.qualname.replace(":", ".")
++    if child != scopes.get(name) or stmt.metaclass_var or stmt.decorator_vars or stmt.keyword_vars:
++        return False
++    for key in stmt.base_vars:
++        if key in owner.local_vars or key in owner.free_vars:
++            value = facts.get(key)
++            if value is None or not _covered(value) or len(value.v_exact) != 1:
++                return False
++            base = out.intern.get_atom(AtomId(next(iter(value.v_exact))))
++            if base.kind is not AtomKind.CLASS:
++                return False
++    return bool(lrp.resolve_owner_mro(out, scopes, name))
++
++
++def _dependencies(
++    arcs: _Arcs, scope: ir.IRScopeUnit, stmt: ir.IRCallStmt,
++    out: SessionOutput, scopes: _Scopes, facts: _Facts,
++) -> None:
++    if (target := stmt.target) is None:
++        return
++    # A return projected as open cannot be a closed certificate at its caller.
++    arcs[scope.scope_id, stmt.func_var].append((scope.scope_id, target))
++    anchor = etp._call_anchor_val(out, stmt.stmt_id).v_exact
++    # Direct calls need not have a local-refinement anchor at all.
++    exact = facts.get(stmt.func_var, Value.bottom()).v_exact
++    for i in anchor.union(exact):
++        a = out.intern.get_atom(AtomId(i))
++        if a.kind not in (AtomKind.FUNCTION, AtomKind.BOUND_METHOD):
++            continue
++        callee = scopes.get(a.qualname.replace(":", "."))
++        if callee is not None:
++            arcs[callee.scope_id, "<return>"].append((scope.scope_id, target))
++
++
++def _cell_arcs(
++    units: Sequence[ir.IRScopeUnit], out: SessionOutput, solved: bool,
++    arcs: _Arcs, opened: set[_Key],
++) -> None:
++    members: dict[CellId, list[_Key]] = defaultdict(list)
++    escaped: set[CellId] = set()
++    for scope in units:
++        for name, cell in (*scope.cell_bindings, *scope.free_bindings):
++            members[cell].append((scope.scope_id, name))
++        for name, cell in scope.cell_bindings:
++            closed = solved and out.pt_solver.is_all_callers_closed(scope.scope_id)
++            if name in _param_names(scope) and not closed:
++                escaped.add(cell)
++    for cell, bindings in members.items():
++        head = bindings[0]
++        for key in bindings[1:]:
++            arcs[head].append(key)
++            arcs[key].append(head)
++        if cell in escaped:
++            opened.update(bindings)
++
++
++def _source(stmt: ir.IRStmt) -> str | None:
++    if isinstance(stmt, ir.IRCopyVar):
++        return stmt.source
++    if isinstance(stmt, (ir.IRLoadAttr, ir.IRLoadSubscr)):
++        return stmt.base_var
++    return None
++
++
++def _index_scope(
++    out: SessionOutput, scope: ir.IRScopeUnit, facts: _Facts, scopes: _Scopes,
++    arcs: _Arcs, opened: set[_Key],
++) -> None:
++    sid = scope.scope_id
++    counts = Counter(name for stmt in scope.stmts for name in ir.stmt_write_vars(stmt))
++    counts.update(_param_names(scope))
++    for st in scope.stmts:
++        if isinstance(st, ir.IRReturnStmt) and st.value_var:
++            arcs[sid, st.value_var].append((sid, "<return>"))
++        elif isinstance(st, ir.IRImportStmt) and scope.kind is ir.ScopeKind.FUNCTION:
++            # Import-time facts precede arbitrary calls. Neither sys.modules
++            # nor an imported attribute has a stability proof at function entry.
++            opened.add((sid, st.target_var))
++        elif isinstance(st, ir.IRClassDef) and not _plain_class(out, scopes, scope, st, facts):
++            opened.add((sid, st.target_var))
++        elif isinstance(st, ir.IRCallStmt):
++            _dependencies(arcs, scope, st, out, scopes, facts)
++        elif (source := _source(st)) is not None:
++            _input(arcs, opened, counts, facts, sid, st, source, out)
++
++
++def _input(
++    arcs: _Arcs, opened: set[_Key], counts: Counter[str], facts: _Facts,
++    sid: ScopeId, stmt: ir.IRStmt, source: str, out: SessionOutput,
++) -> None:
++    # Do not accept a merged destination's known arm as evidence for another
++    # writer whose input is bottom, speculative, or unresolved.
++    target, = ir.stmt_write_vars(stmt)
++    arcs[sid, source].append((sid, target))
++    if isinstance(stmt, ir.IRLoadAttr):
++        arcs[sid, source].append((sid, source + "." + stmt.attr_name))
++    if counts[target] < 2 or _covered(facts.get(source)):
++        return
++    query = etp.valid_value_query(out, stmt.stmt_id, facts.get(target, Value.bottom()))
++    if not _covered(query):
++        opened.add((sid, target))
++
++
++def obligations(
++    out: SessionOutput, units: Sequence[ir.IRScopeUnit], scopes: _Scopes, solved: bool,
++    facts: Callable[[ir.IRScopeUnit], _Facts],
++) -> set[_Key]:
++    """Compute the transitive closure once per settled publication."""
++    arcs: _Arcs = defaultdict(list)
++    opened: set[_Key] = set()
++    _cell_arcs(units, out, solved, arcs, opened)
++    for unit in units:
++        if unit.kind in (ir.ScopeKind.FUNCTION, ir.ScopeKind.MODULE):
++            _index_scope(out, unit, facts(unit), scopes, arcs, opened)
++    todo = list(opened)
++    while todo:
++        for key in arcs.get(todo.pop(), ()):
++            if key not in opened:
++                opened.add(key)
++                todo.append(key)
++    return opened
+--- a/pythonstan/clients_and_eval/type_inference_client.py
++++ b/pythonstan/clients_and_eval/type_inference_client.py
+@@ -8,6 +8,7 @@
+ from types import MappingProxyType
+ from typing import Final, TypeVar
+
++from pythonstan.clients_and_eval.projection_guards_v31 import obligations
+ from pythonstan.clients_and_eval.scope_projections import ScopeProjections, _param_names
+ from pythonstan.tcb_core.gates.formal_closure_v31 import BoundFormals
+ from pythonstan.tcb_core.global_base.provenance_contexts import SPECULATIVE_VERSION
+@@ -236,9 +237,8 @@
+         }
+         self._index_slots(output)
+         self.formals = BoundFormals(output.pt_solver)
+-        self.aliases = (
+-            output.pt_solver._descriptors.aliases if self.formals.active else {}
+-        )
++        self.aliases = output.pt_solver._descriptors.aliases if self.formals.active else {}
++        self.open_keys: set[tuple[ScopeId, str]] = set()
+         self.alias_targets = {(key, target) for names in self.aliases.values() for key, target in names.items()}
+
+     def _index_slots(self, output: SessionOutput) -> None:
+@@ -293,6 +293,7 @@
+         needs_callers = not possible or name in _param_names(scope)
+         closed = closed or self.formals.proves(scope, name, value, self.solved)
+         opened = incomplete or not value.is_closed_exact() or (needs_callers and not closed)
++        opened |= (scope.scope_id, name) in self.open_keys
+         return NormalizedTypeRecord(scope.module_qualname, local_scope, name, possible, opened)
+
+ def _merge_refined(lookup: _TypeLookup, base: ProductLatticeVal, refined: ProductLatticeVal | None) -> ProductLatticeVal:
+@@ -317,6 +318,8 @@
+     incomplete = bool(output.syntax_residuals) or _BOTTOM in explicit.values()
+     if _etp.should_append_implicit_none(graph, explicit, observed, lookup.atom_type):
+         observed.append(none)
++        if _etp.retain_yields(scope, explicit):
++            observed.append(fallback)
+     return (lookup.combine(observed) if observed else fallback), incomplete
+
+ def _scope_values(
+@@ -324,11 +327,10 @@
+ ) -> dict[str, ProductLatticeVal]:
+     return lookup.projections.get(scope.scope_id, rets, lambda ret: _project_values(scope, lookup, ret))
+
+-
+ def _project_values(scope: ir.IRScopeUnit, lookup: _TypeLookup, rets: Mapping[ScopeId, ProductLatticeVal]) -> dict[str, ProductLatticeVal]:
+     slots = lookup.scoped.get(scope.scope_id, {})
+     values = {name: lookup.value(parts) for name, parts in slots.items()}
+-    for name, cell in scope.free_bindings:
++    for name, cell in (*scope.cell_bindings, *scope.free_bindings):
+         if cell in lookup.cells:
+             values[name] = lookup.value((*slots.get(name, ()), lookup.cells[cell]))
+     params = _param_names(scope)
+@@ -358,14 +360,12 @@
+             return True
+     return False
+
+-
+ def _alias_records(scope: ir.IRScopeUnit, lookup: _TypeLookup) -> Iterable[NormalizedTypeRecord]:
+     # Retain the declaration's real code owner. An alias has no new lexical function scope.
+     for key, target in lookup.aliases.get(scope.qualname, {}).items():
+         value = lookup.value(lookup.scoped.get(scope.scope_id, {}).get(key, ()))
+         if key.isidentifier() and _method_alias(lookup, key, value, target):
+             yield lookup.record(scope, key, value, incomplete=True)
+-
+
+ def _collect_attr_stmt(
+     stmt: ir.IRLoadAttr | ir.IRStoreAttr, scope: ir.IRScopeUnit, lookup: _TypeLookup,
+@@ -431,6 +431,7 @@
+         output = lookup.output
+         units = [output.sym_index.get_scope_unit(s) for s in output.sym_index.scope_ids_in_project()]
+         rets = _build_return_map(units, lookup)
++        lookup.open_keys = obligations(output, units, lookup.scopes_by_name, lookup.solved, lambda sc: _scope_values(sc, lookup, rets))
+         records: list[NormalizedTypeRecord] = []
+         for scope in units:
+             if scope.kind is ir.ScopeKind.CLASS:
+--- /dev/null
++++ b/tests/soundness/test_publication_guards_v31.py
+@@ -0,0 +1,150 @@
++"""Projection must justify every closed arm without changing any solver facts."""
++import pytest
++from tests.soundness.test_verified_writeback import run
++
++from pythonstan.clients_and_eval.type_inference_client import TypeInferenceClient
++
++
++def project(tmp_path, source):
++    out = run(tmp_path, source)
++    snap = out.pt_solver.settled_publication()
++    facts = out.pt_solver.call_edges()
++    client = TypeInferenceClient()
++    rows = client.extract_project_types(out, current=True)
++    assert rows == client.extract_project_types(out, current=True)
++    assert snap is out.pt_solver.settled_publication()
++    assert facts == out.pt_solver.call_edges()
++    return {(r.lexical_scope, r.var_location): r for r in rows if r.module == "example"}
++
++
++@pytest.mark.parametrize("handler, include", [
++    ("pass", True), ("return 3", False), ("raise", False),
++    ("if x: return 7", True),
++])
++def test_handled_exception_can_complete_normally(tmp_path, handler, include):
++    rows = project(tmp_path, f"""def read(x):
++    try:
++        external(x)
++        return 1
++    except ValueError:
++        {handler}
++read(3)
++""")
++    row = rows["read", "<return>"]
++    assert "builtins.int" in row.inferred_types
++    assert ("NoneType" in row.inferred_types) == include
++
++
++def test_unhandled_exception_does_not_rejoin(tmp_path):
++    rows = project(tmp_path, """def read(x):
++    external(x)
++    return 1
++read(3)
++""")
++    assert rows["read", "<return>"].inferred_types == ("builtins.int",)
++
++
++def test_generator_resume_can_fall_through_but_explicit_return_does_not(tmp_path):
++    rows = project(tmp_path, """def walk():
++    yield 3
++def emit():
++    yield 3
++    return "done"
++list(walk())
++list(emit())
++""")
++    assert "NoneType" in rows["walk", "<return>"].inferred_types
++    assert rows["emit", "<return>"].inferred_types == ("builtins.str",)
++
++
++def test_mixed_assignment_retains_known_arm_and_marks_open(tmp_path):
++    rows = project(tmp_path, """def make(obj, flag):
++    result = None
++    if flag:
++        result = obj.callback
++    def saved():
++        return result
++    return saved
++""")
++    row = rows["make", "result"]
++    assert "NoneType" in row.inferred_types and row.has_open_boundary
++    assert rows["make.<locals>.saved", "result"].has_open_boundary
++
++
++def test_known_local_join_stays_closed(tmp_path):
++    rows = project(tmp_path, """def pick(x):
++    answer = None
++    if x:
++        answer = "ok"
++    return answer
++pick(True)
++""")
++    row = rows["pick", "answer"]
++    assert set(row.inferred_types) == {"NoneType", "builtins.str"} and not row.has_open_boundary
++
++
++def test_captured_formal_does_not_gain_a_caller_proof(tmp_path):
++    rows = project(tmp_path, """def factory(items):
++    items = items or (1, 2)
++    def extract():
++        return items
++    escape(extract)
++    return extract
++escape(factory)
++factory((1,))
++""")
++    assert rows["factory", "items"].has_open_boundary
++    assert rows["factory.<locals>.extract", "items"].has_open_boundary
++    assert rows["factory.<locals>.extract", "<return>"].has_open_boundary
++
++
++def test_late_import_and_its_aliases_stay_open_across_capture(tmp_path):
++    (tmp_path / "part.py").write_text("def hook(): return 1\n")
++    rows = project(tmp_path, """def delayed():
++    import part
++    alias = part.hook
++    def use():
++        return alias
++    return use
++delayed()()
++""")
++    for key in [("delayed", "part"), ("delayed", "alias"), ("delayed.<locals>.use", "alias"),
++                ("delayed.<locals>.use", "<return>")]:
++        assert rows[key].has_open_boundary
++    assert "typing.Callable" in rows["delayed.<locals>.use", "alias"].inferred_types
++
++
++def test_direct_local_from_import_preserves_identity_as_a_possibility(tmp_path):
++    (tmp_path / "part.py").write_text("class Builder: pass\n")
++    rows = project(tmp_path, """def call():
++    from part import Builder
++    return Builder
++alias = call()
++""")
++    for key in [("call", "Builder"), ("call", "<return>"), ("<module>", "alias")]:
++        row = rows[key]
++        assert row.has_open_boundary and "builtins.type[part.Builder]" in row.inferred_types
++
++
++def test_plain_and_custom_inherited_metaclasses(tmp_path):
++    rows = project(tmp_path, """class Root: pass
++class Meta(type): pass
++class Custom(metaclass=Meta): pass
++def install():
++    class Derived(Custom): pass
++    class Plain(Root): pass
++    return Derived, Plain
++install()
++""")
++    assert rows["install", "Derived"].has_open_boundary
++    assert rows["<module>", "Custom"].has_open_boundary
++    assert not rows["install", "Plain"].has_open_boundary
++
++
++def test_dynamic_base_lacks_metaclass_evidence(tmp_path):
++    rows = project(tmp_path, """def make(base):
++    class Result(base): pass
++    return Result
++escape(make)
++""")
++    assert rows["make", "Result"].has_open_boundary

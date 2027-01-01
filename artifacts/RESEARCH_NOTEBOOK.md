@@ -603,3 +603,7 @@ The first Celery K = 512 full L attempt stopped at post-solve validation. The 51
 All 286 solves yielded 431 views and 18 complete group comparisons. Read [all policies](v31/public/SCALE3_PRIMARY_REPORT.md), [scheduling](v31/public/SCALE3_ADAPTPOLICY.md), [verification](v31/public/SCALE3_VERIFYGATE.md), [selection](v31/public/SCALE3_OPENSEED.md), [safety](v31/public/SCALE3_SAFETY.md) and [18 locked examples](v31/public/SCALE3_CASES.md).
 
 Guidance added 187 observed pairs and removed 33 exports net on full production. The witnessed share rose in all nine projects and recall rose in seven. The corrected 207-test family does not support a significance claim. At K = 64, static and guided role policies tie at 2,380 panel joint hits against 2,371 for uniform scheduling. In the frame comparison, splitting removes 186 unwitnessed five-hop destinations but also loses 48 joint hits on Scale-3. No directed property proposal produced a matched live panel link. The two repair studies use separate source and measurement receipts.
+
+## 2027-01-01 · S6 repair source locks
+
+Follow the [two-study protocol](v31/public/SCALE3_FOLLOWUP_PROTOCOL.md) with [independently applicable patches](v31/public/SCALE3_REPAIR_LOCK.md) and the original decisions. The first study was running when these locks were published. The second design includes the first patch in full. There is no additional inference. The [QA record](v31/public/scale3_study_qa.json) retains both B suite attempts, including the two timed Z3 failures on the shared CPU pool.

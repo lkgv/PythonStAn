@@ -1592,3 +1592,14 @@ S5,39,P0,launch,1,aborted_cpu_s,15.792014,artifacts/v31/public/scale3_clocks.csv
 S5,39,C0,launch,1,aborted_cpu_s,14.215325,artifacts/v31/public/scale3_clocks.csv,full K=200 includes S4b attempt where applicable
 S5,40,-A,launch,1,aborted_cpu_s,1416.403962,artifacts/v31/public/scale3_clocks.csv,full K=512 includes S4b attempt where applicable
 S5,40,L,launch,1,aborted_cpu_s,1532.812296,artifacts/v31/public/scale3_clocks.csv,full K=512 includes S4b attempt where applicable
+S6-lock,Dev9,s6a,offline treatments,66,source_digest,36afd4294147c377e4cac143077c2841e95f901bd815580345a642ef4e0c8f85,artifacts/v31/public/scale3_s6a_design.json,Exploratory study. Both builds. Zero new calls.
+S6-lock,Dev9,s6a,offline treatments,66,patch_sha256,acd7d8afff9b495adde7a7c516af72045c0b611d79a6061c0f38d563676d5d19,artifacts/v31/public/scale3_s6a_design.json,Exploratory study. Both builds. Zero new calls.
+S6-lock,Dev9,s6a,offline treatments,66,suite,"5640 passed, 2 skipped in 1733.85s (0:28:53)",artifacts/v31/public/scale3_s6a_design.json,Exploratory study. Both builds. Zero new calls.
+S6-lock,Dev9,s6a,offline treatments,66,boundary,PASSED: 637 file(s) passed TCB boundary audit.,artifacts/v31/public/scale3_s6a_design.json,Exploratory study. Both builds. Zero new calls.
+S6-lock,Dev9,s6b,offline treatments,286,source_digest,b178d93adc2fbc15d9515acb5a84a5fb555b7ba69bcca62042e3751c004f3cba,artifacts/v31/public/scale3_s6b_design.json,Exploratory study. Both builds. Zero new calls.
+S6-lock,Dev9,s6b,offline treatments,286,patch_sha256,3e09e57f9b3846978d622d18693a466685470457bb407f54d89b1524df13b3af,artifacts/v31/public/scale3_s6b_design.json,Exploratory study. Both builds. Zero new calls.
+S6-lock,Dev9,s6b,offline treatments,286,suite,"5703 passed, 2 skipped in 708.19s (0:11:48)",artifacts/v31/public/scale3_s6b_design.json,Exploratory study. Both builds. Zero new calls.
+S6-lock,Dev9,s6b,offline treatments,286,boundary,PASSED: 640 file(s) passed TCB boundary audit.,artifacts/v31/public/scale3_s6b_design.json,Exploratory study. Both builds. Zero new calls.
+S6-lock,QA,s6b_first,tests,5705,passes,5701,artifacts/v31/public/scale3_study_qa.json,"2 timed Z3 failures, 2 skips"
+S6-lock,QA,s6b_z3,tests,8,passes,8,artifacts/v31/public/scale3_study_qa.json,"Unchanged timeout, separate CPU"
+S6-lock,QA,s6b_verifier,tests,259,passes,259,artifacts/v31/public/scale3_study_qa.json,Focused tests

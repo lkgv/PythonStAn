@@ -49,3 +49,6 @@ python -m scripts.s3.case_review
 python -m scripts.s3.case_matched
 python -m scripts.s3.report_cases
 python -m scripts.s3.rechecks
+
+# S6 source locks and both QA histories. Apply each patch only to scratch copies.
+python -m scripts.s3.study_qa
