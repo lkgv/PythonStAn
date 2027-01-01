@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Testing the sources of multi-hop gains
+
+The [S6D19 report](artifacts/v31/public/SCALE3_AGILE_DEVELOPMENT_STATUS.md) covers a nine-project guided prototype and the eight matched controls available at the checkpoint. The guided arm gained 716 observed pairs and 173 Joint pairs over the previous guided comparison. On the matched eight, guidance gained 48 observed exports and lost 14, with identical Joint membership. Subsequent counterexamples motivated tighter interference and descriptor checks. Full builds retained no negatives. A fresh independent comparison is pending, and the 48 holdouts remain sealed.
+
+The [35-row receipt table](artifacts/v31/public/scale3_agile_development_status.csv) covers the historical runs. Run `python -ISB scripts/s3/agile_residual_audit.py` to check agreement of inputs, paired counts and the two new cost ledgers. The [receiver](artifacts/v31/public/SCALE3_AGILE_SKETCH_PLAN.md) and [producer](artifacts/v31/public/SCALE3_AGILE_PRODUCER_PLAN.md) plans use 32,768-token high-effort inference with compact structured replies.
+
 ## Study D · Native results across nine projects
 
 The [comparison and audit](artifacts/v31/public/SCALE3_AGILE_NINE_CHECKPOINT.md) separates guidance from shared engine gains. [Guided receiver selection](artifacts/v31/public/SCALE3_AGILE_NATIVE_NINE.md) gained 79 observed exports and lost 27 against matched ranking with 76 fewer exports. Both had 3,160 observed Joint pairs. [Field and registry verification](artifacts/v31/public/SCALE3_AGILE_CONTRACT_RESULTS.md) matched enumeration with 93.64% fewer checks in full builds and 88.10% fewer in library builds on three projects. Study D remains exploratory and all 48 blind projects remain sealed. The candidate-order experiment stopped after the first 400 paid attempts.

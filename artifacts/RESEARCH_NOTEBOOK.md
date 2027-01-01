@@ -733,3 +733,7 @@ The paired catalog has 12,536 expressions. Of these, 6,656 have only one local c
 ### S6D18 · Native paired evidence and cost review
 
 The nine-project receiver comparison gained 52 net observed exports against the matched ranker. All 59 Joint gains over Study C are shared. Two projects explain 50 of the net 52 hits. The three-project physical comparison matched Scan, with 19 Joint gains over -V only in full builds. A signed receiver digest revealed nine duplicate weak records on pre-existing exact targets. The original numbers retain the losses in singleton status. Stop the candidate-order plan after 400 attempts, with 339 valid replies and no policy chosen. Inclusive peak through that batch is $47.706986082. Continue with bounded structural searches inside the additional $50 exploration allowance.
+
+### S6D19 · Paired coverage and high-effort receipts
+
+Across 35 historical native Full results the auditor recomputed all 105 observed sets and required equal source, coordinate and label digests within project. The latest guided arm recovered 5,725 of 6,716 production labels and 3,333 Joint pairs. At fixed locations, guidance has a 34-pair net advantage on the matched eight and no advantage in Joint. There is no independent mask-free control in this snapshot. E1 and E2 spent at most $1.566882372 on 363 attempts with no truncation. No model choice is proof authority.

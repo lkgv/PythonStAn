@@ -3156,3 +3156,17 @@ S6D18_contract,3projects,L,audit,200,library_checks,1423,artifacts/v31/public/SC
 S6D18_contract,3projects,Scan,audit,200,full_checks,71247,artifacts/v31/public/SCALE3_AGILE_CONTRACT_RESULTS.md,Full and library grouped separately. Outer checks count registry and direct work once.
 S6D18_contract,3projects,Scan,audit,200,library_checks,11959,artifacts/v31/public/SCALE3_AGILE_CONTRACT_RESULTS.md,Full and library grouped separately. Outer checks count registry and direct work once.
 S6D18_cost,All9,paid,audit,200,inclusive_peak_USD,47.706986082,artifacts/v31/public/scale3_agile_review_6.json,Includes the earlier reserve plus all supplemental attempts through id 5243.
+S6D19_archive,All9,Guided,pairs,200,hits,5725,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_archive,All9,Guided,pairs,200,exports,15006,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_archive,All9,Guided,pairs,200,exact_hits,3486,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_archive,All9,Guided,pairs,200,joint_hits,3333,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_archive,Matched8,Guided,pairs,200,hits,3258,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_archive,Matched8,Guided,pairs,200,exports,8772,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_archive,Matched8,Guided,pairs,200,exact_hits,2188,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_archive,Matched8,Guided,pairs,200,joint_hits,2100,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_archive,Matched8,Static,pairs,200,hits,3224,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_archive,Matched8,Static,pairs,200,exports,8829,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_archive,Matched8,Static,pairs,200,exact_hits,2188,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_archive,Matched8,Static,pairs,200,joint_hits,2100,artifacts/v31/public/scale3_agile_development_status.csv,Historical Full development comparison. Matched8 excludes ID 40 and shares earlier model input.
+S6D19_cost,All9,sketch01,attempts,274,peak_USD,1.139194320,artifacts/v31/public/scale3_agile_sketch01_cost.csv,Structured high-effort pilot. Upper bounds from settled token counts.
+S6D19_cost,All9,sketch02,attempts,89,peak_USD,0.427688052,artifacts/v31/public/scale3_agile_sketch02_cost.csv,Structured high-effort pilot. Upper bounds from settled token counts.

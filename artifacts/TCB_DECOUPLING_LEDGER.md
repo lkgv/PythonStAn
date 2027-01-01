@@ -539,3 +539,7 @@ The catalog uses an isolated scanner, a signed static front end, receiver lookup
 ### S6D18 · Native paired evidence and cost review
 
 The retrospective scorer requires the complete type and policy digests on the initial receiver comparison. Any lost Mono flag must name the same earlier exact target and duplicate its singleton through a heuristic record. No newly claimed closure is allowed. Later physical variants pin the decision inputs, closed coordinate sets, site sets and observed flags against C and compare settled values within the common variant. Candidate proposals cannot supply evidence. No solver changes in this archive.
+
+### S6D19 · Paired coverage and high-effort receipts
+
+The public checker revalidates aggregate receipt consistency, cost and parameter bounds. It cannot independently inspect private dynamic memberships. The three all-file flags are test module aliases resolved by file identity. The Full false-silence result has zero retained negatives. A separate synthetic interference audit invalidated 39 supplemental Exact designations and found two client projections requiring an additional downgrade. Existing native metrics stay labeled as historical. No candidate source or solver patch ships in this audit commit.
