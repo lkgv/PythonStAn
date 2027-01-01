@@ -471,3 +471,7 @@ The [audit](v31/public/SCALE3_EDGE_CHECKPOINT.md) adds no solver rules. It resto
 ### S6D1 · Receiver origins
 
 The [pilot](v31/public/SCALE3_AGILE_ORIGINS.md) adds only untrusted research scripts. A frozen nine-project list, source digests and normalized local pointers constrain the receiver menu. The isolated transport checks the prior model journals and supplementary charges before allowing a precommitted request. Its journal lives outside the release. There is no solver, trace, test or blind workload in the transport. No code under `pythonstan/` changes here. Eighteen synthetic tests cover order reversal, strict parsing, payload limits, duplicate prevention and lost-journal refusal.
+
+### S6D2 · Matched decisions
+
+The [results](v31/public/SCALE3_AGILE_ORIGINS_RESULTS.md) audit the frozen presentation, strict answer grammar and provider usage. Separate, post-decision matching checks the original C input receipts and observation order. Public labels are salted pair identifiers. Evaluator-only information does not feed the menu generation, model or solver. Equal-count group orders are exploratory and published separately. No trusted rule changes in this milestone.

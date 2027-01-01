@@ -665,3 +665,7 @@ The [interim B and C comparison](v31/public/SCALE3_EDGE_CHECKPOINT.md) verifies 
 ### S6D1 · Receiver origins
 
 Following the change to iterative research, the [first registered pilot](v31/public/SCALE3_AGILE_ORIGINS.md) measures selection separately from proof and export. Among 3,081 receiver groups on masked production code, 1,150 met the ambiguity criteria. Sample twelve per stratum. Present the 48 questions twice, reversing and renumbering owner alternatives. The previous 9,666 and 1,900 requests account for USD 37.355391090 including the historical reserve. All 48 blind projects and the microbenchmark remain sealed for development. This entry precedes dispatch.
+
+### S6D2 · Matched decisions
+
+The [order perturbation](v31/public/SCALE3_AGILE_ORIGINS_RESULTS.md) gave 96 valid responses, zero truncations, 22 paired nominations and no changes of owner among the paired nominations. Static first choice over all 48 groups suggested 52 absent pairs, ten witnessed. The primary suggested 26, nine witnessed. Restricting static first choice to the same groups reproduced all nine. Independent exploratory score, assignment-first and margin controls reached eight, seven and two respectively. No expression match, no solver credit and no blind promotion. The conservative incremental cost is USD 0.156643632, bringing the reserved or accounted upper bound to USD 37.512034722.

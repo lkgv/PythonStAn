@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Paired receiver results
+
+The [96 live responses](artifacts/v31/public/SCALE3_AGILE_ORIGINS_RESULTS.md) produced 47 identical decisions across the 48 reversed menus. DeepSeek selected 22 groups and covered nine missing observed pairs among 26 proposed additions. Taking the static ranker's first choice in those same groups covered the same nine. An exploratory equal-count static score reached eight. No exact expression match was available. These counts measure proposed names only. The cumulative upper cost at this milestone is $37.512034722.
+
 ## Study D discovery · Which receiver is worth checking?
 
 The [first pilot protocol](artifacts/v31/public/SCALE3_AGILE_ORIGINS.md) freezes 48 cases with two candidate orders each. A syntax-only screen found 1,150 ambiguous receiver groups. The balanced sample contains 36 from Celery and 12 from Lektor. This probe measures selection and presentation bias. It cannot authorize a blind evaluation. The [commitments](artifacts/v31/public/scale3_agile_origin.json) contain no raw prompt or reply.
