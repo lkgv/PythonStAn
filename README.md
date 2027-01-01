@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Native pilot
+
+The [native pilot plan](artifacts/v31/public/SCALE3_AGILE_NATIVE_PLAN.md) specifies an experimental publication overlay and a paired name substitution control. The [paused study receipts](artifacts/v31/public/scale3_d_drained.json) cover all 18 starts, including the final five solves. The other 54 stayed suspended. No inference or blind evaluation is authorized by this diagnostic milestone.
+
 ## Study D · Paired receiver results
 
 The [96 live responses](artifacts/v31/public/SCALE3_AGILE_ORIGINS_RESULTS.md) produced 47 identical decisions across the 48 reversed menus. DeepSeek selected 22 groups and covered nine missing observed pairs among 26 proposed additions. Taking the static ranker's first choice in those same groups covered the same nine. An exploratory equal-count static score reached eight. No exact expression match was available. These counts measure proposed names only. The cumulative upper cost at this milestone is $37.512034722.

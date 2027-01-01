@@ -475,3 +475,7 @@ The [pilot](v31/public/SCALE3_AGILE_ORIGINS.md) adds only untrusted research scr
 ### S6D2 · Matched decisions
 
 The [results](v31/public/SCALE3_AGILE_ORIGINS_RESULTS.md) audit the frozen presentation, strict answer grammar and provider usage. Separate, post-decision matching checks the original C input receipts and observation order. Public labels are salted pair identifiers. Evaluator-only information does not feed the menu generation, model or solver. Equal-count group orders are exploratory and published separately. No trusted rule changes in this milestone.
+
+### S6D3 · Native pilot implementation
+
+A separate [overlay](v31/public/scale3_agile_native_overlay.json) reconstructs 274 Python package files from Study C. Seven new witness modules and four edited modules implement a revision-bound positive publication. Closed coordinates and solver values have no write path from nominations. The active pilot emits heuristic export candidates on model-dependent paths and experimental positive calls on independently rooted paths. An isolated regression materializes the package and checks retraction against a changed publication identity. No change to the baseline package. Independent proof review remains necessary.

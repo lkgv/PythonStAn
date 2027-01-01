@@ -2719,3 +2719,7 @@ S6D2_origins,paired-sample,static,absent,52,witnessed,10,artifacts/v31/public/sc
 S6D2_origins,paired-sample,score,absent,26,witnessed,8,artifacts/v31/public/scale3_agile_origin_ranks.csv,Decision probe. No new solver credit. Equal-count rank controls are exploratory.
 S6D2_origins,paired-sample,primary,candidate_pairs,30,aligned,0,artifacts/v31/public/scale3_agile_origin_outcomes.csv,Decision probe. No new solver credit. Equal-count rank controls are exploratory.
 S6D2_origins,paired-sample,paired,requests,96,upper_usd,0.156643632,artifacts/v31/public/scale3_agile_origin_record.json,Decision probe. No new solver credit. Equal-count rank controls are exploratory.
+S6D3_native,exploratory,suspended,design,72,finished,18,artifacts/v31/public/scale3_d_drained.json,Implementation checkpoint only. No completed matrix or incremental dollar spend.
+S6D3_native,exploratory,suspended,design,72,held,54,artifacts/v31/public/scale3_d_drained.json,Implementation checkpoint only. No completed matrix or incremental dollar spend.
+S6D3_native,exploratory,implementation,modules,274,changed,11,artifacts/v31/public/scale3_agile_native_overlay.json,Implementation checkpoint only. No completed matrix or incremental dollar spend.
+S6D3_native,exploratory,implementation,focus_tests,21,passed,21,artifacts/v31/public/scale3_agile_native_overlay.json,Implementation checkpoint only. No completed matrix or incremental dollar spend.
