@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Cross-use reasoning and ordered properties
+
+The [S6D20 report](artifacts/v31/public/SCALE3_AGILE_CROSSUSE_RESULTS.md) covers 56 fresh exploratory cells, 144 candidate-selection records and all nine historical matched controls. On the first four matched Full projects, cross-use guidance gained 122 observed pairs, lost ten and emitted 218 fewer pairs than the static allocator. Exact and Joint sets stayed identical. Roles and earlier advice were shared. Independent system controls, nonempty negative coverage and the blind evaluation remain outstanding.
+
+The [public audit](scripts/s3/agile_crossuse_audit.py) checks 1,849 paid attempts and these exploratory measurements. The [set comparison](scripts/s3/agile_crossuse_pairs.py) records matched additions and losses. Run both with `verify`. The experimental engine remains separate during testing.
+
 ## Study D · Testing the sources of multi-hop gains
 
 The [S6D19 report](artifacts/v31/public/SCALE3_AGILE_DEVELOPMENT_STATUS.md) covers a nine-project guided prototype and the eight matched controls available at the checkpoint. The guided arm gained 716 observed pairs and 173 Joint pairs over the previous guided comparison. On the matched eight, guidance gained 48 observed exports and lost 14, with identical Joint membership. Subsequent counterexamples motivated tighter interference and descriptor checks. Full builds retained no negatives. A fresh independent comparison is pending, and the 48 holdouts remain sealed.

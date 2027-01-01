@@ -737,3 +737,7 @@ The nine-project receiver comparison gained 52 net observed exports against the 
 ### S6D19 · Paired coverage and high-effort receipts
 
 Across 35 historical native Full results the auditor recomputed all 105 observed sets and required equal source, coordinate and label digests within project. The latest guided arm recovered 5,725 of 6,716 production labels and 3,333 Joint pairs. At fixed locations, guidance has a 34-pair net advantage on the matched eight and no advantage in Joint. There is no independent mask-free control in this snapshot. E1 and E2 spent at most $1.566882372 on 363 attempts with no truncation. No model choice is proof authority.
+
+### S6D20 · Cross-use receiver selection and ordered descriptors
+
+On four fresh conditional comparisons, the guided plan recovered 2,053 of 2,255 observed production pairs in 5,044 exports. Allocate recovered 1,941 in 5,262. The matched Joint count remained 1,164. Across the nine projects, E4 guided selection matched 2,102 of 3,842 candidates versus 1,600 at the same budget. E5 matched 60 of 74, equal to the number of observed matches in 455 scanned offers. The cumulative charge ceiling used through E5 is $60.533022570. See [S6D20](v31/public/SCALE3_AGILE_CROSSUSE_RESULTS.md).

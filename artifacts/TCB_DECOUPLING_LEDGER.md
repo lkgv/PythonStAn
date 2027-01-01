@@ -543,3 +543,7 @@ The retrospective scorer requires the complete type and policy digests on the in
 ### S6D19 · Paired coverage and high-effort receipts
 
 The public checker revalidates aggregate receipt consistency, cost and parameter bounds. It cannot independently inspect private dynamic memberships. The three all-file flags are test module aliases resolved by file identity. The Full false-silence result has zero retained negatives. A separate synthetic interference audit invalidated 39 supplemental Exact designations and found two client projections requiring an additional downgrade. Existing native metrics stay labeled as historical. No candidate source or solver patch ships in this audit commit.
+
+### S6D20 · Cross-use receiver selection and ordered descriptors
+
+This milestone publishes aggregate measurements and offline audit scripts. It makes no production solver change. The developing verifier replays the physical call site and binder before admitting a positive edge. Nomination grants no authority for an Exact edge, type closure or reachability exclusion. The four matched comparisons had identical frame, type, Exact and Joint sets. Across 56 receipts the primary policy retained no certified negatives, so a zero false-silence count gives no positive evidence for negative retention. All blind inputs remain sealed.

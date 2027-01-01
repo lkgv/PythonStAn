@@ -1,0 +1,9 @@
+# E4 transport amendment 1
+
+The original design, candidate set, orders, evaluation, provider parameters and caps in [the E4 protocol](SCALE3_AGILE_CROSS_USE.md) remain in effect.
+
+After sealing, eight warm calls ran while secondary validation was under way. Before scaling, the verifier found 20 discrepancies across 17 unsent dossiers. An ordinary invocation of the first formal could be represented by two different validation paths. A shared site label recorded only one of the paths. The same receiver, attribute, span, position and destination remained in the ledger. The original order began at index zero. The first conflict was at index 26. No conflict affected the eight warm requests. No development score or decoded nomination was examined to choose this change.
+
+Preserve the eight payments and the corresponding first eight signed jobs in the original first shard. Never send those requests again. Retire the other 1,210 original jobs. Issue 1,210 newly identified jobs under the revision. The only payload edit splits a mixed list into adjacent runs by operation, preserving each member ID, every class and function index, the exact member order, caller, attribute, span and evidence. One expression can occupy several adjacent sublists. The limit of ten distinct expressions per dossier still holds. All other messages must remain byte identical.
+
+The revised verifier checks operation, attribute, wrapper shape, receiver, source span and identity at each use. Check first that all original and revised per-dossier flattened ledgers match and that the independent static orders still reproduce. The decoder, ranker and quota functions do not change. Do not advance if any integrity check fails. The revised public manifest records the parent seal and updated files. Account for the first eight payments separately in the ledger.
