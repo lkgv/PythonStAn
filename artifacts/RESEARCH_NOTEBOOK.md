@@ -713,3 +713,7 @@ The full-project S6R snapshot covers Arrow, Furl and Lektor. Versus minus-V the 
 ### S6D13 · Synthesis of finite scheduling rules
 
 The 108 questions cross twelve research perspectives and nine structural profiles. Each question asks for a source-only rule and one that can also use semantic ballots. Across 15,891 eligible candidate occurrences, evaluate other-project coordinate medians against a masked contrast and strong source controls at four nested quotas. Eligibility inherits earlier C-L and cached choices. Full-budget consensus versus its own semantic ablation is primary. Alternative contrasts remain diagnostic. This commit fixes the design before any design requests or continuation outcome join.
+
+### S6D14 · Native integration and library repair
+
+Fresh development runs with K=200 isolated three stages of advice and a library accessor repair. On PyJWT and WTForms guided gained 17 and lost six versus matched, and gained four and lost two versus the strongest final-stage source order. All changed hits matched the original expression. Joint stayed fixed. The library pilot across three projects was +3 guided versus matched, with a loss of 17 on Furl. After lexical dispatch and accessor separation the Furl library arms were tied at 226 and Joint 88, with 323 guided exports versus 332 matched. Four inherited raw library flags on PyJWT are recorded. No residual violations, dead exits or false silences were observed. These comparisons use existing model decisions and no new inference. Independent ongoing batches belong to separate ledgers.

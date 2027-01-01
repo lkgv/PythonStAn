@@ -519,3 +519,7 @@ The matrix and audit consume private receipts offline and do not modify producti
 ### S6D13 · Synthesis of finite scheduling rules
 
 Only anonymous structural counts enter the design requests. Strictly bounded integers can rank a fixed eligibility set. Both controllers remain outside proof and export authority. No model-generated program is executed. No observations or computed scores enter the policies.
+
+### S6D14 · Native integration and library repair
+
+Reconstruction covers the S6R, S6T, S6N and S6V experimental source deltas, launchers and locks. The original Study C and active package remain intact. Selection, roles, solver inputs, per-cell provenance and observation order are checked before scoring. Physical evidence needs a receiver identity, an independent anchor and a matching native record. Open terminal events carry no authority to close a call or enter a certified negative. The 17 library repairs include four pairs with accessor paths. Three have both getter and setter origins.

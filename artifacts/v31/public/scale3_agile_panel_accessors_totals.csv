@@ -1,0 +1,10 @@
+project,arm,view,closed,closed_sites,dead,escaped_open,exact,exact_hits,exported,exported_hits,expression_closed,expression_labels,expression_raw,false_silences,joint,joint_hits,known,labels,linked,linked_hits,negatives,raw,raw_flags,raw_hits,residual,singleton,targets
+41,C,Production,65,188,0,6,188,107,256,173,0,38,0,0,161,84,285,251,0,0,0,170,0,84,0,182,292
+41,s6pl,Production,65,188,0,6,188,107,268,184,0,38,0,0,165,88,288,251,0,0,0,174,0,88,0,182,295
+41,s6pml,Production,65,188,0,6,188,107,300,201,0,38,0,0,165,88,288,251,0,0,0,174,0,88,0,182,317
+41,s6tlg,Production,65,188,0,6,188,107,316,220,0,38,0,0,165,88,294,251,0,0,0,174,0,88,0,182,301
+41,s6tlm,Production,65,188,0,6,188,107,330,224,0,38,0,0,165,88,294,251,0,0,0,174,0,88,0,182,324
+41,s6tln,Production,65,188,0,6,188,107,306,210,0,38,0,0,165,88,292,251,0,0,0,174,0,88,0,182,299
+41,s6vlg,Production,65,188,0,6,188,107,323,226,0,38,0,0,165,88,296,251,0,0,0,174,0,88,0,182,303
+41,s6vlm,Production,65,188,0,6,188,107,332,226,0,38,0,0,165,88,296,251,0,0,0,174,0,88,0,182,326
+41,s6vln,Production,65,188,0,6,188,107,322,225,0,38,0,0,165,88,295,251,0,0,0,174,0,88,0,182,302

@@ -56,8 +56,9 @@ VIEWS = ("Production", "All")
 SUBSETS = {"pilot": (15, 41, 39), "nine": tuple(UIDS)}
 
 
-def paths(base, tag, u):
-    rel = f"full/{u}/L_200.json"
+def paths(base, tag, u, mode="full"):
+    assert mode in ("full", "library")
+    rel = f"{mode}/{u}/L_200.json"
     return base / tag / rel, base / (tag + "_proof") / rel
 
 
@@ -70,14 +71,28 @@ def pair(uid, key):
     return digest(["native-positive-01", uid, *key])[:24]
 
 
-def witness(row, base, tag, uid, source):
+def produced(work):
+    # New variants may add independently checked events after the basic transfer.
+    return sum(work.get(k, 0) for k in ("accepted", "registry_events", "terminal_added"))
+
+
+def witness(row, base, tag, uid, source, *, nested=False):
     if tag == "s6c":
         return {}, None, {}
     data = row["projection"]["witness"]
-    proof = read(base / (tag + "_receipts") / f"{uid}.json")
-    assert row["version"] == tag and source == row["source"]
+    if nested:
+        proof = read(base / (tag + "_receipts") / row["mode"] / str(uid) / "L.json")
+        version = tag
+    else:
+        proof = read(base / (tag + "_receipts") / f"{uid}.json")
+        version = tag.removesuffix("l") if row["mode"] == "library" else tag
+    assert row["version"] == version and source == row["source"]
     assert digest(proof) == data["hash"]
-    assert data["cpu_counts"]["accepted"] >= len(proof)
+    work = data["cpu_counts"]
+    if nested:
+        assert produced(work) >= len(proof)
+    else:
+        assert work["accepted"] >= len(proof)
     by = defaultdict(list)
     raw = {(canonical(u), canonical(v), line, status) for u, v, line, status in row["raw"]}
     for stmt, u, v, line, status, evt in proof:
@@ -135,29 +150,36 @@ def change(uid, old, new, by, gt, expr, layout):
     return out
 
 
-def collect(base, folder, uid, source):
+def collect(base, folder, uid, source, mode="full", *, studies=None, enrich=None):
+    assert mode in ("full", "library")
     parent = read(base / f"s6c/full/{uid}/B_200.json")
-    obs = reference(base, uid, "full", parent["projection"]["shape"]["mro"], folder)
+    obs = reference(base, uid, mode, parent["projection"]["shape"]["mro"], folder)
     labels = identities(obs["trace"]["both"])
-    first = read(paths(base, "s6c", uid)[0])
+    first = read(paths(base, "s6c", uid, mode)[0])
     fixed = {k: digest(first[k]) for k in FIXED}
-    initial = read(paths(base, "s6c", uid)[1])
-    before = {view: panels(first, uid, view) for view in VIEWS}
+    initial = read(paths(base, "s6c", uid, mode)[1])
+    active = ("Production",) if mode == "library" else VIEWS
+    before = {view: panels(first, uid, view) for view in active}
     results = {}
-    for arm, tag in STUDIES.items():
-        p, q = paths(base, tag, uid)
+    for arm, tag in (studies or STUDIES).items():
+        if studies is None and mode == "library" and tag != "s6c":
+            tag += "l"
+        p, q = paths(base, tag, uid, mode)
         row = read(p)
         proof = read(q)
-        assert digest(row) == proof["receipt"]
+        assert row["mode"] == mode and digest(row) == proof["receipt"]
         assert all(digest(row[k]) == fixed[k] for k in FIXED)
         assert proof["label_order"] == digest(sorted(labels)) == initial["label_order"]
         assert (
             proof["coordinate_order"] == digest(sorted(obs["types"])) == initial["coordinate_order"]
         )
-        by, cert, work = witness(row, base, tag, uid, source)
+        custom = studies is not None and tag != "s6c"
+        by, cert, work = witness(
+            row, base, tag, uid, source[tag] if custom else source, nested=custom
+        )
         layout = {s["stmt"]: s["span"] for s in row["projection"]["sites"]}
         views = {}
-        for view in VIEWS:
+        for view in active:
             act = proof["views"][view]
             pri = initial["views"][view]
             for k in ("closed", "flags", "resolved", "audit"):
@@ -197,6 +219,8 @@ def collect(base, folder, uid, source):
                 pass_counters=work,
             ),
         )
+        if enrich and custom:
+            enrich(results[arm], row, tag)
     print("collected", uid, flush=True)
     return dict(
         project=uid,
@@ -238,7 +262,7 @@ def verify(data):
                 == arms["Guided"]["costs"]["pass_counters"].get(field, 0)
                 for a in ("Matched", "Guided")
             )
-        for view in VIEWS:
+        for view in ("Production",) if data.get("mode") == "library" else VIEWS:
             old = prior["views"][view]
             truth = {}
             for arm, cell in arms.items():
@@ -277,8 +301,9 @@ def verify(data):
     return data
 
 
-def tables(data, build):
-    which = data["subset"]
+def tables(data, build, *, library=False):
+    assert library == (data.get("mode") == "library")
+    which = data["subset"] + ("_library" if library else "")
     totals = []
     pairs = []
     cpu = []
@@ -314,7 +339,7 @@ def tables(data, build):
                     },
                 )
             )
-            for view in VIEWS:
+            for view in ("Production",) if library else VIEWS:
                 unit = t["views"][view]
                 totals.append(dict(uid=uid, arm=label, view=view, **unit["stats"]))
                 for k, v in sorted(unit["delta"].items()):
