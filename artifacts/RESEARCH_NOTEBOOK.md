@@ -693,3 +693,7 @@ The [native results](v31/public/SCALE3_AGILE_NATIVE_PILOT.md) compare independen
 ### S6D8 · Residual dispatch query protocol
 
 A prior source-only comparison found signs of useful abstention alongside weak target selection at matched sites. This motivates a new conditional routing experiment. The first source pass retained 5,990 of 6,052 unresolved operation menus. Hash sampling and security screens give 200 method calls, 120 attributes and 40 subscripts. The source and control hashes are fixed before model use. Compare placement by project and target selection at identical sites. Funding remains within the existing inclusive limit. No queries to the blind projects.
+
+### S6D9 · Residual routing pilot results
+
+The question of where to spend a check appears more promising than same-site ranking on this panel. Gains over Allocate were +15 and losses were 2. Static ranking at matched sites reduced those counts to +5 and 2. Four positive project differences give a descriptive sign-flip tail of 2/16. Removing any one project leaves +6 to +13 nominations. Of 360 real calls, 299 abstained and all 360 stopped normally. The cumulative ceiling calculation includes the full historical reserve. Only ranks, hashes, counts and costs are public.

@@ -499,3 +499,7 @@ The [pilot records](v31/public/scale3_agile_native_pilot.json) identify the sign
 ### S6D8 · Residual dispatch query protocol
 
 The new producer runs outside the solver. Its eligible menus depend on the full C-L snapshot, including client influence and previous scheduling. Requests contain masked production source only. An identifier can select an inspected alternative and carries no permission to close a site. The proof engine, its source snapshot and signed controls are unchanged.
+
+### S6D9 · Residual routing pilot results
+
+Labels enter only after all 360 decisions have settled. The outcome join independently verifies offer membership, host coordinates, hash order, project allocation, choice width and the ledger. Solver publication and type closure remain outside the nomination analysis. The solver implementation is unchanged by this accounting commit.

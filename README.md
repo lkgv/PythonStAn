@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Routing results
+
+The [residual routing results](artifacts/v31/public/SCALE3_AGILE_FRONTIER_RESULTS.md) show 24 observed pairs with 81 model nominations, 11 for a static project allocation, 21 for static ranking at the model's chosen sites, and 17 for one static pick everywhere. All 24 model hits match recorded expressions. Four projects favored the model over static allocation, five tied and none favored allocation. These are reviewed nominations on known projects. Verification in the solver and a separate replication are still required.
+
 ## Study D · Routing experiment
 
 The [residual dispatch protocol](artifacts/v31/public/SCALE3_AGILE_FRONTIER_PLAN.md) freezes 360 requests and 1,183 options across the nine development projects. It separates choosing useful sites from choosing a target within a site. No result from this development screen changes the original locked comparison or the blind gate.
