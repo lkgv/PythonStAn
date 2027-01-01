@@ -523,3 +523,7 @@ Only anonymous structural counts enter the design requests. Strictly bounded int
 ### S6D14 · Native integration and library repair
 
 Reconstruction covers the S6R, S6T, S6N and S6V experimental source deltas, launchers and locks. The original Study C and active package remain intact. Selection, roles, solver inputs, per-cell provenance and observation order are checked before scoring. Physical evidence needs a receiver identity, an independent anchor and a matching native record. Open terminal events carry no authority to close a call or enter a certified negative. The 17 library repairs include four pairs with accessor paths. Three have both getter and setter origins.
+
+### S6D15 · Frozen schedules and full-system controls
+
+The S6X experimental delta integrates scoped registered paths, proof-checked operator helpers, nested dispatch, getter/setter separation and a guarded forwarding pass. The operator verifier requires physical receiver evidence, helper binding and replay, including constructor storage capacity. Conditional suggestions cannot promote themselves to Exact. The optional mapping paths are disabled in every treatment. Suggestions are confined to a sealed eligibility set, outside the active package. The previous baseline, micro and holdout remain unchanged.

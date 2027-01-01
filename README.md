@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Full-system comparison
+
+The [coupled design](artifacts/v31/public/SCALE3_AGILE_COUPLED_PLAN.md) commits 63 new development cells, the five routing stages and an independent operator ablation. All 108 ranking-design replies decoded, and the 1,116 project, rule and quota schedules were frozen before joining outcomes. This checkpoint reports input commitments and costs.
+
 ## Study D · Library repair and native integration
 
 [Native comparisons](artifacts/v31/public/SCALE3_AGILE_INTEGRATION.md) on two development projects recovered 268 of 352 production pairs, 11 more than matched selection and two more than the strongest final-stage source rule. Joint stayed at 115. In the separate Furl library build, resolving accessor identity and lexical dispatch restored 17 missing pairs. Both selectors reached 226, with nine fewer guided exports.

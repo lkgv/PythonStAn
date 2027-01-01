@@ -3126,3 +3126,7 @@ S6D14_native_pilot_library,p15_p41_p39_library,Matched,K,200,exported_hits,1407,
 S6D14_native_pilot_library,p15_p41_p39_library,Matched,K,200,joint_hits,793,artifacts/v31/public/scale3_agile_native_pilot_library_totals.csv,Exploratory. Production scoring. Reused controls.
 S6D14_native_pilot_library,p15_p41_p39_library,Matched,K,200,false_silences,0,artifacts/v31/public/scale3_agile_native_pilot_library_totals.csv,Exploratory. Production scoring. Reused controls.
 S6D14_native_pilot_library,p15_p41_p39_library,Matched,K,200,residual,0,artifacts/v31/public/scale3_agile_native_pilot_library_totals.csv,Exploratory. Production scoring. Reused controls.
+S6D15_coupled,All9,locked,K,200,schedules,1116,artifacts/v31/public/scale3_agile_designs_fixed.json,"Design, locked schedules and attempts through the last design, before outcome joins."
+S6D15_coupled,All9,locked,K,200,designs,108,artifacts/v31/public/scale3_agile_designs_cost.csv,"Design, locked schedules and attempts through the last design, before outcome joins."
+S6D15_coupled,All9,locked,K,200,native_cells,63,artifacts/v31/public/scale3_agile_coupled.json,"Design, locked schedules and attempts through the last design, before outcome joins."
+S6D15_coupled,All9,locked,K,200,charged_attempts,4843,artifacts/v31/public/scale3_agile_designs_cost.csv,"Design, locked schedules and attempts through the last design, before outcome joins."
