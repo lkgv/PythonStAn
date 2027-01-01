@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study C · Live inference registration
+
+The signed [supplement](artifacts/v31/public/SCALE3_LIVE_EXTENSION.md) fixes all 1,070 production property questions, including the earlier abstentions. A new 18-cell arm will use the same verifier as the offline comparison. The [request commitments](artifacts/v31/public/scale3_c_live_plan.json) have 635 sites with static diagnostics. Median and maximum input sizes are 4,842 and 15,737 bytes. Method menus contain 1 to 28 entries. Budgeted at maximum reservations, the panel would require USD 10.923874. The inclusive [USD 200 limit](artifacts/v31/public/scale3_cumulative_ceiling.json) includes past spending and a USD 30 uncertainty reserve. The [feedback comparison](artifacts/v31/public/SCALE3_DIALOGUE.md) prespecifies one additional turn for 627 ambiguous menus. It preserves the other 443 predictions. The separate transport check used 71 input and 74 completion tokens with a peak charge of USD 0.000110100.
+
+In the original [Scale-3 diagnostic](artifacts/v31/public/scale3_demand_headroom.csv), 84 witnessed nominees were missing from the −V export. The verifier refused 48. The other 36 never reached a proof attempt. Blind-48 remains sealed.
+
 ## Study C · Prospective verification lock
 
 The [final offline protocol](artifacts/v31/public/SCALE3_STUDY_C_PROTOCOL.md) binds 108 cells to the [cumulative source patch](artifacts/v31/public/scale3_s6c.patch). The [supplementary B control](artifacts/v31/public/SCALE3_SCAN_EXTENSION.md) accounts for all twelve Dev-6 Scan builds separately. The [baseline coordinate audit](artifacts/v31/public/scale3_s2r_flag_details.csv) and [test patch evidence](artifacts/v31/public/scale3_type_provenance.json) distinguish real observations from test interventions. No additional model calls are authorized by these experiments.

@@ -61,3 +61,8 @@ python -m scripts.s3.study_strata s2r
 python -m scripts.s3.scan_extension
 python -m scripts.s3.sprint_descriptors
 python -m scripts.s3.sprint_plan
+
+# The supplemental DeepSeek design, accounting and reachability audit. Offline only.
+python -m scripts.s3.campaign_cap
+python -m scripts.s3.demand_headroom
+python -m scripts.s3.live_plan

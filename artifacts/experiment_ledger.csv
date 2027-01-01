@@ -1613,3 +1613,22 @@ S6C-lock,Dev9,s6c,offline treatments,108,boundary,PASSED: 651 file(s) passed TCB
 S6C-lock,Dev9,s6c,offline treatments,108,lint_log,a67ab30aaaee0c2c94e1c20f95e7e96ac658137ed2a1cb542ebb1aaaeecc7017,artifacts/v31/public/scale3_s6c_qa.json,Full cumulative overlay. No change to S2R.
 S6C-lock,Dev9,s6c,offline treatments,108,test_log,90f197c9067bac533f5a9bb87929cdd153fbfdfe3384d510d85cc8ad131dc459,artifacts/v31/public/scale3_s6c_qa.json,Full cumulative overlay. No change to S2R.
 S6C-lock,Dev9,s6c,offline treatments,108,tests,"5900 passed, 2 skipped, 9 deselected in 569.18s (0:09:29)",artifacts/v31/public/scale3_s6c_qa.json,Full cumulative overlay. No change to S2R.
+S6C_headroom,All9,-V,questions,1070,matched,268,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,All9,-V,pairs,6716,pairs,268,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,All9,-V,pairs,268,export_missing,91,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,All9,-V,pairs,91,export_refused_only,52,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,All9,-V,pairs,91,export_unreached,38,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,All9,-V,pairs,268,joint_missing,184,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Scale3,-V,questions,904,matched,184,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Scale3,-V,pairs,5301,pairs,188,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Scale3,-V,pairs,188,export_missing,84,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Scale3,-V,pairs,84,export_refused_only,48,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Scale3,-V,pairs,84,export_unreached,36,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Scale3,-V,pairs,188,joint_missing,124,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Dev6,-V,questions,166,matched,84,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Dev6,-V,pairs,1415,pairs,80,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Dev6,-V,pairs,80,export_missing,7,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Dev6,-V,pairs,7,export_refused_only,4,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Dev6,-V,pairs,7,export_unreached,2,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_headroom,Dev6,-V,pairs,80,joint_missing,60,artifacts/v31/public/scale3_demand_headroom.csv,S2R production. Direct-pair diagnostic.
+S6C_reg,All9,Live,production property questions,1070,sites_with_static_diagnostics,635,artifacts/v31/public/scale3_c_live_plan.json,Registered proposals. No measured treatment effect yet.

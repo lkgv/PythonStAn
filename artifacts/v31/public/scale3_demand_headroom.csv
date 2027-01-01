@@ -1,0 +1,13 @@
+panel,mode,view,labels,questions,exported_hits,joint_hits,nominated,witnessed,matched,reached,matched_instances,pairs,export_missing,export_reached,export_unreached,export_refused_only,export_verified,export_known_only,export_empty_only,export_mixed,export_no_direct,joint_missing,joint_reached,joint_unreached,joint_refused_only,joint_verified,joint_known_only,joint_empty_only,joint_mixed,joint_no_direct
+All9,full,Production,6716,1070,4028,3101,956,288,268,175,280,268,91,53,38,52,1,7,84,0,0,184,111,73,100,11,100,84,0,0
+Scale3,full,Production,5301,904,3034,2380,811,203,184,123,194,188,84,48,36,48,0,4,80,0,0,124,78,46,78,0,44,80,0,0
+Dev6,full,Production,1415,166,994,721,145,85,84,52,86,80,7,5,2,4,1,3,4,0,0,60,33,27,22,11,56,4,0,0
+p6,full,Production,822,403,699,560,370,35,33,27,34,34,9,8,1,8,0,1,8,0,0,12,10,2,10,0,4,8,0,0
+p39,full,Production,1365,129,880,627,101,62,61,42,61,59,14,10,4,10,0,1,13,0,0,30,22,8,22,0,17,13,0,0
+p40,full,Production,3114,372,1455,1193,340,106,90,54,99,95,61,30,31,30,0,2,59,0,0,82,46,36,46,0,23,59,0,0
+p15,full,Production,104,4,84,81,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+p17,full,Production,303,78,241,199,75,42,42,16,42,41,1,0,1,0,0,1,0,0,0,25,4,21,4,0,25,0,0,0
+p23,full,Production,170,30,108,96,13,8,8,8,8,8,1,1,0,1,0,0,1,0,0,8,8,0,8,0,7,1,0,0
+p28,full,Production,248,9,106,34,9,8,7,4,9,9,4,3,1,3,0,2,2,0,0,9,5,4,5,0,7,2,0,0
+p41,full,Production,251,43,201,123,43,27,27,24,27,22,1,1,0,0,1,0,1,0,0,18,16,2,5,11,17,1,0,0
+p46,full,Production,339,2,254,188,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
