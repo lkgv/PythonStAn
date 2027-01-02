@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Single-engine evaluation
+
+The [S6D23 registration](artifacts/v31/public/SCALE3_VERIFYGATE_REGISTRATION.md) fixes 216 All-9 cells on a shared solver. The preflight found a working receiver proof in PyJWT and identified a guard that rejected reachable calls. The original seven Full and two Library project samples remain historical controls. The [protocol](scripts/s3/coupled9/PROTOCOL.md) separates property and receiver checks from open expansion. Use `python -ISB scripts/s3/check_s6d23.py --source` at this revision to verify the registration. The 48 blind projects remain sealed.
+
 ## Study D · Matched static controls and the remaining Joint gap
 
 The [S6D22 report](artifacts/v31/public/SCALE3_AGILE_JOINT_FRONTIER.md) covers 103 cumulative solves and 90 comparisons. On the first matched Full comparison for seven projects, guided selection recovered 2,599 of 2,780 observations with 6,282 exports. Independent Allocate recovered 2,429 in 6,803 exports. Both guided arms tied at 1,473 observed Joint pairs with and without the verifier proposals. On five matched projects the guided arm saved 57.89% of counted attempts and lost nine hits against exhaustive Scan. DynMicro is frozen and all blind inputs are sealed.

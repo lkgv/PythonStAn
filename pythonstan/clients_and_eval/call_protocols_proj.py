@@ -357,6 +357,20 @@ def _site_is_open(calls: _Calls, scope: ir.IRScopeUnit, stmt: ir.IRStmt, *, rank
     name, explicit = _receiver_dispatch(stmt)
     if rank and explicit and ((site := stmt.stmt_id) in calls.slots): return not _is_closed_refined_site(calls, site) and (not _protocol_evidence(calls, site)[1])
     return calls.is_open(scope, name) if name is not None else None
+def _descriptor_tag(calls, stmt, receiver, descriptor, target, tag):
+    """Classify this derived candidate only. Raw edges and other sources are independent."""
+    if tag != 'Exact' or not isinstance(stmt, ir.IRLoadAttr):
+        return tag
+    solver = calls.output.pt_solver
+    batch = getattr(getattr(solver, 'contracts', None), 'call_witnesses', None)
+    conflicts = getattr(batch, 'descriptor_conflicts', ())
+    if not conflicts or batch.revision is None or batch.revision is not solver.settled_publication():
+        return tag
+    atoms = calls.output.intern._atom_map
+    key = stmt.stmt_id, atoms.get(receiver), atoms.get(descriptor), _dot(target)
+    return 'HeuristicSeed' if key in conflicts else tag
+
+
 def _accessor_targets(calls: _Calls, stmt: ir.IRLoadAttr | ir.IRStoreAttr, receivers: Sequence[_Candidate]) -> Iterable[tuple[str, _Provenance]]:
     protocol = '__get__' if isinstance(stmt, ir.IRLoadAttr) else '__set__'
     for atom, tag in receivers:
@@ -364,7 +378,9 @@ def _accessor_targets(calls: _Calls, stmt: ir.IRLoadAttr | ir.IRStoreAttr, recei
             match (calls.properties.get((owner, stmt.attr_name)), protocol, atom.kind):
                 case [str() as getter, '__get__', AtomKind.INSTANCE | AtomKind.CLASS_REP]: yield (getter, tag)
             for descriptor, member_tag in calls.candidates(ms, stmt.attr_name) if (ms := calls.names.get(owner)) is not None else ():
-                if (target := calls.method(_class_name(descriptor) or '', protocol)) is not None: yield (target, tag if member_tag == 'Exact' else member_tag)
+                if (target := calls.method(_class_name(descriptor) or '', protocol)) is not None:
+                    candidate = tag if member_tag == 'Exact' else member_tag
+                    yield (target, _descriptor_tag(calls, stmt, atom, descriptor, target, candidate))
 def _class_targets(calls: _Calls, atoms: Sequence[_Candidate]) -> frozenset[str]:
     hooks = {m for atom, _ in atoms for hook in ('__new__', '__init__') if (m := calls.method(_class_name(atom) or '', hook)) is not None}
     return frozenset({*(calls.canonical_target(a.qualname) for a, _ in atoms), *hooks})

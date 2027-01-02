@@ -8,6 +8,7 @@ from itertools import chain
 from types import MappingProxyType
 from typing import Final, TypeVar
 
+from pythonstan.clients_and_eval.projection_guards_v31 import obligations
 from pythonstan.clients_and_eval.scope_projections import ScopeProjections, _param_names
 from pythonstan.tcb_core.gates.formal_closure_v31 import BoundFormals
 from pythonstan.tcb_core.global_base.provenance_contexts import SPECULATIVE_VERSION
@@ -236,9 +237,8 @@ class _TypeLookup:
         }
         self._index_slots(output)
         self.formals = BoundFormals(output.pt_solver)
-        self.aliases = (
-            output.pt_solver._descriptors.aliases if self.formals.active else {}
-        )
+        self.aliases = output.pt_solver._descriptors.aliases if self.formals.active else {}
+        self.open_keys: set[tuple[ScopeId, str]] = set()
         self.alias_targets = {(key, target) for names in self.aliases.values() for key, target in names.items()}
 
     def _index_slots(self, output: SessionOutput) -> None:
@@ -293,6 +293,7 @@ class _TypeLookup:
         needs_callers = not possible or name in _param_names(scope)
         closed = closed or self.formals.proves(scope, name, value, self.solved)
         opened = incomplete or not value.is_closed_exact() or (needs_callers and not closed)
+        opened |= (scope.scope_id, name) in self.open_keys
         return NormalizedTypeRecord(scope.module_qualname, local_scope, name, possible, opened)
 
 def _merge_refined(lookup: _TypeLookup, base: ProductLatticeVal, refined: ProductLatticeVal | None) -> ProductLatticeVal:
@@ -317,6 +318,8 @@ def _return_type(scope: ir.IRScopeUnit, lookup: _TypeLookup, values: Mapping[str
     incomplete = bool(output.syntax_residuals) or _BOTTOM in explicit.values()
     if _etp.should_append_implicit_none(graph, explicit, observed, lookup.atom_type):
         observed.append(none)
+        if _etp.retain_yields(scope, explicit):
+            observed.append(fallback)
     return (lookup.combine(observed) if observed else fallback), incomplete
 
 def _scope_values(
@@ -324,11 +327,10 @@ def _scope_values(
 ) -> dict[str, ProductLatticeVal]:
     return lookup.projections.get(scope.scope_id, rets, lambda ret: _project_values(scope, lookup, ret))
 
-
 def _project_values(scope: ir.IRScopeUnit, lookup: _TypeLookup, rets: Mapping[ScopeId, ProductLatticeVal]) -> dict[str, ProductLatticeVal]:
     slots = lookup.scoped.get(scope.scope_id, {})
     values = {name: lookup.value(parts) for name, parts in slots.items()}
-    for name, cell in scope.free_bindings:
+    for name, cell in (*scope.cell_bindings, *scope.free_bindings):
         if cell in lookup.cells:
             values[name] = lookup.value((*slots.get(name, ()), lookup.cells[cell]))
     params = _param_names(scope)
@@ -358,14 +360,12 @@ def _method_alias(
             return True
     return False
 
-
 def _alias_records(scope: ir.IRScopeUnit, lookup: _TypeLookup) -> Iterable[NormalizedTypeRecord]:
     # Retain the declaration's real code owner. An alias has no new lexical function scope.
     for key, target in lookup.aliases.get(scope.qualname, {}).items():
         value = lookup.value(lookup.scoped.get(scope.scope_id, {}).get(key, ()))
         if key.isidentifier() and _method_alias(lookup, key, value, target):
             yield lookup.record(scope, key, value, incomplete=True)
-
 
 def _collect_attr_stmt(
     stmt: ir.IRLoadAttr | ir.IRStoreAttr, scope: ir.IRScopeUnit, lookup: _TypeLookup,
@@ -431,6 +431,7 @@ class TypeInferenceClient:
         output = lookup.output
         units = [output.sym_index.get_scope_unit(s) for s in output.sym_index.scope_ids_in_project()]
         rets = _build_return_map(units, lookup)
+        lookup.open_keys = obligations(output, units, lookup.scopes_by_name, lookup.solved, lambda sc: _scope_values(sc, lookup, rets))
         records: list[NormalizedTypeRecord] = []
         for scope in units:
             if scope.kind is ir.ScopeKind.CLASS:

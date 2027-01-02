@@ -23,6 +23,7 @@ from pythonstan.tcb_core import ir_ops as ops, protocols
 from pythonstan.tcb_core.global_base.class_graph_cache import ClassGraphs
 from pythonstan.tcb_core.global_base import (
     builtin_summaries as summaries,
+    call_support_v31,
     solver_calls_async,
     starred_generators_v31,
     operator_invocation_v31,
@@ -36,6 +37,7 @@ from pythonstan.tcb_core.global_base import normal_builtins, solver_descriptors
 from pythonstan.tcb_core.global_base.descriptor_plan import DescriptorIndex
 from pythonstan.tcb_core.global_base.provenance_contexts import ProvenanceFrames
 from pythonstan.tcb_core.global_base.contract_store import ContractStore
+from pythonstan.tcb_core.global_base import scoped_runtime_v31 as scoped
 from pythonstan.tcb_core.global_base.call_bind_processor import (
     BindingErrorKind,
     BindingPlan,
@@ -2886,6 +2888,9 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         exact: bool,
         heap_context: ContextId | None = None,
     ) -> _CallTransfer:
+        if item.src_slot in getattr(self.contracts, "_scoped_calls", {}):
+            if scoped.active(self, item) is not None:
+                return scoped.dispatch(self, item, desc, final=final, exact=exact)
         return solver_constructors_oop._dispatch_constructor(
             self, item, desc, final=final, exact=exact, heap_context=heap_context
         )
@@ -3240,6 +3245,13 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         table[site] = table.get(site, CallSiteEvidence(True, False)).join(evidence)
 
     def _call(self, item: InclusionConstraint, final: bool) -> None:
+        if item.src_slot in getattr(self.contracts, "_scoped_calls", {}):
+            issued = scoped.active(self, item)
+            if issued is None or not issued.write.frame_current(self):
+                return
+            value = self._slot(item.src_slot)
+            if value.v_heur or value.v_exact != issued.write.exact.v_exact or not value.omega_open:
+                return
         if not self._frames.live(item):
             return
         if (
@@ -3706,28 +3718,33 @@ class IncrementalPointsToSolver(protocols.PointsToGraphView):
         return graph, tuple(producers)
 
     def call_edges(self) -> tuple[protocols.RawCallEdgeDTO, ...]:
-        """Return distinct observable call edges in deterministic order."""
-        conditional = self._settled_property_calls()
-        edges = self._calls
-        if conditional:
-            edges = edges.union(chain.from_iterable(conditional.values()))
-        return tuple(sorted(edges, key=repr))
+        """Deduplicate names across statements only after local support resolution."""
+        return call_support_v31.aggregate(self)
 
     def call_edges_by_statement(self) -> tuple[tuple[StmtId, protocols.RawCallEdgeDTO], ...]:
-        """Keep raw edge provenance tied to individual source statements."""
-        conditional = self._settled_property_calls()
-        indexed = self._calls_by_stmt
-        if conditional:
-            indexed = indexed | {
-                site: edges | indexed.get(site, set()) for site, edges in conditional.items()
-            }
-        return tuple(
-            (site, edge)
-            for site in sorted(indexed)
-            for edge in sorted(indexed[site], key=repr)
-        )
+        """Return effective support for all primary calls and nested effects."""
+        return call_support_v31.by_statement(self)
+
+    def raw_call_edges_by_statement(self) -> tuple[tuple[StmtId, protocols.RawCallEdgeDTO], ...]:
+        """Retain the derivation journal for auditing the effective view."""
+        return call_support_v31.by_statement(self, raw=True)
+
+    def call_targets_by_statement(self) -> tuple[tuple[StmtId, protocols.RawCallEdgeDTO], ...]:
+        """Return syntactic callees without independently witnessed nested effects."""
+        return call_support_v31.by_statement(self, primary=True)
+
+    def call_effects_by_statement(self) -> tuple[tuple[StmtId, protocols.RawCallEdgeDTO], ...]:
+        """Return the subset of supplemental calls dispatched inside a builtin."""
+        return call_support_v31.nested_effects(self)
 
     def _settled_property_calls(self) -> dict[StmtId, set[protocols.RawCallEdgeDTO]]:
-        if self._property_calls and self.settled_publication() is not None:
+        revision = self.settled_publication()
+        if revision is None:
+            return {}
+        witnesses = self.contracts.current_calls(self)
+        if witnesses is None or witnesses.revision is not revision:
             return self._property_calls
-        return {}
+        out = {k: set(v) for k, v in self._property_calls.items()}
+        for site, edge in witnesses.edges:
+            out.setdefault(site, set()).add(edge)
+        return out

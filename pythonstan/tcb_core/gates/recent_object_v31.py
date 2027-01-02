@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pythonstan.tcb_core import ir_nodes as ir
 from pythonstan.tcb_core.gates import checked_sites_v31 as ck
 from pythonstan.tcb_core.gates.proof_index_v31 import ProofIndex, Unit, Watch, _span
-from pythonstan.tcb_core.gates.value_origins_v31 import constructor, expression, unshared
+from pythonstan.tcb_core.gates.value_origins_v31 import expression, unshared
 from pythonstan.tcb_core.lattice import intern_table as ids
 from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
 
@@ -29,6 +29,12 @@ def require(condition):
 def value_of(ctx, u, expr, args, watch):
     if isinstance(expr, ast.Name) and expr.id in args:
         return args[expr.id]
+    if isinstance(expr, ast.Call):
+        from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive
+        call = ctx.statement(u, _span(expr), ir.IRCallStmt)
+        require(call)
+        atom, _ = exclusive.constructor(ctx, call, watch)
+        return Value.from_exact_atom(atom)
     value = expression(ctx, u, expr, watch)
     require(value is not None and value.is_closed_exact() and len(value.v_exact) == 1)
     return value
@@ -39,17 +45,9 @@ def arguments(ctx, u, call, env, watch):
     return tuple(value_of(ctx, u, arg, env, watch) for arg in call.args)
 
 
-def header(ctx, cls, label):
-    require(label not in ctx.s._attribute_writes)
-    desc = ctx.s._descriptors.direct(cls.qualname, label)
-    require(desc is not None and desc.binding == "method")
-    st = ctx.single(cls, label)
-    require(isinstance(st, ir.IRFuncDef) and st.child_scope_id == desc.target.scope_id)
-    unit = ctx.signed(desc.target.qualname)
-    require(unit is not None and unit.scope_id not in ctx.s._suspending)
-    node = ck.source(ctx, unit)
-    require(isinstance(node, ast.FunctionDef) and not node.decorator_list)
-    return unit, node
+def header(fresh, label):
+    from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive
+    return exclusive.declaration(fresh.ctx, fresh.order, label, fresh.watch)
 
 
 def bind(method, operands):
@@ -104,6 +102,7 @@ class Recent:
     cls: Unit
     owner: ids.AtomId
     watch: Watch
+    order: tuple[str, ...]
     fields: dict = field(default_factory=dict)
     initializers: set = field(default_factory=set)
     steps: int = 0
@@ -118,7 +117,8 @@ class Recent:
             table[key] = value_of(self.ctx, u, expr, env, self.watch)
             return
         label = attribute(target, name)
-        require(label not in self.cls.local_vars)
+        from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive
+        exclusive.field(self.ctx, self.order, label, self.watch)
         if isinstance(expr, ast.Dict):
             self.fields[label] = _mapping(self.ctx, u, expr, env, self.watch)
         else:
@@ -126,7 +126,7 @@ class Recent:
 
     def initialize(self, label, operands, depth=0):
         require(depth < 5)
-        unit, method = header(self.ctx, self.cls, label)
+        unit, method = header(self, label)
         self.initializers.add(unit.qualname)
         name, env = bind(method, operands)
         for stmt in statements(method):
@@ -205,7 +205,7 @@ def _continue(fresh, u, name, stmt):
         call = stmt.value
         label = attribute(call.func, name)
         require(label not in fresh.fields)
-        unit, _ = header(fresh.ctx, fresh.cls, label)
+        unit, _ = header(fresh, label)
         binding(fresh, u, call, unit)
         args = arguments(fresh.ctx, u, call, {}, fresh.watch)
         fresh.initialize(label, args)
@@ -219,14 +219,12 @@ def build(ctx, u, expr, receiver):
     ctor = ctx.statement(u, _span(node), ir.IRCallStmt)
     require(ctor is not None and len(stores) <= 48)
     watch = {}
-    owner = constructor(ctx, ctor, watch, allow_init=True)
-    require(owner is not None)
-    cls = ctx.simple_class(ctx.slots.get_atom(owner).class_qualname)
-    require(cls is not None and "__slots__" not in cls.local_vars)
-    require(not ck.dynamic_writes(ctx, {u.module_qualname, cls.module_qualname}))
-    fresh = Recent(ctx, cls, owner, watch)
+    from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive
+    owner, order = exclusive.constructor(ctx, ctor, watch, initialize=True)
+    cls = ctx.signed(order[0])
+    fresh = Recent(ctx, cls, owner, watch, order)
     args = arguments(ctx, u, node, {}, watch)
-    if "__init__" in cls.local_vars:
+    if any("__init__" in ctx.signed(q).local_vars for q in order):
         fresh.initialize("__init__", args)
     else:
         require(not args)

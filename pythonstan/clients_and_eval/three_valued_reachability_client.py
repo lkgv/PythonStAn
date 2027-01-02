@@ -1,14 +1,29 @@
 """Three-valued unreachability certification, TargetLocal-5Signal baseline, and cascade recovery."""
 from __future__ import annotations
+
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum; from pathlib import PurePosixPath; from typing import Final
+from enum import Enum
+from pathlib import PurePosixPath
+from typing import Final
+
 from pythonstan.clients_and_eval import call_graph_client as cgc, call_reachability_proj as crp
-from pythonstan.clients_and_eval.withdraw_v31 import external_callers, uncertain_targets
 from pythonstan.clients_and_eval.call_graph_client import NormalizedCallEdge, canonical_call_pair
-from pythonstan.frontend import entry_discovery as ed, pytest_protocol_discovery as ppd, symbol_index as sym_idx
-from pythonstan.tcb_core import ir_nodes as ir, ir_ops as ops; from pythonstan.tcb_core.options import EntryPointDiscoveryMode
-from pythonstan.tcb_core.orchestrator import SessionOutput; from pythonstan.tcb_core.smt_seal.module_sealer import SealStatus, StratifiedModuleSealer
+from pythonstan.clients_and_eval.withdraw_v31 import (
+    external_callers,
+    uncertain_targets,
+    withhold_receiver_methods,
+)
+from pythonstan.frontend import (
+    entry_discovery as ed,
+    pytest_protocol_discovery as ppd,
+    symbol_index as sym_idx,
+)
+from pythonstan.tcb_core import ir_nodes as ir, ir_ops as ops
+from pythonstan.tcb_core.options import EntryPointDiscoveryMode
+from pythonstan.tcb_core.orchestrator import SessionOutput
+from pythonstan.tcb_core.smt_seal.module_sealer import SealStatus, StratifiedModuleSealer
+
 _NON_LIB_SEGS: Final = frozenset(("tests", "test", "conftest", "docs", "setup")); _HOOK_PREFIXES: Final = ("validate_", "on_", "handle_", "do_", "render_", "visit_", "process_")
 _REFLECT_TAILS: Final = frozenset(("getattr", "methodcaller", "attrgetter")); _DYN_IMP_TAILS: Final = frozenset(("import_module", "__import__", "eval", "exec"))
 _SAFE_PRIM_CALLS: Final = frozenset(("object.__setattr__", "object.__getattribute__", "isinstance", "issubclass", "len", "id", "repr", "ord", "chr", "hasattr", "setattr")); _IMPLICIT_DUNDERS: Final = frozenset(("__call__", "__init__", "__new__", "__init_subclass__", "__getattr__", "__getattribute__", "__setattr__", "__delattr__", "__get__", "__set__", "__set_name__", "__getitem__", "__setitem__", "__delitem__", "__missing__", "__class_getitem__", "__iter__", "__next__", "__aiter__", "__anext__", "__enter__", "__exit__", "__aenter__", "__aexit__", "__add__", "__radd__", "__or__", "__ror__", "__eq__", "__bool__"))
@@ -276,6 +291,7 @@ def classify_three_valued_reachability(output: SessionOutput, edges: Iterable[No
         negatives = frozenset(k for k,v in verdicts.items() if v is ReachabilityVerdict.CERTIFIED_UNREACHABLE)
         reasons = uncertain_targets(output,facts,epairs,negatives)
         _withhold_library(output, negatives, reached, epairs, facts, reasons, external)
+        withhold_receiver_methods(output, facts, epairs, negatives, reasons)
         if withdrawn is not None: withdrawn.update(reasons)
         for fn in reasons: verdicts[fn] = ReachabilityVerdict.OPEN_GUARDED_UNKNOWN
     return _summarize_verdicts(tool_label, universe, executed_funcs & universe, verdicts), verdicts

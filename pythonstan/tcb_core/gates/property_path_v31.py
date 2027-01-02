@@ -101,7 +101,8 @@ def witness(ctx, u, producer, watch):
     owner = cb._self(ctx, u, producer.base_var)
     seq = mro.order(ctx, owner, watch)
     field = _getter(ctx, seq, producer.attr_name)
-    integrity.validate(ctx, seq, producer.attr_name)
+    integrity.validate(ctx, seq, producer.attr_name, watch)
+    integrity.validate(ctx, seq, field, watch, field=True)
     integrity.unique_store(ctx, field)
     values = cb._live(ctx, ctx.source(u, producer.base_var), watch)
     for index in sorted(values):

@@ -156,6 +156,15 @@ class ContractKind(Enum):
     SENTINEL = "CallerSentinel"
     PROPERTY = "PropertyInvocation"
     FINITE_METHOD = "FiniteMethod"
+    METHOD_EVENT = "MemberDispatch"
+    ACCESS_EVENT = "AccessProtocol"
+    FAMILY_EVENT = "InheritedReceiver"
+    PROPERTY_EVENT = "OrderedPropertyUse"
+    FALLBACK_EVENT = "ConditionalAttributeHook"
+    NESTED_EVENT = "NestedReceiver"
+    ROLE_EVENT = "ReceiverSketch"
+    REFLECT_EVENT = "NamedInvocation"
+    CHAIN_EVENT = "ProducerPath"
 
 
 def _label(value: str) -> bool:
@@ -174,7 +183,10 @@ class ContractQuery:
     def __post_init__(self) -> None:
         if type(self.kind) is not ContractKind or not _label(self.subject) or not _label(self.scope):
             raise ValueError("Invalid contract metadata")
-        if type(self.members) is not tuple or len(self.members) > 16 or not all(map(_label, self.members)):
+        # Receiver-family and nested gates both require an atomic row. The
+        # family verifier's 48-member cap still applies to exhaustive scans.
+        limit = {ContractKind.NESTED_EVENT: 32, ContractKind.FAMILY_EVENT: 48}.get(self.kind, 16)
+        if type(self.members) is not tuple or len(self.members) > limit or not all(map(_label, self.members)):
             raise ValueError("Invalid symbol list")
         if len(set(self.members)) != len(self.members):
             raise ValueError("Duplicate symbols")
@@ -209,10 +221,44 @@ class FixpointPlan:
     finite_root: str | None = None
     enumerate_finite_methods: bool = False
     independent_stages: bool = False
+    positive_events: bool = False
+    conditional_events: bool = False
+    operator_checks: int = 0
+    operator_priority: tuple[int, ...] = ()
+    demand_property_calls: bool = False
+    contributed_descriptors: bool = False
+    enumerate_alias_uses: bool = False
+    # An optional independent positive pass. It may add weak events only.
+    open_expansion: tuple[ContractQuery, ...] = ()
 
     def __post_init__(self) -> None:
         _validate_roles(self.roles)
+        budget = self.operator_checks
+        ids = self.operator_priority
+        if type(budget) is not int or budget < 0 or budget > 256:
+            raise ValueError("Invalid operator budget")
+        if (type(ids) is not tuple or len(ids) > 4096 or
+                any(type(i) is not int or not 0 <= i < (1 << 63) for i in ids) or
+                len(set(ids)) != len(ids) or (ids and not budget)):
+            raise ValueError("Invalid operator directions")
+        if budget and not (self.independent_stages and self.stage_one and
+                           self.positive_events and self.split_provenance):
+            raise ValueError("Operator checking requires split positive verification")
         self._validate_descriptors()
+        self._validate_expansion()
+        if type(self.positive_events) is not bool:
+            raise ValueError("Invalid positive call plan")
+        if type(self.conditional_events) is not bool or (self.conditional_events and not self.positive_events):
+            raise ValueError("Invalid terminal event plan")
+        if type(self.contributed_descriptors) is not bool or (
+            self.contributed_descriptors and not self.conditional_events
+        ):
+            raise ValueError("Contributed descriptor reads require conditional events")
+        if type(self.demand_property_calls) is not bool or (
+            self.demand_property_calls
+            and not (self.independent_stages and self.stage_one and self.positive_events)
+        ):
+            raise ValueError("Demand transfer requires the native positive first stage")
         if type(self.independent_stages) is not bool:
             raise ValueError("Invalid verification controls")
         if self.independent_stages and not self.stage_one and self.queries:
@@ -224,6 +270,24 @@ class FixpointPlan:
             raise ValueError("Expected immutable contract requests")
         if type(self.stage_one) is not bool or type(self.split_provenance) is not bool:
             raise ValueError("Invalid fixpoint policy")
+
+    def _validate_expansion(self) -> None:
+        if type(self.enumerate_alias_uses) is not bool:
+            raise ValueError("Invalid alias enumeration policy")
+        extra = self.open_expansion
+        if type(extra) is not tuple or len(extra) > 100_000:
+            raise ValueError("Invalid supplemental open queue")
+        if extra or self.enumerate_alias_uses:
+            if not (self.split_provenance and self.conditional_events and self.demand_property_calls):
+                raise ValueError("Enumeration requires split demand verification")
+        allowed = {
+            ContractKind.METHOD_EVENT, ContractKind.ACCESS_EVENT,
+            ContractKind.FAMILY_EVENT, ContractKind.PROPERTY_EVENT,
+            ContractKind.NESTED_EVENT, ContractKind.CHAIN_EVENT,
+            ContractKind.FALLBACK_EVENT, ContractKind.ROLE_EVENT,
+        }
+        if any(type(q) is not ContractQuery or q.kind not in allowed for q in extra):
+            raise ValueError("Unsupported request in supplemental open queue")
 
     def _validate_finite(self) -> None:
         if self.finite_root is not None and not _label(self.finite_root):

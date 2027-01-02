@@ -8,20 +8,22 @@ with the checked Python package, standard-library stubs and both launchers.
 from __future__ import annotations
 
 import ast
+import json
 import sys
 from difflib import unified_diff
 from hashlib import sha256
 from pathlib import Path
 
-from scripts.s3 import study_plan
+from scripts.s3 import s2r_archive, study_plan
 from scripts.v31.fp_domain import digest
 from scripts.v31.fp_prepare import use
 from scripts.v31.native import ROOT
 from scripts.v31.native_report import PUB
-from scripts.v31.s3_freeze import MANIFEST, checksum
+from scripts.v31.s3_freeze import checksum
 from scripts.v31.s3_tables import read
 
 PLAN = PUB / "scale3_s6c_design.json"
+PLAN_SHA256 = "85492a5e0584b53bdfb10d520dfe413f47c2900b9279893149fc99d291cdb430"
 FILE = PUB / "scale3_agile_native_overlay.json"
 CORE = "pythonstan/tcb_core/"
 MODULES = ("binding", "evidence", "publication", "search", "table", "transfer", "world")
@@ -42,21 +44,19 @@ def sha(source):
 
 
 def baseline():
-    c = read(PLAN)
-    assert c["study"] == "s6c"
-    table, _ = study_plan.generate(c["edits"], read(MANIFEST))
+    raw = PLAN.read_bytes()
+    if sha256(raw).hexdigest() != PLAN_SHA256:
+        raise ValueError("S6C source plan changed")
+    c = json.loads(raw)
+    records, package = s2r_archive.load()
+    assert c["study"] == "s6c" and c["base"] == digest(records)
+    table, patch, revised = study_plan.render(c["edits"], records, package)
+    assert sha256(patch).hexdigest() == c["patch"]
     assert digest(table) == c["sources"]
-    data = {}
-    for name, h in table.items():
-        if not name.startswith("pythonstan/"):
-            continue
-        assert name.endswith(".py") and ".." not in Path(name).parts
-        p = ROOT / name
-        old = p.read_text() if p.is_file() else ""
-        if name in c["edits"]:
-            old = study_plan.restore(old, c["edits"][name]["edits"])
-        assert sha(old) == h, name
-        data[name] = old
+    data = package | revised
+    assert {k: sha(v) for k, v in data.items()} == {
+        k: h for k, h in table.items() if k.startswith("pythonstan/")
+    }
     return data
 
 

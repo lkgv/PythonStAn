@@ -9,117 +9,188 @@ from __future__ import annotations
 import ast
 
 from pythonstan.tcb_core import ir_nodes as ir
-from pythonstan.tcb_core.gates.proof_index_v31 import _span
-from pythonstan.tcb_core.gates.recent_object_v31 import require
+from pythonstan.tcb_core.gates import property_families_v31 as families, property_guard_v31 as guard
+from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require
+from pythonstan.tcb_core.global_base.constraint_builder import encode_tuple_index_key
 from pythonstan.tcb_core.global_base.oop_mro_processor import compute_c3_mro
 from pythonstan.tcb_core.lattice import intern_table as ids
 
 
-def _standard(ctx, module, name):
-    require(name not in ctx.module)
-    st = ctx.single(module, name)
-    require(isinstance(st, ir.IRImportStmt) and st.module_qualname == name)
-    require(st.relative_level == 0 and st.imported_symbol is None)
-
-
-def _decorator(ctx, module, items):
-    if not items:
-        return
-    match items:
-        case [ast.Call(func=ast.Attribute(value=ast.Name(id="six"), attr="add_metaclass"),
-                       args=[ast.Attribute(value=ast.Name(id="abc"), attr="ABCMeta")],
-                       keywords=[])]:
-            _standard(ctx, module, "abc")
-            _standard(ctx, module, "six")
-            return
-    require(False)
-
-
-def _class_binding(ctx, module, source, definition):
-    if not source.decorator_list:
-        require(ctx.single(module, source.name) is definition)
-        return
-    _decorator(ctx, module, source.decorator_list)
-    writes = ctx.writers[module.scope_id, source.name]
-    require(len(writes) == 2 and writes[0] is definition)
-    call = writes[1]
-    require(isinstance(call, ir.IRCallStmt) and call.target == source.name)
-    require(call.pos_args == ((source.name, False),) and not call.kw_args)
-    make = ctx.single(module, call.func_var, definition.stmt_id)
-    span = _span(source.decorator_list[0])
-    require(isinstance(make, ir.IRCallStmt) and _span(make) == span == _span(call))
-
-
 def bound(ctx, module, label, name):
-    if name == module.qualname + "." + label:
-        unit = ctx.signed(name)
-        require(unit and unit.scope_id in ctx.class_nodes)
-        source = ctx.lens.classes.get(name)
-        mod, definition = ctx.class_nodes[unit.scope_id]
-        require(module is mod and source is not None)
-        _class_binding(ctx, mod, source, definition)
-        return
-    require(isinstance(ctx.single(module, label), ir.IRImportStmt))
+    return families.bound(ctx, module, label, name)
 
 
 def _unmodified(ctx, name):
-    unit = ctx.signed(name)
-    require(unit and unit.scope_id in ctx.class_nodes)
-    source = ctx.lens.classes.get(name)
-    mod, definition = ctx.class_nodes[unit.scope_id]
-    require(mod.kind is ir.ScopeKind.MODULE and ctx.signed(mod.qualname) is mod)
-    require(source and source in ctx.lens.modules[mod.qualname].body)
-    _class_binding(ctx, mod, source, definition)
-    require(not source.keywords and not unit.free_vars)
-    require(not ({"__getattribute__", "__getattr__", "__new__", "__delattr__", "__slots__",
-                  "__init_subclass__"} & unit.local_vars))
-    require(not any(isinstance(x, ir.IRImportStmt) and x.imported_symbol == "*" for x in mod.stmts))
-    return mod, source
+    return families.declaration(ctx, name)
 
 
-def _parents(ctx, name, bases, root):
+def _class(ctx, name):
+    atom = ctx.slots._atom_map.get(ids.AtomDescriptor(ids.AtomKind.CLASS, name))
+    require(atom is not None)
+    return atom
+
+
+def _parent(ctx, module, expr, root, watch):
+    if isinstance(expr, ast.Name) and expr.id == "object":
+        require(not ctx.writers[module.scope_id, "object"] and "object" not in module.local_vars)
+        return root
+    name = families.resolve(ctx, module.qualname, expr, watch)
+    require(ctx.signed(name))
+    return _class(ctx, name)
+
+
+def _input(ctx, module, node, key, is_meta, watch):
+    """An unexpected positive decorator or metaclass target defeats identity."""
+    row = ctx.read(families.existing_slot(ctx, module, key), watch)
+    require(not row.v_heur and len(row.v_exact) <= 1)
+    for index in row.omega_open:
+        port = ctx.slots.get_port(index)
+        require(port.kind in {ids.OpenPortKind.EXT_OPEN_TOP, ids.OpenPortKind.UNRESOLVED_CONFIG})
+        require(port.site_stmt_id in ctx.by_stmt and ctx.by_stmt[port.site_stmt_id][0] is module)
+    expr = node.keywords[0].value if is_meta else node.decorator_list[0]
+    if isinstance(expr, ast.Name) and isinstance(ctx.single(module, expr.id), ir.IRFuncDef):
+        require(row.is_closed_exact() and row.v_exact)
+        expected = ids.AtomDescriptor(ids.AtomKind.FUNCTION, module.qualname + "." + expr.id)
+        require(ctx.slots.get_atom(next(iter(row.v_exact))) == expected)
+    elif row.v_exact:
+        target = ctx.slots.get_atom(next(iter(row.v_exact)))
+        require(target.kind in {ids.AtomKind.BUILTIN_FUNC, ids.AtomKind.CLASS})
+        require(target.qualname == families.imported(ctx, module.qualname, expr))
+
+
+def _binding(ctx, current, watch):
+    name = ctx.slots.get_atom(current).qualname
     module, node = _unmodified(ctx, name)
-    if not node.bases:
-        require(bases == (root,))
-        return bases
-    require(len(node.bases) == len(bases))
-    result = []
-    for parent, atom in zip(node.bases, bases, strict=True):
-        require(isinstance(parent, ast.Name))
-        observed = ctx.slots.get_atom(atom)
-        if parent.id == "object":
-            require(not ctx.writers[module.scope_id, "object"] and "object" not in module.local_vars)
-            require(atom == root or observed.qualname.startswith("$ext_base:" + name + ":"))
-            result.append(root)
-        else:
-            target = ctx.lens.resolve(module.qualname, parent.id, ctx.lens.classes)
-            require(target)
-            bound(ctx, module, parent.id, target)
-            require(observed == ids.AtomDescriptor(ids.AtomKind.CLASS, target))
-            result.append(atom)
-    return tuple(result)
+    _, definition = ctx.class_nodes[ctx.signed(name).scope_id]
+    value = ctx.read(families.existing_slot(ctx, module, node.name), watch)
+    require(not value.v_heur and len(value.v_exact) == 1 and value.v_exact.contains(current))
+    # A recognized external class decorator or ABCMeta may carry its own
+    # conservative extension port. Its identity came from the signed binding.
+    if value.omega_open:
+        sites = {st.stmt_id for st in ctx.writers[module.scope_id, node.name]}
+        require(node.decorator_list or node.keywords)
+        for index in value.omega_open:
+            port = ctx.slots.get_port(index)
+            require(port.kind is ids.OpenPortKind.EXT_OPEN_TOP and port.site_stmt_id in sites)
+    for key in definition.decorator_vars:
+        _input(ctx, module, node, key, False, watch)
+    if definition.metaclass_var:
+        _input(ctx, module, node, definition.metaclass_var, True, watch)
+    return module, node
 
 
-def order(ctx, name, watch):
-    require("builtins" not in ctx.module)
-    hooks = {"__bases__", "__code__", "__class__", "__mro__", "__getattribute__", "__getattr__",
-             "__new__", "__setattr__", "__delattr__", "__dict__", "object", "ABCMeta", "add_metaclass"}
-    require(not hooks.intersection(ctx.s._attribute_writes))
-    origin = ctx.slots.intern_atom(ids.AtomDescriptor(ids.AtomKind.CLASS, name))
-    root = ctx.slots.intern_atom(ids.AtomDescriptor(ids.AtomKind.CLASS, "builtins.object"))
-    bases, inputs = ctx.s._class_graph(origin)
-    require(bases and len(bases) <= 64)
-    for slot in inputs:
-        row = ctx.read(slot, watch)
-        require(not row.v_heur and len(row.v_exact) <= 1)
+def _slot(ctx, cls, index, watch, *, signed=False):
+    desc = ids.SlotDescriptor(ids.SlotKind.TUPLE_IDX, cls, encode_tuple_index_key(index))
+    slot = ctx.slots._slot_map.get(desc)
+    if slot is None:
+        require(not signed)
+        return None
+    require(slot not in ctx.s._suspended_coarse_edges)
+    value = ctx.read(slot, watch)
+    require(not value.v_heur and len(value.v_exact) <= 1)
+    atom = ids.AtomId(next(iter(value.v_exact))) if value.v_exact else None
+    if signed and atom is not None and value.omega_open:
+        # Only the verified parent's own decoration can explain this open row.
+        name = ctx.slots.get_atom(atom).qualname
+        require(name in ctx.lens.classes)
+        module, node = _unmodified(ctx, name)
+        actual = ctx.read(families.existing_slot(ctx, module, node.name), watch)
+        require(actual.omega_open == value.omega_open)
+    return atom
+
+
+def _declarations(ctx, origin, root, watch):
+    """Rebuild from signed declarations and the live, ordered tuple of actual bases."""
     graph = {root: ()}
-    for cls, parents in bases.items():
-        q = ctx.slots.get_atom(cls).qualname
-        if cls != root and not q.startswith("$ext_base:"):
-            graph[cls] = _parents(ctx, q, parents, root)
+    todo = [origin]
+    while todo:
+        current = todo.pop()
+        if current in graph:
+            continue
+        require(len(graph) <= 64)
+        mod, node = _binding(ctx, current, watch)
+        parents = []
+        for i, expr in enumerate(node.bases):
+            expected = _parent(ctx, mod, expr, root, watch)
+            live = _slot(ctx, current, i, watch, signed=True)
+            require(live == expected or (live is None and expected == root))
+            parents.append(expected)
+        require(len(set(parents)) == len(parents))
+        graph[current] = tuple(parents) or (root,)
+        todo.extend(parents)
+    return graph
+
+
+def _guarded(ctx, name):
+    require("builtins" not in ctx.module)
+    origin = _class(ctx, name)
+    # A local sentinel suffices when the implicit root was never materialized.
+    # A verifier must not intern an atom or slot while inspecting a publication.
+    root = ids.AtomDescriptor(ids.AtomKind.CLASS, "builtins.object")
+    return origin, ctx.slots._atom_map.get(root, ids.AtomId(-1))
+
+
+def _finish(ctx, result, watch, *, strict=False):
+    hooks = {"__bases__", "__code__", "__class__", "__mro__", "__getattribute__", "__getattr__",
+             "__new__", "__setattr__", "__delattr__", "__dict__", "__init_subclass__",
+             "__slots__", "__abstractmethods__"}
+    require(ctx.s._attribute_writes.isdisjoint({None, "*"}))
+    for label in sorted(hooks.intersection(ctx.s._attribute_writes)):
+        require((strict or ctx.s._plan.independent_stages) and ctx.stores.get(label))
+        for st in guard._stores(ctx, label):
+            guard._separate(ctx, st, result, watch, strict=strict)
+    guard.namespace(ctx, result, watch, strict=strict)
+    return result
+
+
+def linearized(ctx, name, watch):
+    """Also used for disjointness, without recursively auditing other stores."""
+    origin, root = _guarded(ctx, name)
+    graph = _declarations(ctx, origin, root, watch)
     stable, opened = compute_c3_mro(origin, graph)
     require(not opened and stable and stable[-1] == root)
     return tuple(ctx.slots.get_atom(i).qualname for i in stable[:-1])
+
+
+def order(ctx, name, watch, *, strict=False):
+    return _finish(ctx, linearized(ctx, name, watch), watch, strict=strict)
+
+
+def _base_source(ctx, mod, origin, expr, i, root, watch):
+    live = _slot(ctx, origin, i, watch)
+    name = families.spelling(expr)
+    if name == "object":
+        require(_parent(ctx, mod, expr, root, watch) == root)
+        require(live is None or live == root)
+        return "builtins.object"
+    if ctx.lens.resolve(mod.qualname, name, ctx.lens.classes):
+        parent = _parent(ctx, mod, expr, root, watch)
+        require(live == parent and origin != parent)
+        target = ctx.slots.get_atom(parent).qualname
+        ancestors = order(ctx, target, watch)
+        require(ctx.slots.get_atom(origin).qualname not in ancestors)
+        return target
+    target = families.imported(ctx, mod.qualname, expr)
+    target = families.provider(ctx, target)
+    require(live is None or ctx.slots.get_atom(live).qualname == target)
+    return target
+
+
+def local(ctx, name, label, watch):
+    """Positive-only lookup on the most-derived class above an unresolved import.
+
+    Do not continue into a partially known linearization. Never return this
+    prefix to a caller that needs proof of an exclusive set or a strong read.
+    """
+    origin, root = _guarded(ctx, name)
+    mod, node = _binding(ctx, origin, watch)
+    require(node.bases and label in ctx.signed(name).local_vars)
+    sources = tuple(_base_source(ctx, mod, origin, expr, i, root, watch)
+                    for i, expr in enumerate(node.bases))
+    require(len(set(sources)) == len(sources))
+    external = any(x != "builtins.object" and x not in ctx.lens.classes for x in sources)
+    require(external)
+    return _finish(ctx, (name,), watch)
 
 
 def member(ctx, seq, label, kind):
@@ -134,3 +205,33 @@ def member(ctx, seq, label, kind):
         require(isinstance(fn, ast.FunctionDef) and fn in ctx.lens.classes[name].body)
         return candidate
     return None
+
+
+def _abstract(ctx, mod, node):
+    abstract = {"abc.abstractmethod", "abc.abstractproperty", "abc.abstractclassmethod",
+                "abc.abstractstaticmethod"}
+    if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+        return False
+    for item in node.decorator_list:
+        if not isinstance(item, (ast.Name, ast.Attribute)):
+            continue
+        try:
+            head, sep, tail = families.spelling(item).partition(".")
+        except Refused:
+            continue
+        path = ctx.lens.imports.get(mod, {}).get(head, head) + sep + tail
+        if path in abstract:
+            return True
+    return False
+
+
+def concrete(ctx, seq):
+    """An abstract member left unimplemented prevents a normal allocation."""
+    seen = set()
+    for name in seq:
+        unit = ctx.signed(name)
+        require(unit and "__abstractmethods__" not in unit.local_vars)
+        for node in ctx.lens.classes[name].body:
+            if getattr(node, "name", None) not in seen:
+                require(not _abstract(ctx, unit.module_qualname, node))
+        seen.update(unit.local_vars)

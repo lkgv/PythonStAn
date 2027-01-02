@@ -13,7 +13,7 @@ from pythonstan.tcb_core.gates import checked_sites_v31 as ck
 from pythonstan.tcb_core.gates import proof_calls_v31 as calls
 from pythonstan.tcb_core.gates.proof_index_v31 import _span
 from pythonstan.tcb_core.gates.recent_object_v31 import Refused, require, statements
-from pythonstan.tcb_core.gates.value_origins_v31 import _ordinary_init
+from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive, property_integrity_v31 as integrity
 from pythonstan.tcb_core.lattice import intern_table as ids
 from pythonstan.tcb_core.lattice.product_lattice import ProductLatticeVal as Value
 from pythonstan.tcb_core.options import ContractKind as Kind
@@ -51,34 +51,6 @@ def _outputs(body, exits):
     return False
 
 
-def _ordinary(ctx, cls, st):
-    order = ck.linear_ancestry(ctx, cls)
-    require(order)
-    initializer = None
-    for qualified in order:
-        u = ctx.signed(qualified)
-        require("__init_subclass__" not in u.local_vars and _ordinary_init(ctx, u))
-        if initializer is None:
-            initializer = ctx.s._descriptors.direct(qualified, "__init__")
-    if initializer is None:
-        require(not st.pos_args and not st.kw_args)
-    else:
-        require(calls.compatible(initializer.target.param_sig, st, True))
-
-
-def _allocation(ctx, st, cls, watch):
-    _ordinary(ctx, cls, st)
-    slot = ctx.anchor(st)
-    require(slot is not None)
-    facts = ctx.read(slot, watch)
-    require(len(facts.v_exact) == 1 and not facts.v_heur)
-    ident = ids.AtomId(next(iter(facts.v_exact)))
-    desc = ctx.slots.get_atom(ident)
-    require(desc.kind is ids.AtomKind.INSTANCE and desc.class_qualname == cls)
-    require(desc.alloc_stmt_id == st.stmt_id)
-    return ident
-
-
 @dataclass
 class Candidate:
     names: frozenset[str]
@@ -93,7 +65,7 @@ class Candidate:
         require(atom is not None)
         if atom.kind is ids.AtomKind.CLASS:
             cls = atom.qualname
-            ident = _allocation(ctx, call, cls, self.watch)
+            ident, _ = exclusive.allocation(ctx, call, cls, self.watch)
             self.roots[ident] = cls
         else:
             other = calls.procedure(ctx, call, self.watch)
@@ -127,12 +99,16 @@ def _derive(ctx, u, query):
     node = ck.source(ctx, u)
     require(isinstance(node, ast.FunctionDef) and not node.decorator_list)
     require(u.scope_id not in ctx.s._suspending and not u.free_vars and not u.cell_vars)
-    require(not ck.dynamic_writes(ctx, {u.module_qualname}))
+    require(ctx.signed(u.module_qualname))
     require(1 <= len(query.members) <= 5 and query.subject in ("return", "ret"))
     exits = []
     require(_outputs(statements(node), exits) and 0 < len(exits) <= 64)
     result = Candidate(frozenset(q.removeprefix("src.") for q in query.members))
+    integrity.validate(ctx, (), node.name, result.watch, module=u.module_qualname)
     for expr in exits:
+        for name in ast.walk(expr.func):
+            if isinstance(name, ast.Name):
+                integrity.validate(ctx, (), name.id, result.watch, module=u.module_qualname)
         result.cover(ctx, u, expr)
     return result
 

@@ -6,6 +6,7 @@ from collections import Counter
 from dataclasses import replace
 
 from pythonstan.tcb_core import ir_nodes as ir
+from pythonstan.tcb_core.gates import property_families_v31 as families
 from pythonstan.tcb_core.gates import property_integrity_v31 as integrity
 from pythonstan.tcb_core.gates.recent_object_v31 import require
 from pythonstan.tcb_core.global_base.constraints_decorators import _matches_decorator_chain
@@ -60,55 +61,26 @@ def identity(ctx, unit, watch):
                 for i in bound.v_exact))
 
 
-def _outside(ctx, name, order):
-    if not name or name not in ctx.lens.classes or ctx.signed(name) is None:
-        return False
-    return name not in order and not ctx.lens.ancestry(name).intersection(order)
-
-
-def _own_method(ctx, unit, name):
-    if unit.kind is not ir.ScopeKind.FUNCTION or ctx.signed(unit.qualname) is not unit:
-        return None
-    cls = ctx.s._scopes.get(unit.parent_scope_id)
-    if not cls or cls.kind is not ir.ScopeKind.CLASS:
-        return None
-    fn = ctx.lens.defs.get(unit.qualname)
-    if not fn or fn.node.decorator_list or not isinstance(fn.node, ast.FunctionDef):
-        return None
-    args = fn.node.args.posonlyargs + fn.node.args.args
-    if not args or args[0].arg != name or ctx.writers.get((unit.scope_id, name)):
-        return None
-    if name in (unit.cell_vars | unit.free_vars):
-        return None
-    return cls.qualname
-
-
 def _other_writer(ctx, store, order, watch):
     unit, _ = ctx.by_stmt[store.stmt_id]
-    require(unit.scope_id not in ctx.s._frames.scopes)
     receiver = store.base_var
-    owner = _own_method(ctx, unit, receiver)
+    if families.method_owner(ctx, unit, receiver):
+        families.audit_receivers(ctx, unit, receiver, order, watch)
+        return
+    require(unit.scope_id not in ctx.s._frames.scopes)
     value = ctx.read(ctx.source(unit, receiver), watch)
-    require(not value.v_heur)
-    if owner:
-        require(_outside(ctx, owner, order))
-    else:
-        require(value.is_closed_exact() and bool(value.v_exact))
+    require(not value.v_heur and value.is_closed_exact() and bool(value.v_exact))
     for atom in value.v_exact:
         obj = ctx.slots.get_atom(atom)
         require(obj.kind in (ids.AtomKind.CLASS, ids.AtomKind.INSTANCE))
         cls = obj.qualname if obj.kind is ids.AtomKind.CLASS else obj.class_qualname
-        require(_outside(ctx, cls, order))
+        families.disjoint(ctx, cls, order)
 
 
 def _unchanged(ctx, order, label, watch):
-    integrity.validate(ctx, order, None)
+    integrity.validate(ctx, order, label, watch, field=True)
     writes = ctx.s._attribute_writes
     require(None not in writes and "*" not in writes)
-    for name in order:
-        tree = ctx.lens.modules[ctx.signed(name).module_qualname]
-        require(not any(isinstance(n, ast.Attribute) and n.attr == label and isinstance(n.ctx, ast.Del)
-                        for n in ast.walk(tree)))
     if label not in writes:
         return
     # Unknown writes, deletions, aliases into the family, and unaccounted stores fail closed.

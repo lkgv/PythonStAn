@@ -3314,3 +3314,38 @@ S6D22_E24,All9,Veto,offers,5711,observed,2299,artifacts/v31/public/scale3_agile_
 S6D22_E24,All9,Allocate,offers,5770,observed,1799,artifacts/v31/public/scale3_agile_e24_candidates.csv,Candidate comparison before native publication.
 S6D22_E24,All9,Scan,offers,39647,observed,3508,artifacts/v31/public/scale3_agile_e24_candidates.csv,Candidate comparison before native publication.
 S6D22_cost,All9,E24,attempts,1436,peak_USD,8.703486636,artifacts/v31/public/SCALE3_AGILE_JOINT_FRONTIER.md,Settled receiver review under the cumulative high effort ledger.
+S6D23_lock,All9,Registered,Full+Library,12,solves,216,artifacts/v31/public/scale3_s6d23_seal.json,Planned counts before evaluation.
+S6D23_lock,All9,Registered,Full+Library,12,builds,18,artifacts/v31/public/scale3_s6d23_seal.json,Planned counts before evaluation.
+S6D23_lock,All9,Registered,Full+Library,12,lineage,90,artifacts/v31/public/scale3_s6d23_seal.json,Planned counts before evaluation.
+S6D23_lock,All9,Registered,Full+Library,12,api_calls,0,artifacts/v31/public/scale3_s6d23_seal.json,Planned counts before evaluation.
+S6D23_lock,All9,Registered,Full+Library,12,holdout,0,artifacts/v31/public/scale3_s6d23_seal.json,Planned counts before evaluation.
+S6D23_pilot40x,15,B,Full,200,labels,104,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,B,Full,200,exported_hits,84,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,B,Full,200,exported,206,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,B,Full,200,exact_hits,84,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,B,Full,200,joint_hits,81,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,B,Full,200,solver_ns,4992703273,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,L,Full,200,labels,104,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,L,Full,200,exported_hits,102,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,L,Full,200,exported,235,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,L,Full,200,exact_hits,85,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,L,Full,200,joint_hits,82,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,L,Full,200,solver_ns,27626851222,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,-V,Full,200,labels,104,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,-V,Full,200,exported_hits,88,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,-V,Full,200,exported,220,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,-V,Full,200,exact_hits,84,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,-V,Full,200,joint_hits,81,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,-V,Full,200,solver_ns,30787368956,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,P0,Full,200,labels,104,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,P0,Full,200,exported_hits,88,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,P0,Full,200,exported,221,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,P0,Full,200,exact_hits,84,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,P0,Full,200,joint_hits,81,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,P0,Full,200,solver_ns,28898879953,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,Allocate,Full,200,labels,104,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,Allocate,Full,200,exported_hits,97,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,Allocate,Full,200,exported,231,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,Allocate,Full,200,exact_hits,84,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,Allocate,Full,200,joint_hits,81,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_pilot40x,15,Allocate,Full,200,solver_ns,30521650046,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.

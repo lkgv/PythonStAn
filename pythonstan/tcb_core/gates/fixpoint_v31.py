@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import ast
+from time import process_time_ns
 from collections.abc import Mapping
 
 from pythonstan.graph.cfg_model import ScopeId
+from pythonstan.tcb_core.gates import scoped_constructor_v31 as scoped
 from pythonstan.tcb_core.gates import dispatch_use_v31, prefix_dispatch_v31, callable_use_v31
 from pythonstan.tcb_core.gates import intermethod_v31, package_class_v31, property_call_v31
 from pythonstan.tcb_core.gates import class_sets_v31, caller_guard_v31, caller_return_v31
@@ -57,6 +59,24 @@ class AdmittedContracts:
         yield from caller_return_v31.writes(self.ctx, self.guards)
 
     def _settle(self, candidates):
+        store = self.ctx.s.contracts
+        assert not hasattr(store, "_scoped_index")
+        store._scoped_index = self.ctx
+        # Count producer and binder work even if no claim survives this pass.
+        # A commit can invoke native propagation. Charge it separately.
+        previous = store.counters.get("commit_cpu_ns", 0)
+        start = process_time_ns()
+        try:
+            return self._settle_owned(candidates)
+        finally:
+            elapsed = process_time_ns() - start
+            delta = elapsed - (store.counters.get("commit_cpu_ns", 0) - previous)
+            store.count("contracts_cpu_ns", delta)
+            if getattr(candidates, "gi_code", None) is property_call_v31.writes.__code__:
+                store.count("property_cpu_ns", delta)
+            del store._scoped_index
+
+    def _settle_owned(self, candidates):
         writes = tuple(
             dispatch_use_v31.link(self.ctx, w)
             for w in candidates if w.slot not in self.tried
@@ -64,9 +84,21 @@ class AdmittedContracts:
         if not writes:
             return 0
         self.tried.update(w.slot for w in writes)
-        return self.ctx.s.contracts.commit(self.ctx.s, writes, self.fp)
+        store = self.ctx.s.contracts
+        start = process_time_ns()
+        try:
+            return scoped.commit(self.ctx.s, writes, self.fp)
+        finally:
+            store.count("commit_cpu_ns", process_time_ns() - start)
 
     def propagate(self) -> int:
+        start = process_time_ns()
+        try:
+            return self._propagate()
+        finally:
+            self.ctx.s.contracts.count("propagate_cpu_ns", process_time_ns() - start)
+
+    def _propagate(self) -> int:
         s = self.ctx.s
         count = 0
         while s.settled_publication() is not None:

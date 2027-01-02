@@ -4,6 +4,7 @@ from __future__ import annotations
 import ast
 
 from pythonstan.tcb_core import ir_nodes as ir
+from pythonstan.tcb_core.gates import property_guard_v31 as guard
 from pythonstan.tcb_core.gates import callable_use_v31 as cb, initialized_member_v31 as init
 from pythonstan.tcb_core.gates import property_order_v31 as mro, property_path_v31 as path
 from pythonstan.tcb_core.gates.proof_calls_v31 import compatible
@@ -43,11 +44,10 @@ def _producers(ctx, unit, name):
     return calls
 
 
-def _writes(ctx, unit, field, receiver):
+def _writes(ctx, unit, field, receiver, order, watch):
     """A conditional store is not a total initialization. Only its RHS may branch."""
-    stores = ctx.stores.get(field, ())
-    require(len(stores) == 1 and ctx.by_stmt[stores[0].stmt_id][0] is unit)
-    store = stores[0]
+    store = guard.unique(ctx, field, order, watch)
+    require(ctx.by_stmt[store.stmt_id][0] is unit)
     require(store.base_var == receiver)
     fn = ctx.lens.defs[unit.qualname].node
     for node in fn.body:
@@ -63,14 +63,14 @@ def _writes(ctx, unit, field, receiver):
     raise Refused
 
 
-def _binding(ctx, seq, field):
+def _binding(ctx, seq, field, watch):
     declaration = mro.member(ctx, seq, "__init__", "method")
-    require(declaration and declaration.owner == seq[0])
+    require(declaration and declaration.owner in seq)
     unit = declaration.target
     sig = unit.param_sig
     require(sig and (params := sig.posonly_params + sig.pos_or_kw_params))
-    require(cb._self(ctx, unit, params[0]) == seq[0])
-    return unit, _writes(ctx, unit, field, params[0])
+    require(cb._self(ctx, unit, params[0]) == declaration.owner)
+    return unit, _writes(ctx, unit, field, params[0], seq, watch)
 
 
 def _child_set(ctx, parent, field, constructor, sites, watch):
@@ -88,13 +88,13 @@ def _child_set(ctx, parent, field, constructor, sites, watch):
     return tuple(out)
 
 
-def choices(ctx, u, load, watch):
+def choices(ctx, u, load, watch, incoming):
     """A multi-target envelope requires all live leaves. There is no subset admission."""
     owner = cb._self(ctx, u, load.base_var, watch)
     seq = mro.order(ctx, owner, watch)
-    field, kind = init._chain(ctx, seq, load.attr_name)
-    constructor, sites = _binding(ctx, seq, field)
-    values = cb._live(ctx, ctx.source(u, load.base_var), watch)
+    field, kind = init._chain(ctx, seq, load.attr_name, watch)
+    constructor, sites = _binding(ctx, seq, field, watch)
+    values = guard.receivers(ctx, u, load.base_var, watch, incoming)
     for index in sorted(values):
         branch, instance = watch.copy(), ids.AtomId(index)
         try:

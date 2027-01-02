@@ -2,20 +2,19 @@
 from __future__ import annotations
 
 import ast
-from difflib import SequenceMatcher, unified_diff
-from hashlib import sha256
-import json
-from pathlib import Path
 import re
 import sys
+from difflib import SequenceMatcher, unified_diff
+from hashlib import sha256
+from pathlib import Path
 
-from scripts.s3.study_launch import adapters, files, selected, STUDIES
+from scripts.s3.study_launch import STUDIES, adapters, files, selected
 from scripts.v31.fp_domain import digest
 from scripts.v31.fp_prepare import use
 from scripts.v31.native import ROOT
 from scripts.v31.native_report import PUB
-from scripts.v31.s3_freeze import checksum, frozen, MANIFEST, MATRIX
-from scripts.v31.s3_tables import read, UIDS
+from scripts.v31.s3_freeze import MANIFEST, MATRIX, checksum, frozen
+from scripts.v31.s3_tables import UIDS, read
 
 PROTOCOL = PUB / "SCALE3_FOLLOWUP_PROTOCOL.md"
 ALLOWED = ("pythonstan/clients_and_eval/", "pythonstan/tcb_core/gates/",
@@ -73,20 +72,33 @@ def modifications(src, sources, anchor):
 
 
 def generate(changes, anchor):
-    updates, lines = dict(anchor), []
+    originals = {}
+    for name in sorted(changes):
+        allowed(name)
+        path = ROOT / name
+        if path.exists():
+            originals[name] = path.read_text()
+    updates, patch, _ = render(changes, anchor, originals)
+    return updates, patch
+
+
+def render(changes, anchor, originals):
+    """Check the edit stream once and return the patch and changed package files."""
+    updates, lines, revised = dict(anchor), [], {}
     for name, rec in sorted(changes.items()):
         allowed(name)
-        old = (ROOT / name).read_text() if (ROOT / name).exists() else ""
+        old = originals.get(name, "")
         assert rec["before"] == (sha256(old.encode()).hexdigest() if old else None)
         new = restore(old, rec["edits"])
         assert sha256(new.encode()).hexdigest() == rec["after"]
         ast.parse(new, filename=name)
         if name.startswith("pythonstan/"):
             updates[name] = rec["after"]
+            revised[name] = new
         lines.extend(unified_diff(old.splitlines(True), new.splitlines(True),
                                   "a/" + name if old else "/dev/null", "b/" + name))
     patch = "".join(line if line != " \n" else "\n" for line in lines)
-    return updates, patch.encode()
+    return updates, patch.encode(), revised
 
 
 def results(test, boundary):

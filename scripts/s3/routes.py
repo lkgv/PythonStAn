@@ -1,21 +1,17 @@
 """Trace potential implicit returns in S2R without editing an input or prediction.
 
 One record per distinct production return with an observed NoneType exclusion.
-The offline checker traverses a released projection of the three-channel CFG.
+The S2R report separates ordinary, loop and handled-exception paths. A fresh
+Study A projection can also reach normal exit after resuming from a yield.
 A path witnesses possibility in the CFG. It does not establish which path ran.
 """
 from __future__ import annotations
 
-from collections import defaultdict, deque
-from hashlib import sha256
 import json
 import sys
+from collections import defaultdict, deque
+from hashlib import sha256
 
-from pythonstan.clients_and_eval import exact_type_proj as proj
-from pythonstan.frontend import ir_cfg_builder, tac_lowering
-from pythonstan.graph.cfg_model import EdgeChannel
-from pythonstan.tcb_core import ir_nodes as ir
-from pythonstan.tcb_core.orchestrator import _opaque_stmt, load_lexically_validated_source
 from scripts.v31.fp_directory import MASK
 from scripts.v31.fp_domain import digest
 from scripts.v31.native import write
@@ -24,9 +20,16 @@ from scripts.v31.s3_panel import locked, module
 from scripts.v31.s3_sources import PANEL
 from scripts.v31.s3_tables import collect, emit
 
+from pythonstan.clients_and_eval import exact_type_proj as proj
+from pythonstan.frontend import ir_cfg_builder, tac_lowering
+from pythonstan.graph.cfg_model import EdgeChannel
+from pythonstan.tcb_core import ir_nodes as ir
+from pythonstan.tcb_core.orchestrator import _opaque_stmt, load_lexically_validated_source
+
 FILE = PUB / "scale3_exception_paths.json"
 ORDINARY = frozenset({"Norm"})
 REJOIN = frozenset({"Norm", "LoopBack", "Exc"})
+ALL_CHANNELS = frozenset(item.value for item in EdgeChannel)
 
 
 def targets(groups):
@@ -44,28 +47,56 @@ def targets(groups):
     return {k: sorted(v) for k, v in sorted(cases.items())}
 
 
-def graph_for(unit, cfg):
+def _s2r_normal(cfg, explicit):
+    """Reproduce the historical normal-only bit from the unprojected CFG."""
+    pending = [cfg.entry_block]
+    seen = set()
+    while pending:
+        block = pending.pop()
+        if block in seen:
+            continue
+        seen.add(block)
+        if block == cfg.normal_exit_block:
+            return True
+        if block == cfg.uncaught_exc_exit_block or cfg.get_block(block).stmts[-1:] in explicit:
+            continue
+        pending.extend(e.dst for e in cfg.succs(block) if e.channel is EdgeChannel.NORMAL)
+    return False
+
+
+def graph_for(unit, cfg, *, historical=False):
     by_id = {s.stmt_id: s for s in unit.stmts}
     explicit = {(k,): None for k, s in by_id.items() if isinstance(s, ir.IRReturnStmt)}
     nodes = []
     for block in cfg.blocks:
         last = block.stmts[-1:]
         stmt = by_id[last[0]] if last else None
-        nodes.append([block.block_id, type(stmt).__name__ if stmt else "", stmt.span.start_line if stmt else 0,
-                      last in explicit, [[e.dst, e.channel.value] for e in cfg.succs(block.block_id)]])
+        edges = [[e.dst, e.channel.value] for e in cfg.succs(block.block_id)]
+        kind = type(stmt).__name__ if stmt else ""
+        line = stmt.span.start_line if stmt else 0
+        nodes.append([block.block_id, kind, line, last in explicit, edges])
+    graph = dict(entry=cfg.entry_block, normal=cfg.normal_exit_block,
+                 uncaught=cfg.uncaught_exc_exit_block, nodes=nodes)
     value = proj.has_implicit_none_fallthrough(cfg, explicit)
-    return dict(entry=cfg.entry_block, normal=cfg.normal_exit_block, uncaught=cfg.uncaught_exc_exit_block,
-                nodes=nodes, projector_normal=value)
+    if historical:
+        # Keep the original digest schema while checking the live projector too.
+        assert value is (trace(graph, ALL_CHANNELS) is not None)
+        graph["projector_normal"] = _s2r_normal(cfg, explicit)
+    else:
+        graph["projector_all_channels"] = value
+    return graph
 
 
-def module_graph(path, mod, scope):
+def module_graph(path, mod, scope, *, historical=False):
     loaded = load_lexically_validated_source(str(path), mod)
     lower = tac_lowering.TACLoweringPass(str(path)).lower_module(loaded.ast_tree)
     front = ir_cfg_builder.IRAndCFGBuilder(_opaque_stmt, typed_context_protocol=True)
     units, cfgs = front.build_module(str(path), mod, loaded.source_code, lower)
-    [(unit, cfg)] = [(u, g) for u, g in zip(units, cfgs, strict=True) if u.qualname == mod + "." + scope]
+    [(unit, cfg)] = [
+        (u, g) for u, g in zip(units, cfgs, strict=True) if u.qualname == mod + "." + scope
+    ]
     assert unit.scope_id == cfg.scope_id
-    return graph_for(unit, cfg)
+    return graph_for(unit, cfg, historical=historical)
 
 
 def acquire(uid, mod, scope, references):
@@ -73,9 +104,9 @@ def acquire(uid, mod, scope, references):
     [source] = [key for key in lock if module(key) == mod]
     path = MASK / str(uid) / source
     assert sha256(path.read_bytes()).hexdigest() == lock[source]
-    graph = module_graph(path, mod, scope)
-    return dict(uid=uid, module=mod, scope=scope, source=source, masked=lock[source], references=references,
-                graph=graph, checksum=digest(graph))
+    graph = module_graph(path, mod, scope, historical=True)
+    return dict(uid=uid, module=mod, scope=scope, source=source, masked=lock[source],
+                references=references, graph=graph, checksum=digest(graph))
 
 
 def trace(graph, allowed):
@@ -93,9 +124,9 @@ def trace(graph, allowed):
         if explicit or node == graph["uncaught"]:
             continue
         for child, channel in edges:
-            assert child in nodes and channel in {item.value for item in EdgeChannel}
+            assert child in nodes and channel in ALL_CHANNELS
             if child not in seen and channel in allowed:
-                todo.append((child, route + [[node, kind, line, channel, child]]))
+                todo.append((child, [*route, [node, kind, line, channel, child]]))
                 seen.add(child)
     return None
 
@@ -105,7 +136,12 @@ def explain(record):
     assert digest(graph) == record["checksum"]
     assert module(record["source"]) == record["module"]
     normal = trace(graph, ORDINARY)
-    assert (normal is not None) == graph["projector_normal"]
+    assert ("projector_normal" in graph) != ("projector_all_channels" in graph)
+    if "projector_normal" in graph:
+        assert graph["projector_normal"] is (normal is not None)
+    else:
+        assert graph["projector_all_channels"] is (trace(graph, ALL_CHANNELS) is not None)
+    # The S2R columns still isolate exception rejoin. Yield is a separate channel.
     loops = trace(graph, ORDINARY | {"LoopBack"})
     resolved = trace(graph, REJOIN)
     extra = resolved is not None and loops is None
@@ -126,6 +162,7 @@ def release(groups, build):
         write(FILE, [acquire(*k, v) for k, v in cases.items()])
     results = json.loads(FILE.read_bytes())
     assert len(results) == len(cases)
+    assert all("projector_normal" in r["graph"] for r in results)
     assert {(r["uid"], r["module"], r["scope"]): r["references"] for r in results} == cases
     emit("exception_paths", map(explain, results), build)
 

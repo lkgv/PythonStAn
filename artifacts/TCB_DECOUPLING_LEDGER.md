@@ -555,3 +555,7 @@ This receipt milestone preserves prior snapshots and leaves production code unch
 ### S6D22 · Static comparison and physical authority
 
 The cumulative noncollapsed snapshot has 29,101 production and 42,013 all-files closed checks with zero residual violations. These views overlap. No negative survived the primary screen. The one expanded WTForms baseline error remains in the archive. Subsequent computed-read replays kept two of three negatives and recorded zero false silences. In the diagonal sample of seven Full and two Library builds, none of 2,586 request-bearing positive pairs outside Joint carried its own allocation identity. Incoming names alone cannot grant authority. Working prototypes remain separately versioned. The 48 blind inputs are sealed.
+
+### S6D23 · Physical use checks and common engine
+
+The clean native source now includes the publication guard, separated getter and setter lookups, nested lexical scopes, registered producers, qualified dispatch, checked argument shapes and physical use receipts. An Exact use from a requested route requires independently checked evidence tied to the driver, object, active frames, binding, revision and signed components. The private fixture experiment did not graduate. Redundant heuristic support cannot add authority or close an open port. The study driver instantiates an isolated one-layer control only for C0 and CL. The [comparison protocol](../scripts/s3/coupled9/PROTOCOL.md) permits no blind access.

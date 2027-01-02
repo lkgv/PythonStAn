@@ -38,12 +38,16 @@ class SymbolIndexGate:
             norm: Analysis session's atom normalization.
 
         Returns:
-            A rejection without a value if resolution fails, or the verified
+            A rejection on closure or failed resolution, or the verified
             atom and a value with heuristic support.
 
         Invariants:
             Rejected candidates allocate no boundary ports.
         """
+        # Bottom is a cold proposal slot. Once it contains a closed target
+        # the proposer cannot invent a boundary, even for a different name.
+        if current_val.v_exact and current_val.is_closed_exact():
+            return VerifiedSeedReceipt(False, cand.target_slot, None, None)
         sym_atom = sym_index.resolve_qualname(cand.proposed_qualname)
         if sym_atom is None:
             return VerifiedSeedReceipt(False, cand.target_slot, None, None)
@@ -69,12 +73,14 @@ def gate_inject_heuristic_seed(
         norm: Quotient normalizer for the heuristic atom set.
 
     Returns:
-        The original exact support and original or fallback boundary, with
-        the seed joined into heuristic support.
+        A populated closed target is unchanged. Otherwise the heuristic
+        support is joined while preserving the original or fallback port.
 
     Raises:
-        TCBInvariantViolationError: The result has no open boundary.
+        TCBInvariantViolationError: A newly seeded value has no open boundary.
     """
+    if current.v_exact and current.is_closed_exact():
+        return current
     ports = current.omega_open
     if ports.is_empty():
         ports = ports.add(fallback_port)

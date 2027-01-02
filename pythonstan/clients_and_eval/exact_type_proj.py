@@ -93,6 +93,8 @@ def select_exact_first_atoms(
                 real.append(aid)
     return real or inst or valid_h
 
+def retain_yields(scope: ir.IRScopeUnit, returns: Mapping[tuple[StmtId, ...], object]) -> bool:
+    return not returns and any(isinstance(s, ir.IRYieldStmt) for s in scope.stmts)
 def has_implicit_none_fallthrough(
     graph: ControlFlowGraph, explicit: Mapping[tuple[StmtId, ...], object]
 ) -> bool:
@@ -102,9 +104,10 @@ def has_implicit_none_fallthrough(
         bid = queue.pop()
         if bid == graph.normal_exit_block:
             return True
-        if graph.get_block(bid).stmts[-1:] in explicit:
+        if bid == graph.uncaught_exc_exit_block or graph.get_block(bid).stmts[-1:] in explicit:
             continue
-        for edge in graph.succs(bid, EdgeChannel.NORMAL):
+        # Handlers can rejoin normal flow. Yield edges resume at the next statement.
+        for edge in graph.succs(bid):
             if edge.dst not in seen:
                 seen.add(edge.dst)
                 queue.append(edge.dst)
@@ -121,8 +124,7 @@ def should_append_implicit_none(
     if has_nontrivial:
         return has_implicit_none_fallthrough(graph, explicit)
     return any(
-        graph.get_block(e.src).stmts[-1:] not in explicit
-        for e in graph.preds(graph.normal_exit_block, EdgeChannel.NORMAL)
+        graph.get_block(e.src).stmts[-1:] not in explicit for e in graph.preds(graph.normal_exit_block)
     )
 
 def _index_single_writers(scope: ir.IRScopeUnit) -> tuple[dict[str, ir.IRStmt], set[str]]:

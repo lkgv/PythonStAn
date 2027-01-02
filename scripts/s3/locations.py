@@ -8,17 +8,16 @@ of an AST assignment as a proof of the absence of mutation.
 from __future__ import annotations
 
 import ast
-from collections import Counter, defaultdict
 import json
-from pathlib import Path
 import sys
+from collections import Counter, defaultdict
 
+from scripts.s3 import s2r_archive
 from scripts.v31.fp_directory import MASK
 from scripts.v31.fp_domain import digest
 from scripts.v31.input_audit import files, require
-from scripts.v31.native import ROOT, write
+from scripts.v31.native import write
 from scripts.v31.native_report import PUB
-from scripts.v31.s3_freeze import MANIFEST, checksum
 from scripts.v31.s3_panel import driver, locked, module
 from scripts.v31.s3_sources import PANEL
 from scripts.v31.s3_tables import MODES, collect, emit
@@ -28,13 +27,11 @@ HOOK_FILE = PUB / "scale3_order_stores.json"
 
 
 def gate_index():
-    files_by_name = json.loads(MANIFEST.read_bytes())
+    _, package = s2r_archive.load()
     by_reason = defaultdict(list)
-    for path, signature in files_by_name.items():
+    for path, data in package.items():
         if not path.startswith("pythonstan/tcb_core/gates/"):
             continue
-        assert checksum(ROOT / path) == signature
-        data = (ROOT / path).read_bytes()
         for node in ast.walk(ast.parse(data)):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 for i in range(node.lineno, node.end_lineno + 1):
@@ -52,9 +49,9 @@ def assignment(fn):
 
 
 def order_hooks():
-    path = ROOT / ORDER
-    assert checksum(path) == json.loads(MANIFEST.read_bytes())[ORDER]
-    [fn] = [n for n in ast.parse(path.read_bytes()).body if isinstance(n, ast.FunctionDef) and n.name == "order"]
+    _, package = s2r_archive.load()
+    tree = ast.parse(package[ORDER])
+    [fn] = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "order"]
     hooks = assignment(fn)
     [gate] = [n for n in fn.body if isinstance(n, ast.Expr) and
               any(map(hook_name, ast.walk(n)))]
@@ -74,7 +71,8 @@ def scan(data, names):
             if isinstance(scope, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 chain.append(scope.name)
         yield dict(name=n.attr, line=n.lineno, column=n.col_offset, scope=".".join(reversed(chain)),
-                   context=type(n.ctx).__name__, simple_base=n.value.id if isinstance(n.value, ast.Name) else "")
+                   context=type(n.ctx).__name__,
+                   simple_base=n.value.id if isinstance(n.value, ast.Name) else "")
 
 
 def acquire(uid, names):
@@ -84,7 +82,8 @@ def acquire(uid, names):
     library = {k: v for k, v in originals.items() if not driver(uid, module(k))}
     rows = [dict(source=k, sha256=originals[k], **item) for k in sorted(originals)
             for item in scan((root / k).read_bytes(), names)]
-    return dict(uid=uid, hooks=sorted(names), full=digest(originals), library=digest(library), stores=rows)
+    return dict(uid=uid, hooks=sorted(names), full=digest(originals),
+                library=digest(library), stores=rows)
 
 
 def identify(directions, sources):
@@ -95,7 +94,8 @@ def identify(directions, sources):
         statements[kind, reason].add(i)
     for (status, reason), total in sorted(counts.items()):
         hits = sorted(set(sources.get(reason, ()))) if status == "refused" else []
-        yield dict(verdict=status, reason=reason, checks=total, statements=len(statements[status, reason]),
+        yield dict(verdict=status, reason=reason, checks=total,
+                   statements=len(statements[status, reason]),
                    matches=len(hits), sources=" ".join(hits))
 
 
@@ -111,7 +111,8 @@ def full_index(groups, sources):
 
 
 def present(obj, mode, key):
-    stores = [s for s in obj["stores"] if mode == "full" or not driver(obj["uid"], module(s["source"]))]
+    stores = [s for s in obj["stores"]
+              if mode == "full" or not driver(obj["uid"], module(s["source"]))]
     assert all(s["name"] in key and s["context"] in {"Store", "Del"} for s in stores)
     return stores
 
@@ -133,9 +134,11 @@ def incidence(groups, panel, key, reason):
 
 def impact(row, stores, reason):
     visits = row["execution"]["directions"]
-    refused = [(i, count) for i, status, where, count in visits if status == "refused" and where == reason]
+    refused = [(i, count) for i, status, where, count in visits
+               if status == "refused" and where == reason]
     return dict(uid=row["uid"], mode=row["mode"], reason=reason, visits=sum(v[3] for v in visits),
-               affected_checks=sum(n for _, n in refused), affected_sites=len({i for i, _ in refused}),
+               affected_checks=sum(n for _, n in refused),
+               affected_sites=len({i for i, _ in refused}),
                syntactic_writes=len(stores), names=" ".join(sorted({s["name"] for s in stores})),
                source=row['inputs'], details=digest(stores))
 

@@ -1607,6 +1607,9 @@ def run_demand_driven_session(
     ident = (root, session.intern, session.norm, session.sym_index, session.tamper_indexer)
     values, records, calls = refined
     records = _contract_records(session, records, snapshot)
+    if solver._plan and solver._plan.positive_events:
+        from pythonstan.tcb_core.gates.witness_publication_v31 import supplement
+        supplement(session)
     ev, pub = (
         (bundle, values, records, recorder.events(), residuals),
         (recorder.build_activation_counters(), calls.targets, calls.overlays),

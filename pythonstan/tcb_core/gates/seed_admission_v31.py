@@ -36,7 +36,11 @@ def _valid_seed_atom(
         return None
     if session.sym_index.resolve_qualname(intern.get_atom(atom).qualname) != atom:
         return None
-    if session.pt_solver.get_slot_val(receipt.target_slot).effective_tag(atom) is not None:
+    current = session.pt_solver.get_slot_val(receipt.target_slot)
+    # A receipt may have been prepared against bottom or an earlier revision.
+    if current.v_exact and current.is_closed_exact():
+        return None
+    if current.effective_tag(atom) is not None:
         return None
     return atom
 

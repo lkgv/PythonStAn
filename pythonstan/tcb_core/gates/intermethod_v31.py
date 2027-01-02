@@ -5,19 +5,20 @@ import ast
 
 from pythonstan.frontend.semantic_index_v31 import members
 from pythonstan.tcb_core import ir_nodes as ir
+from pythonstan.tcb_core.gates import exclusive_member_v31 as exclusive
 from pythonstan.tcb_core.gates import checked_sites_v31 as ck, recent_object_v31 as rec
 from pythonstan.tcb_core.gates.proof_index_v31 import _span
 from pythonstan.tcb_core.lattice import intern_table as ids
 from pythonstan.tcb_core.options import ContractKind as Kind, SemanticRole as Role
 
 
-def _classes(ctx, values):
+def _classes(ctx, values, watch):
     types = set()
     for value in values:
         for ident in value.v_exact:
             desc = ctx.slots.get_atom(ids.AtomId(ident))
             rec.require(desc.kind is ids.AtomKind.INSTANCE and desc.class_qualname)
-            rec.require(ctx.simple_class(desc.class_qualname) is not None)
+            exclusive.hierarchy(ctx, desc.class_qualname, watch)
             types.add(desc.class_qualname)
     return types
 
@@ -26,7 +27,7 @@ def _accepts(fresh, q, value, table):
     if table is not None and set(q.members) == set(table) and q.members:
         return True
     values = [value] if table is None else table.values()
-    return ck.accepts(q.members, _classes(fresh.ctx, values))
+    return ck.accepts(q.members, _classes(fresh.ctx, values, fresh.watch))
 
 
 def _family(fresh, target, field, value, table):
@@ -67,7 +68,7 @@ def _selection(method):
 def _method(ctx, u, expr):
     name = expr.func.attr
     fresh = rec.build(ctx, u, expr, expr.func.value)
-    getter, method = rec.header(ctx, fresh.cls, name)
+    getter, method = rec.header(fresh, name)
     call = rec.binding(fresh, u, expr, getter)
     self_name, env = rec.bind(method, rec.arguments(ctx, u, expr, {}, fresh.watch))
     read, direct = _selection(method)

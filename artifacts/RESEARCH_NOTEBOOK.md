@@ -749,3 +749,7 @@ A change of receiver selector produced 324 guided-only and 30 static-only observ
 ### S6D22 · Static comparison and physical authority
 
 The first seven Full pilots with B, P0, -V, L and Allocate show 175 guided-only and five Allocate-only observed pairs. Against -V the guided increment is 355 positive pairs with no Exact or Joint change. The five available matched Scan comparisons show 3,033 versus 7,202 counted attempts, but 104.81 more solver CPU seconds and nine fewer hits. Source review E24 gained ten and lost 28 candidate hits. Native review comparisons are separate. Cumulative conservative charges are $82.034244990 including $34.327258908 for discovery. See [S6D22](v31/public/SCALE3_AGILE_JOINT_FRONTIER.md).
+
+### S6D23 · Physical use checks and common engine
+
+All 18 build plans were fixed before the 216-cell matrix at seal 505b1770b2472f31f9f7e33455c23eaa6c184ddebcbf635dfb9415579824365f. Targeted path controls improved from 12 to 40 of 40 reachable cases with zero of 40 blocked cases accepted. PyJWT Full gained 14 observed exports and one Joint pair against -V. This is a pilot result. The 599 historical pairs have separate receiver and host checks. E24 adds 59 rows and E31 restores 74 with no deletions. No new model requests. See [registration](v31/public/SCALE3_VERIFYGATE_REGISTRATION.md).

@@ -8,7 +8,6 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
-from pythonstan.frontend.symbol_resolution import resolve_atoms
 from pythonstan.frontend.module_exports import (
     ImportEdgeSpec,
     ImportSiteFacts,
@@ -22,6 +21,11 @@ from pythonstan.frontend.module_exports import (
     index_statement_owners,
     resolve_star_exports,
 )
+from pythonstan.frontend.receiver_methods_v31 import (
+    ReceiverMethodReference,
+    receiver_method_references,
+)
+from pythonstan.frontend.symbol_resolution import resolve_atoms
 from pythonstan.graph.cfg_model import ControlFlowGraph, ScopeId, StmtId
 from pythonstan.tcb_core.ir_nodes import (
     IRClassDef,
@@ -152,6 +156,12 @@ class ProjectSymbolIndex(SymbolIndexView):
         self._namespaces: dict[str, AtomId] = {}
         self._package_links: tuple[tuple[str, str, str], ...] = ()
         self._module_exports: dict[str, ModuleExportTable] = {}
+        self._receiver_references: tuple[ReceiverMethodReference, ...] = ()
+
+    @property
+    def receiver_references(self) -> tuple[ReceiverMethodReference, ...]:
+        """Read-only method references from the current matching frontend input."""
+        return self._receiver_references
 
     @property
     def source_revision(self) -> int:
@@ -201,6 +211,9 @@ class ProjectSymbolIndex(SymbolIndexView):
                 qualname, symbol_kind, atom_id, scope.scope_id
             )
         self._cfgs.update((cfg.scope_id, cfg) for cfg in cfgs)
+        self._receiver_references = receiver_method_references(
+            self._scopes, module_trees, resolve_relative_qualname
+        )
 
         for scope in ordered_scopes:
             self._module_bindings.pop(scope.scope_id, None)
