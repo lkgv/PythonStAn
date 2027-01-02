@@ -1,0 +1,295 @@
+{
+  "arms": {
+    "C": {
+      "closed": 2820,
+      "mono": 2471,
+      "proof": "c4a52db5199c7cfc57e132c4fffaa482e9b53f5f206e6127094b39b3d48ef8a1",
+      "receipt": "3ccedbba2b669e4de656ec357123372eb9aecd1a73fb1ee8b2c546bc79e1ccb4",
+      "record": "696bf67b79a2a4cb29ae6d14136c282abce58a06c4ac631c586da32a415d81f7",
+      "source": "s6c"
+    },
+    "Guided": {
+      "closed": 2820,
+      "mono": 2462,
+      "proof": "4f750582192563c52870753bafc53de177bc4612dcee65a32d8bea25848ac9c6",
+      "receipt": "29ad298d5671a1037f5891ae9d80235e9684eb73678f7b249c9ae896f3151480",
+      "record": "8f2ae8f81d77390a00978bae5c1bd72cde877d91f984fe12eb20b0c0b9940ece",
+      "source": "s6p"
+    },
+    "Matched": {
+      "closed": 2820,
+      "mono": 2462,
+      "proof": "20e677ac43782947810b43e96bd2830493a9f45a0171c6d1a711abaeea7c7a5c",
+      "receipt": "f08d9fb7d9dcb09e854794cb36ff1c6d3815f811690046fb0a6d3823d5d7f481",
+      "record": "5665a5f87f01464ccb4be810d3ba140d8e909a0c2423bbb7d0ceafe731cc8ec6",
+      "source": "s6pm"
+    }
+  },
+  "mode": "full",
+  "receipts_sha256": "5785a76cd7803ffaa66bfcf5eb9c7ea22098002d08f2b217678fc2dafc7d6ae0",
+  "sites": [
+    {
+      "arms": {
+        "C": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": true
+        },
+        "Guided": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        },
+        "Matched": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        }
+      },
+      "coordinate_hash": "5b805a40b734544903419dd1fde52e22c840eb1c11be24bcf9ace32bf4f56586",
+      "historical_stmt": 72527,
+      "pair_hash": "8308637479dfd829e32d85d7",
+      "site_hash": "4bd9e9c24e1574d7e1f3a68f4d3a243feea84c9525f8725ec8d5f3197e3d2bc2"
+    },
+    {
+      "arms": {
+        "C": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": true
+        },
+        "Guided": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        },
+        "Matched": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        }
+      },
+      "coordinate_hash": "3bcc718125b4a4e28e401e78457f90ffe6e48191f3ffec16d46affd4a39024e9",
+      "historical_stmt": 72532,
+      "pair_hash": "1bedef319f635a437c3cf701",
+      "site_hash": "7fe1a1bf1f81501e3cfd48a6a5d382e7081cf13891e57bcec7f21e9f04f72a73"
+    },
+    {
+      "arms": {
+        "C": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": true
+        },
+        "Guided": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        },
+        "Matched": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        }
+      },
+      "coordinate_hash": "5dfc76b2789842cedb9ae11012fbef8755f09a8a0a61b3ee619ce9553fdfbe3d",
+      "historical_stmt": 72826,
+      "pair_hash": "2e80f1583bcfc238cf6b12b4",
+      "site_hash": "9b56216f576e0fe4eb2af82c2aca810c50fc4e2433199825865ccae02bb01bba"
+    },
+    {
+      "arms": {
+        "C": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": true
+        },
+        "Guided": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        },
+        "Matched": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        }
+      },
+      "coordinate_hash": "5f3724e1d5e7bd44bc6141e194d1dac6fda51378d238675b0e24843120a1a2c8",
+      "historical_stmt": 72877,
+      "pair_hash": "557409499a0c197ff35aa00b",
+      "site_hash": "15ec33cf4564de99786479d6c736fd98ed548c9086e15754145230583548c5bd"
+    },
+    {
+      "arms": {
+        "C": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": true
+        },
+        "Guided": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        },
+        "Matched": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        }
+      },
+      "coordinate_hash": "bb9409d9b03234bf84b52128b037a1374b6190005ce23a12f40918b39df1691e",
+      "historical_stmt": 72883,
+      "pair_hash": "af199108f8cd36985cf27231",
+      "site_hash": "3f6a465769382a61bded5765596f9d3b91047d0282ef8ae998ee270b37e5f2a6"
+    },
+    {
+      "arms": {
+        "C": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": true
+        },
+        "Guided": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        },
+        "Matched": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        }
+      },
+      "coordinate_hash": "f4b3cae06d874eead3c2add2c4c442f5cf92df8f9e91ae1260968bdf16556984",
+      "historical_stmt": 76623,
+      "pair_hash": "dcc477872641a6a1e77f115b",
+      "site_hash": "2dad1e037932d9f897388478a9faf82bd2497eb6cb1c4f97682cefe606ae5b68"
+    },
+    {
+      "arms": {
+        "C": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": true
+        },
+        "Guided": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        },
+        "Matched": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        }
+      },
+      "coordinate_hash": "509d85f9fd70d4e1ce24b8562a84d59e5e3d5155f3f06fc126f236aa1a4c48ab",
+      "historical_stmt": 77129,
+      "pair_hash": "c79f5d7b1989af8fc795c272",
+      "site_hash": "e9c0663acf4fb934f67a9206d69514e422991119bedcee6406af7012a6d1a193"
+    },
+    {
+      "arms": {
+        "C": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": true
+        },
+        "Guided": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        },
+        "Matched": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        }
+      },
+      "coordinate_hash": "7249fff7ef3faafbd930d68e478deb77823546d3d163d59acb305cd514620e16",
+      "historical_stmt": 77227,
+      "pair_hash": "281dae4dad33205be3649bc4",
+      "site_hash": "c2dd1abf5482fc9fe373189be637beb0a6a77ffcee6b2685814ea3462a637a16"
+    },
+    {
+      "arms": {
+        "C": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": true
+        },
+        "Guided": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        },
+        "Matched": {
+          "closed": true,
+          "exact": true,
+          "joint": true,
+          "joint_line": true,
+          "mono": false
+        }
+      },
+      "coordinate_hash": "bffdbd3dd6d620802e6915e02b9a3d0ad0181e1f0742914e0631338607ec3bad",
+      "historical_stmt": 84282,
+      "pair_hash": "3fb8e8c764bc5bdff7e464e3",
+      "site_hash": "3ea3d9bd9f6b1a8ca87884f771eb4a8a175b1198690dd9c835708b56a010697f"
+    }
+  ],
+  "source": "f3a807d18201d52aab5016a0dbe8f9b1e0218018be6cda0b8d32558bd2feef58",
+  "uid": 40
+}

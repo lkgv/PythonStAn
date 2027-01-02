@@ -3405,3 +3405,379 @@ S6D23_completion,15,L,Full,200,exported,235,artifacts/v31/public/scale3_s6d23_ex
 S6D23_completion,15,L,Full,200,exact_hits,84,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
 S6D23_completion,15,L,Full,200,joint_hits,81,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
 S6D23_completion,15,L,Full,200,solver,54.810104429,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_final,All9,Registered,Full+Library,12,settled,216,artifacts/v31/public/scale3_s6d23/manifest.json,Strict review failed. Library Joint tie and OpenScan isolation failure.
+S6D23_final,All9,Registered,Full+Library,12,exhausted,0,artifacts/v31/public/scale3_s6d23/manifest.json,Strict review failed. Library Joint tie and OpenScan isolation failure.
+S6D23_final,All9,Registered,Full+Library,12,panels_completed,16,artifacts/v31/public/scale3_s6d23/manifest.json,Strict review failed. Library Joint tie and OpenScan isolation failure.
+S6D23_final,All9,Registered,Full+Library,12,panels_failed,2,artifacts/v31/public/scale3_s6d23/manifest.json,Strict review failed. Library Joint tie and OpenScan isolation failure.
+S6D23_final,All9,Registered,Full+Library,12,valid_contrasts,340,artifacts/v31/public/scale3_s6d23/manifest.json,Strict review failed. Library Joint tie and OpenScan isolation failure.
+S6D23_final,All9,Registered,Full+Library,12,descriptive_only,2,artifacts/v31/public/scale3_s6d23/manifest.json,Strict review failed. Library Joint tie and OpenScan isolation failure.
+S6D23_final,All9,Registered,Full+Library,12,api_calls,0,artifacts/v31/public/scale3_s6d23/manifest.json,Strict review failed. Library Joint tie and OpenScan isolation failure.
+S6D23_final,All9,Registered,Full+Library,12,holdout,0,artifacts/v31/public/scale3_s6d23/manifest.json,Strict review failed. Library Joint tie and OpenScan isolation failure.
+S6D23_final,All9,B,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,exported_hits,3233,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,exported,9451,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,exact_hits,3206,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,joint_hits,3043,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,singleton,6417,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,real_closed,2937,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,exported_hits,5065,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,exported,12836,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,exact_hits,3425,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,joint_hits,3226,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,singleton,6273,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,real_closed,3086,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,exported_hits,4029,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,exported,10903,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,exact_hits,3273,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,joint_hits,3092,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,singleton,6292,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,real_closed,2977,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,exported_hits,5144,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,exported,12653,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,exact_hits,3425,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,joint_hits,3227,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,singleton,6279,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,real_closed,3084,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,exported_hits,5825,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,exported,17398,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,exact_hits,3425,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,joint_hits,3226,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,singleton,6245,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,real_closed,3086,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,exported_hits,6230,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,exported,15499,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,exact_hits,3426,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,joint_hits,3228,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,singleton,6226,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,real_closed,3084,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,exported_hits,6230,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,exported,15499,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,exact_hits,3426,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,joint_hits,3228,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,singleton,6226,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,real_closed,3084,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,OpenScan,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,exported_hits,6309,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,exported,39229,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,exact_hits,3426,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,joint_hits,3228,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,singleton,5865,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,real_closed,3084,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,Scan,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,exported_hits,6309,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,exported,39226,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,exact_hits,3426,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,joint_hits,3228,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,singleton,5865,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,real_closed,3084,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,exported_hits,6309,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,exported,39278,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,exact_hits,3426,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,joint_hits,3227,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,singleton,5867,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,real_closed,3086,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,exported_hits,4767,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,exported,12420,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,exact_hits,3576,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,joint_hits,3336,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,singleton,9256,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,real_errors,401,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,real_closed,4377,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,false_silences,49,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,negatives,52,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,exported_hits,5821,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,exported,14504,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,exact_hits,3750,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,joint_hits,3530,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,singleton,9131,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,real_errors,403,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,real_closed,4412,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,false_silences,47,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,negatives,49,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,exported_hits,2956,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,exported,8905,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,exact_hits,2925,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,joint_hits,2785,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,singleton,6248,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,real_closed,2928,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,exported_hits,4891,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,exported,12477,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,exact_hits,2916,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,joint_hits,2776,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,singleton,6119,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,real_closed,3056,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,exported_hits,3716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,exported,10242,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,exact_hits,2914,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,joint_hits,2775,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,singleton,6136,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,real_closed,2953,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,exported_hits,4981,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,exported,12172,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,exact_hits,2915,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,joint_hits,2776,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,singleton,6120,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,real_closed,3054,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,exported_hits,5785,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,exported,17227,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,exact_hits,2916,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,joint_hits,2776,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,singleton,6083,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,real_closed,3057,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,exported_hits,6218,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,exported,15256,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,exact_hits,2915,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,joint_hits,2776,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,singleton,6065,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,real_closed,3054,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,exported_hits,6218,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,exported,15256,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,exact_hits,2915,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,joint_hits,2776,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,singleton,6065,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,real_closed,3054,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,OpenScan,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,exported_hits,6298,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,exported,38969,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,exact_hits,2915,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,joint_hits,2776,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,singleton,5705,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,real_closed,3054,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,Scan,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,exported_hits,6298,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,exported,38969,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,exact_hits,2915,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,joint_hits,2776,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,singleton,5705,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,real_closed,3054,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,exported_hits,6297,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,exported,39036,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,exact_hits,2916,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,joint_hits,2776,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,singleton,5705,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,real_errors,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,real_closed,3057,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,false_silences,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,negatives,0,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,exported_hits,4689,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,exported,12126,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,exact_hits,3390,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,joint_hits,3169,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,singleton,9490,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,real_errors,360,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,real_closed,4217,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,false_silences,227,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,negatives,285,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,labels,6716,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,exported_hits,5840,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,exported,14451,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,exact_hits,3582,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,joint_hits,3366,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,singleton,9317,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,real_errors,352,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,real_closed,4258,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,false_silences,179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,checked,5179,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,negatives,225,artifacts/v31/public/scale3_s6d23/summary.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,offered_total,0,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,extended_total,0,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,solver,461.852022907,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Full,9,raw_cpu,567.434524063,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,offered_total,11515,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,extended_total,11864,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,solver,1371.218432592,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Full,9,raw_cpu,1520.555346292,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,offered_total,1378,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,extended_total,1378,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,solver,1204.887414432,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Full,9,raw_cpu,1356.812329828,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,offered_total,11456,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,extended_total,11806,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,solver,1252.309644717,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Full,9,raw_cpu,1391.408973787,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,offered_total,19722,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,extended_total,20564,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,solver,1473.849889210,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Full,9,raw_cpu,1632.547609129,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,offered_total,19913,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,extended_total,20534,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,solver,1330.367990807,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,raw_cpu,1476.019972741,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,offered_total,27745,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,extended_total,28379,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,solver,1536.680661010,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Full,9,raw_cpu,1684.520956798,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,OpenScan,Full,9,offered_total,66411,artifacts/v31/public/scale3_s6d23/costs.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,extended_total,67032,artifacts/v31/public/scale3_s6d23/costs.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,solver,1788.612197155,artifacts/v31/public/scale3_s6d23/costs.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Full,9,raw_cpu,1955.308950326,artifacts/v31/public/scale3_s6d23/costs.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,Scan,Full,9,offered_total,66920,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,extended_total,68341,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,solver,1431.538271156,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Full,9,raw_cpu,1582.230723528,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,offered_total,66953,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,extended_total,68487,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,solver,1405.650917074,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Full,9,raw_cpu,1561.059031567,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,offered_total,11538,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,extended_total,11991,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,solver,1580.976733013,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Full,9,raw_cpu,1721.343349727,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,offered_total,19933,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,extended_total,20638,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,solver,1606.362853311,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Full,9,raw_cpu,1752.001341872,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,offered_total,0,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,extended_total,0,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,solver,169.770929708,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,B,Library,9,raw_cpu,206.419492387,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,offered_total,5242,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,extended_total,5450,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,solver,449.261553225,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,P0,Library,9,raw_cpu,507.792590357,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,offered_total,1047,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,extended_total,1047,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,solver,365.039635565,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,NoV,Library,9,raw_cpu,415.786779256,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,offered_total,5154,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,extended_total,5363,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,solver,494.539810871,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,-V,Library,9,raw_cpu,555.036519012,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,offered_total,12988,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,extended_total,13689,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,solver,530.350436693,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Allocate,Library,9,raw_cpu,594.704392605,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,offered_total,13128,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,extended_total,13608,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,solver,540.351734935,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,raw_cpu,594.954225759,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,offered_total,15346,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,extended_total,15838,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,solver,516.669296170,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,ProofScan,Library,9,raw_cpu,570.048357279,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,OpenScan,Library,9,offered_total,59626,artifacts/v31/public/scale3_s6d23/costs.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,extended_total,60106,artifacts/v31/public/scale3_s6d23/costs.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,solver,631.764411372,artifacts/v31/public/scale3_s6d23/costs.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,OpenScan,Library,9,raw_cpu,693.624965640,artifacts/v31/public/scale3_s6d23/costs.csv,Supervisor failed isolation in both builds. Descriptive only.
+S6D23_final,All9,Scan,Library,9,offered_total,54521,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,extended_total,55800,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,solver,523.765563933,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,Scan,Library,9,raw_cpu,594.815758245,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,offered_total,54561,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,extended_total,55953,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,solver,521.264213384,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,StaticScan,Library,9,raw_cpu,589.691679406,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,offered_total,5689,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,extended_total,5955,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,solver,464.652636966,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,C0,Library,9,raw_cpu,535.800635884,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,offered_total,13795,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,extended_total,14317,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,solver,551.040719630,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,CL,Library,9,raw_cpu,605.125226930,artifacts/v31/public/scale3_s6d23/costs.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,joint_net,1,artifacts/v31/public/scale3_s6d23/gates.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,savings_pct,70.243574,artifacts/v31/public/scale3_s6d23/gates.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,passed,8,artifacts/v31/public/scale3_s6d23/gates.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Full,9,total,8,artifacts/v31/public/scale3_s6d23/gates.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,joint_net,0,artifacts/v31/public/scale3_s6d23/gates.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,savings_pct,75.921205,artifacts/v31/public/scale3_s6d23/gates.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,passed,7,artifacts/v31/public/scale3_s6d23/gates.csv,Production. Numerical scores only. Strict review failed.
+S6D23_final,All9,L,Library,9,total,8,artifacts/v31/public/scale3_s6d23/gates.csv,Production. Numerical scores only. Strict review failed.

@@ -1,0 +1,186 @@
+{
+  "builds": [
+    {
+      "arms": 12,
+      "mode": "full",
+      "projects": 9
+    },
+    {
+      "arms": 12,
+      "mode": "library",
+      "projects": 9
+    }
+  ],
+  "cell_tables": [
+    "counts",
+    "work",
+    "authority",
+    "lexical",
+    "safety",
+    "mono",
+    "full_all",
+    "pairs",
+    "matches",
+    "sensitivity",
+    "leave_one_out",
+    "fingerprints",
+    "allocation",
+    "allocation_pairs"
+  ],
+  "comparison_details": {
+    "complete_panels": 304,
+    "descriptive_only": 2,
+    "other_individually_verified": 36
+  },
+  "comparisons": 342,
+  "completed_panels": 16,
+  "decision": "HOLD",
+  "derived_tables": [
+    "summary",
+    "costs",
+    "turnover",
+    "gates",
+    "contrasts",
+    "scans",
+    "stress"
+  ],
+  "engine": "2dfe509e0c7933e8c1ccb1bc8a8eb06c5cd7549841645b175ce84b12112096e5",
+  "expected_panels": 18,
+  "files": {
+    "allocation.csv": {
+      "rows": 1512,
+      "sha256": "0a767d675b57f66a98cbe6e6fbe395acd90c3cd885071f656f7772e25c63f857"
+    },
+    "allocation_pairs.csv": {
+      "rows": 252,
+      "sha256": "838bf6859203a44adbd66248dde321274db77510be0b5e3a7dea5727b7730569"
+    },
+    "authority.csv": {
+      "rows": 216,
+      "sha256": "f2f94dc2961dc8dabe2f00083a3e44889edde57e9eca4958df7dbe6e766153c9"
+    },
+    "contrasts.csv": {
+      "rows": 380,
+      "sha256": "2cb28d4f449d169768a2d1871a927c48a0159ef1574ab1c64be905f04bb553e8"
+    },
+    "costs.csv": {
+      "rows": 24,
+      "sha256": "ac9a0ccd67d627a57c18efc48a0388b44855354a47d7850f95f01584a11d2e90"
+    },
+    "counts.csv": {
+      "rows": 216,
+      "sha256": "a5afe782f678d911c9072d2fc748b59618dba1fe6ad9ff3f10232b17f9f6f13d"
+    },
+    "fingerprints.csv": {
+      "rows": 216,
+      "sha256": "5140bbd73d7af4f7610b4f7b232c45aeb3fb7c9735408b927db2bfd5c576b4ed"
+    },
+    "full_all.csv": {
+      "rows": 108,
+      "sha256": "50369b7243eae65e1190839d3d41d3eca1937af82c2ff5157ef6d9efc3a6d3f8"
+    },
+    "gates.csv": {
+      "rows": 2,
+      "sha256": "453dc989e8d720867c1ef7524ae1e3ac6263f231e55f72daf514ec26a061bbbc"
+    },
+    "leave_one_out.csv": {
+      "rows": 108,
+      "sha256": "9bacfc38466095140a3b8ce68e92e0c2bb5794a207ba47a7f0fcf8779bba287c"
+    },
+    "lexical.csv": {
+      "rows": 216,
+      "sha256": "4641df9f4c8f5c43c86aaf4761286ac244cc5539808eb2e18bb774eb0c4caa11"
+    },
+    "matches.csv": {
+      "rows": 342,
+      "sha256": "9868740ef6272120344055d1e97eedb1cd378279f8cae3e2a5399ffbf4ae9b3e"
+    },
+    "mono.csv": {
+      "rows": 324,
+      "sha256": "249f65c1509d26a7dd3aa401cf12746c82957f5ddd5b7d2db9bb7a7f1f4e104f"
+    },
+    "pairs.csv": {
+      "rows": 3078,
+      "sha256": "99e693705027045d346c4dee7da9466f085ca904b306c698147e7b33c1cae524"
+    },
+    "safety.csv": {
+      "rows": 324,
+      "sha256": "6544cd2dbe17874d7b0d659b8537216b983293bff3ebe15eec82d122e4abd4f8"
+    },
+    "scans.csv": {
+      "rows": 20,
+      "sha256": "8b30f4784be1f1d155847a1eeaaccd02eb824a8dc14e2faa6eacbfd7a48b945e"
+    },
+    "sensitivity.csv": {
+      "rows": 12,
+      "sha256": "ebc5237b283361ac9aae566af6a01bca3f6e1ad58fad1edec48853a4134c6061"
+    },
+    "stress.csv": {
+      "rows": 28,
+      "sha256": "3e1287e6e52f09db5a539dafffa0c4809c62327491f5afa47aee204cde2fab46"
+    },
+    "summary.csv": {
+      "rows": 36,
+      "sha256": "de12ff3961d640d24ab9982b73f143d8d48f5c745f1ab9c51e1e992ca4358203"
+    },
+    "turnover.csv": {
+      "rows": 342,
+      "sha256": "76506ea49e345ddff0b9b16535e563f2681936ed4eed362d506f8b3715bf0fe4"
+    },
+    "work.csv": {
+      "rows": 216,
+      "sha256": "19a0620595c26b22313cea7f6b8d9d8f1311ec60a76ea3c5a5fbd9e6ea0073c4"
+    }
+  },
+  "holdout": 0,
+  "lineage_snapshots": 90,
+  "methods_commit": "9e1cea3f7af246c36051e395d2cc1f727ae708cc",
+  "model_calls": 0,
+  "numeric_criteria": {
+    "full": "8/8",
+    "library": "7/8"
+  },
+  "panel_failures": [
+    {
+      "arm": "L",
+      "control": "OpenScan",
+      "error": "pairs._fixed exact set mismatch and export retention failure",
+      "mode": "full",
+      "uid": 6
+    },
+    {
+      "arm": "L",
+      "control": "OpenScan",
+      "error": "pairs._fixed exact set mismatch and export retention failure",
+      "mode": "library",
+      "uid": 6
+    }
+  ],
+  "plans": {
+    "allocation": "72703d7d847dfdd11a8a3b29d2d52d4bc9c3ca4e735c37db2faa15c7952c0bab",
+    "cohort": "07f7d24a200590f748eccbdb90343e7ef826754c3a2a3da4466cd5933ae11c10",
+    "lexical": "0e5a02cf5d63df98da597a92ad8ea71c7c4f5be55488847c8b41959404530f27",
+    "provenance": "c1e84736b107fb1693805a3bbea592fdb2e947a5f59d231600c2351728346f2e",
+    "sensitivity": "f203054aff8de074133d057fd20415a1b4074cc779a287bdfd5919c3d64d83f3"
+  },
+  "reasons": [
+    "Library Joint tied -V at 2776. Positive lift required.",
+    "Supervisor L to OpenScan lost two unwitnessed client Exact exports in each build."
+  ],
+  "scores": 216,
+  "seal": "505b1770b2472f31f9f7e33455c23eaa6c184ddebcbf635dfb9415579824365f",
+  "solves": 216,
+  "source_commit": "e35cd8267653dd0739e19d526ff869b4bb997c84",
+  "status": "STRICT_REVIEW_FAILED",
+  "study": "s6d23a",
+  "supplements": {
+    "scale3_s6d23_isolation.csv": {
+      "rows": 18,
+      "sha256": "bb3a7e31c28df9f885e5545a85838da6d2d4530858563924b81567a469ac74b9"
+    },
+    "scale3_s6d23_transitions.csv": {
+      "rows": 5711,
+      "sha256": "a49a630f2b4e72b71d79de4e6687ccd904188c3a9d480be8d1638a10203f71f9"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "engine": "2dfe509e0c7933e8c1ccb1bc8a8eb06c5cd7549841645b175ce84b12112096e5",
+  "ingress_manifest": "5257fe0c153c617dd83e43e7ab6affebc7b2ad0cb7b52b991a239e39837e76fc",
+  "matrix_manifest": "6d74ef3636cadac5d68866f4ba6283e6f63c901b7b1377bc7a578814f6c08a4c",
+  "seal": "505b1770b2472f31f9f7e33455c23eaa6c184ddebcbf635dfb9415579824365f",
+  "study": "s6d23a",
+  "support_manifest": "efbd6804f5f3f1a914ff7853384ae82a87a4e00518533c9348a77945abd95c78"
+}

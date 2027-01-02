@@ -563,3 +563,7 @@ The clean native source now includes the publication guard, separated getter and
 ### S6D23 diagnostic · Constructor reachability
 
 No registered engine change. A separate diagnostic requires evidence that the prerequisite constructor returned normally before the use. Physical identity and signed call binding can permit a selected receiver among multiple bindings. A missing receiver, local route, matching allocation or call fact revokes the experimental proof. A successful constructor still does not prove a read of an unused assignment. All experimental sources remain separate from the registered engine. The [audit](v31/public/SCALE3_VERIFYGATE_CONSTRUCTORS.md) covers the conditions and the limits.
+
+### S6D23 final · All-9 decision
+
+The signed e35cd82 engine and scorer are unchanged. No proof, threshold or score was patched. All nine historical Celery Full statements retained their original singleton target, while the Library counterparts remained open. Only one of the 599 selected pairs met the rooted instance test and it required a Full driver. The registered client projection failed the independent additive export check in both Supervisor builds even though the native Exact and Joint sets matched. See the [recorded failures](v31/public/scale3_s6d23_isolation.csv). Blind-48 remains sealed.

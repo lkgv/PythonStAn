@@ -1,0 +1,27 @@
+{
+  "cases": 18,
+  "engine": "2dfe509e0c7933e8c1ccb1bc8a8eb06c5cd7549841645b175ce84b12112096e5",
+  "inputs": 216,
+  "pilot": false,
+  "rows": {
+    "contrasts": 198,
+    "counts": 216,
+    "crosswalk": 216,
+    "joint_losses": 61,
+    "joint_retest": 288,
+    "operations": 3429,
+    "signatures": 216,
+    "singleton_losses": 757
+  },
+  "seal": "505b1770b2472f31f9f7e33455c23eaa6c184ddebcbf635dfb9415579824365f",
+  "tag": "s6d23a",
+  "tool": {
+    "baseline.py": "dd6a3a5bf7319aadfadec0b0f9fe7e333fbd76eb254f61e9e5c9f413139cad2a",
+    "collect.py": "53c05a6213c5f074e765d013e60e0369a850d5518838f60b2e30e3c1be4ac71c",
+    "evidence.py": "3801ae65ac5f1c8b53a1f93eb290c7059e2f55c3cb04ff04ef03be68e561e270",
+    "frontier.py": "2e4412e6b33ebd6336053a1f05a58fb02b8f7025101f17285c69d5f3a2a5c732",
+    "shared.py": "9773302af2d0d20c3436e1ce840dbb9da106a305664b778d2ae109d50b823676",
+    "tables.py": "1b6cc3ed3dbfa3d449565a36c79633faf103b58dd0317938ec7db8eada1762fd",
+    "verify.py": "13392444ae4448a0c362f6a49b97ee8da1e10617d5f5071222b002da70c9b399"
+  }
+}

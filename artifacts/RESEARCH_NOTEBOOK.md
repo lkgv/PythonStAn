@@ -757,3 +757,7 @@ All 18 build plans were fixed before the 216-cell matrix at seal 505b1770b2472f3
 ### S6D23 diagnostic · Constructor reachability
 
 An independent trace check reached 64 of 133 exception constructors. The client projected all 133 as conditional targets even with the search disabled. The registered search credited 46 executed and 22 blocked paths. The refined diagnostic credited exactly the 64 executed ones. In separate paired PyJWT Full pilots both guided runs retained 102 of 104 observed exports but Joint fell from 82 to 81. The controlled examples test mechanisms. The four secondary plans predate scoring and follow discovery. See the [diagnostic](v31/public/SCALE3_VERIFYGATE_CONSTRUCTORS.md) and [interpretation](v31/public/SCALE3_VERIFYGATE_METHODS.md). No model requests and no blind access.
+
+### S6D23 final · All-9 decision
+
+All 216 cells settled. L recovered 6,230 of 6,716 observed pairs in Full and 6,218 in Library. Joint improved by one and zero over −V. Numerical criteria were 8/8 and 7/8. Supervisor OpenScan failed retention on two client-only Exact pairs in each build. The 16 complete panels and 36 additional individually valid comparisons supplied 340 valid comparisons. The two affected contrasts are descriptive only. Zero new model calls. No holdout access. See the [final report](v31/public/SCALE3_VERIFYGATE_RESULTS.md).
