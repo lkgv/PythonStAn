@@ -547,3 +547,7 @@ The public checker revalidates aggregate receipt consistency, cost and parameter
 ### S6D20 · Cross-use receiver selection and ordered descriptors
 
 This milestone publishes aggregate measurements and offline audit scripts. It makes no production solver change. The developing verifier replays the physical call site and binder before admitting a positive edge. Nomination grants no authority for an Exact edge, type closure or reachability exclusion. The four matched comparisons had identical frame, type, Exact and Joint sets. Across 56 receipts the primary policy retained no certified negatives, so a zero false-silence count gives no positive evidence for negative retention. All blind inputs remain sealed.
+
+### S6D21 · Complete conditional comparison and initial coupled pilots
+
+This receipt milestone preserves prior snapshots and leaves production code unchanged. The nine paired conditional comparisons had identical Exact and Joint sets. The coupled noncollapsed pilots recorded zero residual errors over 8,028 production checks and 14,806 all-files checks across repeated cells. The primary policy retained no negatives. Expanded all-files coverage found one WTForms B false silence and none in four retained L negatives. The independent certificate meter was zero. Coupled incremental Joint support and negative coverage remain open. No blind inputs were opened.

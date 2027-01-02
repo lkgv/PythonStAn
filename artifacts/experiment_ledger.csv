@@ -3187,3 +3187,74 @@ S6D20_E5,All9,Scan,offers,455,observed,60,artifacts/v31/public/scale3_agile_orde
 S6D20_cost,All9,E3,attempts,201,peak_USD,0.500355108,artifacts/v31/public/SCALE3_AGILE_CROSSUSE_RESULTS.md,Settled cumulative high effort ledger. Conservative per-wave upper charge.
 S6D20_cost,All9,E4,attempts,1218,peak_USD,10.566393468,artifacts/v31/public/SCALE3_AGILE_CROSSUSE_RESULTS.md,Settled cumulative high effort ledger. Conservative per-wave upper charge.
 S6D20_cost,All9,E5,attempts,67,peak_USD,0.192405540,artifacts/v31/public/SCALE3_AGILE_CROSSUSE_RESULTS.md,Settled cumulative high effort ledger. Conservative per-wave upper charge.
+S6D21_conditional,All9,Model,pairs,200,hits,5766,artifacts/v31/public/scale3_agile_s6d21_crossuse_pairs.csv,Cross-use Full study holding earlier advice fixed.
+S6D21_conditional,All9,Model,pairs,200,exports,14415,artifacts/v31/public/scale3_agile_s6d21_crossuse_pairs.csv,Cross-use Full study holding earlier advice fixed.
+S6D21_conditional,All9,Model,pairs,200,exact_hits,3415,artifacts/v31/public/scale3_agile_s6d21_crossuse_pairs.csv,Cross-use Full study holding earlier advice fixed.
+S6D21_conditional,All9,Model,pairs,200,joint_hits,3215,artifacts/v31/public/scale3_agile_s6d21_crossuse_pairs.csv,Cross-use Full study holding earlier advice fixed.
+S6D21_conditional,All9,Allocate,pairs,200,hits,5472,artifacts/v31/public/scale3_agile_s6d21_crossuse_pairs.csv,Cross-use Full study holding earlier advice fixed.
+S6D21_conditional,All9,Allocate,pairs,200,exports,14799,artifacts/v31/public/scale3_agile_s6d21_crossuse_pairs.csv,Cross-use Full study holding earlier advice fixed.
+S6D21_conditional,All9,Allocate,pairs,200,exact_hits,3415,artifacts/v31/public/scale3_agile_s6d21_crossuse_pairs.csv,Cross-use Full study holding earlier advice fixed.
+S6D21_conditional,All9,Allocate,pairs,200,joint_hits,3215,artifacts/v31/public/scale3_agile_s6d21_crossuse_pairs.csv,Cross-use Full study holding earlier advice fixed.
+S6D21_coupled,15_28_39_41,L,Full,200,hits,1857,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_39_41,L,Full,200,exports,3915,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_39_41,L,Full,200,exact_hits,1080,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_39_41,L,Full,200,joint_hits,990,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_39_41,L,Full,200,offered_total,4031,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_39_41,Allocate,Full,200,hits,1729,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_39_41,Allocate,Full,200,exports,4254,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_39_41,Allocate,Full,200,exact_hits,1080,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_39_41,Allocate,Full,200,joint_hits,990,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_39_41,Allocate,Full,200,offered_total,3980,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,L,Full,200,hits,546,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,L,Full,200,exports,1078,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,L,Full,200,exact_hits,315,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,L,Full,200,joint_hits,238,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,L,Full,200,offered_total,1035,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,P0,Full,200,hits,460,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,P0,Full,200,exports,984,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,P0,Full,200,exact_hits,315,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,P0,Full,200,joint_hits,238,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,P0,Full,200,offered_total,634,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,Scan,Full,200,hits,553,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,Scan,Full,200,exports,1427,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,Scan,Full,200,exact_hits,315,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,Scan,Full,200,joint_hits,238,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_28_41,Scan,Full,200,offered_total,1915,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_23_28_39_41,L,Full,200,hits,2005,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_23_28_39_41,L,Full,200,exports,4294,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_23_28_39_41,L,Full,200,exact_hits,1177,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_23_28_39_41,L,Full,200,joint_hits,1086,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_23_28_39_41,L,Full,200,offered_total,5290,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_23_28_39_41,-V,Full,200,hits,1695,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_23_28_39_41,-V,Full,200,exports,3659,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_23_28_39_41,-V,Full,200,exact_hits,1177,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_23_28_39_41,-V,Full,200,joint_hits,1086,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_coupled,15_23_28_39_41,-V,Full,200,offered_total,3336,artifacts/v31/public/scale3_agile_s6d21_cells.csv,Matched projects only in the initial coupled pilot snapshot.
+S6D21_E9,All9,Model,offers,38,observed,24,artifacts/v31/public/scale3_agile_e9_candidates.csv,Candidate evidence before native publication.
+S6D21_E9,All9,Allocate,offers,38,observed,7,artifacts/v31/public/scale3_agile_e9_candidates.csv,Candidate evidence before native publication.
+S6D21_E9,All9,Scan,offers,149,observed,29,artifacts/v31/public/scale3_agile_e9_candidates.csv,Candidate evidence before native publication.
+S6D21_cost,All9,E9,attempts,41,peak_USD,0.203494080,artifacts/v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md,Settled wave under the inclusive high effort ledger.
+S6D21_E10,All9,Model,offers,47,observed,33,artifacts/v31/public/scale3_agile_e10_candidates.csv,Candidate evidence before native publication.
+S6D21_E10,All9,Allocate,offers,47,observed,18,artifacts/v31/public/scale3_agile_e10_candidates.csv,Candidate evidence before native publication.
+S6D21_E10,All9,Scan,offers,161,observed,33,artifacts/v31/public/scale3_agile_e10_candidates.csv,Candidate evidence before native publication.
+S6D21_cost,All9,E10,attempts,70,peak_USD,0.079351200,artifacts/v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md,Settled wave under the inclusive high effort ledger.
+S6D21_E11,All9,Model,offers,123,observed,61,artifacts/v31/public/scale3_agile_e11_candidates.csv,Candidate evidence before native publication.
+S6D21_E11,All9,Allocate,offers,123,observed,25,artifacts/v31/public/scale3_agile_e11_candidates.csv,Candidate evidence before native publication.
+S6D21_E11,All9,Scan,offers,3333,observed,102,artifacts/v31/public/scale3_agile_e11_candidates.csv,Candidate evidence before native publication.
+S6D21_cost,All9,E11,attempts,1336,peak_USD,5.168365740,artifacts/v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md,Settled wave under the inclusive high effort ledger.
+S6D21_E12,All9,Model,offers,39,observed,32,artifacts/v31/public/scale3_agile_e12_candidates.csv,Candidate evidence before native publication.
+S6D21_E12,All9,Allocate,offers,39,observed,31,artifacts/v31/public/scale3_agile_e12_candidates.csv,Candidate evidence before native publication.
+S6D21_E12,All9,Scan,offers,48,observed,34,artifacts/v31/public/scale3_agile_e12_candidates.csv,Candidate evidence before native publication.
+S6D21_cost,All9,E12,attempts,33,peak_USD,0.078462012,artifacts/v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md,Settled wave under the inclusive high effort ledger.
+S6D21_E13,All9,Model,offers,5886,observed,2327,artifacts/v31/public/scale3_agile_e13_candidates.csv,Candidate evidence before native publication.
+S6D21_E13,All9,Allocate,offers,5886,observed,1816,artifacts/v31/public/scale3_agile_e13_candidates.csv,Candidate evidence before native publication.
+S6D21_E13,All9,Scan,offers,39647,observed,3508,artifacts/v31/public/scale3_agile_e13_candidates.csv,Candidate evidence before native publication.
+S6D21_cost,All9,E13,attempts,719,peak_USD,4.161292644,artifacts/v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md,Settled wave under the inclusive high effort ledger.
+S6D21_E14,All9,Model,offers,30,observed,17,artifacts/v31/public/scale3_agile_e14_candidates.csv,Candidate evidence before native publication.
+S6D21_E14,All9,Allocate,offers,30,observed,11,artifacts/v31/public/scale3_agile_e14_candidates.csv,Candidate evidence before native publication.
+S6D21_E14,All9,Scan,offers,42,observed,19,artifacts/v31/public/scale3_agile_e14_candidates.csv,Candidate evidence before native publication.
+S6D21_cost,All9,E14,attempts,18,peak_USD,0.093607260,artifacts/v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md,Settled wave under the inclusive high effort ledger.
+S6D21_E15,All9,Model,offers,60,observed,19,artifacts/v31/public/scale3_agile_e15_candidates.csv,Candidate evidence before native publication.
+S6D21_E15,All9,Allocate,offers,60,observed,2,artifacts/v31/public/scale3_agile_e15_candidates.csv,Candidate evidence before native publication.
+S6D21_E15,All9,Scan,offers,1662,observed,33,artifacts/v31/public/scale3_agile_e15_candidates.csv,Candidate evidence before native publication.
+S6D21_cost,All9,E15,attempts,604,peak_USD,3.013162848,artifacts/v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md,Settled wave under the inclusive high effort ledger.

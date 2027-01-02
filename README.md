@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Conditional gains and coupled controls
+
+The [S6D21 report](artifacts/v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md) completes the nine-project receiver study. Guidance recovered 5,766 of 6,716 observations in 14,415 exports. An equal-budget static allocator recovered 5,472 in 14,799 exports with earlier advice held constant. Both arms had identical Exact and Joint sets. Separately, the first four coupled Full comparisons against a fully static allocator gained 128 pairs and removed 339 exports overall. Development continues with the blind campaign sealed.
+
+The [versioned native audit](scripts/s3/agile_native_series.py) and [coupled arm audit](scripts/s3/agile_coupled_receipts.py) accept `verify s6d21`. The [proposal and spending audit](scripts/s3/agile_delivery.py) accepts `verify 15`.
+
 ## Study D · Cross-use reasoning and ordered properties
 
 The [S6D20 report](artifacts/v31/public/SCALE3_AGILE_CROSSUSE_RESULTS.md) covers 56 fresh exploratory cells, 144 candidate-selection records and all nine historical matched controls. On the first four matched Full projects, cross-use guidance gained 122 observed pairs, lost ten and emitted 218 fewer pairs than the static allocator. Exact and Joint sets stayed identical. Roles and earlier advice were shared. Independent system controls, nonempty negative coverage and the blind evaluation remain outstanding.

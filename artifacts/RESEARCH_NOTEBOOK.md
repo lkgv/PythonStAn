@@ -741,3 +741,7 @@ Across 35 historical native Full results the auditor recomputed all 105 observed
 ### S6D20 · Cross-use receiver selection and ordered descriptors
 
 On four fresh conditional comparisons, the guided plan recovered 2,053 of 2,255 observed production pairs in 5,044 exports. Allocate recovered 1,941 in 5,262. The matched Joint count remained 1,164. Across the nine projects, E4 guided selection matched 2,102 of 3,842 candidates versus 1,600 at the same budget. E5 matched 60 of 74, equal to the number of observed matches in 455 scanned offers. The cumulative charge ceiling used through E5 is $60.533022570. See [S6D20](v31/public/SCALE3_AGILE_CROSSUSE_RESULTS.md).
+
+### S6D21 · Complete conditional comparison and initial coupled pilots
+
+A change of receiver selector produced 324 guided-only and 30 static-only observed pairs on the nine Full builds, with 5,442 shared hits. Of 294 net gains, 256 came from Celery and Lektor. The first 39 coupled solves include a +310 hit difference over -V on five matched Full projects with zero Joint lift. Three matched Full projects saved 45.95% of attempts against Scan but lost seven hits and used 45.25 more solver CPU seconds. The inclusive upper charge through E15 is $73.330758354. See [S6D21](v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md).
