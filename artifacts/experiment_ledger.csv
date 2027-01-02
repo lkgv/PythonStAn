@@ -3258,3 +3258,59 @@ S6D21_E15,All9,Model,offers,60,observed,19,artifacts/v31/public/scale3_agile_e15
 S6D21_E15,All9,Allocate,offers,60,observed,2,artifacts/v31/public/scale3_agile_e15_candidates.csv,Candidate evidence before native publication.
 S6D21_E15,All9,Scan,offers,1662,observed,33,artifacts/v31/public/scale3_agile_e15_candidates.csv,Candidate evidence before native publication.
 S6D21_cost,All9,E15,attempts,604,peak_USD,3.013162848,artifacts/v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md,Settled wave under the inclusive high effort ledger.
+S6D22_Full7,15_17_23_28_39_41_46,B,Full,200,labels,2780,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,B,Full,200,exported_hits,1361,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,B,Full,200,exported,4034,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,B,Full,200,exact_hits,1349,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,B,Full,200,joint_hits,1275,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,B,Full,200,offered_total,0,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,B,Full,200,solver_ns,266065756521,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,P0,Full,200,labels,2780,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,P0,Full,200,exported_hits,2176,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,P0,Full,200,exported,5540,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,P0,Full,200,exact_hits,1571,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,P0,Full,200,joint_hits,1472,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,P0,Full,200,offered_total,4698,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,P0,Full,200,solver_ns,766078525178,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,-V,Full,200,labels,2780,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,-V,Full,200,exported_hits,2244,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,-V,Full,200,exported,5472,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,-V,Full,200,exact_hits,1571,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,-V,Full,200,joint_hits,1473,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,-V,Full,200,offered_total,4632,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,-V,Full,200,solver_ns,856898063436,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,Allocate,Full,200,labels,2780,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,Allocate,Full,200,exported_hits,2429,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,Allocate,Full,200,exported,6803,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,Allocate,Full,200,exact_hits,1571,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,Allocate,Full,200,joint_hits,1472,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,Allocate,Full,200,offered_total,7247,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,Allocate,Full,200,solver_ns,847610111531,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,L,Full,200,labels,2780,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,L,Full,200,exported_hits,2599,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,L,Full,200,exported,6282,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,L,Full,200,exact_hits,1571,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,L,Full,200,joint_hits,1473,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,L,Full,200,offered_total,7288,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Full7,15_17_23_28_39_41_46,L,Full,200,solver_ns,901755579077,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,L,Full,200,labels,1245,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,L,Full,200,exported_hits,1140,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,L,Full,200,exported,3066,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,L,Full,200,exact_hits,709,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,L,Full,200,joint_hits,625,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,L,Full,200,offered_total,3033,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,L,Full,200,solver_ns,502891633962,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,Scan,Full,200,labels,1245,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,Scan,Full,200,exported_hits,1149,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,Scan,Full,200,exported,4931,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,Scan,Full,200,exact_hits,709,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,Scan,Full,200,joint_hits,625,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,Scan,Full,200,offered_total,7202,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_Scan5,15_17_28_41_46,Scan,Full,200,solver_ns,398083232626,artifacts/v31/public/scale3_agile_s6d22_cells.csv,First matched build by version for each project.
+S6D22_E24,All9,Baseline,offers,5886,observed,2327,artifacts/v31/public/scale3_agile_e24_candidates.csv,Candidate comparison before native publication.
+S6D22_E24,All9,Model,offers,5770,observed,2309,artifacts/v31/public/scale3_agile_e24_candidates.csv,Candidate comparison before native publication.
+S6D22_E24,All9,Add,offers,5945,observed,2337,artifacts/v31/public/scale3_agile_e24_candidates.csv,Candidate comparison before native publication.
+S6D22_E24,All9,Veto,offers,5711,observed,2299,artifacts/v31/public/scale3_agile_e24_candidates.csv,Candidate comparison before native publication.
+S6D22_E24,All9,Allocate,offers,5770,observed,1799,artifacts/v31/public/scale3_agile_e24_candidates.csv,Candidate comparison before native publication.
+S6D22_E24,All9,Scan,offers,39647,observed,3508,artifacts/v31/public/scale3_agile_e24_candidates.csv,Candidate comparison before native publication.
+S6D22_cost,All9,E24,attempts,1436,peak_USD,8.703486636,artifacts/v31/public/SCALE3_AGILE_JOINT_FRONTIER.md,Settled receiver review under the cumulative high effort ledger.

@@ -745,3 +745,7 @@ On four fresh conditional comparisons, the guided plan recovered 2,053 of 2,255 
 ### S6D21 · Complete conditional comparison and initial coupled pilots
 
 A change of receiver selector produced 324 guided-only and 30 static-only observed pairs on the nine Full builds, with 5,442 shared hits. Of 294 net gains, 256 came from Celery and Lektor. The first 39 coupled solves include a +310 hit difference over -V on five matched Full projects with zero Joint lift. Three matched Full projects saved 45.95% of attempts against Scan but lost seven hits and used 45.25 more solver CPU seconds. The inclusive upper charge through E15 is $73.330758354. See [S6D21](v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md).
+
+### S6D22 · Static comparison and physical authority
+
+The first seven Full pilots with B, P0, -V, L and Allocate show 175 guided-only and five Allocate-only observed pairs. Against -V the guided increment is 355 positive pairs with no Exact or Joint change. The five available matched Scan comparisons show 3,033 versus 7,202 counted attempts, but 104.81 more solver CPU seconds and nine fewer hits. Source review E24 gained ten and lost 28 candidate hits. Native review comparisons are separate. Cumulative conservative charges are $82.034244990 including $34.327258908 for discovery. See [S6D22](v31/public/SCALE3_AGILE_JOINT_FRONTIER.md).

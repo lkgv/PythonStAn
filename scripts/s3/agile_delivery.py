@@ -26,6 +26,7 @@ PLANS = {
     13: "d8ed8e6be561bda7d317439037ec0a839a88777231d5d8f19a72e285db2acedb",
     14: "93921db4cb18ae5687f8b78df9466783378d4e6930a097c27364c1f905398dcd",
     15: "dcccb5ce100af5e90758594ed94a1bec9732d7e316a9ab0de09552387575271a",
+    24: "b87019863f90798810d73e2739e6179613a7bcf553a9a45e5e301eff99dc7e29",
 }
 
 
@@ -56,6 +57,8 @@ def lock(w):
 
 
 def options(w):
+    if w == 24:
+        return ("Model", "Add", "Veto", "Baseline", "Core", "Wide")
     return ("Model", "Core", "Expand", "Veto", "Baseline") if w == 13 else ("Model", "Core", "Wide")
 
 
@@ -151,7 +154,7 @@ def schedule(root, w, u):
     assert signed["lock"] == PLANS[w]
     m = root / f"bridge{w:02}"
     pool = read(m / f"{u}.json", read(m / "manifest.json", idx["inventory"])["files"][str(u)])
-    if w == 13:
+    if w in (13, 24):
         # This is the whole union across the first two passes. The new review
         # modifies a subset without exposing the review sites to either control.
         m = root / "basis06"
@@ -168,9 +171,17 @@ def schedule(root, w, u):
         p = d / f"{u}.{k}.json"
         data = read(p, signed["files"][p.name])
         assert (data["uid"], data["arm"], data["lock"]) == (u, k, PLANS[w])
-        if w == 13:
+        if w in (13, 24):
             vec = data["rows"]
             assert len(vec) == sum(len(q[3]) for q in data["queries"])
+            if w == 24 and k in {"Baseline", "AllocateBaseline", "Scan"}:
+                old = {"Baseline": "Model", "AllocateBaseline": "Allocate"}.get(k, k)
+                before = root / "sketch13"
+                prev = read(
+                    before / f"{u}.{old}.json",
+                    read(before / "directions.json")["files"][f"{u}.{old}.json"],
+                )
+                assert prev["queries"] == data["queries"] and prev["rows"] == vec
         else:
             vec = [index[identity(x)] for x in data["rows"]]
             assert [rows[i] for i in vec] == data["rows"]
@@ -203,7 +214,7 @@ def collect(root, w):
         for k, (num, pairs, span, sha) in data.items():
             base = next((tri(x)[1] for x in options(w) if k in tri(x)), "Allocate")
             ref = data[base][1]
-            hist = data["Baseline"][1] if w == 13 else data["Model"][1]
+            hist = data["Baseline"][1] if w in (13, 24) else data["Model"][1]
             yield dict(
                 wave=w,
                 uid=u,
@@ -250,7 +261,7 @@ def check(w, rows):
             assert r["pairs"] <= int(index[u, "Scan"]["pairs"])
             assert r["hits"] <= int(index[u, "Scan"]["hits"])
             assert r["gain"] <= r["added"] and r["loss"] <= r["removed"]
-            hist = "Baseline" if w == 13 else "Model"
+            hist = "Baseline" if w in (13, 24) else "Model"
             for x, b, plus, minus in (
                 ("pairs", base, "added", "removed"),
                 ("hits", base, "gain", "loss"),
@@ -260,12 +271,24 @@ def check(w, rows):
                 assert r[plus] <= r[x] and r[minus] <= int(index[u, b][x])
             totals[k].update(r)
     assert totals["Model"]["labels"] == 6716
-    if w != 13:
+    if w not in (13, 24):
         assert totals["Scan"]["offers"] == sum(
             item["choices"] for item in lock(w)["parts"].values()
         )
     else:
         assert totals["Scan"]["offers"] == 39647
+    if w == 24:
+        prev = {
+            (int(r["uid"]), r["arm"]): r for r in table(PUB / "scale3_agile_e13_candidates.csv")
+        }
+        for u in IDS:
+            for scheme, old in (
+                ("Baseline", "Model"),
+                ("AllocateBaseline", "Allocate"),
+                ("Scan", "Scan"),
+            ):
+                for field in ("offers", "pairs", "hits", "aligned", "beyond_s6xg"):
+                    assert int(index[u, scheme][field]) == int(prev[u, old][field])
     print("arm offers pairs hits same-site beyond-Xg gained lost new-old dropped-old")
     for k, t in totals.items():
         print(
@@ -296,7 +319,7 @@ def main(argv):
     seen = set()
     requests = set()
     paid = 12_826_036_488
-    for w in range(9, last + 1):
+    for w in sorted(x for x in PLANS if x <= last):
         n = ledger(w, seen, requests)
         paid += n["peak"]
         path = PUB / f"scale3_agile_e{w}_candidates.csv"

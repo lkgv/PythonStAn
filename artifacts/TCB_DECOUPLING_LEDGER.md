@@ -551,3 +551,7 @@ This milestone publishes aggregate measurements and offline audit scripts. It ma
 ### S6D21 · Complete conditional comparison and initial coupled pilots
 
 This receipt milestone preserves prior snapshots and leaves production code unchanged. The nine paired conditional comparisons had identical Exact and Joint sets. The coupled noncollapsed pilots recorded zero residual errors over 8,028 production checks and 14,806 all-files checks across repeated cells. The primary policy retained no negatives. Expanded all-files coverage found one WTForms B false silence and none in four retained L negatives. The independent certificate meter was zero. Coupled incremental Joint support and negative coverage remain open. No blind inputs were opened.
+
+### S6D22 · Static comparison and physical authority
+
+The cumulative noncollapsed snapshot has 29,101 production and 42,013 all-files closed checks with zero residual violations. These views overlap. No negative survived the primary screen. The one expanded WTForms baseline error remains in the archive. Subsequent computed-read replays kept two of three negatives and recorded zero false silences. In the diagonal sample of seven Full and two Library builds, none of 2,586 request-bearing positive pairs outside Joint carried its own allocation identity. Incoming names alone cannot grant authority. Working prototypes remain separately versioned. The 48 blind inputs are sealed.

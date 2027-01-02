@@ -2,6 +2,12 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · Matched static controls and the remaining Joint gap
+
+The [S6D22 report](artifacts/v31/public/SCALE3_AGILE_JOINT_FRONTIER.md) covers 103 cumulative solves and 90 comparisons. On the first matched Full comparison for seven projects, guided selection recovered 2,599 of 2,780 observations with 6,282 exports. Independent Allocate recovered 2,429 in 6,803 exports. Both guided arms tied at 1,473 observed Joint pairs with and without the verifier proposals. On five matched projects the guided arm saved 57.89% of counted attempts and lost nine hits against exhaustive Scan. DynMicro is frozen and all blind inputs are sealed.
+
+The [selection audit](scripts/s3/agile_checkpoint22.py) and [frontier audit](scripts/s3/agile_joint_frontier.py) read only the public evidence tables. The coupled audit accepts `verify s6d22`. The spending audit accepts `verify 24`.
+
 ## Study D · Conditional gains and coupled controls
 
 The [S6D21 report](artifacts/v31/public/SCALE3_AGILE_CONVERGENCE_PROGRESS.md) completes the nine-project receiver study. Guidance recovered 5,766 of 6,716 observations in 14,415 exports. An equal-budget static allocator recovered 5,472 in 14,799 exports with earlier advice held constant. Both arms had identical Exact and Joint sets. Separately, the first four coupled Full comparisons against a fully static allocator gained 128 pairs and removed 339 exports overall. Development continues with the blind campaign sealed.

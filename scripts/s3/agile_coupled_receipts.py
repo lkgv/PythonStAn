@@ -16,7 +16,33 @@ from pathlib import Path
 
 PUB = Path(__file__).resolve().parents[2] / "artifacts/v31/public"
 IDS = (6, 15, 17, 23, 28, 39, 40, 41, 46)
-ARMS = ("B", "U", "P0", "C0", "NoV", "-V", "L", "CL", "Allocate", "Scan")
+# Historical pilot controls remove exactly one source family, or replace
+# its selection while leaving the base roster and treatment fixed.
+VARIANTS = (
+    "Pre11",
+    "Static11",
+    "Pre13",
+    "Expand13",
+    "Pre14",
+    "Pre15",
+    "Pre16",
+    "Pre17",
+    "Pre18",
+    "Pre19",
+    "Pre20",
+    "Pre21",
+    "Pre22",
+    "Pre23",
+    "Pre24",
+    "Add24",
+    "Veto24",
+    "Pre25",
+    "Pre29",
+    "Pre31",
+    "Static31",
+    "All31",
+)
+ARMS = ("B", "U", "P0", "C0", "NoV", "-V", "L", "CL", "Allocate", "Scan", *VARIANTS)
 COMPARE = (
     ("L", "Allocate"),
     ("L", "P0"),
@@ -30,6 +56,7 @@ COMPARE = (
     ("L", "B"),
     ("CL", "C0"),
     ("Allocate", "Scan"),
+    *(("L", control) for control in VARIANTS),
 )
 CHANNELS = ("exported", "exact", "joint", "raw")
 ARTIFACTS = ("cells", "pairs", "strata")
@@ -332,6 +359,11 @@ def check_pair(r, left, right):
     a, b = left["arm"], right["arm"]
     if (a, b) == ("L", "Allocate"):
         assert left["grant_sha"] == right["grant_sha"]
+    if b in VARIANTS:
+        for col in ("roles_sha", "selection_sha", "base_seeds", "base_questions", "base_members"):
+            assert left[col] == right[col]
+        if b in ("Static11", "Static31"):
+            assert left["grant_sha"] == right["grant_sha"]
     if (a, b) in (("L", "CL"), ("P0", "C0")):
         for col in ("roles_sha", "selection_sha", "query_sha"):
             assert left[col] == right[col]
