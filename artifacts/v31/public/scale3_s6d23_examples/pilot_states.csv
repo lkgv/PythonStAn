@@ -1,0 +1,14 @@
+observed,kind,lexical_B,lexical_minusV,lexical_L,completion_B,completion_minusV,completion_L,pairs
+0,__init__,joint,joint,joint,joint,joint,joint,2
+0,ordinary,absent,absent,weak_only,absent,absent,weak_only,1
+0,ordinary,absent,joint,joint,absent,joint,joint,6
+0,ordinary,absent,weak_only,weak_only,absent,weak_only,weak_only,4
+0,ordinary,joint,joint,joint,joint,joint,joint,112
+0,ordinary,weak_only,weak_only,weak_only,weak_only,weak_only,weak_only,8
+1,__init__,client_only,client_only,client_only,client_only,client_only,client_only,3
+1,__init__,joint,joint,joint,joint,joint,joint,9
+1,ordinary,absent,absent,absent,absent,absent,absent,2
+1,ordinary,absent,absent,joint,absent,absent,weak_only,1
+1,ordinary,absent,absent,weak_only,absent,absent,weak_only,13
+1,ordinary,absent,weak_only,weak_only,absent,weak_only,weak_only,4
+1,ordinary,joint,joint,joint,joint,joint,joint,72

@@ -1,0 +1,10 @@
+{
+  "study": "S6D23 lexical scope audit after registration",
+  "base": "505b1770b2472f31f9f7e33455c23eaa6c184ddebcbf635dfb9415579824365f",
+  "created": "2027-01-02 before All-9 scoring",
+  "motivation": "A synthetic method with a class-private formal reached a native Exact publication even though its concrete caller exited earlier. Incorrect private local and keyword interpretations can affect either direction.",
+  "evaluation": "Read each source tree only on receipt of its signed digest. Inspect all 216 cells only after the original matrix completes and scores. Engine, scoring, offers, scheduling, registered gates and pair sets stay unchanged.",
+  "primary": "For every authority receipt reconstruct the host, target, all activation frames and driver by signed call-site identity. Match source definitions including the declaring lexical class. Flag private formals or local references, private attribute spellings and private keyword labels. Treat missing or ambiguous source as unresolved. Review each flagged receipt before attributing any Exact gain.",
+  "secondary": "Report all exact verification events and positive-only events separately. Flag endpoints and captured activation names. Scan the nine original inputs in the two builds, including declarations with no matching event. Never sum overlapping builds. Count repeated use and distinct occurrences separately.",
+  "limits": "An absence of exposure only rules out this particular name interpretation on covered source identities. It does not establish full path soundness. Scripted substitutions are independent synthetic diagnostics only. Any follow-on fix needs a new revision and independent replay before obtaining a score."
+}

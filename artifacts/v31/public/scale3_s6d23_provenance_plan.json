@@ -1,0 +1,26 @@
+{
+  "study": "S6D23 secondary analysis of Exact evidence",
+  "seal": "505b1770b2472f31f9f7e33455c23eaa6c184ddebcbf635dfb9415579824365f",
+  "created": "2027-01-02 before the 216-cell panel was scored",
+  "motivation": "The targeted synthetic construction tests found conditional client-only Exact initializer edges on cases that did not exercise the target. Those cases establish a possible interpretation error. They cannot establish prevalence or identify an error in a real program.",
+  "population": "Use production counts from all nine development projects in each build. Process only complete, verified scores. Do not read project source, change any offer, rerun an arm, drop targets, or change the registration.",
+  "unit": "Distinct caller and callee in one project, after the registered line join. Separate observed and unwitnessed pairs. Use the union of observations, exported calls and native Exact calls across the twelve arms of the same project and build.",
+  "states": [
+    "joint",
+    "different_lines",
+    "client_only",
+    "weak_with_native",
+    "weak_only",
+    "native_unexported",
+    "absent"
+  ],
+  "target": [
+    "__init__",
+    "__new__",
+    "other_dunder",
+    "ordinary"
+  ],
+  "classification": "Use the last component of the normalized callee name, without inferring whether the call was explicit or implicit. The client and native columns refer to Exact provenance. Weak means an exported pair without client Exact. Different lines means both Exact with no matching Exact line. Absent means neither an export nor native Exact for that arm.",
+  "comparisons": "All eleven controls to L for each build and project. Tabulate exact-state transitions with unchanging visibility flags for observed status and destination kind. Reconcile all marginals and pair differences with the independent signed score comparisons. Compute the composition of gained and lost observed Joint pairs and show initializer and non-initializer client-only support separately.",
+  "limits": "A change in state is descriptive. It neither proves causation nor shows that the initializer returned. Never promote client-only support to Joint. The two build populations overlap and must not be summed. These results cannot affect thresholds or authorize holdout access."
+}

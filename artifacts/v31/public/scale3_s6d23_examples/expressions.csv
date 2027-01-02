@@ -1,0 +1,11 @@
+version,suite,correct,valid_refused,invalid_refused
+registered,finite,1038,2378,5452
+registered,nested,2211,11425,12764
+lexical,finite,3416,0,5452
+lexical,nested,13636,0,12764
+completion,finite,3416,0,5452
+completion,nested,13636,0,12764
+candidate,finite,3416,0,5452
+candidate,nested,13636,0,12764
+refined,finite,3416,0,5452
+refined,nested,13636,0,12764

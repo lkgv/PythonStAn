@@ -2,6 +2,10 @@
 
 This branch continues [Pyxis 3](https://github.com/lkgv/PythonStAn/tree/pyxis-3) and [Pyxis 2](https://github.com/lkgv/PythonStAn/tree/pyxis-2). It starts from the December 26 source and the recovered Offline Wave. The original e39fe192 build, treatment lock and 30-site panel were missing after a workspace change. Every measurement below is a new result.
 
+## Study D · When should a proof stay open?
+
+The [constructor audit](artifacts/v31/public/SCALE3_VERIFYGATE_CONSTRUCTORS.md) separates conditional target discovery from a completed receiver construction. On 312 targeted programs the registered engine credited 112 of 150 reachable and 63 of 162 blocked routes. An experimental revision credited 150 and zero, respectively. The six PyJWT pilot solves show the tradeoff. A stronger proof requirement moved one observed guided call out of Joint while preserving all 102 observed exports. The [four secondary analyses](artifacts/v31/public/SCALE3_VERIFYGATE_METHODS.md) were specified after the pilots and before All-9 scoring. The experimental variants have no effect on the registration.
+
 ## Study D · Single-engine evaluation
 
 The [S6D23 registration](artifacts/v31/public/SCALE3_VERIFYGATE_REGISTRATION.md) fixes 216 All-9 cells on a shared solver. The preflight found a working receiver proof in PyJWT and identified a guard that rejected reachable calls. The original seven Full and two Library project samples remain historical controls. The [protocol](scripts/s3/coupled9/PROTOCOL.md) separates property and receiver checks from open expansion. Use `python -ISB scripts/s3/check_s6d23.py --source` at this revision to verify the registration. The 48 blind projects remain sealed.

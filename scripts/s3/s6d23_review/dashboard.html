@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>VerifyGate · Pyxis 3.1 · All-9</title>
+<style>
+:root {
+  --ink:#142f3a; --muted:#506570; --rule:#d6e0df; --faint:#f3f6f4; --paper:#fff;
+  --green:#006e61; --mint:#d9efe7; --rust:#a03b23; --peach:#fbebe4; --blue:#28588d;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-variant-numeric:tabular-nums; background:#f6f7f4;
+}
+button,select {font:inherit; color:inherit; background:none; cursor:pointer; border:none; border-radius:7px}
+select {appearance:none; min-width:135px; font-weight:650; padding:8px 30px 8px 12px; border:1px solid #b8c9c7; background:#fff}
+:focus-visible {outline:3px solid #3d8fde; outline-offset:2px}
+a {color:var(--green); text-decoration-thickness:1px; text-underline-offset:.25em}
+p,h1,h2,h3 {margin:0}
+p {color:var(--muted); max-width:85ch}
+h1,h2,h3 {font-weight:660; line-height:1.2; letter-spacing:-.025em}
+h1 {font-size:clamp(1.8rem,4.2vw,3.05rem); letter-spacing:-.045em}
+h2 {font-size:1.28rem}
+h3 {font-size:1rem}
+small,.small {font-size:13px; line-height:1.48; color:var(--muted)}
+code {font-family:var(--mono); font-size:12px; overflow-wrap:anywhere}
+.wrap {max-width:1296px; margin:auto; padding:0 36px}
+header {background:#112f39; color:#fafcfb}
+header .wrap {padding-top:18px; padding-bottom:24px}
+.headbar,.mast,.toolbar,.row,.segment,.part,.tabs,.summary,.hint,.titleline,.hdr,.chooser {display:flex; align-items:center}
+.headbar,.mast,.toolbar,.titleline,.summary,.hdr {justify-content:space-between; gap:14px; flex-wrap:wrap}
+.headbar {padding-bottom:13px; border-bottom:1px solid #31515a}
+.brand,.lock,.kicker {display:inline-flex; gap:10px; align-items:center; font:600 12px/1.4 var(--mono); letter-spacing:.09em; text-transform:uppercase}
+.brand {font-size:13px; color:#e9fbf3}
+.brand em {color:#a7c6c9; font-weight:400; font-style:normal; letter-spacing:.025em}
+.brand svg {color:#86e1c4}
+.lock {color:#bee3d6; letter-spacing:.035em; font-weight:500; gap:7px}
+.mast {margin-top:21px; align-items:flex-end}
+.mast p {margin-top:7px; color:#c3d7d9; font-size:14px}
+.segment {padding:4px; background:#0c232c; border-radius:10px; border:1px solid #39555c}
+.segment button {padding:8px 20px; font-size:14px; font-weight:620; color:#d0e3e4}
+.segment button:hover {background:#25434a}
+.segment [aria-pressed=true],.segment [aria-pressed=true]:hover {background:#adedd9; color:#112f39}
+.toolbar {padding:22px 0 18px}
+.part {gap:10px; flex-wrap:wrap}
+.kicker {font-size:11px; color:var(--muted)}
+.chooser {position:relative}
+.chooser:after {content:""; position:absolute; right:13px; top:45%; width:6px; height:6px; border:solid currentColor; border-width:0 1.6px 1.6px 0; transform:translateY(-50%) rotate(45deg); pointer-events:none}
+.hint {gap:6px; font-size:13px; color:var(--muted); flex-wrap:wrap}
+.key {width:8px; height:8px; border-radius:50%; background:var(--green); display:inline-block}
+.statgrid,.twocol,.threecol,.rules {display:grid; gap:14px}
+.statgrid {grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat,.box,.tile {background:var(--paper); border:1px solid var(--rule); border-radius:13px}
+.stat {padding:16px 18px 17px; min-width:0}
+.stat strong {display:block; margin:6px 0 4px; font-size:clamp(1.65rem,2.45vw,2.12rem); font-weight:640; letter-spacing:-.035em; line-height:1.17}
+.stat strong i {font-style:normal; font-size:.67em; margin-left:1px}
+.stat h3 {font-size:14px; font-weight:620; letter-spacing:.005em; color:var(--muted)}
+.stat .small {line-height:1.45}
+.stat .mark {margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--muted)}
+.tag {border-radius:5px; display:inline-block; padding:3px 7px; font-size:12.5px; font-weight:650; background:var(--faint); color:var(--muted)}
+.pos,.pass {color:var(--green)}
+.neg,.fail {color:var(--rust)}
+.tag.pos,.tag.pass {background:var(--mint); color:#005f51}
+.tag.neg,.tag.fail {background:var(--peach); color:#96351c}
+.tabbar {overflow:auto; border-bottom:1px solid #c9d6d5; margin:17px 0 16px}
+.tabs {gap:20px; width:max-content}
+.tabs button {color:var(--muted); padding:11px 3px; border-radius:0; font-size:14px; font-weight:620; border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true] {border-color:var(--green); color:var(--green)}
+.tabs button:hover {color:var(--green)}
+.tabs button:focus-visible {outline-offset:-3px}
+.box {padding:21px 22px 19px; overflow:hidden; min-width:0}
+.box+.box,.twocol+.box,.threecol+.box {margin-top:16px}
+.titleline {margin-bottom:16px}
+.titleline p {font-size:13px; margin-top:4px}
+.twocol {grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr); align-items:start}
+.twocol .box+.box {margin-top:0}
+.threecol {grid-template-columns:repeat(3,minmax(0,1fr))}
+.rules {grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.tile {padding:17px 18px}
+.tile h3 {margin:4px 0 8px}
+.tile b {font-size:1.55rem; font-weight:610; letter-spacing:-.035em}
+.tile p {margin:6px 0}
+.tile .row {gap:12px; align-items:flex-start; justify-content:space-between}
+.rule {background:var(--faint); padding:13px 15px; border-radius:9px}
+.rule strong {font-size:14px}
+.rule .small {margin-top:4px}
+.scale {display:grid; grid-template-columns:minmax(110px,1.4fr) minmax(95px,3fr) repeat(3,minmax(66px,1fr)); align-items:center; gap:8px; padding:9px 0; text-align:right; border-bottom:1px solid #edf1ef; font-size:14px}
+.scale:last-child {border:0}
+.scale label,.scale strong,.scale span:first-child {text-align:left}
+.scale.heading {color:var(--muted); font-size:12px; padding-top:3px}
+.scale .diff {font-weight:670}
+.plot {position:relative; height:17px; display:flex; align-items:center}
+.plot:before {content:""; position:absolute; inset:0; left:50%; border-left:1px solid #91a9ac}
+.bar {position:absolute; height:10px; border-radius:2px; background:#138270}
+.bar.loss {background:#bd6747}
+.plot.zero:after {content:""; background:#7a9699; width:5px; height:5px; border-radius:50%; position:absolute; left:calc(50% - 2px)}
+.side {display:grid; gap:14px; align-self:stretch; grid-template-rows:auto 1fr}
+.side .box {padding:19px}
+.spot {background:#edf6f2; border-color:#cfe2d9}
+.spot strong {display:block; font-size:1.55rem; font-weight:630; margin:7px 0 4px}
+.spot p,.side p {font-size:13px}
+.side h3 {margin-bottom:8px}
+.side .row {justify-content:space-between; gap:8px; font-size:13px; margin:9px 0}
+.side .row b {text-align:right}
+.side p+button {margin-top:15px}
+.note {border-top:1px solid var(--rule); padding-top:13px; margin-top:15px; font-size:13px}
+.link {background:#e4f1ea; padding:8px 13px; color:#005b50; font-size:13px; font-weight:650}
+.link:hover {background:#cee9dd}
+.scroll {overflow-x:auto; border-radius:7px; max-width:100%}
+table {border-spacing:0; border-collapse:separate; width:100%; white-space:nowrap; font-size:13.5px; text-align:right}
+th,td {padding:9px 12px; border-bottom:1px solid #e6ecea}
+th {color:var(--muted); background:#f1f5f3; font-size:12px; font-weight:610}
+tr:last-child td {border-bottom:0}
+td:first-child,th:first-child {text-align:left; position:sticky; left:0; font-weight:610; background:var(--paper); box-shadow:1px 0 #e7edeb}
+th:first-child {background:#f1f5f3}
+tr.target td {background:#e0f3eb; color:#005f52; font-weight:620}
+tr.baseline td {background:#eaf1f8; color:#244d77}
+tr:hover td {background:#f0f7f5}
+td:first-child button {font-size:inherit; font-weight:inherit; margin:-4px; padding:4px; text-decoration:underline; text-underline-offset:.25em; text-decoration-color:#97b5b3}
+details {background:white; border:1px solid var(--rule); border-radius:11px; margin-top:17px; padding:15px 19px}
+summary {cursor:pointer; font-size:14px; font-weight:620}
+details dl {display:grid; grid-template-columns:145px 1fr; column-gap:14px; row-gap:9px; font-size:14px}
+dt {font-weight:630}
+dd {margin:0; color:var(--muted)}
+details p {margin-top:8px}
+footer {padding:18px 0 28px; color:var(--muted); font-size:12px}
+footer p {margin-top:4px; max-width:100%}
+[hidden] {display:none!important}
+@media(max-width:1010px) {
+  .wrap {padding-inline:23px}
+  .twocol {grid-template-columns:1fr}
+  .side {grid-template-columns:1fr 1fr; grid-template-rows:auto}
+  .stat {padding:14px}
+  .statgrid {gap:9px}
+  .stat .small {font-size:12px}
+  .tile {padding:14px}
+}
+@media(max-width:760px) {
+  .statgrid,.rules {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mast {align-items:flex-start}
+  .threecol {grid-template-columns:1fr}
+  .scale {grid-template-columns:92px minmax(36px,1.5fr) repeat(3,minmax(54px,1fr)); gap:5px; font-size:12px}
+  .scale.heading {font-size:11px}
+  .tabs {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; width:100%; padding-bottom:9px}
+  .tabs button {height:100%; padding:7px 5px; border:1px solid var(--rule); border-radius:7px; line-height:1.3}
+  .tabs button[aria-pressed=true] {background:var(--mint); border-color:#8cbda8}
+  .scale {grid-template-columns:minmax(87px,1.4fr) minmax(65px,2fr) repeat(3,minmax(64px,1fr))}
+  .box {padding:16px}
+}
+@media(max-width:530px) {
+  .wrap {padding-inline:14px}
+  header .wrap {padding-top:15px; padding-bottom:17px}
+  .headbar {gap:9px; padding-bottom:10px}
+  .brand,.lock {font-size:11px}
+  .mast {gap:14px; margin-top:15px}
+  .segment {width:100%}
+  .segment button {flex:1; padding:7px 14px}
+  .toolbar {gap:8px; padding:14px 0}
+  .part {gap:7px}
+  .part .kicker {font-size:10px}
+  .stat {padding:12px}
+  .stat strong {font-size:1.52rem}
+  .stat h3 {font-size:13px}
+  .stat .mark {font-size:11px; gap:5px}
+  .mark .tag {font-size:11px; padding:3px 5px}
+  .tabbar {margin:10px 0 12px}
+  .scale {grid-template-columns:85px minmax(35px,1.2fr) minmax(37px,.75fr) minmax(42px,.87fr) minmax(47px,.85fr); gap:3px}
+  .scale .arm-label {overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .side,.rules {grid-template-columns:1fr}
+  .box {padding:14px}
+  .titleline {gap:9px}
+  .titleline h2 {font-size:1.13rem}
+  details dl {display:block}
+  dt {margin-top:10px}
+  .tabs button {font-size:12px}
+}
+@media(max-width:370px) {
+  .scale {grid-template-columns:minmax(76px,1.3fr) repeat(3,minmax(40px,1fr)); font-size:11px}
+  .scale>:nth-child(2) {display:none}
+  .stat {padding:10px}
+}
+@media print {
+  body {background:white}
+  .wrap {padding-inline:0}
+  header {background:none; color:var(--ink)}
+  .mast p,.brand,.lock {color:var(--muted)}
+  .tabbar,.segment,.link,details {display:none}
+  .scroll {overflow:visible}
+  .box,.stat,.tile {break-inside:avoid}
+  table {font-size:9px; white-space:normal}
+  th,td {font-size:inherit; padding:3px 5px}
+  .statgrid {grid-template-columns:repeat(4,1fr)}
+  .twocol {display:block}
+  .side {margin-top:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="headbar">
+      <span class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.65"><path d="m4 16 7-11 9 6-9 8zM4 16l16-5M11 5v14"/></g>
+          <g fill="currentColor"><circle cx="4" cy="16" r="2.4"/><circle cx="11" cy="5" r="2.4"/><circle cx="20" cy="11" r="2.4"/><circle cx="11" cy="19" r="2.4"/></g>
+        </svg>
+        PYXIS 3.1 <em>/ S6D23</em>
+      </span>
+      <span class="lock">
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+          <rect x="1.5" y="6.5" width="11" height="8" rx="1.5"/><path d="M4 6.5v-2a3 3 0 1 1 6 0v2M7 9v3"/>
+        </svg>
+        48 holdouts sealed
+      </span>
+    </div>
+    <div class="mast">
+      <div><h1>VerifyGate on All-9</h1>
+      <p>9 development projects · 12 arms · 2 builds · 216 solves</p></div>
+      <div class="segment" role="group" aria-label="Source build">
+        <button data-mode="full" aria-pressed="true">Full</button>
+        <button data-mode="library" aria-pressed="false">Library</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript><p>This offline comparison needs JavaScript. The companion Markdown report contains the results in plain text.</p></noscript>
+  <div class="toolbar">
+    <div class="part">
+      <label class="kicker" for="control">Compare L against</label>
+      <div class="chooser"><select id="control" aria-describedby="description"></select></div>
+    </div>
+    <div class="hint" id="status" role="status"></div>
+    <p id="description" class="small" style="flex-basis:100%;max-width:none"></p>
+  </div>
+  <div id="stats" class="statgrid"></div>
+  <div class="tabbar">
+    <nav class="tabs" aria-label="Analysis views">
+      <button data-view="projects" aria-pressed="true">Projects</button>
+      <button data-view="gates" aria-pressed="false">Decision criteria</button>
+      <button data-view="arms" aria-pressed="false">All arms</button>
+      <button data-view="scans" aria-pressed="false">Search cost</button>
+      <button data-view="support" aria-pressed="false">Proof sensitivity</button>
+      <button data-view="safety" aria-pressed="false">Safety</button>
+    </nav>
+  </div>
+  <section id="panel" aria-label="Results"></section>
+  <details>
+    <summary>Reading the measurements</summary>
+    <dl>
+      <dt>Full</dt><dd>Analyze the project with tests. The headline measures production pairs only. All-files checks appear in Safety.</dd>
+      <dt>Library</dt><dd>Analyze the library with external entry points. It shares observed labels with Full. Never add the two builds together.</dd>
+      <dt>Call pairs</dt><dd>Count a caller and target once per project. The headline rates use summed counts within the selected build.</dd>
+      <dt>Observed hits</dt><dd>Exported pairs also seen in the recorded runs. Absence from a trace alone provides no evidence that an edge is impossible.</dd>
+      <dt>Recall</dt><dd>Observed hits divided by all observed pairs.</dd>
+      <dt>Witnessed Share</dt><dd>Observed hits divided by all exported pairs. Coverage of the tests affects this proxy for precision.</dd>
+      <dt>Exact and Joint</dt><dd>Exact hits have client Exact support. Joint hits also require native Exact support at the same caller, target and line before collapsing to pairs. These labels describe the evidence the analyzer collected. They cannot establish universal reachability.</dd>
+      <dt>Mono</dt><dd>Singleton sites on the visible native all-calls projection. Site counts and caller-target pair counts can move independently.</dd>
+      <dt>Work units</dt><dd>Submitted seeds, cumulative property candidates and charged auxiliary offers. The extended total also counts delivered legacy nonproperty requests, alias attempts and initializer checks. CPU seconds are separate.</dd>
+      <dt>Registration</dt><dd>All guided suggestions come from cached development decisions. No model calls in these solves. The protocols, budgets and analysis engine were fixed before execution. The isolated constructor experiments are excluded.</dd>
+    </dl>
+  </details>
+  <footer>
+    <div class="hdr"><strong>Pyxis · Development evaluation</strong><span>Generated from the verified local count tables</span></div>
+    <p>Manifest SHA-256 &nbsp; <code id="manifest"></code></p>
+    <p>Engine SHA-256 &nbsp; <code id="engine"></code></p>
+    <p>Registration SHA-256 &nbsp; <code id="seal"></code></p>
+  </footer>
+</main>
+<script id="counts" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("counts").textContent);
+for(const item of data.projects) {
+  const tmp=document.createElement("span");
+  tmp.textContent=item.name;
+  item.name=tmp.innerHTML;
+}
+const descriptions = {
+  B:"Unassisted analysis with no local refinement.",
+  P0:"Pyxis-0 uses the shared deterministic engine with no model decisions.",
+  NoV:"Guided seeds and scheduling with verification disabled.",
+  "-V":"Guided seeds and scheduling with deterministic verification. This contrast isolates the added guided verification portfolio.",
+  Allocate:"Mask-free static allocation receives the same nominal family budgets without L’s ballot or site choices.",
+  ProofScan:"Enumerate property and module-alias proofs while retaining the guided open portfolio.",
+  OpenScan:"Add an isolated exhaustive sweep of open proposals after L’s primary pass.",
+  Scan:"Replace both portfolios with exhaustive enumeration. This is the registered work control.",
+  StaticScan:"Use the exhaustive portfolios with Allocate’s seeds, scheduling and nonproperty decisions.",
+  C0:"Single-layer control matched to Pyxis-0. Check Safety before interpreting these results.",
+  CL:"Single-layer control matched to L. Check Safety before interpreting these results."
+};
+const metricNames = {
+  exported_hits:"Observed hits", joint_hits:"Joint hits", exact_hits:"Client Exact hits",
+  raw_hits:"Native Exact hits", recall_pct:"Recall (pp)", witnessed_pct:"Witnessed Share (pp)",
+  exported:"Exports", singleton:"Mono sites", offered_total:"Work units", solver:"Solver CPU (s)"
+};
+let mode="full", control="-V", view="projects", metric="joint_hits";
+const num = (x,d=0) => x==="" || x==null || !Number.isFinite(+x) ? "—" :
+  Number(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = v => num(v,2)==="—" ? "—" : num(v,2)+"%";
+const ratio = (a,b) => b ? 100*a/b : "";
+const change = (x,y) => (x==="" || y==="" || x==null || y==null) ? null : +x - +y;
+const signed = (v,d=0) => v==null ? "—" : (+v>0?"+":+v<0?"−":"")+num(Math.abs(v),d);
+const pp = (x,y) => {const delta=change(x,y);return delta==null?"—":signed(delta,2)+" pp"};
+const cls = n => n>0 ? "pos" : n<0 ? "neg" : "";
+const count = (a,b) => num(a)+" / "+num(b);
+const pair = (r,k) => count(r[k+"_gain"],r[k+"_loss"]);
+const diff = (v,d=0,sign=1) => '<b class="diff '+cls(v*sign)+'">'+signed(v,d)+'</b>';
+const row = (name,value) => '<div class="row"><span>'+name+'</span><b>'+value+'</b></div>';
+const title = (t,text="",extra="") => '<div class="titleline"><div><h2>'+t+'</h2><p>'+text+'</p></div>'+extra+'</div>';
+const tag = (v) => '<span class="tag '+(v===1?"pass":v===0?"fail":"")+'">'+(v===1?"Pass":v===0?"Miss":"Unscored")+'</span>';
+function card(label,value,sub,delta,deltaText,ref) {
+  return '<div class="stat"><h3>'+label+'</h3><strong>'+value+'</strong>'+
+    '<p class="small">'+sub+'</p><div class="mark"><span class="tag '+cls(delta)+'">'+deltaText+
+    '</span><span>'+control+' &nbsp;'+ref+'</span></div></div>';
+}
+function cards(x,y) {
+  const save=ratio(y.offered_total-x.offered_total,y.offered_total);
+  const cost=save==="" ? signed(change(x.offered_total,y.offered_total))+" units" :
+    num(Math.abs(save),1)+"% "+(save<0?"more":save>0?"less":"change");
+  return card("Recall",pct(x.recall_pct),count(x.exported_hits,x.labels)+" observed",
+    change(x.recall_pct,y.recall_pct),pp(x.recall_pct,y.recall_pct),pct(y.recall_pct))+
+    card("Witnessed Share",pct(x.witnessed_pct),count(x.exported_hits,x.exported)+" exports",
+    change(x.witnessed_pct,y.witnessed_pct),pp(x.witnessed_pct,y.witnessed_pct),pct(y.witnessed_pct))+
+    card("Joint hits",num(x.joint_hits),num(y.joint_gain)+" gained · "+num(y.joint_loss)+" lost",
+    x.joint_hits-y.joint_hits,signed(x.joint_hits-y.joint_hits),num(y.joint_hits))+
+    card("Work units",num(x.offered_total),num(x.solver,1)+" solver CPU s",
+    y.offered_total-x.offered_total,cost,num(y.offered_total));
+}
+function table(head,rows,styled=false) {
+  const columns=head.map(h=>'<th scope="col">'+h+'</th>').join("");
+  const body=rows.map(cells=>{
+    const name=cells[0];
+    const state=styled && name==="L" ? "target" : styled && name===control ? "baseline" : "";
+    return '<tr class="'+state+'">'+cells.map((v,i)=>{
+      const label=(i===0 && styled && name!=="L") ?
+        '<button data-control="'+name+'" title="Compare L with '+name+'">'+name+'</button>' : v;
+      return '<td>'+label+'</td>';
+    }).join("")+'</tr>';
+  }).join("");
+  return '<div class="scroll" tabindex="0"><table><thead><tr>'+columns+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+function projectChart(build) {
+  const opts=Object.keys(metricNames).map(k=>'<option value="'+k+'"'+(k===metric?" selected":"")+'>'+metricNames[k]+'</option>').join("");
+  const choose='<div class="chooser"><select id="measure" aria-label="Project metric">'+opts+'</select></div>';
+  const timed=metric==="solver", rate=metric.endsWith("_pct");
+  const digits=timed?1:rate?2:0;
+  const projectRows = data.projects.map(p=>{
+    const x=build.cells[p.uid].L[metric], y=build.cells[p.uid][control][metric];
+    return {...p,x,y,d:change(x,y)};
+  });
+  const peak=Math.max(1e-9,...projectRows.map(p=>Math.abs(p.d)));
+  const work=timed || metric==="offered_total", volume=metric==="exported" || metric==="singleton";
+  const bars=projectRows.map(p=>{
+    const width=Math.max(.65,Math.abs(p.d/peak)*50);
+    const positive=p.d>0;
+    const bar=p.d?'<span class="bar '+((work?positive:!positive)?"loss":"")+'" style="'+
+      (positive?"left":"right")+':50%;width:'+width+'%"></span>':"";
+    return '<div class="scale"><strong>'+p.name+'</strong><div aria-hidden="true" class="plot '+
+      (p.d===0?"zero":"")+'">'+bar+'</div><span>'+num(p.x,digits)+'</span><span>'+num(p.y,digits)+
+      '</span>'+diff(p.d,digits,work?-1:1)+'</div>';
+  }).join("");
+  const n=pred=>projectRows.filter(r=>r.d!==null&&pred(r.d)).length;
+  const more=n(d=>d>0),same=n(d=>d===0),less=n(d=>d<0);
+  const key=rate?"Rates in percent, differences in percentage points.":work?"Lower work or CPU is green.":volume?
+    "Differences in volume alone do not measure quality.":"Each project has equal space in the chart.";
+  const base = build.cells.pooled[control], g=build.gates;
+  const map=data.projects.map(p=>{
+    const x=build.cells[p.uid].L, y=build.cells[p.uid][control];
+    return [p.name, num(x.labels), count(x.exported_hits,y.exported_hits),pair(y,"exported"),
+      pair(y,"exact"),pair(y,"joint"),pp(x.recall_pct,y.recall_pct),pp(x.witnessed_pct,y.witnessed_pct),
+      signed(x.exported-y.exported)];
+  });
+  return '<div class="twocol"><div class="box">'+title("Project differences","Bars show L minus "+control+". Zero is centered.",choose)+
+    '<div class="scale heading"><span>Project</span><span>Difference</span><span>L</span><span class="arm-label">'+control+
+    '</span><span>Δ</span></div>'+bars+'<p class="note">'+key+' The longest bar marks the largest absolute difference in this view.</p></div>'+
+    '<div class="side"><div class="box spot"><span class="kicker">'+metricNames[metric]+'</span><strong>'+
+    more+' higher · '+same+' tied · '+less+' lower</strong><p>Across '+(more+same+less)+' matched projects, comparing L with '+control+
+    '. The headline rates pool counts, so larger projects can carry more weight.</p></div>'+
+    '<div class="box"><h3>What changed in L?</h3><p>Observed pairs gained / lost against '+control+'</p>'+
+    row("Exported",pair(base,"exported"))+row("Client Exact",pair(base,"exact"))+row("Joint",pair(base,"joint"))+
+    row("All exports added / removed",pairVolume(base))+
+    '<p class="note">On the registered criteria, L meets '+g.passed+' of '+g.total+
+    ' in this build. Each criterion has its own fixed control.</p><button class="link" data-jump="gates">See decision criteria →</button></div></div></div>'+
+    '<div class="box">'+title("Matched production pairs","The three gain / loss columns compare observed pair sets. Export volume includes unobserved pairs.")+
+    table(["Project","Observed","Hits L / "+control,"Export + / −","Exact + / −","Joint + / −","Δ recall","Δ share","Δ exports"],map)+'</div>';
+}
+function pairVolume(row) {return count(row.exported_more,row.exported_less)}
+function criteria(b) {
+  const g=b.gates, cells=b.cells.pooled, x=cells.L;
+  const rules=[
+    ["closure","Real closed-type errors",count(x.real_errors,x.real_closed)+" errors / closed · zero required"],
+    ["silence","False silences",count(x.false_silences,x.checked)+" false / checked · zero required"],
+    ["joint","Joint support against -V",signed(g.joint_net)+" observed pairs · positive required"],
+    ["work","Work saved against Scan",pct(g.savings_pct)+" saved · at least 20% required"]
+  ];
+  for(const arm of ["P0","Allocate"]) {
+    const y=cells[arm];
+    rules.push(["recall_"+arm,"Recall against "+arm,pp(x.recall_pct,y.recall_pct)+" · positive required"]);
+    rules.push(["witnessed_"+arm,"Witnessed Share against "+arm,pp(x.witnessed_pct,y.witnessed_pct)+" · positive required"]);
+  }
+  return '<div class="box">'+title(g.passed+" of "+g.total+" criteria met","Production only. The comparison menu changes the headline cards. Registered controls stay fixed.")+
+    '<div class="rules">'+rules.map(([id,name,detail])=>'<div class="rule"><div class="summary"><strong>'+name+
+      '</strong>'+tag(g[id])+'</div><p class="small">'+detail+'</p></div>').join("")+
+    '</div><p class="note">Every comparison uses unrounded counts. A missing denominator cannot pass. Even if both builds pass, the blind study requires separate sign-off.</p></div>';
+}
+function arms(b) {
+  const rows=data.arms.map(name=>{
+    const x=b.cells.pooled[name];
+    return [name,num(x.exported_hits),pct(x.recall_pct),num(x.exported),pct(x.witnessed_pct),
+      num(x.raw_hits),num(x.exact_hits),num(x.joint_hits),num(x.singleton),num(x.offered_total)];
+  });
+  return '<div class="box">'+title("All 12 arms","L is green. Select a control in the table to compare it with L.")+
+    table(["Arm","Hits","Recall","Exports","Share","Native Exact","Client Exact","Joint","Mono","Work"],rows,true)+
+    '<p class="note">Exact and Joint are observed hits. Mono is a site count. Check the safety view for the single-layer controls.</p></div>'+
+    '<div class="box">'+title("How the arms differ")+'<details open><summary>Arm definitions</summary><dl>'+
+    data.arms.map(k=>'<dt>'+k+'</dt><dd>'+(descriptions[k]||"Pyxis-LLM with coupled guided allocation and verification.")+'</dd>').join("")+'</dl></details></div>';
+}
+function scans(b) {
+  const scan=b.scans, pool=b.cells.pooled, L=pool.L;
+  const cost=data.arms.map(k=>{
+    const x=pool[k];
+    return [k,num(x.offered_total),num(x.extended_total),num(x.property),num(x.alias_checks),
+      num(x.solver,1),num(x.raw_cpu,1),num(x.process_cpu,1),num(x.exhausted)];
+  });
+  const tile=(label,amount,text)=>'<div class="tile"><h3>'+label+'</h3><b>'+pct(amount)+'</b><p class="small">'+text+'</p></div>';
+  return '<div class="threecol">'+
+    tile("Proof checks saved",scan.proof_saving_pct,"L made "+num(scan.L_proof)+" property and alias attempts. ProofScan made "+num(scan.proof_visits)+". L gained / lost "+pair(pool.ProofScan,"joint")+" Joint hits.")+
+    tile("Open menu saved",scan.menu_saving_pct,"L used "+num(scan.L_menu)+" offers against "+num(scan.sweep_menu)+" for the standalone sweep. Its Witnessed Share difference against OpenScan was "+pp(L.witnessed_pct,pool.OpenScan.witnessed_pct)+".")+
+    tile("Coupled work saved",scan.coupled_saving_pct,"The registered comparison uses "+num(scan.L_total)+" work units for L against "+num(scan.coupled_total)+" for Scan. Extended savings were "+pct(scan.extended_saving_pct)+".")+
+    '</div><div class="box">'+title("What enumeration bought","Fixed comparisons of L with the four search controls.")+
+    table(["Control","Hits","Exports","Share","Joint","L hits + / −","L exports + / −","L Joint + / −"],
+      ["ProofScan","OpenScan","Scan","StaticScan"].map(k=>{
+        const r=pool[k];return [k,num(r.exported_hits),num(r.exported),pct(r.witnessed_pct),num(r.joint_hits),
+          pair(r,"exported"),pairVolume(r),pair(r,"joint")];
+      }),true)+
+    '<p class="note">ProofScan enumerated '+num(scan.proof_enumerated)+' property candidates, including '+num(scan.proof_refused)+
+    ' refusals, in '+num(scan.enumeration_seconds,2)+' CPU s. The separate open sweep used '+num(scan.sweep_seconds,2)+
+    ' CPU s. Adding this sweep after L charged '+num(scan.sweep_charged)+' total open offers.</p></div>'+
+    '<div class="box">'+title("Solver and accounting","CPU seconds are inclusive within a stage. Do not add the time columns.")+
+    table(["Arm","Work","Extended","Property","Alias","Solver s","Through export s","Process s","Exhausted"],cost,true)+
+    '<p class="note">B, P0, -V, Allocate and L include extra lineage capture in process time. All arms ran once per project. The work index counts attempts and offers, so it need not track solver time.</p></div>';
+}
+function support(b) {
+  const labels={bound_module_alias:"Module-bound method",driver_application:"Driver class application",
+    self_call:"Self call",prior_allocation:"Earlier allocation",all_driver:"All driver evidence",
+    all_receipt:"All receipts",all_events:"All recorded events"};
+  const base=b.cells.pooled.L.joint_hits-b.cells.pooled["-V"].joint_hits;
+  const rows=Object.entries(labels).map(([k,label])=>{
+    const line=b.stress.find(r=>r.scenario===k && r.unit==="line");
+    const pair=b.stress.find(r=>r.scenario===k && r.unit==="pair");
+    return [label,count(line.L_events,line.control_events),num(line.L_remaining),num(line.control_remaining),diff(line.net),
+      num(pair.L_remaining),num(pair.control_remaining),diff(pair.net)];
+  });
+  return '<div class="box">'+title("What survives stricter credit?","The original L minus -V Joint difference is "+signed(base)+". All rows apply the same removal to both arms.")+
+    table(["Removed support","Events L / -V","Line L","Line -V","Line Δ","Pair L","Pair -V","Pair Δ"],rows)+
+    '<p class="note">Line removal drops every affected caller, target and line before projecting to pairs. Pair removal drops every affected pair, even when another line supports it. Each row starts from the original result. The exercise can remove genuine support. It recomputes the counts without rerunning the solver.</p></div>';
+}
+function safety(b) {
+  const rows=data.arms.map(k=>{
+    const r=b.cells.pooled[k];
+    return [k,count(r.real_errors,r.real_closed),count(r.trace_errors,r.trace_closed),num(r.patch_resolved),num(r.dead),
+      count(r.false_silences,r.checked),num(r.negatives),num(r.omitted)];
+  });
+  let text='<div class="box">'+title("Production safety","Each rate shows errors / eligible observations. Review the denominators and retained negatives alongside zero counts.")+
+    table(["Arm","Real errors / closed","Trace errors / closed","Patch resolved","Dead","False / checked","Negatives","Omitted"],rows,true)+
+    '<p class="note">The trace stratum includes documented test-time replacements after identity and external ancestry checks. The real stratum excludes demonstrated replacements only. Mixed coordinates remain in scope.</p></div>';
+  if(mode==="full"){
+    text+='<div class="box">'+title("Full build including tests","This diagnostic has its own denominator. It is excluded from production totals.")+
+      table(["Arm","Hits / observed","Exports","Share","Joint","Real errors / closed","False / checked","Dead"],
+        data.arms.map(k=>{const r=b.all_files[k];return [k,count(r.exported_hits,r.labels),num(r.exported),
+          pct(r.witnessed_pct),num(r.joint_hits),count(r.real_errors,r.real_closed),count(r.false_silences,r.checked),num(r.dead)];}),true)+'</div>';
+  }
+  return text;
+}
+function update() {
+  const b=data.modes[mode], cells=b.cells.pooled;
+  document.querySelectorAll("[data-mode]").forEach(e=>e.setAttribute("aria-pressed",String(e.dataset.mode===mode)));
+  document.querySelectorAll("[data-view]").forEach(e=>e.setAttribute("aria-pressed",String(e.dataset.view===view)));
+  $("control").value=control;
+  $("description").textContent=descriptions[control];
+  $("status").textContent=(mode==="full"?"Full":"Library")+" · Production · "+num(cells.L.labels)+" observed pairs";
+  $("stats").innerHTML=cards(cells.L,cells[control]);
+  $("panel").innerHTML=({projects:projectChart,arms,gates:criteria,scans,support,safety})[view](b);
+}
+for (const id of ["manifest","engine","seal"]) $(id).textContent=data[id];
+for (const k of ["-V","Allocate","P0","B","NoV","ProofScan","OpenScan","Scan","StaticScan","C0","CL"]) {
+  $("control").add(new Option(k,k));
+}
+$("control").addEventListener("change",e=>{control=e.target.value;update()});
+$("panel").addEventListener("change",e=>{
+  if(e.target.id==="measure") {metric=e.target.value;update();$("measure").focus({preventScroll:true})}
+});
+document.addEventListener("click",e=>{
+  const btn=e.target.closest("button");
+  if (!btn) return;
+  const d=btn.dataset;
+  if(d.mode) mode=d.mode;
+  else if(d.view) view=d.view;
+  else if(d.jump) view=d.jump;
+  else if(d.control) control=d.control;
+  else return;
+  update();
+  if(d.jump || d.control) {
+    const anchor=d.jump?document.querySelector('[data-view="'+view+'"]'):$("control");
+    anchor.focus({preventScroll:true});
+    anchor.scrollIntoView({block:"start",inline:"nearest"});
+  }
+});
+update();
+</script>
+</body>
+</html>

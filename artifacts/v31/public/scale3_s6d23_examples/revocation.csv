@@ -1,0 +1,19 @@
+route,mutation,completion,candidate,refined
+source,missing constructed token,1,0,0
+source,peer redirects to clean,1,0,0
+source,site detached from caller,1,0,0
+source,wrong call fact caller,1,0,0
+source,lost clean route,0,0,0
+source,lost local slot,0,0,0
+driver,missing constructed token,1,0,0
+driver,peer redirects to clean,1,0,0
+driver,site detached from caller,1,0,0
+driver,wrong call fact caller,1,0,0
+driver,lost clean route,0,0,0
+driver,lost local slot,0,0,0
+initializer,missing constructed token,1,0,0
+initializer,peer redirects to clean,1,0,0
+initializer,site detached from caller,1,0,0
+initializer,wrong call fact caller,1,0,0
+initializer,lost clean route,0,0,0
+initializer,lost local slot,0,0,0

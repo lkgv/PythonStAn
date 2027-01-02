@@ -1,0 +1,19 @@
+{
+  "study": "S6D23 sensitivity to allocation evidence",
+  "base": "505b1770b2472f31f9f7e33455c23eaa6c184ddebcbf635dfb9415579824365f",
+  "created": "2027-01-02 before All-9 scoring",
+  "motivation": "A valid allocation edge can lead into an initializer that never completes on the specified arguments. Earlier synthetic diagnostics and separate pilots motivate this additional stress test. No safety or promotion thresholds change.",
+  "scope": "Use only the same 216 completed and scored cells. Keep Full and Library separate. Compare production pairs within each project and arm. Do not change any solve, query, score, engine or registered hypothesis.",
+  "subjects": "The preceding-allocation group consists of bound_module_alias, driver-mediated class_application and ClosedSelfCall receipts. Verify their creation statements, roles and any recorded initializer edges. A target initializer being called has a different meaning from a prerequisite initializer returning normally. Report the former separately.",
+  "scenarios": [
+    "bound_module_alias",
+    "driver_application",
+    "self_call",
+    "prior_allocation",
+    "all_driver",
+    "all_receipt",
+    "all_events"
+  ],
+  "method": "For each group independently, index Exact witness events by statement and scope identities. Construct a conservative deletion sensitivity by discarding all Joint-supporting canonical caller, callee and line triples with such a witness before projection. Preserve a pair if an unaffected same-line native and client match exists on another line. Also report a strict pair-level deletion even if supported on another line. Count unmatched physical evidence explicitly. Recompute matched L versus -V gross gains, losses and net under identical treatment of both arms.",
+  "limitations": "This is an exposure screen and sensitivity calculation. A listed initializer edge is necessary evidence for a preceding receiver, but does not certify normal return. A deleted line may have separate native or client support on that same line, so the adverse attribution can be excessive. These calculations neither rerun propagation nor establish a causal effect, invalidity or lower bound on a modified solver. Do not change registered Joint credit based on this audit."
+}

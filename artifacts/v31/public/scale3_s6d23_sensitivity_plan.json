@@ -1,0 +1,44 @@
+{
+  "study": "S6D23 secondary descriptive sensitivity",
+  "seal": "505b1770b2472f31f9f7e33455c23eaa6c184ddebcbf635dfb9415579824365f",
+  "inputs": "Results from all registered development cells after solve completion. Never used by solving or proposal selection.",
+  "population": "Repeat measurements of the same nine development projects in two builds. No random assignment or held-out data.",
+  "arms": [
+    "-V",
+    "P0",
+    "Allocate"
+  ],
+  "candidate": "L",
+  "builds": [
+    "full",
+    "library"
+  ],
+  "endpoints": [
+    "recall",
+    "witnessed_share"
+  ],
+  "view": "Production",
+  "definition": {
+    "recall": "observed exported pairs / observed pairs",
+    "witnessed_share": "observed exported pairs / exported pairs",
+    "micro": "difference of ratios of sums",
+    "macro": "arithmetic mean of project differences",
+    "zero_denominator": "undefined. Show paired coverage and omit the affected rate.",
+    "unit": "percentage points"
+  },
+  "swaps": {
+    "statistic": "micro difference",
+    "assignment": "swap complete paired rows for each project including the export denominator",
+    "draws": 512,
+    "tail": "inclusive two-sided absolute tail over every mask, including both uniform assignments and ties",
+    "sensitivity": "Holm step-down adjustment across exactly twelve project-swap tails with equal-tail ties preserved. No significance or inferential claims."
+  },
+  "diagnostics": [
+    "Project-level wins, ties, losses, median and range",
+    "Nine leave-one-project-out micro and macro contrasts",
+    "Gross pair gains, losses, unwitnessed additions, removals and concentration of gains and losses",
+    "Share decomposition using midpoint weights and midpoint rates",
+    "Additional matched Scan outcomes, same-line Exact and Joint support, work, solved safety and raw trace strata as in the registration"
+  ],
+  "limits": "Frozen prior to scoring, after pilot work. This diagnostic does not certify generalization. Keep Full and Library separate and do not select a new arm."
+}

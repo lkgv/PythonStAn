@@ -1,0 +1,23 @@
+{
+  "study": "S6D23 linkage for the 599 historical pairs with a matching incoming name",
+  "seal": "505b1770b2472f31f9f7e33455c23eaa6c184ddebcbf635dfb9415579824365f",
+  "created": "2027-01-02, after discovery and before scoring the 216 registered solves",
+  "controls": [
+    "B",
+    "P0",
+    "NoV",
+    "-V",
+    "Allocate",
+    "ProofScan",
+    "OpenScan",
+    "Scan",
+    "StaticScan",
+    "C0",
+    "CL"
+  ],
+  "population": "Use all 599 distinct project, production caller and target identities in the archived frontier. The historical sample has seven Full and two Library inputs. The 763 historical events include 762 requested events. Keep the original masks for the primary audit. Link each identity separately in the alternate build as a check on exposure to test code. Never pool the two observations of a subject.",
+  "keys": "Compute SHA-256 of the compact signed [project, normalized caller, normalized target] tuple. Check the same 599 commitments on both sides. Compare only within a project and build. Do not move any statement, receiver or frame identity across builds.",
+  "reference": "Use the seven predeclared provenance states independently for all twelve arms. Tabulate observed and unobserved membership. If a historical identity is outside the union of observations, exports and native Exact pairs in the other build, label it outside and exclude it from matched denominators. Do not silently convert an unavailable observation into a miss. Reconcile the entire selected subset with the paired state counts. For the original build, also reconcile L against the statement and host audit.",
+  "contrasts": "For each control, report L export and Joint gains, losses and shared observations. Separate newly exported Joint from strengthened support on existing exports. For gains on the original masks report same-site Joint support, checked instance receipts and contiguous allocation and host routes. Do not substitute a class receipt, same-name entry or activation count for a matching instance. Make no claim of causation or normal completion on this evidence.",
+  "limits": "The cohort was selected on earlier L results and contains observed pairs only at the time of selection. It is a selected diagnostic, never a population estimate, a new gate or a replacement for the registered All-9 results. Only the original masks have historical same-site evidence. All other build comparisons are at pair granularity."
+}

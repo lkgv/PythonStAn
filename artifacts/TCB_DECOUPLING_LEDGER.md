@@ -559,3 +559,7 @@ The cumulative noncollapsed snapshot has 29,101 production and 42,013 all-files 
 ### S6D23 · Physical use checks and common engine
 
 The clean native source now includes the publication guard, separated getter and setter lookups, nested lexical scopes, registered producers, qualified dispatch, checked argument shapes and physical use receipts. An Exact use from a requested route requires independently checked evidence tied to the driver, object, active frames, binding, revision and signed components. The private fixture experiment did not graduate. Redundant heuristic support cannot add authority or close an open port. The study driver instantiates an isolated one-layer control only for C0 and CL. The [comparison protocol](../scripts/s3/coupled9/PROTOCOL.md) permits no blind access.
+
+### S6D23 diagnostic · Constructor reachability
+
+No registered engine change. A separate diagnostic requires evidence that the prerequisite constructor returned normally before the use. Physical identity and signed call binding can permit a selected receiver among multiple bindings. A missing receiver, local route, matching allocation or call fact revokes the experimental proof. A successful constructor still does not prove a read of an unused assignment. All experimental sources remain separate from the registered engine. The [audit](v31/public/SCALE3_VERIFYGATE_CONSTRUCTORS.md) covers the conditions and the limits.

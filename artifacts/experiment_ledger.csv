@@ -3349,3 +3349,59 @@ S6D23_pilot40x,15,Allocate,Full,200,exported,231,artifacts/v31/public/scale3_s6d
 S6D23_pilot40x,15,Allocate,Full,200,exact_hits,84,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
 S6D23_pilot40x,15,Allocate,Full,200,joint_hits,81,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
 S6D23_pilot40x,15,Allocate,Full,200,solver_ns,30521650046,artifacts/v31/public/scale3_s6d23_pilots.csv,PyJWT development pilot.
+S6D23_examples,blocked,registered,synthetic,162,joint_credits,63,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,blocked,registered,synthetic,162,client_credits,110,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,reachable,registered,synthetic,150,joint_credits,112,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,reachable,registered,synthetic,150,client_credits,130,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,blocked,lexical,synthetic,162,joint_credits,50,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,blocked,lexical,synthetic,162,client_credits,103,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,reachable,lexical,synthetic,150,joint_credits,145,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,reachable,lexical,synthetic,150,client_credits,147,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,blocked,completion,synthetic,162,joint_credits,0,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,blocked,completion,synthetic,162,client_credits,69,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,reachable,completion,synthetic,150,joint_credits,150,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,reachable,completion,synthetic,150,client_credits,150,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,blocked,candidate,synthetic,162,joint_credits,0,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,blocked,candidate,synthetic,162,client_credits,69,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,reachable,candidate,synthetic,150,joint_credits,150,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,reachable,candidate,synthetic,150,client_credits,150,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,blocked,refined,synthetic,162,joint_credits,0,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,blocked,refined,synthetic,162,client_credits,69,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,reachable,refined,synthetic,150,joint_credits,150,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_examples,reachable,refined,synthetic,150,client_credits,150,artifacts/v31/public/scale3_s6d23_examples/cases.csv,Isolated path checks.
+S6D23_lexical,15,B,Full,200,labels,104,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,B,Full,200,exported_hits,84,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,B,Full,200,exported,206,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,B,Full,200,exact_hits,84,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,B,Full,200,joint_hits,81,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,B,Full,200,solver,10.90430051,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,-V,Full,200,labels,104,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,-V,Full,200,exported_hits,88,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,-V,Full,200,exported,220,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,-V,Full,200,exact_hits,84,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,-V,Full,200,joint_hits,81,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,-V,Full,200,solver,45.553447937,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,L,Full,200,labels,104,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,L,Full,200,exported_hits,102,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,L,Full,200,exported,235,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,L,Full,200,exact_hits,85,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,L,Full,200,joint_hits,82,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_lexical,15,L,Full,200,solver,49.24244234,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,B,Full,200,labels,104,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,B,Full,200,exported_hits,84,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,B,Full,200,exported,206,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,B,Full,200,exact_hits,84,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,B,Full,200,joint_hits,81,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,B,Full,200,solver,13.278089265,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,-V,Full,200,labels,104,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,-V,Full,200,exported_hits,88,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,-V,Full,200,exported,220,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,-V,Full,200,exact_hits,84,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,-V,Full,200,joint_hits,81,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,-V,Full,200,solver,47.492767542,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,L,Full,200,labels,104,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,L,Full,200,exported_hits,102,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,L,Full,200,exported,235,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,L,Full,200,exact_hits,84,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,L,Full,200,joint_hits,81,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.
+S6D23_completion,15,L,Full,200,solver,54.810104429,artifacts/v31/public/scale3_s6d23_examples/pyjwt_full.csv,Matched pilot. Independent of All-9 scores.

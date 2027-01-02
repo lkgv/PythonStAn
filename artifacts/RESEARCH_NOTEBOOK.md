@@ -753,3 +753,7 @@ The first seven Full pilots with B, P0, -V, L and Allocate show 175 guided-only 
 ### S6D23 · Physical use checks and common engine
 
 All 18 build plans were fixed before the 216-cell matrix at seal 505b1770b2472f31f9f7e33455c23eaa6c184ddebcbf635dfb9415579824365f. Targeted path controls improved from 12 to 40 of 40 reachable cases with zero of 40 blocked cases accepted. PyJWT Full gained 14 observed exports and one Joint pair against -V. This is a pilot result. The 599 historical pairs have separate receiver and host checks. E24 adds 59 rows and E31 restores 74 with no deletions. No new model requests. See [registration](v31/public/SCALE3_VERIFYGATE_REGISTRATION.md).
+
+### S6D23 diagnostic · Constructor reachability
+
+An independent trace check reached 64 of 133 exception constructors. The client projected all 133 as conditional targets even with the search disabled. The registered search credited 46 executed and 22 blocked paths. The refined diagnostic credited exactly the 64 executed ones. In separate paired PyJWT Full pilots both guided runs retained 102 of 104 observed exports but Joint fell from 82 to 81. The controlled examples test mechanisms. The four secondary plans predate scoring and follow discovery. See the [diagnostic](v31/public/SCALE3_VERIFYGATE_CONSTRUCTORS.md) and [interpretation](v31/public/SCALE3_VERIFYGATE_METHODS.md). No model requests and no blind access.
